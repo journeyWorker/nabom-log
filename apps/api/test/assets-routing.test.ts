@@ -6,10 +6,11 @@
  * page is what a navigation to one of its screens gets, and the server's paths are the server's, navigation or not.
  */
 import { request } from "node:http";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { ROOT } from "../../../tools/lib/run.ts";
 import { TEST_OPERATORS, TEST_SECRET } from "../../../tools/test-support/api.ts";
 import { workerTree } from "../../../tools/test-support/worker-tree.ts";
 
@@ -39,6 +40,9 @@ describe("the production Worker: the build's files, the app's page and the serve
     mkdirSync(join(web, "assets"));
     writeFileSync(join(web, "index.html"), PAGE);
     writeFileSync(join(web, "assets", "index-a1b2.js"), "export {};");
+    for (const name of ["sw.js", "manifest.webmanifest"]) writeFileSync(join(web, name), "");
+    // as the web build does: what is in its `public` folder stands at the root of the build
+    copyFileSync(join(ROOT, "apps/web/public/_headers"), join(web, "_headers"));
     writeFileSync(join(tree.api, ".dev.vars"), SECRETS);
     tree.build("prod");
     server = await preview({
@@ -62,29 +66,32 @@ describe("the production Worker: the build's files, the app's page and the serve
     { method = "GET", accept = mode === "navigate" ? "text/html" : "*/*" } = {},
   ) => {
     const url = new URL(path, origin).href;
-    return new Promise<{ status: number; type: string; body: string }>((done, fail) => {
-      const asked = request(
-        url,
-        {
-          method,
-          headers: mode === "none" ? { accept } : { "sec-fetch-mode": mode, accept },
-        },
-        (response) => {
-          let body = "";
-          response.setEncoding("utf8");
-          response.on("data", (chunk: string) => (body += chunk));
-          response.on("end", () =>
-            done({
-              status: response.statusCode ?? 0,
-              type: response.headers["content-type"] ?? "",
-              body,
-            }),
-          );
-        },
-      );
-      asked.on("error", fail);
-      asked.end();
-    });
+    return new Promise<{ status: number; type: string; cache: string; body: string }>(
+      (done, fail) => {
+        const asked = request(
+          url,
+          {
+            method,
+            headers: mode === "none" ? { accept } : { "sec-fetch-mode": mode, accept },
+          },
+          (response) => {
+            let body = "";
+            response.setEncoding("utf8");
+            response.on("data", (chunk: string) => (body += chunk));
+            response.on("end", () =>
+              done({
+                status: response.statusCode ?? 0,
+                type: response.headers["content-type"] ?? "",
+                cache: response.headers["cache-control"] ?? "",
+                body,
+              }),
+            );
+          },
+        );
+        asked.on("error", fail);
+        asked.end();
+      },
+    );
   };
 
   test("app.pwa.20: a script of the build is the script", async () => {
@@ -99,6 +106,34 @@ describe("the production Worker: the build's files, the app's page and the serve
       expect({ mode, status: gone.status }).toEqual({ mode, status: 404 });
       expect(gone.body).not.toContain(PAGE);
     }
+  });
+
+  test("a file whose name holds its hash is kept for good, and is never asked for again", async () => {
+    const script = await ask("/assets/index-a1b2.js", "no-cors");
+    expect(script.cache).toBe("public, max-age=31536000, immutable");
+  });
+
+  test("nothing else is kept for good: not the answer for a file that is gone, nor the page, the service worker and the manifest, whose names stay", async () => {
+    const asked = [
+      ["/assets/index-gone.js", "no-cors", 404],
+      ["/assets/index-gone.js", "cors", 404],
+      ["/assets/index-gone.js", "none", 404],
+      // an address typed: the app's page, in the place of a file that is not there
+      ["/assets/index-gone.js", "navigate", 200],
+      ["/", "navigate", 200],
+      ["/day/2026-12-03", "navigate", 200],
+      ["/sw.js", "no-cors", 200],
+      ["/manifest.webmanifest", "cors", 200],
+    ] as const;
+    for (const [path, mode, status] of asked) {
+      const answer = await ask(path, mode);
+      expect({ path, mode, status: answer.status }).toEqual({ path, mode, status });
+      expect({ path, mode, cache: answer.cache }).not.toMatchObject({
+        cache: expect.stringMatching(/immutable|max-age=[1-9]/) as string,
+      });
+    }
+    // the rules themselves are read as the Worker is deployed, and not served
+    expect((await ask("/_headers", "cors")).status).toBe(404);
   });
 
   test("app.pwa.20: a file that is not a screen and not in the build is 404", async () => {

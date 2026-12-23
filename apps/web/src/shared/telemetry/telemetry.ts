@@ -1,15 +1,17 @@
 /**
- * PostHog, as the app uses it (docs/agents/telemetry.md). It is loaded after the first screen (`import()` of the package:
- * the app does not wait for it) and talks to `track.chorok.day`, the proxy of `apps/track`, never to posthog.com. What is
- * asked of it before it has loaded waits in a chain of promises and goes in order. Where it is off (the dev server, a
+ * PostHog, as the app uses it (docs/agents/telemetry.md). It is loaded when the app says so (`start`: once the first
+ * screen is drawn, `app/telemetry.ts`) or at the first error, whichever is first; the app does not wait for it. It talks
+ * to `track.chorok.day`, the proxy of `apps/track`, never to posthog.com. What is asked of it before it has loaded waits
+ * in a chain of promises and goes in order, an event with the time it was told at. Where it is off (the dev server, a
  * test, a build with no key) every call is a no-op.
  *
  * Privacy: nothing is captured automatically but errors and page views. Autocapture is off (a click's text is a person's
  * words), the replay masks every input and every text and blocks pictures, and only the person's internal id names them;
  * the address and the display name are on the person, never on an event.
  */
-import type { PostHog } from "posthog-js";
+import type { CaptureOptions, PostHog } from "posthog-js";
 import { CONTRACT_VERSION } from "@nabom/contract";
+import { loadSpare } from "../pwa/spare-load.ts";
 import {
   appBuild,
   configureBuild,
@@ -50,9 +52,12 @@ export const superPropsNow = (): SuperProps => ({
   is_dev: isDevBuild(),
 });
 
+/** The way to stop hearing the errors nobody caught (`hearUncaught`): PostHog hears them itself once it has begun. */
+let stopHearing: (() => void) | undefined;
+
 const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined> => {
   try {
-    const { default: posthog } = await import("posthog-js");
+    const { default: posthog } = await loadSpare(() => import("posthog-js"));
     posthog.init(given.key, {
       api_host: given.apiHost,
       ui_host: POSTHOG_UI_HOST,
@@ -82,6 +87,7 @@ const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined
         blockSelector: "img, picture, canvas, video, svg image",
       },
     });
+    stopHearing?.();
     posthog.register({ ...superPropsNow() });
     noteSession(posthog.get_session_id());
     posthog.onSessionId((id) => noteSession(id));
@@ -101,6 +107,8 @@ const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined
 };
 
 export interface Telemetry {
+  /** PostHog may be loaded from now on; what was told before goes to it then. An error does not wait for this. */
+  readonly start: () => void;
   readonly track: <Name extends EventName>(event: Name, props: EventProps[Name]) => void;
   readonly pageview: (screen: string) => void;
   readonly exception: (error: unknown, extra?: Readonly<Record<string, unknown>>) => void;
@@ -110,24 +118,36 @@ export interface Telemetry {
   readonly reset: () => void;
 }
 
-/** The calls of the app over a PostHog that is loaded when first needed; `loader` says how, or `undefined` where telemetry is off. */
+/** The calls of the app over a PostHog that is loaded once it may be (`start`) and something is told; `loader` says how, or `undefined` where telemetry is off. */
 export const createTelemetry = (
   loader: () => (() => Promise<PostHog | undefined>) | undefined,
 ): Telemetry => {
+  const { promise: begun, resolve: start } = Promise.withResolvers<void>();
   let loading: Promise<PostHog | undefined> | undefined;
+  let loaded = false;
   let identified: string | undefined;
-  const later = (call: (posthog: PostHog) => void): void => {
+  /* `told`: the time of an event that waited for PostHog, which would else give it the time it left */
+  const later = (call: (posthog: PostHog, told: CaptureOptions | undefined) => void): void => {
     const load = loader();
     if (load === undefined) return;
-    const started = (loading ??= load());
-    void started.then((posthog) => {
-      if (posthog !== undefined) call(posthog);
+    loading ??= begun.then(load).then((posthog) => {
+      loaded = true;
+      return posthog;
+    });
+    const told = loaded ? undefined : { timestamp: new Date() };
+    void loading.then((posthog) => {
+      if (posthog !== undefined) call(posthog, told);
     });
   };
   return {
-    track: (event, props) => later((posthog) => posthog.capture(event, { ...props })),
-    pageview: (screen) => later((posthog) => posthog.capture("$pageview", { screen })),
-    exception: (error, extra) => later((posthog) => posthog.captureException(error, extra)),
+    start,
+    track: (event, props) => later((posthog, told) => posthog.capture(event, { ...props }, told)),
+    pageview: (screen) => later((posthog, told) => posthog.capture("$pageview", { screen }, told)),
+    exception: (error, extra) => {
+      // an app that failed may never draw its first screen, and that is when this is needed
+      start();
+      later((posthog) => posthog.captureException(error, extra));
+    },
     identify: (id, person) => {
       // again when what is known of the person changes (the address arrives after the name)
       const known = `${id}|${person.email ?? ""}|${person.name}|${String(person.is_operator)}`;
@@ -147,3 +167,18 @@ export const telemetry: Telemetry = createTelemetry(() =>
     ? () => startPostHog(config as TelemetryConfig)
     : undefined,
 );
+
+/** Hears the errors nobody caught until PostHog is there to hear them itself: one that keeps the first screen from being drawn is told, and loads PostHog. */
+export const hearUncaught = (): void => {
+  if (stopHearing !== undefined) return;
+  const thrown = (event: ErrorEvent): void =>
+    telemetry.exception(event.error ?? event.message, { failure: "uncaught" });
+  const rejected = (event: PromiseRejectionEvent): void =>
+    telemetry.exception(event.reason, { failure: "uncaught" });
+  window.addEventListener("error", thrown);
+  window.addEventListener("unhandledrejection", rejected);
+  stopHearing = () => {
+    window.removeEventListener("error", thrown);
+    window.removeEventListener("unhandledrejection", rejected);
+  };
+};

@@ -26,6 +26,7 @@
  */
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
+import { isSpareError, isSpareOnItsWay } from "./spare-load.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
@@ -227,26 +228,6 @@ export const keepUpToDate = (registration: ServiceWorkerRegistration): void => {
 };
 
 let listeningForChunks = false;
-/** While a part nobody asked for is on its way (`loadAhead`): whether the person is waiting for a screen all the same. */
-let isWaitedFor: (() => boolean) | undefined;
-
-/**
- * Loads a part of the app before the person asks for it; one at a time. When it cannot be had (no connection, a newer
- * build's files on the server) the page is left as it is: nothing on it needs the part yet, and drawing the page again
- * would be a change nobody made (D40). `waitedFor` says whether the person is on the way to a screen: a chunk that is
- * gone then draws the page again as it always does (`listenForStaleChunks`).
- */
-export const loadAhead = async (
-  load: () => Promise<unknown>,
-  waitedFor: () => boolean,
-): Promise<void> => {
-  isWaitedFor = waitedFor;
-  try {
-    await load();
-  } finally {
-    isWaitedFor = undefined;
-  }
-};
 
 /**
  * A file of the page's build that is not there any more (the page is older than the files the server has: its chunk's
@@ -257,8 +238,14 @@ export const listenForStaleChunks = (): void => {
   if (listeningForChunks) return;
   listeningForChunks = true;
   window.addEventListener("vite:preloadError", (event) => {
-    if (isWaitedFor?.() === false) return;
-    event.preventDefault();
-    void updateNow();
+    if (!isSpareOnItsWay()) {
+      event.preventDefault();
+      void updateNow();
+      return;
+    }
+    // the event does not say which part it is about: the error goes on to who asked for the part, and is a spare one's when that was `loadSpare`
+    setTimeout(() => {
+      if (!isSpareError(event.payload)) void updateNow();
+    }, 0);
   });
 };

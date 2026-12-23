@@ -14,6 +14,15 @@
 
 PostHog는 OTLP 로그는 받지만 OTLP 트레이스는 받지 않는다(Cloudflare 문서의 PostHog 항목). 그래서 트레이스는 Cloudflare에 남기고, 둘은 `request_id`로 잇는다.
 
+## 웹은 언제 PostHog를 받는가
+
+PostHog(압축 약 123 KB)는 첫 화면을 그린 뒤에 받는다. 첫 화면이 받는 파일과 겨루지 않게 하려는 것이다(`apps/web/src/app/telemetry.ts`).
+
+- 받기 전에 일어난 일은 차례대로 기다렸다가 나간다. 이벤트와 `$pageview`의 시각은 일어난 때이고, `$identify`와 `$exception`의 시각은 나간 때다.
+- 첫 화면이 그려지지 않아도 10초가 지나면 받는다. 오류가 나면 기다리지 않고 받는다. 받기 전에 아무도 잡지 않은 오류는 앱이 직접 듣고 `failure: uncaught`로 보낸다.
+- 받기 전에 나간 요청에는 `X-Nabom-Session`이 없다. 앱을 열 때의 첫 읽기가 그렇다. 그 요청은 세션 id로 찾지 못하므로 `client_build`와 시각으로 찾는다.
+- `$web_vitals`의 LCP·FCP·CLS는 늦게 받아도 같은 값이다. web-vitals 6.2.1이 `buffered: true`로 지난 항목을 받고, 값은 그 항목의 시각에서 나온다. INP는 받기 전에 있었던 104 ms 미만의 누름을 세지 못한다(브라우저가 남겨 두는 기준이다). 첫 화면이 그려지기 전에 떠난 방문은 값을 보내지 않는다.
+
 ## 사람을 어떻게 아는가
 
 - PostHog의 `distinct_id`는 서버의 내부 사용자 id이고, person 속성에 이메일·표시 이름·운영자 여부가 있다. PostHog → People에서 이메일로 찾는다.
@@ -29,7 +38,7 @@ PostHog는 OTLP 로그는 받지만 OTLP 트레이스는 받지 않는다(Cloudf
 |---|---|---|
 | `X-Nabom-Client` | `<빌드>;<계약>;<standalone\|browser>` | `client_build`, `client_contract`, `client_mode` |
 | `X-Request-Id` | 요청마다 새 UUID | `request_id` |
-| `X-Nabom-Session` | PostHog 세션 id | `session_id` |
+| `X-Nabom-Session` | PostHog 세션 id(PostHog를 받은 뒤부터) | `session_id` |
 
 서버는 응답에 `x-request-id`(= `meta.requestId`)를 싣고, 로그 줄의 `server_request_id`에 적는다. 이어 보는 길:
 

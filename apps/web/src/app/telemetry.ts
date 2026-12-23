@@ -2,7 +2,7 @@
  * What the app tells PostHog by itself, once, from `main.tsx` (docs/agents/telemetry.md): that it was opened, and that the
  * build is a new one; the screen the person is on, as the route changes; who the person is, and that they have signed in;
  * and the reads that failed for a reason that is not the connection. The writes the person makes are told where they are
- * made (`shared/sync`), and the errors nobody caught by PostHog's own handlers.
+ * made (`shared/sync`), and the errors nobody caught by PostHog's own handlers (by `hearUncaught` until it has loaded).
  */
 import type { QueryClient } from "@tanstack/react-query";
 import type { AnyRouter } from "@tanstack/react-router";
@@ -12,12 +12,17 @@ import {
   configureTelemetry,
   currentDisplayMode,
   Event,
+  hearUncaught,
   reportReadFailure,
   takeSignInStarted,
   telemetry,
 } from "~/shared/telemetry/index.ts";
+import { afterFirstScreen } from "./first-screen.ts";
 
 const BUILD_KEY = "nabom.build";
+
+/** PostHog is loaded once the first screen is drawn, or when it has not been for this long: an open that draws nothing is told too. */
+export const FIRST_SCREEN_WAIT_MS = 10_000;
 
 /** The build this device opened last, so an open of a different one says it was updated. */
 const noteBuild = (): void => {
@@ -35,8 +40,8 @@ const noteBuild = (): void => {
 
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
 
-/** Says what the build is, before the first request leaves (every request names the build). Vite puts these values in `import.meta.env` (`vite.config.ts`). */
-export const configureBuild = (): void =>
+/** Says what the build is, before the first request leaves (every request names the build), and hears the errors nobody catches from then on. Vite puts these values in `import.meta.env` (`vite.config.ts`). */
+export const configureBuild = (): void => {
   configureTelemetry({
     production: import.meta.env.PROD,
     build: text(import.meta.env["VITE_APP_BUILD"]) || "unknown",
@@ -44,8 +49,12 @@ export const configureBuild = (): void =>
     key: text(import.meta.env["VITE_POSTHOG_KEY"]),
     apiHost: text(import.meta.env["VITE_POSTHOG_API_HOST"]),
   });
+  hearUncaught();
+};
 
 export const startTelemetry = (router: AnyRouter, client: QueryClient): void => {
+  afterFirstScreen(router, telemetry.start);
+  setTimeout(telemetry.start, FIRST_SCREEN_WAIT_MS);
   telemetry.track(Event.AppOpened, { is_installed: currentDisplayMode() === "standalone" });
   noteBuild();
 

@@ -13,7 +13,7 @@ export {
   noteSession,
 } from "./client-tag.ts";
 export { markSignInStarted, takeSignInStarted } from "./sign-in.ts";
-export { configureTelemetry, telemetry } from "./telemetry.ts";
+export { configureTelemetry, hearUncaught, telemetry } from "./telemetry.ts";
 export { reportDeviceWriteFailure } from "./device-failures.ts";
 export { failureOf, reportPhotoFailure, reportReadFailure } from "./failures.ts";
 export { trackRejection, trackWrite } from "./write-events.ts";

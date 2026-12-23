@@ -34,6 +34,7 @@ tools/                검사 장치(arch-check, check, check-workerd), CI의 시
 | BE-12 | `cloudflare:*`는 `apps/api/src/main.ts`와 app-layer 파일에서만 import한다 | depcruise `cloudflare-only-at-entry` |
 | BE-13 | 순환이 없다. 풀리지 않는 import가 없다(`cloudflare:*`만 예외). src는 test와 tools를 import하지 않는다 | depcruise `no-circular`, `no-unresolvable`, `src-imports-no-tests` |
 | BE-14 | 테스트 로그인과 요청 시계(dev Worker 전용)의 코드는 dev 진입(`apps/api/src/main-qa.ts`)과 로그인 화면의 빌드 스위치만 import한다. 운영 진입(`main.ts`)은 닿지 못한다. 묶은 결과는 `tools/test/qa-absent.test.ts`가 본다 | depcruise `qa-only-at-qa-entry` |
+| BE-15 | `contract`, `domain`, `kernel`의 파일은 읽힐 때 정의만 한다. 맨 바깥의 실행문과 이름을 가져오지 않는 import를 쓰지 않는다. 웹 빌드는 이 package에서 아무도 쓰지 않는 파일을 빼므로, 읽히는 것만으로 일하는 파일은 앱에서 조용히 사라진다. `schedule/expand.ts`의 `install()`만 예외다 | arch-check `inner-packages-only-define` |
 
 계층의 소속과 허용 방향은 `.agent-packs.yaml`에 적는다. `bun run check:arch`를 실행하면 같은 선언에서 dependency-cruiser 규칙을 만든다. 외부 의존과 모듈 내부 경계는 표의 별도 규칙으로 검사한다.
 

@@ -400,7 +400,7 @@ collection(제안. 전체 표와 action은 [0003](adr/0003-one-declaration-three
 
 Worker 위의 edge.
 
-- HTTP: `HttpRouter.toWebHandler`가 `Request → Response` 함수를 주고 Worker의 `fetch`가 부른다. 정적 SPA는 Workers static assets가 낸다. schema 검증 실패는 failure envelope로 바꾼다(kino `apps/kino/src/http.ts`의 방식).
+- HTTP: `HttpRouter.toWebHandler`가 `Request → Response` 함수를 주고 Worker의 `fetch`가 부른다. 정적 SPA는 Workers static assets가 낸다. 이름에 해시가 있는 `/assets/*`는 1년 동안 다시 묻지 않게 하고(`apps/web/public/_headers`), 나머지 파일과 Worker가 내는 404에는 그 헤더가 붙지 않는다. schema 검증 실패는 failure envelope로 바꾼다(kino `apps/kino/src/http.ts`의 방식).
 - MCP: Effect 4.1.5의 `McpServer.layerHttpRequestScoped`와 `McpProtocol.v2026_07_28`로 `/mcp`에 낸다. 그 revision은 session과 `initialize`를 없애 stateless다 `[확인: https://modelcontextprotocol.io/specification/2026-07-28/changelog]`. 요청마다 요청 scope에서 돌고 응답 뒤에 남는 fiber가 없다. 역방향 요청, 구독, session 종료는 이 층에 없고 나봄로그의 tool은 쓰지 않는다(비공개 자료 `05-platform-and-sync` 8.3, `04-effect-ecosystem` 7장). kino는 stdio와 `v2025_11_25`다(`kino/apps/kino/src/mcp.ts`).
 - plugin마다 tool 하나에 `{ op, args }`를 받는 모양은 forca의 것이다. 팀 규칙에서는 아직 수정안이다(9장 결정 19). operation이 약 60개라 tool 7개가 agent의 목록을 덜 채운다 `[INFERENCE]`.
 - 구현하지 않은 operation을 미리 선언하지 않는다(`kino/docs/agents/architecture-backend.md`).

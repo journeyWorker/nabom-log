@@ -19,6 +19,7 @@ import {
   taggedErrorTags,
 } from "./rules-effect.ts";
 import { languageServiceGate, maxFileLines } from "./rules-files.ts";
+import { innerPackagesOnlyDefine } from "./rules-inner.ts";
 import { migrationsOnlyAdd } from "./rules-migrations.ts";
 import { pluginOwnsItsNames } from "./rules-repo.ts";
 import { routesFollowUrlRules } from "./rules-routes.ts";
@@ -56,6 +57,7 @@ export const RULES: ReadonlyArray<ArchRule> = [
   taggedErrorTags,
   effectRunOnlyAtEntry,
   envOnlyAtEntry,
+  innerPackagesOnlyDefine,
   maxFileLines,
   noSilentSwallow,
   languageServiceGate,

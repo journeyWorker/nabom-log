@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client";
 import { appSheetOn, registerServiceWorker } from "~/shared/pwa/index.ts";
 import { watchWindowHeight } from "~/shared/lib/window/index.ts";
 import { readBootWait } from "~/widgets/app-shell/index.ts";
-import { loadAfterFirstScreen } from "./app/load-ahead.ts";
+import { loadRepeatDays } from "~/entities/plan-item/index.ts";
+import { afterFirstScreen } from "./app/first-screen.ts";
 import { startDevice } from "./app/start-device.ts";
 import { queryClient } from "./app/query-client.ts";
 import { router } from "./app/router.tsx";
@@ -37,9 +38,10 @@ await startMocks();
 const start = await startDevice();
 /* before the first screen asks for anything: the gate of a waiting sign-out and what the end of a session does */
 startSession();
-/* PostHog is told what the app does; it loads after the first screen and the app does not wait for it */
+/* PostHog is told what the app does; it loads once the first screen is drawn (or an error is told, or none is drawn for ten seconds) and the app does not wait for it */
 startTelemetry(router, queryClient);
-loadAfterFirstScreen(router);
+/* what counts a repeat's days is there before the person has written a repeat. failure-policy: what could not be had is asked for again when a repeat waits (`repeatDaysFor`) */
+afterFirstScreen(router, () => void loadRepeatDays().catch(() => undefined));
 /* nothing of the app is drawn before its style sheet is on: the page links it so that it does not hold the paper's first paint */
 await appSheetOn();
 createRoot(root).render(

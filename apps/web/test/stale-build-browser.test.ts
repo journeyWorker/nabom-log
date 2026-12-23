@@ -279,6 +279,67 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
       await new Promise((resolve) => setTimeout(resolve, 2_000));
       expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
       expect(await tab.evaluate<boolean>(APP_DRAWN)).toBe(true);
+      // a page drawn again before `shown` was read would have asked for it again
+      expect(asked).toBe(1);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+
+  test("a repeat written with no connection is kept and shown, and the page is not drawn again for the part it cannot have", async () => {
+    const ahead = laterScript("expand");
+    let asked = 0;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (path === "/v1/whoami") {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(
+          '{"ok":true,"data":{"id":"usr_g1","name":"g","operator":false},"meta":{"requestId":"req_fake"}}',
+        );
+        return true;
+      }
+      if (path !== "/sw.js" && path !== ahead) return false;
+      if (path === ahead) asked += 1;
+      response.writeHead(404).end();
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.viewport(390, 844);
+      await tab.goto(`${server.origin}/someday/write/event`);
+      const make = `[...document.querySelectorAll("button[type=submit][form]")].find((button) => button.textContent.trim() === ${JSON.stringify(m.someday_write_make())})`;
+      const daily = `[...document.querySelectorAll("[role=radio]")].find((radio) => radio.textContent.trim() === ${JSON.stringify(m.someday_repeat_daily())})`;
+      await until(
+        tab,
+        `${make} !== undefined && ${daily} !== undefined`,
+        "the page to write an event",
+      );
+      const deadline = Date.now() + 20_000;
+      while (asked === 0 && Date.now() < deadline)
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(asked).toBe(1);
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      await tab.offline(true);
+      await tab.evaluate(`(() => {
+        const title = document.querySelector("[data-form-scope] input:not([type=radio])");
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(title, "물 주기");
+        title.dispatchEvent(new Event("input", { bubbles: true }));
+        ${daily}.click();
+        document.querySelector("[data-form-scope] button[data-date]:not([disabled])").click();
+      })()`);
+      await until(
+        tab,
+        `!${make}.disabled && ${make}.getAttribute("aria-disabled") !== "true"`,
+        "추가 that can be pressed",
+      );
+      await tab.evaluate(`${make}.click()`);
+      // the page is left for the list, which asks for the days of the repeat and cannot have them
+      await until(tab, "location.pathname === '/someday'", "the list after the write");
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+      expect(await tab.evaluate<boolean>(APP_DRAWN)).toBe(true);
     } finally {
       await browser.quit();
       await server.stop();

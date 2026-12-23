@@ -28,6 +28,7 @@ describe("what the app tells PostHog", () => {
   test("what is told before PostHog has loaded waits and goes in the order it was told; a person is identified once, again when more is known of them, and forgotten on a reset", async () => {
     const { calls, load, release } = fakePostHog();
     const telemetry = createTelemetry(() => load);
+    telemetry.start();
     telemetry.track(Event.AppOpened, { is_installed: true });
     telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
     telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
@@ -51,8 +52,48 @@ describe("what the app tells PostHog", () => {
     expect(calls[3]?.[2]).toMatchObject({ email: "a@example.com" });
   });
 
+  test("PostHog is not loaded before the app says so, and what was told before goes with the time it was told at", async () => {
+    vi.useFakeTimers({ now: new Date("2026-12-23T12:00:00Z"), toFake: ["Date"] });
+    try {
+      const { calls, load, release } = fakePostHog();
+      const loader = vi.fn(load);
+      const telemetry = createTelemetry(() => loader);
+      telemetry.track(Event.AppOpened, { is_installed: true });
+      vi.setSystemTime(new Date("2026-12-23T12:00:02Z"));
+      telemetry.pageview("/_app/day");
+      await settle();
+      expect(loader).not.toHaveBeenCalled();
+      vi.setSystemTime(new Date("2026-12-23T12:00:05Z"));
+      telemetry.start();
+      release();
+      await settle();
+      expect(loader).toHaveBeenCalledTimes(1);
+      telemetry.pageview("/_app/calendar");
+      await settle();
+      expect(calls.map(([, event, , options]) => [event, options])).toEqual([
+        ["App Opened", { timestamp: new Date("2026-12-23T12:00:00Z") }],
+        ["$pageview", { timestamp: new Date("2026-12-23T12:00:02Z") }],
+        // told with PostHog there: its own clock says when
+        ["$pageview", undefined],
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test("an error does not wait for the first screen: PostHog is loaded for it, and what was told before it goes first", async () => {
+    const { calls, load, release } = fakePostHog();
+    release();
+    const telemetry = createTelemetry(() => load);
+    telemetry.track(Event.AppOpened, { is_installed: true });
+    telemetry.exception(new Error("the screen threw"), { failure: "render" });
+    await settle();
+    expect(calls.map(([call]) => call)).toEqual(["capture", "exception"]);
+  });
+
   test("with PostHog off nothing is loaded or sent and nothing throws", () => {
     const telemetry = createTelemetry(() => undefined);
+    telemetry.start();
     telemetry.track(Event.AppOpened, { is_installed: false });
     telemetry.identify("usr_1", { name: "x", is_operator: false });
     telemetry.exception(new Error("x"));

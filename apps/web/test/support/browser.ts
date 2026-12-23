@@ -49,7 +49,10 @@ export interface Tab {
   /** The browser freezes the page as it freezes a tab left in the background: nothing of it runs, and it answers no connection that asks it to let go, until `thaw`. */
   readonly freeze: () => Promise<void>;
   readonly thaw: () => Promise<void>;
-  /** `source` runs in every page this tab opens from now on, before the page's own scripts. */
+  /**
+   * `source` runs in every page this tab opens from now on, before the page's own scripts: the document has no root
+   * element yet. One that throws as it runs fails the `reload` or the next `evaluate`: what it was to set up is not there.
+   */
   readonly beforeLoad: (source: string) => Promise<void>;
   /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
   readonly viewport: (width: number, height: number) => Promise<void>;
@@ -138,6 +141,9 @@ interface Reply {
   readonly result?: Record<string, unknown>;
   readonly error?: { readonly message: string };
 }
+
+/** What is thrown for a script of `beforeLoad` that threw, before what it said. */
+const BEFORE_LOAD_THREW = "a script of beforeLoad threw";
 
 const STARTUP_MS = 20_000;
 /** How long a browser whose DevTools pipe broke has to end before the break is a failure of its own. */
@@ -353,10 +359,12 @@ export const launchBrowser = async (): Promise<Browser> => {
           sessionId,
         );
       }
+      /* put before what is asked of the page once the tab has a script of `beforeLoad` */
+      let guard = "";
       const evaluate = async <Value>(expression: string): Promise<Value> => {
         const answer = (await send(
           "Runtime.evaluate",
-          { expression, awaitPromise: true, returnByValue: true },
+          { expression: `${guard}${expression}`, awaitPromise: true, returnByValue: true },
           sessionId,
         )) as {
           result: { value: Value };
@@ -483,7 +491,14 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         beforeLoad: async (source) => {
           await send("Page.enable", {}, sessionId);
-          await send("Page.addScriptToEvaluateOnNewDocument", { source }, sessionId);
+          await send(
+            "Page.addScriptToEvaluateOnNewDocument",
+            {
+              source: `try { ${source}\n} catch (error) { window.__beforeLoadThrew = String(error); }`,
+            },
+            sessionId,
+          );
+          guard = `if (window.__beforeLoadThrew !== undefined) throw new Error("${BEFORE_LOAD_THREW}: " + window.__beforeLoadThrew);\n`;
         },
         show: async () => {
           await send("Target.activateTarget", { targetId });
@@ -511,7 +526,10 @@ export const launchBrowser = async (): Promise<Browser> => {
           const until = Date.now() + RELOAD_MS;
           for (;;) {
             const fresh = await evaluate<boolean>("window.__goesOnReload !== true").catch(
-              () => false,
+              (error: unknown) => {
+                if (String(error).includes(BEFORE_LOAD_THREW)) throw error;
+                return false;
+              },
             );
             if (fresh) return;
             if (Date.now() > until)

@@ -198,3 +198,12 @@ describe("the tab dialog of the open frame at 1280×800", () => {
     await tab.close();
   }, 180_000);
 });
+
+test("a script that is to run before the page and throws fails the test that asked for it (#155)", async () => {
+  if (lab === undefined) throw new Error("the lab did not start");
+  const tab = await lab.openWhen("/settings", 390, 844, READY["/settings"] ?? "true");
+  // the document has no root element yet: a text size set this way was never on, and its test was green
+  await tab.beforeLoad("document.documentElement.style.fontSize = '24px';");
+  await expect(tab.reload()).rejects.toThrow("a script of beforeLoad threw");
+  await tab.close();
+}, 60_000);

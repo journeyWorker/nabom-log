@@ -10,7 +10,7 @@ import { todayOf } from "~/shared/lib/dates.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import type * as TelemetryModule from "~/shared/telemetry/index.ts";
 import { useApp, waitFor } from "./support/dom.tsx";
-import { SEED_OWNER } from "./support/device-store.ts";
+import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
 import { holdLock, installLocks, removeLocks } from "./support/locks.ts";
 import {
   made,
@@ -80,6 +80,18 @@ const keepOriginal = async (id: string, tag: string) => {
     id,
     input: { id, day, today: day },
     file: { data, type: "image/jpeg" },
+  });
+};
+
+/** This window goes behind another and stays there, until `comeToFront`. */
+const goBehind = (): void => {
+  onTestFinished(() => void Reflect.deleteProperty(document, "visibilityState"));
+  act(() => {
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: () => "hidden",
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
   });
 };
 
@@ -183,6 +195,58 @@ test("record.photo.26: a place a window beside this one closed on is called unre
     await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
     await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
     expect(told.photo).toHaveBeenCalledTimes(1);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.26: a window behind another when the lock goes says nothing until it comes to the front", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
+    const other = await holdLock(`nabom-photo-row:${FIRST}`);
+    const resumed = watchResume();
+    await addPlace(FIRST);
+    await resumed();
+    goBehind();
+    await act(async () => other.release());
+    // the store has had far more turns than a judging takes: one begun by the lock going would have marked the place
+    for (let turn = 0; turn < 20; turn += 1) await rowsInTable("photoSlots");
+    expect(told.photo).not.toHaveBeenCalled();
+    comeToFront();
+    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+    await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.27: a place another window marked and then makes again is looked at anew, and made once that window closes", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    takeUploads();
+    let other = await holdLock(`nabom-photo-row:${FIRST}`);
+    let resumed = watchResume();
+    await keepOriginal(FIRST, "x");
+    await addPlace(FIRST, { original: true });
+    await resumed();
+    const store = await openStoreOfApp();
+    const slot = await store?.photoSlots.get(FIRST);
+    if (slot === undefined) throw new Error("the place was not kept");
+    // the other window could not make it small, and is done with it for now
+    await store?.photoSlots.put({ ...slot, failed: "other" });
+    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+    resumed = watchResume();
+    await act(async () => other.release());
+    await resumed();
+    // its person tries again there, and it is closed on the way
+    other = await holdLock(`nabom-photo-row:${FIRST}`);
+    await store?.photoSlots.put(slot);
+    await waitFor(() => expect(tiles()).toEqual(["turning"]), PICK_WAIT);
+    await act(async () => other.release());
+    await waitFor(() => expect(onServer()).toEqual(["x"]), PICK_WAIT);
   } finally {
     removeLocks();
   }

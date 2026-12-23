@@ -298,7 +298,7 @@ export const watchPhotoSlots = (owner: string): (() => void) =>
 
 /**
  * Calls `turnedUp` when a turning place shows that this page did not pick: another window's, which may be closed while
- * this one stays in front of the person and is never brought to it.
+ * this one stays in front of the person and is never brought to it. A place marked failed that turns again shows anew.
  */
 export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => void) => {
   const seen = new Set<string>();
@@ -308,7 +308,11 @@ export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => v
     const mine = heldPlaces(store);
     let others = false;
     for (const { id, failed } of photoSlotRows.rowsOf(owner)) {
-      if (failed !== undefined || seen.has(id) || mine.has(id)) continue;
+      if (failed !== undefined) {
+        seen.delete(id);
+        continue;
+      }
+      if (seen.has(id) || mine.has(id)) continue;
       seen.add(id);
       others = true;
     }

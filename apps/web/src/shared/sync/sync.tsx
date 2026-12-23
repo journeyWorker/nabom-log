@@ -384,7 +384,8 @@ export function SyncProvider({
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
     void afterPhotos(signal, (outcome, tell) =>
       resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome, tell, () => {
-        if (!signal.aborted) resumePhotos(owner, signal);
+        /* a window behind another does not look: what it would say would pass with nobody there, and `front` looks */
+        if (!signal.aborted && document.visibilityState === "visible") resumePhotos(owner, signal);
       }),
     );
   });
@@ -393,6 +394,7 @@ export function SyncProvider({
     const scope = new AbortController();
     photoScope.current = scope;
     const look = (): void => resumePhotos(owner, scope.signal);
+    // the launch looks wherever the window is
     look();
     /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to
        the front, and as another window's place turns up beside this one (a pick that still goes on holds its places).
@@ -403,7 +405,7 @@ export function SyncProvider({
     let unwatch: (() => void) | undefined;
     if (typeof navigator.locks !== "undefined") {
       document.addEventListener("visibilitychange", front);
-      unwatch = watchOthersPlaces(owner, look);
+      unwatch = watchOthersPlaces(owner, front);
     }
     return () => {
       document.removeEventListener("visibilitychange", front);

@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:54:49.793875Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:b63c28f01eeed571b4bae8299b924a5bcb9c97848258636674a24030464d0f29",
+  "disposition": "fixed",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "resolution_code_tree": "cfd7f4f03b343a2e75a7127c0e67c18dd4d5c19b",
+  "resolution_sha": "7914cf874ecb8f1d0536c8ee995ae5f3652322b2",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 4,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F6 실패 경로: `지우기`로 더미의 사진이 다 없어지면 카드는 빈 더미 자리를 지키고(그날 글도 사진도 없어도 카드가 남는다), 글만 있는 카드에 머무는 동안 더한 사진은 다음 방문에 그린다(D150). 브리프에 둘 다 없다. 고치기: 실패 경로와 인수 기준에 적는다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:54:59.921551Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:8fec3a5bf96b2bda1e0877c4e43fc95e0aad62ad1c17d7cc65478b109e77f903",
+  "disposition": "fixed",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "resolution_code_tree": "cfd7f4f03b343a2e75a7127c0e67c18dd4d5c19b",
+  "resolution_sha": "7914cf874ecb8f1d0536c8ee995ae5f3652322b2",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 5,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] 인수 기준의 새 줄(올리는 중에 들어가면 첫 프레임에 카드, 올라가도 그대로, 다른 계정에는 안 보임, 더한 사진이 장수에 듦)을 말하는 시나리오가 photo-status.feature에 없다. .22와 .41은 옛 말뿐이고 새 시험은 어느 시나리오에도 묶이지 않았다. 고치기: 시나리오를 더하고 시험을 묶는다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,28 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:55:07.344042Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:8cdc3ee3f7619729ef95c894a9c103f22a66d7b6b36af2b95338be439f71d19f",
+  "disposition": "fixed",
+  "kind": "finding",
+  "resolution_code_tree": "cfd7f4f03b343a2e75a7127c0e67c18dd4d5c19b",
+  "resolution_sha": "7914cf874ecb8f1d0536c8ee995ae5f3652322b2",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 6,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] F3 표 `그 밖의 거절` 줄은 사진 거절 문구를 셋만 적었다. 못 찾음과 너무 큼 문구가 빠졌는데 인수 기준은 '글자 그대로'를 요구한다. 고치기: 두 문구를 더한다.",
+  "worktree_dirty": false
+}

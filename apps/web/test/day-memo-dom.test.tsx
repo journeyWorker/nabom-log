@@ -4,6 +4,7 @@ import { http, HttpResponse } from "msw";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, formatFullDate, todayOf } from "~/shared/lib/dates.ts";
+import { ok } from "../mocks/envelope.ts";
 import { untilAtServer } from "./support/at-server.ts";
 import { scenario } from "./support/day-world.ts";
 import {
@@ -110,5 +111,31 @@ scenario(
     cutConnection();
     await goTo(`/day/${today}`);
     expect((await field(today)).value).toBe("처음 글 더");
+  },
+);
+
+scenario(
+  "record.memo.12",
+  "a memo another device wrote after this one is drawn once the day is read again, whatever other days and lists are old",
+  async () => {
+    const other = addDays(today, 3);
+    todayHas("처음 글");
+    const { user } = await openApp(`/day/${other}`);
+    await untilReadsHaveLanded();
+    await goTo(`/day/${today}`);
+    await waitFor(async () => expect((await field(today)).value).toBe("처음 글"));
+    await user.type(await field(today), " 더");
+    await user.tab();
+    await untilAtServer(() => memoOf(today) === "처음 글 더");
+    await untilReadsHaveLanded();
+    await goTo(`/day/${other}`);
+    serverUses(
+      http.get(`*/v1/days/${today}`, () => ok({ day: today, memo: "다른 기기에서 고친 글" })),
+    );
+    // the open launch's own: as if the read had grown old while the other day was open
+    const { queryClient } = await import("~/app/query-client.ts");
+    await queryClient.invalidateQueries({ queryKey: ["days.get"], refetchType: "none" });
+    await goTo(`/day/${today}`);
+    await waitFor(async () => expect((await field(today)).value).toBe("다른 기기에서 고친 글"));
   },
 );

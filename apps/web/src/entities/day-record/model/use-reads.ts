@@ -28,7 +28,12 @@ import {
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate, YearMonth } from "~/shared/lib/dates.ts";
-import { usePendingPhotos, useReadOrder, useShownWrites } from "~/shared/outbox/index.ts";
+import {
+  type OutboxRow,
+  usePendingPhotos,
+  useReadOrder,
+  useShownWrites,
+} from "~/shared/outbox/index.ts";
 import { applyPending, dayOfSummary, photosAfter, summariesAfter } from "./overlay.ts";
 import { dayPhotosInput, EMOTIONS_INPUT, monthInput } from "./queries.ts";
 
@@ -54,8 +59,35 @@ const combine = (...reads: ReadonlyArray<UseQueryResult<unknown>>): ReadState =>
   };
 };
 
-/** The writes the reads (their keys) lack: those waiting to go, and those the server applied after the oldest of the reads was asked. */
-const useWrites = (reads: ReadonlyArray<QueryKey>) => useShownWrites(useViewer().data?.id, reads);
+/** The reads of the record a screen draws on, their keys by the collection each is of. */
+interface RecordReads {
+  readonly days?: QueryKey;
+  readonly photos?: QueryKey;
+  readonly emotions?: QueryKey;
+}
+
+const useOrderOf = (read: QueryKey | undefined): number =>
+  useReadOrder(read === undefined ? [] : [read]);
+
+/**
+ * The writes to draw over the reads: those waiting to go, and those the server applied after the read of their own
+ * collection was asked. A day read again has its writes, however long ago the emotions beside it were read: an old
+ * text drawn over it would hide what another device wrote since.
+ */
+const useWrites = (reads: RecordReads): ReadonlyArray<OutboxRow> => {
+  const shown = useShownWrites(useViewer().data?.id, Object.values(reads));
+  const days = useOrderOf(reads.days);
+  const photos = useOrderOf(reads.photos);
+  const emotions = useOrderOf(reads.emotions);
+  return useMemo(() => {
+    const orders: Readonly<Record<string, number>> = { days, photos, emotions };
+    return shown.filter(
+      (row) =>
+        !("appliedIn" in row) ||
+        Number(row.appliedIn) > (orders[row.operation.split(".")[0] ?? ""] ?? 0),
+    );
+  }, [shown, days, photos, emotions]);
+};
 
 const EMOTIONS_KEY = queryKeyOf(emotionsList, EMOTIONS_INPUT);
 
@@ -80,7 +112,7 @@ export interface Emotions extends ReadState {
 /** The emotion list with the writes waiting on the device applied. */
 export const useEmotions = (): Emotions => {
   const read = useEmotionList();
-  const writes = useWrites([EMOTIONS_KEY]);
+  const writes = useWrites({ emotions: EMOTIONS_KEY });
   const { emotions, byId } = useMemo(() => {
     const emotions: Array<EmotionState> = [];
     if (read.data === undefined) return { emotions, byId: new Map<string, EmotionState>() };
@@ -129,7 +161,7 @@ export const useMonthDays = (
     staleTime: MONTH_FRESH_MS,
   });
   const emotions = useEmotionList();
-  const writes = useWrites([daysKey, photosKey, EMOTIONS_KEY]);
+  const writes = useWrites({ days: daysKey, photos: photosKey, emotions: EMOTIONS_KEY });
   const shown = useMemo(() => {
     if (days.data === undefined || photos.data === undefined)
       return { days: new Map<LocalDate, never>(), photoDays: new Set<LocalDate>() };
@@ -180,7 +212,7 @@ export const useDayRecord = (
     refetchOnMount: options.fresh === true ? "always" : true,
   });
   const emotions = useEmotionList();
-  const writes = useWrites([dayKey, EMOTIONS_KEY]);
+  const writes = useWrites({ days: dayKey, emotions: EMOTIONS_KEY });
   const record = useMemo(() => {
     const held = read.data === undefined ? [] : [read.data];
     return applyPending({ emotions: emotions.data, days: held }, writes).days.get(day) ?? { day };
@@ -216,7 +248,7 @@ export const useDayPhotos = (day: LocalDate): DayPhotos => {
     placeholderData: (previous) => previous,
     select: (page) => page.items,
   });
-  const writes = useWrites([photosKey]);
+  const writes = useWrites({ photos: photosKey });
   const waiting = usePendingPhotos(useViewer().data?.id);
   const photos = useMemo(() => {
     const files = new Set(waiting.map((photo) => photo.id));

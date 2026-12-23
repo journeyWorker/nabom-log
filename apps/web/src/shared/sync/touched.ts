@@ -71,6 +71,19 @@ export const touches = (operation: string, query: { readonly queryKey: QueryKey 
   return reads === undefined || reads.includes(String(query.queryKey[0]));
 };
 
+/** The day a write of a day is on; none for a write of anything else. */
+const dayWritten = ({ operation, input }: AppliedRow): unknown =>
+  operation.startsWith("days.") && typeof input === "object" && input !== null && "id" in input
+    ? input.id
+    : undefined;
+
+/** Whether the applied `row` can change what `query` shows: a day's own read shows the writes of that day and no other's. */
+const changes = (row: AppliedRow, query: Query): boolean => {
+  if (!touches(row.operation, query)) return false;
+  const day = dayWritten(row);
+  return day === undefined || query.queryKey[0] !== daysGet.name || query.queryKey[1] === day;
+};
+
 /** The reads the person's writes change: what the journal holds, so a head they are behind says they may be out of date. */
 const WRITTEN_READS: ReadonlySet<string> = new Set(Object.values(READS_BY_COLLECTION).flat());
 
@@ -101,9 +114,7 @@ export const askBehindJournal = (client: QueryClient): (() => void) => {
 
 /** Whether a read was asked before a write the server applied that touches it: it does not show what the server has. */
 export const lacks = (query: Query, row: AppliedRow): boolean =>
-  query.state.data !== undefined &&
-  readOrder(query) < row.appliedIn &&
-  touches(row.operation, query);
+  query.state.data !== undefined && readOrder(query) < row.appliedIn && changes(row, query);
 
 /** Whether a read lacks any of the writes the app still draws. */
 export const lacksAWrite = (query: Query): boolean =>
@@ -123,7 +134,7 @@ export const reflected =
       .findAll()
       .every(
         (query) =>
-          !touches(row.operation, query) ||
+          !changes(row, query) ||
           query.state.data === undefined ||
           readOrder(query) > row.appliedIn ||
           (!query.isActive() && !isOverlaidRead(query)),

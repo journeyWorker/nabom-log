@@ -69,12 +69,15 @@ const merged = (reports: ReadonlyArray<string>): string => {
   return `<?xml version="1.0" encoding="UTF-8" ?>\n<testsuites name="vitest tests" ${counts}>${suites.join("")}</testsuites>\n`;
 };
 
+/** The list a job wrote (`tools/ci-shards.ts`). */
+const planIn = (path: string): Plan => JSON.parse(readFileSync(path, "utf8"));
+
 const checkShards = (folder: string): void => {
   const jobs = (existsSync(folder) ? readdirSync(folder).sort(byName) : []).map((name) => {
     const plan = join(folder, name, "shard.json");
     const report = join(folder, name, "unit-junit.xml");
     return {
-      plan: existsSync(plan) ? (JSON.parse(readFileSync(plan, "utf8")) as Plan) : undefined,
+      plan: existsSync(plan) ? planIn(plan) : undefined,
       report: existsSync(report) ? report : undefined,
     };
   });

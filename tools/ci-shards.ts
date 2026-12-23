@@ -59,12 +59,10 @@ export const split = (
   return jobs.map((job) => job.files);
 };
 
-const weigh = weigher(
-  JSON.parse(readFileSync(join(import.meta.dirname, "test-times.json"), "utf8")) as Record<
-    string,
-    number
-  >,
+const seconds: Readonly<Record<string, number>> = JSON.parse(
+  readFileSync(join(import.meta.dirname, "test-times.json"), "utf8"),
 );
+const weigh = weigher(seconds);
 
 /** Vitest's sequencer, splitting and ordering a sharded run by time; a run with no `--shard` is ordered as vitest does. */
 export class TimedSequencer extends BaseSequencer {

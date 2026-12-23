@@ -2,7 +2,12 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { IconArrowUp } from "~/shared/ui/art/index.ts";
 import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
-import { formatPassedTitle, formatWeekTitle, stepWeek } from "../../model/week.ts";
+import {
+  formatPassedTitle,
+  formatWeekTitle,
+  passedTitleLabel,
+  stepWeek,
+} from "../../model/week.ts";
 
 /**
  * The head of the day tab: the week's name, and the one well pill of the steps to the week before and after with `오늘` when
@@ -48,7 +53,7 @@ export function WeekHead({
       scrolled={scrolled}
       /* the pressed name has 4px at its left for its face: its words stay where the week's name began */
       className={cx("@container/bar", passed && "[&_h1]:-ml-1 [&_h1_button]:max-w-full")}
-      {...(passed ? { onTitle: onTop, titleOpens: false } : {})}
+      {...(passed ? { onTitle: onTop, titleOpens: false, titleLabel: passedTitleLabel(date) } : {})}
       actions={
         <MonthSteps
           unit="week"

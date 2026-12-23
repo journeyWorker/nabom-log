@@ -125,6 +125,30 @@ scenario(
 );
 
 scenario(
+  "schedule.day-scroll.13",
+  "a picture taken off the row and put back with 되돌리기 is where it was",
+  async () => {
+    holds([], 2);
+    const { user } = await openApp("/day");
+    const pictures = await strip(await theDay(TODAY));
+    const first = mockState().record.photos.toSorted((a, b) => a.order - b.order)[0];
+    if (first === undefined) throw new Error("the first picture");
+    const { id, order } = first;
+    await user.click(
+      await within(pictures).findByRole("button", { name: m.record_photo_open({ n: 1 }) }),
+    );
+    const viewer = await screen.findByRole("dialog", { name: m.record_photo_viewer() });
+    await user.click(within(viewer).getByRole("button", { name: m.record_photo_detach() }));
+    await waitFor(() => expect(pictures.querySelectorAll("li")).toHaveLength(1));
+    await user.click(await screen.findByRole("button", { name: m.common_undo() }));
+    await waitFor(() => expect(pictures.querySelectorAll("li")).toHaveLength(2));
+    await waitFor(() =>
+      expect(mockState().record.photos.find((photo) => photo.id === id)?.order).toBe(order),
+    );
+  },
+);
+
+scenario(
   "schedule.day-scroll.15",
   "a row of a plan at a time says where it is after its time, and a reader is told both",
   async () => {

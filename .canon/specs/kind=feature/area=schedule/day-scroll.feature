@@ -175,7 +175,7 @@ Feature: schedule day-scroll
   Scenario: 켜진 하루 탭을 다시 누르면 다른 날에서는 오늘을 새로 열고 오늘에서는 맨 위로 간다
     Given 내일이 목록이나 시간표로 열려 내려져 있고 하루 탭이 켜져 있다
     When 하루 탭을 누르고, 열린 오늘을 내린 뒤 하루 탭을 한 번 더 누른다
-    Then 처음에는 오늘이 여는 자리에서 새로 열리고, 다음에는 오늘의 맨 위로 간다
+    Then 처음에는 오늘이 여는 자리에서 새로 열리고, 다음에는 오늘의 맨 위로 간다. 주소가 그 날짜인 오늘에서도 맨 위로 가서 그대로 있다
 
   # canon: {"schema":1,"at":"2026-12-22T23:58:05Z","actor":{"agent_id":"DayFrame","role":"implementer"}}
   @subject:schedule
@@ -286,3 +286,47 @@ Feature: schedule day-scroll
     Given 384×778 화면에 저녁의 한 줄이 떠 있는 오늘이 120px 내려져 있다
     When 사진을 골랐는데 기기가 줄이지 못하고, 뜬 줄에서 다시 해보기를 누르고, 닫기를 누른다
     Then 실패를 알리는 줄은 탭 막대 바로 위에 있고 저녁의 한 줄은 그 위에 서며, 줄이 뜨고 다시 뜨고 사라지는 동안 스크롤 자리와 날짜 줄의 자리가 그대로다
+
+  # canon: {"schema":1,"at":"2026-12-23T02:21:39Z","actor":{"agent_id":"DayFrame","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-one-scroll.F3
+  @schedule.day-scroll.27
+  Scenario: 다른 날이나 다른 보기로 바꿀 때 나가는 하루는 있던 자리에서 옅어지고 튀지 않는다
+    Given 384×778, 617×960, 859×898 화면에 오늘이 목록이나 시간표로 열려 맨 위, 가운데, 끝에 있다
+    When 주 띠로 다른 날을 열고, 보기를 바꾸고, 그 뒤에 다시 다른 날을 연다
+    Then 나가는 목록이나 시간 축과 그 안의 줄은 사라질 때까지 어느 프레임에서도 누를 때 있던 화면 자리에서 1px 넘게 움직이지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T02:22:05Z","actor":{"agent_id":"DayFrame","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-one-scroll.F8
+  @schedule.day-scroll.28
+  Scenario: 할 일을 손에 든 채 시간표를 눌러도 묶음이 접히지 않아 시간 없이 놓을 자리가 남는다
+    Given 1280×800 화면에 오늘의 목록이 열려 있고 언젠가 할 일 하나를 손에 들었다
+    When 시간표를 누른다
+    Then 날짜 줄은 제자리이고 그 아래에 묶음이 펼쳐져 있으며 끝에 놓기를 누를 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-23T02:22:22Z","actor":{"agent_id":"DayFrame","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-one-scroll.F3
+  @schedule.day-scroll.29
+  Scenario: 아직 읽는 날에서 바로 오늘로 돌아와도 시간표의 오늘은 맨 위가 아니라 여는 자리에서 열린다
+    Given 시각 일정이 있는 오늘이 시간표로 열려 있고 내일의 읽기가 늦다
+    When 주 띠로 내일을 누르고 다 읽히기 전에 오늘을 누른다
+    Then 오늘은 지금 한 시간 전이 축 위의 줄 아래에 있는 자리에서 열린다
+
+  # canon: {"schema":1,"at":"2026-12-23T02:23:09Z","actor":{"agent_id":"DayFrame","role":"implementer"}}
+  @subject:schedule
+  @lane:behavior
+  @case:failure
+  @flow:day-one-scroll.F2
+  @schedule.day-scroll.30
+  Scenario: 키로 누른 제목이나 보기가 사라져도 초점은 데려간 자리에 남는다
+    Given 384×778 화면에서 날짜 줄이 지나가 앱 바 제목이 날짜이거나, 시간표의 묶음이 한 줄로 접히거나 지나가 있다
+    When 제목이나 보기에 초점을 두고 Enter를 누른다
+    Then 제목은 `다섯째 주 · 30일 월요일, 맨 위로`로 읽히고 누르면 초점이 날짜로 가며, 보기를 누르면 펼친 묶음에서 처음 누를 것으로 간다

@@ -17,7 +17,7 @@ const CIRCLE = 14;
 
 /**
  * What the band says once it has gone by over the top of the day's scroll: one line that stays there (`sticky`) with
- * what of it is still to do, named and counted (`시간 안 정한 일 4개 남음`), as it is in the band: the circle of each routine not yet stuck with its name, then the
+ * what of it is still to do, named and counted (`시간 안 정한 일 4개 남음`, or `루틴 4개 남음` when it is routines alone), as it is in the band: the circle of each routine not yet stuck with its name, then the
  * titles of the plans with no time not yet done, one after the other and cut at the end of the line. When nothing is
  * left it says how much was done instead (`루틴 2/2 · 시간 안 정한 일 1/1`, the counts of the date line, D9: a bonus
  * sticker is in neither). It is drawn as the button it is (the ink of the text, a surface, and the word `보기` at its
@@ -69,13 +69,17 @@ function BandLine({ date, routines, rows, onPress }: BandLineProps) {
       ? m.day_fold_untimed({ done: counted.done, total: counted.total })
       : undefined,
   ].filter((part) => part !== undefined);
-  /* a routine is its circle and its name together; a plan's title is text of the line, so the line reads as one sentence */
+  /* a routine is its circle and its name together, and both a routine's name and a plan's title are text of the line, on its one baseline: the line reads as one sentence */
   const left = [
     ...routinesLeft.map(({ routine }) => ({
       key: routine.id,
       part: (
-        <span className="inline-flex items-center gap-1 align-middle">
-          <RoutineCircle color={routine.color} size={CIRCLE} />
+        <span className="whitespace-nowrap">
+          <RoutineCircle
+            color={routine.color}
+            size={CIRCLE}
+            className="mr-1 inline-block align-[-0.15em]"
+          />
           {routine.name}
         </span>
       ),
@@ -91,7 +95,11 @@ function BandLine({ date, routines, rows, onPress }: BandLineProps) {
       <span className="min-w-0 truncate">
         {left.length > 0
           ? [
-              <Fragment key="name">{m.day_fold_left({ count: left.length })}</Fragment>,
+              <Fragment key="name">
+                {(plansLeft.length > 0 ? m.day_fold_left : m.day_fold_left_routines)({
+                  count: left.length,
+                })}
+              </Fragment>,
               ...left.map(({ key, part }) => (
                 <Fragment key={key}>
                   {" · "}

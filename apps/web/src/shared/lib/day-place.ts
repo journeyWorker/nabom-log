@@ -16,6 +16,8 @@ export interface DayPlace {
   readonly top: number;
   /** The band of what has no time was folded to its line, with this many px of the hours under the head; `undefined` when it was open. */
   readonly fold: number | undefined;
+  /** Room was kept under a day that ends sooner than its head was held (`useDayScroll`). */
+  readonly holds: boolean;
   /** Which of the day's boxes scrolled, and what stands over the date line in it: `top` counts from there. */
   readonly within: string;
   readonly over: number;

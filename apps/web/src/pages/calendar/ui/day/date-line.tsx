@@ -59,7 +59,10 @@ export function DateLine({
   return (
     <div className="shrink-0 px-margin pt-1 pb-2">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="min-w-0 truncate text-title font-bold">{formatFullDate(date)}</h2>
+        {/* the focus comes here from the head's name, which is no button once the date is seen */}
+        <h2 tabIndex={-1} className="min-w-0 truncate text-title font-bold outline-none">
+          {formatFullDate(date)}
+        </h2>
         {/* the date is the frame's and stands; the places beside and under it are the day's body and come with it (`data-arrive`) */}
         <div data-arrive className="flex shrink-0">
           {face}

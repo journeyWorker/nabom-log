@@ -110,6 +110,8 @@ export function DayBoxes({
       }),
       className: cx(
         around && "flex min-h-0 flex-1 flex-col",
+        /* what is laid over the rows (the head, the lines, the fade) is laid over them alone: the evening question floats over it all */
+        at === "phone" && "isolate",
         scrolls &&
           "relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none]",
         at === hidden && !visible && "invisible",

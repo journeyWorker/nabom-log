@@ -45,7 +45,11 @@ test("app.review.20: device back steps through a reopened review before closing 
   const day = await todayIn(tab);
   await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}`);
   const opener = '[data-opener="face-spot"]';
-  await untilTrue(tab, `document.querySelector(${JSON.stringify(opener)}) !== null`);
+  /* the date line scrolls with the hours on a phone and is seen once the day is in its place */
+  await untilTrue(
+    tab,
+    `(() => { const door = document.querySelector(${JSON.stringify(opener)}); return door !== null && getComputedStyle(door).visibility === "visible"; })()`,
+  );
   const door = await tab.evaluate<{ x: number; y: number }>(`(() => {
     const box = document.querySelector(${JSON.stringify(opener)}).getBoundingClientRect();
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };

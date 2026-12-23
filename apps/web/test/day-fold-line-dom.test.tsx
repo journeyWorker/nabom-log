@@ -79,7 +79,7 @@ scenario(
     expect(folded.querySelector("[data-slot=routine-circle]")).not.toBeNull();
     expect(folded.textContent).not.toContain(m.day_fold_untimed({ done: 0, total: 0 }));
     const circles = folded.querySelectorAll("[data-slot=routine-circle]").length;
-    expect(folded.textContent?.startsWith(m.day_fold_left({ count: circles }))).toBe(true);
+    expect(folded.textContent?.startsWith(m.day_fold_left_routines({ count: circles }))).toBe(true);
     await user.click(folded);
   },
 );

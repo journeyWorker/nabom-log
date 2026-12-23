@@ -78,6 +78,7 @@ function FadeLayer({
       inert={!present || !ready}
       aria-hidden={!present || !ready || undefined}
       data-fade-active={present && ready ? "" : undefined}
+      data-fade-leaving={present ? undefined : ""}
       className={
         present ? (inline ? "flow-root" : undefined) : "pointer-events-none absolute inset-0 block"
       }

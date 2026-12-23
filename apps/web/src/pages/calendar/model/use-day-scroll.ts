@@ -21,6 +21,8 @@ import { AXIS_TOP_ROOM, LABEL_LEAD, PASSED_LINE_PX } from "~/entities/plan-item/
 import { DURATIONS, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { AXIS, anchorIn, topAt, topIn } from "./day-anchor.ts";
 import type { DayArrangement } from "./use-day-arrangement.ts";
+import { useGoneBy } from "./use-gone-by.ts";
+import { useKeptHeights } from "./use-kept-heights.ts";
 
 type Box = RefObject<HTMLDivElement | null>;
 
@@ -71,7 +73,13 @@ interface Placing extends Partial<Pick<DayPlace, "top" | "anchor">> {
   readonly holds?: boolean;
   /** Then the band is opened: under the head in 200ms, or (it had gone by) scrolled to. */
   readonly opens?: "here" | "there";
+  /** The line that was pressed goes as the band opens: the focus goes on in the band. */
+  readonly focuses?: boolean;
 }
+
+/** The first thing in the band to be pressed takes the focus (not its field: that would bring the keyboard up). */
+const focusIn = (band: HTMLElement): void =>
+  band.querySelector<HTMLElement>("a[href], button:not(:disabled)")?.focus({ preventScroll: true });
 
 /** How long the scroll has stood before what is first in it is looked for. */
 const STANDS_MS = 120;
@@ -99,6 +107,7 @@ export function useDayScroll({
   atBand,
   arrangement,
   beside,
+  filling,
 }: {
   readonly date: LocalDate;
   readonly view: DayView;
@@ -111,6 +120,8 @@ export function useDayScroll({
   readonly arrangement: DayArrangement;
   /** The day stands beside the calendar. */
   readonly beside: boolean;
+  /** Something is on its way to the day, in hand or carried: the band is open for it, whichever view is pressed. */
+  readonly filling: boolean;
 }): DayScroll {
   /* the day in the view it is shown in: what is placed, and what is kept of where it was left */
   const at = dayPlaceKey(view, date, beside);
@@ -129,45 +140,22 @@ export function useDayScroll({
   const placed = useRef<string | undefined>(undefined);
   const seen = useRef<string | undefined>(undefined);
   const touched = useRef(false);
-  /* how tall what stands over the hours was when the scroll was last put where it is */
-  const heights = useRef(new WeakMap<HTMLElement, number>());
   const opensAtBand = useRef(head);
   const stands = useRef<number | undefined>(undefined);
-  /* the view pressed in the head: how much of the head had gone by then, and where the body stood */
-  const pressed = useRef<{ readonly gone: number; readonly body: number } | undefined>(undefined);
+  /* the view pressed in the head: how much of the head had gone by then */
+  const pressed = useRef<number | undefined>(undefined);
   const [pressedOn, setPressedOn] = useState<LocalDate>();
   if (pressedOn !== undefined && pressedOn !== date) setPressedOn(undefined);
-  const [passed, setPassed] = useState(false);
-  const [datePassed, setDatePassed] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [above, setAbove] = useState(0);
   const [covered, setCovered] = useState(0);
   const [placing, setPlacing] = useState<Placing>({ fold: undefined });
   const { fold } = placing;
   const reduce = useReducedMotion();
 
-  const look = (element: HTMLElement): void => {
-    const top = element.getBoundingClientRect().top;
-    const line = element.querySelector("[data-slot=band-line]");
-    const band = currentBand.current;
-    setPassed(
-      view === "timetable" &&
-        (line !== null
-          ? line.getBoundingClientRect().top < top
-          : band !== null && band.getBoundingClientRect().bottom <= top),
-    );
-    setScrolled(element.scrollTop > (fold ?? 0));
-  };
-  const dateGone = (element: HTMLElement): boolean => {
-    const line = dateLine.current?.getBoundingClientRect();
-    return (
-      line !== undefined &&
-      line.height > 0 &&
-      line.bottom <= element.getBoundingClientRect().top + 0.5
-    );
-  };
+  const gone = useGoneBy({ box, dateLine, band: currentBand, hours: view === "timetable", fold });
   const leave = (element: HTMLElement): void => {
-    const place = { top: element.scrollTop, fold, within: arrangement, over: above };
+    const holds = (room.current?.offsetHeight ?? 0) > 0;
+    const place = { top: element.scrollTop, fold, holds, within: arrangement, over: above };
     leaveDayAt(at, { ...place, anchor: placeOfDay(at)?.anchor });
     window.clearTimeout(stands.current);
     stands.current = window.setTimeout(() => {
@@ -186,26 +174,26 @@ export function useDayScroll({
       if (lacks > 0) room.current.style.height = `${Math.ceil(lacks)}px`;
     }
     element.scrollTop = top;
-    for (const each of [over.current, currentBand.current])
-      if (each !== null) heights.current.set(each, each.offsetHeight);
-    look(element);
-    setDatePassed(dateGone(element));
+    kept.measure([over.current, currentBand.current]);
+    gone.look(element);
+    gone.lookAtDate(element);
     leave(element);
   };
   /* a place that was left, in the box that scrolls now */
   const comeBack = (place: DayPlace): Placing => {
-    if (place.within === arrangement) return { top: place.top, fold: place.fold };
-    if (place.fold === undefined || arrangement === "asIs")
+    const { fold: folded, holds } = place;
+    if (place.within === arrangement) return { top: place.top, fold: folded, holds };
+    if (folded === undefined || arrangement === "asIs")
       return { anchor: place.anchor, top: 0, fold: undefined };
     /* the head is held over the hours in both: what had gone by of it goes by without (or with) the week's days */
-    const gone = place.top - place.fold;
-    const stripped = gone - place.over + aboveIn();
-    return { top: place.fold + (gone > 0 ? Math.max(0, stripped) : 0), fold: place.fold };
+    const by = place.top - folded;
+    const stripped = by - place.over + aboveIn();
+    return { top: folded + (by > 0 ? Math.max(0, stripped) : 0), fold: folded, holds };
   };
-  /* the head left where it was pressed, `gone` px of it gone by: over the first sight of the hours, or over a day that opens at its head */
-  const under = (gone: number, atHead: boolean): Placing => {
-    const hours = atHead ? undefined : Math.max(0, lead);
-    return { fold: hours, top: gone + (hours ?? 0), holds: true };
+  /* the head left where it was pressed, `by` px of it gone by: over the first sight of the hours, or over a day whose band is open under it */
+  const under = (by: number, open: boolean): Placing => {
+    const hours = open ? undefined : Math.max(0, lead);
+    return { fold: hours, top: by + (hours ?? 0), holds: true };
   };
   const aboveIn = (): number => (arrangement === "phone" ? (wide.current?.offsetTop ?? 0) : 0);
 
@@ -227,17 +215,9 @@ export function useDayScroll({
     if (element === null || (placing.top === undefined && placing.anchor === undefined)) return;
     settle(element, placing);
     const band = currentBand.current;
-    if (pressed.current !== undefined) {
-      /* the face that leaves fades out where it was, not where the scroll took it */
-      const body = asIs.current;
-      if (body !== null)
-        body.style.setProperty(
-          "--day-left",
-          `${pressed.current.body - body.getBoundingClientRect().top}px`,
-        );
-      pressed.current = undefined;
-    }
+    pressed.current = undefined;
     if (band === null || placing.opens === undefined) return;
+    if (placing.focuses === true) focusIn(band);
     if (placing.opens === "there")
       element.scrollTo({ top: topIn(element, band), behavior: reduce ? "auto" : "smooth" });
     else if (!reduce && typeof band.animate === "function")
@@ -254,26 +234,27 @@ export function useDayScroll({
   useLayoutEffect(() => {
     const element = box.current;
     if (element === null || placed.current === at) return;
+    /* the day before is not in its place any more: come back to before this one is read, it is put there again */
+    placed.current = undefined;
     const saved = placeOfDay(at);
     if (pressedOn !== date) pressed.current = undefined;
     if (!ready) {
       /* a day opened anew as its list has its head on the screen while it is read */
       if (seen.current !== at && head && saved === undefined && pressed.current === undefined) {
         element.scrollTop = 0;
-        setDatePassed(false);
-        setScrolled(false);
+        gone.none();
       }
       seen.current = at;
       return;
     }
     placed.current = at;
     seen.current = at;
-    opensAtBand.current = head;
+    opensAtBand.current = head || (pressed.current !== undefined && filling);
     touched.current = false;
     setAbove(aboveIn());
     const axis = element.querySelector<HTMLElement>(`[data-fade-active] ${AXIS}`);
     if (pressed.current !== undefined) {
-      setPlacing(under(pressed.current.gone, head));
+      setPlacing(under(pressed.current, head || filling));
       return;
     }
     if (saved !== undefined) setPlacing(comeBack(saved));
@@ -326,7 +307,7 @@ export function useDayScroll({
     return () => watch.disconnect();
   }, [at, box]);
 
-  const grew = useEffectEvent((what: HTMLElement, by: number): void => {
+  const kept = useKeptHeights((what, by) => {
     const element = box.current;
     if (element === null || !element.contains(what) || placed.current !== at) return;
     const top = element.getBoundingClientRect().top;
@@ -338,21 +319,9 @@ export function useDayScroll({
       fold === undefined;
     if (!wasOver && !opening) return;
     element.scrollTop += by;
-    look(element);
+    gone.look(element);
   });
-  const watchHeight = useCallback((node: HTMLElement): (() => void) | undefined => {
-    if (typeof ResizeObserver === "undefined") return undefined;
-    const watch = new ResizeObserver(() => {
-      const before = heights.current.get(node);
-      const height = node.offsetHeight;
-      heights.current.set(node, height);
-      /* hidden and drawn again it is no taller: the scroll is put back by itself */
-      if (before !== undefined && before > 0 && height > 0 && before !== height)
-        grew(node, height - before);
-    });
-    watch.observe(node, { box: "border-box" });
-    return () => watch.disconnect();
-  }, []);
+  const { watch: watchHeight } = kept;
   useEffect(() => (over.current === null ? undefined : watchHeight(over.current)), [watchHeight]);
   /* Bind the observer to the node's lifetime without rendering again when the view changes. */
   const band = useCallback<RefCallback<HTMLDivElement>>(
@@ -368,20 +337,6 @@ export function useDayScroll({
     },
     [watchHeight],
   );
-
-  /* the date line can go by with no scroll (what is over it folds away), so it is watched, not read from the scroll */
-  useEffect(() => {
-    const line = dateLine.current;
-    if (line === null || box.current === null) return undefined;
-    const watch = new IntersectionObserver(
-      () => {
-        if (box.current !== null && line.offsetHeight > 0) setDatePassed(dateGone(box.current));
-      },
-      { root: box.current },
-    );
-    watch.observe(line);
-    return () => watch.disconnect();
-  }, [box]);
 
   const toTop = (): void => {
     touched.current = true;
@@ -402,21 +357,28 @@ export function useDayScroll({
     const element = box.current;
     if (element === null) return;
     if (fold === undefined) {
-      if (goes && currentBand.current !== null)
-        element.scrollTo({
-          top: topIn(element, currentBand.current),
-          behavior: reduce ? "auto" : "smooth",
-        });
+      if (!goes || currentBand.current === null) return;
+      element.scrollTo({
+        top: topIn(element, currentBand.current),
+        behavior: reduce ? "auto" : "smooth",
+      });
+      focusIn(currentBand.current);
       return;
     }
     /* gone by, the hours that are seen stay while it opens over them; under the head it opens where its line is */
-    if (passed)
+    if (gone.passed)
       setPlacing({
         fold: undefined,
         anchor: anchorIn(element, fold),
-        ...(goes ? { opens: "there" } : {}),
+        ...(goes ? { opens: "there", focuses: true } : {}),
       });
-    else setPlacing({ fold: undefined, top: Math.max(0, element.scrollTop - fold), opens: "here" });
+    else
+      setPlacing({
+        fold: undefined,
+        top: Math.max(0, element.scrollTop - fold),
+        opens: "here",
+        focuses: goes,
+      });
   };
 
   return {
@@ -425,9 +387,9 @@ export function useDayScroll({
     over,
     room,
     band,
-    passed,
-    datePassed,
-    scrolled,
+    passed: gone.passed,
+    datePassed: gone.datePassed,
+    scrolled: gone.scrolled,
     fold,
     above,
     covered,
@@ -435,7 +397,7 @@ export function useDayScroll({
     onScroll: () => {
       const element = box.current;
       if (element === null || placed.current !== at) return;
-      look(element);
+      gone.look(element);
       leave(element);
     },
     gesture: () => {
@@ -444,18 +406,18 @@ export function useDayScroll({
     pressView: (next) => {
       const element = box.current;
       if (element === null || arrangement === "asIs" || next === view) return;
-      const gone = Math.max(0, element.scrollTop - (fold ?? 0));
-      pressed.current = { gone, body: asIs.current?.getBoundingClientRect().top ?? 0 };
+      const by = Math.max(0, element.scrollTop - (fold ?? 0));
+      pressed.current = by;
       setPressedOn(date);
       if (!ready) return;
       /* a day that is read is put in its place as the view is drawn: the band is not drawn open first, to be folded */
       const to = dayPlaceKey(next, date, beside);
       placed.current = to;
       seen.current = to;
-      opensAtBand.current = next === "list" || atBand;
+      opensAtBand.current = next === "list" || atBand || filling;
       touched.current = false;
       setAbove(aboveIn());
-      setPlacing(under(gone, opensAtBand.current));
+      setPlacing(under(by, opensAtBand.current));
     },
     toBand: () => openBand(true),
     openBand: () => openBand(),

@@ -36,13 +36,18 @@ const nthOf = (date: LocalDate): string => (NTH[weekNumberOf(date) - 1] ?? NTH[5
 export const formatWeekTitle = (date: LocalDate): string =>
   m.day_week_title({ month: partsOf(date).month, nth: nthOf(date) });
 
+const passedParts = (date: LocalDate) => ({
+  nth: nthOf(date),
+  day: partsOf(date).day,
+  weekday: weekdayShortLabel(weekdayOf(date)),
+});
+
 /** `넷째 주 · 22일 화`: the week and the day, once the date line has gone by under the head. */
-export const formatPassedTitle = (date: LocalDate): string =>
-  m.day_week_passed({
-    nth: nthOf(date),
-    day: partsOf(date).day,
-    weekday: weekdayShortLabel(weekdayOf(date)),
-  });
+export const formatPassedTitle = (date: LocalDate): string => m.day_week_passed(passedParts(date));
+
+/** What a reader is told of it: the weekday whole, and where the press goes (`넷째 주 · 22일 화요일, 맨 위로`). */
+export const passedTitleLabel = (date: LocalDate): string =>
+  m.day_week_passed_label(passedParts(date));
 
 /** The same day of the week, a week before or after. */
 export const stepWeek = (date: LocalDate, by: -1 | 1): LocalDate => addDays(date, by * 7);

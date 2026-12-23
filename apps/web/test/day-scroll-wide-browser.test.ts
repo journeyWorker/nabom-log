@@ -136,6 +136,28 @@ describe("schedule.day-scroll.17: from 840px the week's days stand and the day g
   }
 });
 
+describe("schedule.day-scroll.28: with a to-do in hand the band is not folded", () => {
+  test("schedule.day-scroll.28: `시간표` pressed with a to-do in hand leaves the head where it is with the band open under it and `끝에 놓기` in it", async () => {
+    const tab = await openList(lab!, 1280, 800, dayWorld());
+    await pressAt(tab, SIDE);
+    await untilTrue(tab, `document.querySelector("[data-slot=drop-end]")?.tagName === "BUTTON"`);
+    await settled(tab);
+    const before = await seen(tab);
+    await pressAt(tab, VIEW("시간표"));
+    await settled(tab);
+    const at = await seen(tab);
+    expect(at.choice).toBe(before.choice);
+    expect(at.line).toBeNull();
+    expect(at.band ?? 0).toBeGreaterThan(at.choice);
+    expect(
+      await tab.evaluate(
+        `document.querySelector("[data-fade-active] [data-slot=untimed-band] [data-slot=drop-end]")?.tagName`,
+      ),
+    ).toBe("BUTTON");
+    await tab.close();
+  }, 120_000);
+});
+
 describe("schedule.day-scroll.18: from 600 to 839px the day is as it was", () => {
   test("schedule.day-scroll.18: at 617x960 the install guide, the week and the date line stand over a list that scrolls alone, with nothing of the one scroll in it", async () => {
     const tab = await openList(lab!, 617, 960, dayWorld() + INSTALLABLE);

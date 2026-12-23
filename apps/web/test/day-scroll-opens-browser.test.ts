@@ -172,6 +172,25 @@ describe("schedule.day-scroll.06: a day that is come back to stands as it was le
     }, 120_000);
   }
 
+  test("schedule.day-scroll.06: a day that ends sooner than its head was held keeps the room under it", async () => {
+    const tab = await openTimetable(lab!, 384, 778, dayWorld(), `/day/${TOMORROW}`);
+    await scrollTo(tab, 0);
+    await pressAt(tab, VIEW("목록"));
+    await settled(tab);
+    await pressAt(tab, VIEW("시간표"));
+    await settled(tab);
+    await scrollTo(tab, (await seen(tab)).top + 60);
+    await pressAt(tab, VIEW("목록"));
+    await settled(tab);
+    const held = await seen(tab);
+    expect(held.top).toBe(60);
+    await goTo(tab, "할 일", TODO);
+    await goTo(tab, "하루", `${SCROLL} !== null`);
+    await dayShown(tab, TOMORROW);
+    expect(await seen(tab)).toEqual(held);
+    await tab.close();
+  }, 120_000);
+
   test("schedule.day-scroll.06: the band folded by a press, and opened from its line, is folded or open as it was left", async () => {
     const tab = await openDay("list");
     await pressAt(tab, VIEW("시간표"));
@@ -213,7 +232,39 @@ describe("schedule.day-scroll.07: a day scrolled before and opened anew keeps no
   }
 });
 
+/** The reads of the server answer `window.__late` ms late. */
+const LATE = `(() => { const real = window.fetch.bind(window); window.fetch = async (input, init) => { const url = new URL(input instanceof Request ? input.url : String(input), location.href); if (url.pathname.includes("/v1/") && window.__late > 0) await new Promise((done) => setTimeout(done, window.__late)); return real(input, init); }; })();`;
+
+describe("schedule.day-scroll.29: a day come back to before the one pressed after it is read", () => {
+  test("schedule.day-scroll.29: the timetable of today, left for a day that is still read and opened again, opens on its hour and not at the top", async () => {
+    const tab = await openTimetable(lab!, 384, 778, `${long()}${LATE}`);
+    await atHour(tab, 13);
+    await tab.evaluate("window.__late = 3000");
+    await tab.evaluate(`${DAY(TOMORROW)}.click()`);
+    await untilTrue(tab, `document.querySelector("main h2").textContent.startsWith("12월 1일")`);
+    await wait(300);
+    expect(await tab.evaluate(`${SCROLL}.getAttribute("aria-busy")`)).toBe("true");
+    await tab.evaluate(`${DAY(TODAY)}.click()`);
+    await dayShown(tab, TODAY);
+    await atHour(tab, 13);
+    await tab.close();
+  }, 120_000);
+});
+
 describe("schedule.day-scroll.25: the lit `하루` pressed again", () => {
+  test("schedule.day-scroll.25: today at the address of its date, scrolled, goes to its top and stays there", async () => {
+    for (const view of ["list", "timetable"] as const) {
+      const tab = await openDay(view, `/day/${TODAY}`);
+      await scrollTo(tab, 400);
+      await pressAt(tab, TAB("하루"));
+      await untilTrue(tab, `location.pathname === "/day" && ${SCROLL}.scrollTop === 0`);
+      await wait(800);
+      await atTop(tab);
+      await tab.close();
+      await lab!.fresh();
+    }
+  }, 120_000);
+
   for (const view of ["list", "timetable"] as const) {
     test(`schedule.day-scroll.25: from another day it opens today anew in the ${view}, and today goes back to its top`, async () => {
       const tab = await openDay(view);

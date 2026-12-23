@@ -92,7 +92,7 @@ export function AppBar({
   readonly actions?: ReactNode;
   /** The name is a button (it opens the choice of the month; it takes the day back to its top): the one press on the name. */
   readonly onTitle?: () => void;
-  /** The press on the name opens a choice; `false`: it goes somewhere on the screen. */
+  /** The press on the name opens a choice; `false`: it goes somewhere on the screen, and `titleLabel` says where. */
   readonly titleOpens?: boolean;
   /** Whether the content is under the bar, said by a screen whose scroll the bar stands over and not in; left out, the bar looks at what scrolls around it. */
   readonly scrolled?: boolean | undefined;
@@ -135,6 +135,7 @@ export function AppBar({
             <Pressable
               onClick={onTitle}
               aria-haspopup={titleOpens ? "dialog" : undefined}
+              aria-label={titleOpens ? undefined : titleLabel}
               className="rounded-chip px-1 text-left"
             >
               {title}

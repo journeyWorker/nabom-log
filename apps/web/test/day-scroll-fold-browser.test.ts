@@ -192,6 +192,46 @@ describe("schedule.day-scroll.08: `시간표` pressed leaves the head where it w
   }, 120_000);
 });
 
+describe("schedule.day-scroll.30: what is pressed by a key and goes leaves the focus where it took the person", () => {
+  test("schedule.day-scroll.30: the head's name to the date, and `보기` to the first thing to press in the band, under the head and over the hours", async () => {
+    const tab = await openList(lab!, 384, 778, dayWorld());
+    const focused = (find: string): Promise<boolean> =>
+      tab.evaluate<boolean>(
+        `document.activeElement !== document.body && document.activeElement === ${find}`,
+      );
+    const press = async (find: string): Promise<void> => {
+      await tab.evaluate(`${find}.focus({ preventScroll: true })`);
+      await tab.key("Enter");
+      await settled(tab);
+    };
+    await scrollTo(tab, 500);
+    const name = `document.querySelector("main h1 button")`;
+    expect(await tab.evaluate(`${name}.getAttribute("aria-label")`)).toBe(
+      "다섯째 주 · 30일 월요일, 맨 위로",
+    );
+    await press(name);
+    await untilTrue(tab, `${SCROLL}.scrollTop === 0`);
+    await settled(tab);
+    expect(await focused(`document.querySelector("main h2")`)).toBe(true);
+    const first = `document.querySelector("[data-slot=untimed-band]")?.querySelector("a[href], button")`;
+    await pressAt(tab, VIEW("시간표"));
+    await settled(tab);
+    /* the words of the line are on one baseline: the circles beside them lift none */
+    const tops = await tab.evaluate<ReadonlyArray<number>>(
+      `(() => { const words = ${LINE}.firstElementChild; const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT); const tops = []; while (walk.nextNode()) { if (walk.currentNode.data.trim() === "") continue; const range = document.createRange(); range.selectNodeContents(walk.currentNode); tops.push(range.getBoundingClientRect().top); } return tops; })()`,
+    );
+    expect(tops.length).toBeGreaterThan(3);
+    for (const top of tops) expect(top).toBeCloseTo(tops[0] ?? 0, 0);
+    await press(LINE);
+    expect(await focused(first)).toBe(true);
+    await scrollTo(tab, 1200);
+    await press(`document.querySelector("[data-slot=passed-line] button")`);
+    await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") === null`);
+    expect(await focused(first)).toBe(true);
+    await tab.close();
+  }, 120_000);
+});
+
 describe("schedule.day-scroll.09: a day with no plan at a time is not folded (D87)", () => {
   test("schedule.day-scroll.09: `시간표` pressed on it leaves the head where it was with the band open under it and the hours under that", async () => {
     const tab = await openList(lab!, 384, 778, dayWorld(), "/day/2026-12-02");

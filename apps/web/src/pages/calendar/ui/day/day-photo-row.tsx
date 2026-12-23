@@ -56,13 +56,16 @@ function DayThumbs({
     });
   }, [photos, date, picked, edges.ref, reduce]);
 
-  const detach = (id: string): void => {
+  const detach = ({ id, order }: (typeof photos)[number]): void => {
     setOpenId(undefined);
     void actions.detachPhoto(id).then((kept) => {
       if (kept)
         showToast({
           message: m.record_photo_detached(),
-          action: { label: m.common_undo(), onClick: () => void actions.attachPhoto(id, date) },
+          action: {
+            label: m.common_undo(),
+            onClick: () => void actions.attachPhoto(id, date, order),
+          },
         });
     });
   };
@@ -96,7 +99,7 @@ function DayThumbs({
         photos={photos}
         openId={openId}
         onOpenId={setOpenId}
-        onDetach={(photo) => detach(photo.id)}
+        onDetach={detach}
       />
     </>
   );

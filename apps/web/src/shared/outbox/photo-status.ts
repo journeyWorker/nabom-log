@@ -77,6 +77,8 @@ export interface DayPhotoStatus {
 /** A photo of any day that has something to say. */
 export interface DevicePhoto extends PhotoPlace {
   readonly date: LocalDate;
+  /** Its attach has been sent: the server may have it, answered or not. */
+  readonly reached: boolean;
 }
 
 /** A photo that did not get on, of any day. */
@@ -269,9 +271,14 @@ export const devicePhotosOf = (facts: PhotoFacts): ReadonlyArray<DevicePhoto> =>
     const day = photoIdOf(row) === undefined ? undefined : placeOfAttach(row)?.day;
     if (day !== undefined) days.add(day);
   }
+  const reached = new Set(
+    facts.rows.flatMap((row) => (row.unsent === true ? [] : (photoIdOf(row) ?? []))),
+  );
   return [...days]
     .toSorted()
-    .flatMap((date) => placesOfDay(facts, date).map((place) => ({ ...place, date })));
+    .flatMap((date) =>
+      placesOfDay(facts, date).map((place) => ({ ...place, date, reached: reached.has(place.id) })),
+    );
 };
 
 /** Every day's photos that did not get on. */

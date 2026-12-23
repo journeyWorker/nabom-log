@@ -49,6 +49,7 @@ function DevicePicture({ id, onDevice }: { readonly id: string; readonly onDevic
 export function MomentCard({
   card,
   ofDevice,
+  emptied,
   quiet,
   onView,
   onOpenSheet,
@@ -57,6 +58,8 @@ export function MomentCard({
   readonly card: Moment;
   /** The photos drawn from the device's files. */
   readonly ofDevice: ReadonlySet<string>;
+  /** Its pile has no photo left: the room stays for the visit. */
+  readonly emptied: boolean;
   /** The head line speaks of this day: the card says nothing. */
   readonly quiet: boolean;
   /** The pile was pressed: the day's photos open large, `photos` the ones of the card that can. */
@@ -90,19 +93,23 @@ export function MomentCard({
       onRetry={() => addButton()?.focus({ preventScroll: true })}
     />
   );
-  /* one that is being made or did not get on has no large view: its pile opens what can, else the failure */
-  const view = (): void => {
-    const photos = card.photos.filter((id) => {
-      const status = statusOf(id);
-      return status !== "failed" && status !== "reducing";
-    });
-    if (photos.length > 0) return onView(photos);
-    const failed = card.photos.find((id) => statusOf(id) === "failed");
-    if (failed !== undefined) onOpenSheet(card.day, failed, addButton);
-  };
+  /* one that is being made or did not get on has no large view: the pile opens what can, else the failure, else
+     nothing, and then it is a picture that takes no press */
+  const openable = card.photos.filter((id) => {
+    const status = statusOf(id);
+    return status !== "failed" && status !== "reducing";
+  });
+  const failed = card.photos.find((id) => statusOf(id) === "failed");
+  const view =
+    openable.length > 0
+      ? () => onView(openable)
+      : failed === undefined
+        ? undefined
+        : () => onOpenSheet(card.day, failed, addButton);
+  const pile = card.photos.length > 0 || emptied;
   return (
     <Card variant="flat" data-slot="moment-card" data-day={card.day} className="gap-1 p-2">
-      {card.photos.length > 0 && (
+      {pile && (
         <div className="relative">
           <MemoriesStack
             label={m.growth_moments_photos({ date })}
@@ -110,13 +117,21 @@ export function MomentCard({
             more={card.morePhotos}
             moreHidden={said !== undefined}
             className="w-full px-3 pt-3"
-            pictures={card.photos.map((photo) =>
-              ofDevice.has(photo) ? (
-                <DevicePicture key={photo} id={photo} onDevice={statusOf(photo) !== undefined} />
-              ) : (
-                <PhotoThumb key={photo} photoId={photo} size="fill" className="h-full" />
-              ),
-            )}
+            pictures={
+              emptied
+                ? [<span key="none" className="block size-full bg-muted" />]
+                : card.photos.map((photo) =>
+                    ofDevice.has(photo) ? (
+                      <DevicePicture
+                        key={photo}
+                        id={photo}
+                        onDevice={statusOf(photo) !== undefined && statusOf(photo) !== "sent"}
+                      />
+                    ) : (
+                      <PhotoThumb key={photo} photoId={photo} size="fill" className="h-full" />
+                    ),
+                  )
+            }
           />
           <div
             data-slot="card-photo-status"
@@ -148,7 +163,7 @@ export function MomentCard({
             </span>
           ))}
         </Pressable>
-        {card.photos.length === 0 && (
+        {!pile && (
           <div
             data-slot="card-photo-status"
             className={cx(

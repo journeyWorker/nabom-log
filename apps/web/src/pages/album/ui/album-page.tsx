@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { noteAlbumMonth, rereadAlbum, useMoments } from "~/entities/insight/index.ts";
+import { noteAlbumMonth, rereadAlbum } from "~/entities/insight/index.ts";
 import {
   formatMonthTitle,
   monthOf,
@@ -31,9 +31,8 @@ export function AlbumPage() {
   const askedMonth = useAskedMonth();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
-  const live = useMoments(month);
-  const held = useHeldMoments(month, live);
-  const { moments, ofDevice } = useDeviceCards(month, held, live);
+  const held = useHeldMoments(month);
+  const { moments, ofDevice, emptied } = useDeviceCards(month, held);
   const goMonth = (target: YearMonth) => void navigate({ to: "/album", search: { m: target } });
 
   const client = useQueryClient();
@@ -85,6 +84,7 @@ export function AlbumPage() {
           month={month}
           moments={moments}
           ofDevice={ofDevice}
+          emptied={emptied}
           before={before}
           onMore={() => setMore({ month, before: before + 1 })}
           claimed={claimed}

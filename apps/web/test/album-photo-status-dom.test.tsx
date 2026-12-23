@@ -200,50 +200,114 @@ describe("record.photo-status.41: a visit after a write", () => {
   });
 });
 
+/** The server takes no file until the returned function is called. */
+const holdUploads = (): (() => void) => {
+  const gate = Promise.withResolvers<void>();
+  serverUses(
+    http.post("*/v1/photos", async () => {
+      await gate.promise;
+      return undefined;
+    }),
+  );
+  return gate.resolve;
+};
+
+/** jsdom has no address for a file in memory: the device's pictures are drawn from one of this. */
+const drawFromDevice = (): void => {
+  // oxlint-disable-next-line typescript/unbound-method -- Put back as they were, and not called from here.
+  const [make, revoke] = [URL.createObjectURL, URL.revokeObjectURL];
+  URL.createObjectURL = () => "blob:from-device";
+  URL.revokeObjectURL = () => undefined;
+  onTestFinished(() => {
+    URL.createObjectURL = make;
+    URL.revokeObjectURL = revoke;
+  });
+};
+
+/** A photo picked in today's look back while the server takes none, then the album. */
+const enterWhileGoingUp = async (user: Opened["user"]): Promise<void> => {
+  await openDiary(user);
+  pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "one.jpg");
+  await waitFor(
+    async () =>
+      expect((await waitingWrites()).map((write) => write.operation)).toContain("photos.attach"),
+    { timeout: 5000 },
+  );
+  await goTo("/album");
+};
+
+const pileOf = (of: HTMLElement): HTMLElement =>
+  of.querySelector("[data-slot=memories-stack]") as HTMLElement;
+
 describe("D150: a visit while a photo is on its way", () => {
-  test("the day with no card has one from the first frame, drawn from the device, it stays as the photo goes up, and another account sees none", async () => {
-    // jsdom has no address for a file in memory
-    // oxlint-disable-next-line typescript/unbound-method -- Put back as they were, and not called from here.
-    const [make, revoke] = [URL.createObjectURL, URL.revokeObjectURL];
-    URL.createObjectURL = () => "blob:from-device";
-    URL.revokeObjectURL = () => undefined;
-    onTestFinished(() => {
-      URL.createObjectURL = make;
-      URL.revokeObjectURL = revoke;
-    });
+  test("the day with no card has one from the first frame, and keeps it as that photo and one added on it go up", async () => {
+    drawFromDevice();
     serverIs({ empty: true });
     acceptPhotoUpload();
-    const gate = Promise.withResolvers<void>();
-    serverUses(
-      http.post("*/v1/photos", async () => {
-        await gate.promise;
-        return undefined;
-      }),
-    );
+    const release = holdUploads();
     const { user } = await openApp("/album");
     await untilReadsHaveLanded();
-    await openDiary(user);
-    pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "one.jpg");
-    await waitFor(
-      async () =>
-        expect((await waitingWrites()).map((write) => write.operation)).toContain("photos.attach"),
-      { timeout: 5000 },
-    );
-
-    await goTo("/album");
+    await enterWhileGoingUp(user);
     // at once: nothing is waited for
     expect(screen.queryByRole("button", { name: cardName })).not.toBeNull();
-    const pile = () => card().querySelector("[data-slot=memories-stack]") as HTMLElement;
-    await waitFor(() => expect(pile().querySelector("img[src^='blob:']")).not.toBeNull());
+    await waitFor(() => expect(pileOf(card()).querySelector("img[src^='blob:']")).not.toBeNull());
     const shown = card();
     expect(says(shown)).toBe(m.record_photo_status_sending({ count: 1 }));
 
-    gate.resolve();
+    pickIn(shown, "two.jpg");
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sending({ count: 2 })), {
+      timeout: 5000,
+    });
+    release();
     await allSent();
     expect(card()).toBe(shown);
-    // still the device's own picture: it is not read again from the server during the visit
-    expect(pile().querySelectorAll("img[src^='blob:']")).toHaveLength(1);
+    await waitFor(() => expect(pileOf(card()).querySelectorAll("img")).toHaveLength(2), {
+      timeout: 5000,
+    });
+    // the first is still the device's own picture: it is not read again from the server during the visit
+    expect(pileOf(card()).querySelectorAll("img[src^='blob:']").length).toBeGreaterThan(0);
     expect(screen.getAllByRole("button", { name: cardName })).toHaveLength(1);
+  });
+
+  test("a card of words keeps the pile it was given as that photo and one added on it go up", async () => {
+    drawFromDevice();
+    serverIs({
+      empty: true,
+      seed: (state) => {
+        state.record.days = [{ day: today, diary: "처음 적은 일기" }];
+      },
+    });
+    acceptPhotoUpload();
+    const release = holdUploads();
+    const { user } = await openApp("/album");
+    await cardShown();
+    await untilReadsHaveLanded();
+    await enterWhileGoingUp(user);
+    await waitFor(() => expect(pileOf(card())).not.toBeNull());
+    const shown = card();
+    pickIn(shown, "two.jpg");
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sending({ count: 2 })), {
+      timeout: 5000,
+    });
+    release();
+    await allSent();
+    expect(card()).toBe(shown);
+    expect(card().textContent).toContain("처음 적은 일기");
+    await waitFor(() => expect(pileOf(card()).querySelectorAll("img")).toHaveLength(2), {
+      timeout: 5000,
+    });
+  });
+
+  test("another account that signs in while a photo goes up sees neither its card nor its picture", async () => {
+    drawFromDevice();
+    serverIs({ empty: true });
+    acceptPhotoUpload();
+    const release = holdUploads();
+    onTestFinished(release);
+    const { user } = await openApp("/album");
+    await untilReadsHaveLanded();
+    await enterWhileGoingUp(user);
+    await waitFor(() => expect(pileOf(card()).querySelector("img[src^='blob:']")).not.toBeNull());
 
     serverSaysViewerIs({ id: "usr_01890000000070008000000000000002", name: "다른 사람" });
     serverUses(http.all("*/v1/insights", () => ok({ items: [] })));
@@ -251,6 +315,7 @@ describe("D150: a visit while a photo is on its way", () => {
     await waitFor(() => expect(screen.queryByRole("button", { name: cardName })).toBeNull(), {
       timeout: 5000,
     });
+    expect(document.querySelector("img[src^='blob:']")).toBeNull();
   });
 });
 

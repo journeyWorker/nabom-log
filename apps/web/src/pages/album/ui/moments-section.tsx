@@ -34,6 +34,8 @@ interface SectionProps {
   readonly moments: MomentsResult;
   /** The photos drawn from the device's files (`useDeviceCards`). */
   readonly ofDevice: ReadonlySet<string>;
+  /** The days whose pile has no photo left. */
+  readonly emptied: ReadonlySet<LocalDate>;
   /** How many months before the head's the person has asked for. */
   readonly before: number;
   readonly onMore: () => void;
@@ -66,6 +68,7 @@ function MomentsContent({
   month,
   moments,
   ofDevice,
+  emptied,
   before,
   onMore,
   claimed,
@@ -130,6 +133,7 @@ function MomentsContent({
                   card={card}
                   quiet={card.day === claimed}
                   ofDevice={ofDevice}
+                  emptied={emptied.has(card.day)}
                   onView={(photos) => setViewing({ card: { ...card, photos }, openId: photos[0] })}
                   onOpenSheet={onOpenSheet}
                   onPick={onPick}
@@ -170,7 +174,6 @@ function MomentsContent({
         <DayViewer
           key={viewing.card.day}
           card={viewing.card}
-          ofDevice={ofDevice}
           openId={viewing.openId}
           onOpenId={(openId) => setViewing({ card: viewing.card, openId })}
         />

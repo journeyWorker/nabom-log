@@ -94,6 +94,45 @@ const READY: Readonly<Record<string, string>> = {
     "document.querySelectorAll('[data-slot=someday-rows] [data-slot=row-grip]').length > 0",
 };
 
+/** A base text of 32px, 200%, chosen before the app draws: the script runs before the document has its root. */
+const DOUBLE =
+  "new MutationObserver((_, watch) => { if (document.documentElement === null) return; document.documentElement.style.fontSize = '32px'; watch.disconnect(); }).observe(document, { childList: true });";
+
+/** The head's height in every frame of an opening, and whether the open frame stood then; `__headsDone` once the screen has stood for 20 frames. */
+const HEADS = `(() => {
+  const heads = (window.__heads = []);
+  let still = 0;
+  const look = () => {
+    const waits = document.querySelector("main[aria-busy]") !== null;
+    const head = document.querySelector("[data-slot=app-bar]")?.getBoundingClientRect().height ?? 0;
+    if (head > 0) heads.push([waits, head]);
+    still = head > 0 && !waits ? still + 1 : 0;
+    if (still >= 20) window.__headsDone = true;
+    else requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
+})();`;
+
+test("the calendar's head is as tall in the first frame as on the screen, in text of 200% at 360px", async () => {
+  if (lab === undefined) throw new Error("the lab did not start");
+  const tab = await lab.openWhen(
+    "/calendar",
+    360,
+    778,
+    "document.querySelector(\"[role=group][aria-label$='캘린더']\") !== null",
+    DOUBLE,
+  );
+  await untilTrue(tab, KNOWN);
+  await tab.beforeLoad(HEADS);
+  await tab.reload();
+  await untilTrue(tab, "window.__headsDone === true", 60_000);
+  const heads = await tab.evaluate<ReadonlyArray<readonly [boolean, number]>>("window.__heads");
+  expect(await tab.evaluate("getComputedStyle(document.documentElement).fontSize")).toBe("32px");
+  expect(heads.some(([waits]) => waits)).toBe(true);
+  expect(new Set(heads.map(([, height]) => height)).size, JSON.stringify(heads)).toBe(1);
+  await tab.close();
+}, 180_000);
+
 describe("the open frame's empty body", () => {
   test("the screen's body fades into it on the day, the settings, the growth, the album and 할 일; the head and the tabs stand", async () => {
     if (lab === undefined) throw new Error("the lab did not start");

@@ -4,7 +4,6 @@ import {
   monthOf,
   shiftMonth,
   todayOf,
-  isOtherYear,
   formatMonthTitle,
   type LocalDate,
   type YearMonth,
@@ -14,7 +13,7 @@ import { onPhotoPlaceAsked, openDayAnew } from "~/shared/lib/day-place.ts";
 import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
-import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
+import { AppBar, Columns, MonthSteps, MonthTitle, UpcomingButton } from "~/shared/ui/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
 import { useLargeText } from "~/entities/day-record/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
@@ -125,29 +124,16 @@ export function CalendarPage() {
   /* the first row of the sheet, said as the sheet says it; not before the plans are read (the red days alone would name a day that is not the first) */
   const nearest = upcomingStatus === "success" ? upcoming[0] : undefined;
   const upcomingButton = (
-    <Button
-      variant="ghost"
-      size="touch"
+    <UpcomingButton
+      month={shown}
+      count={nearest === undefined ? null : awayText(nearest.away)}
       aria-label={
         nearest === undefined
           ? m.calendar_upcoming_title()
           : m.calendar_upcoming_nearest({ away: awayText(nearest.away) })
       }
-      className="gap-1 px-2"
       onClick={() => setComing(true)}
-    >
-      {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`) */}
-      <span aria-hidden className={isOtherYear(shown) ? "@max-[480px]/bar:hidden" : undefined}>
-        {m.calendar_upcoming_title()}
-      </span>
-      {/* the count's place is held from the first frame (`D-30` at the most, `오늘` as wide): the count that is read later fills it and pushes nothing over (D40) */}
-      <span
-        aria-hidden
-        className="tabular min-w-[4ch] text-left text-caption font-bold text-primary-text"
-      >
-        {nearest === undefined ? null : awayText(nearest.away)}
-      </span>
-    </Button>
+    />
   );
   const steps = (
     <MonthSteps away={shown !== thisMonth} onStep={step} onToday={() => goMonth(thisMonth)} />

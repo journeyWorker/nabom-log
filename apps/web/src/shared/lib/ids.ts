@@ -10,5 +10,9 @@ export const uuidv7 = (now: number = Date.now()): string => {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 };
 
+/** When the UUIDv7 in `id` (with or without a prefix) was made, in epoch milliseconds; `NaN` for any other id. */
+export const timeOfId = (id: string): number =>
+  Number.parseInt(id.slice(id.indexOf("_") + 1, id.indexOf("_") + 15).replace("-", ""), 16);
+
 /** An id with the collection's prefix, as the server writes them: `itm_<uuidv7>`. */
 export const newId = (prefix: string): string => `${prefix}_${uuidv7()}`;

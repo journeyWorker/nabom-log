@@ -8,6 +8,7 @@
 import { onlineManager } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
+  useMoments,
   useMonthInsight,
   type MomentsResult,
   type MonthInsightResult,
@@ -45,8 +46,9 @@ function useArrival<Answer>(month: YearMonth, read: Read<Answer>): Answer | unde
   return answer;
 }
 
-/** The album's cards as the visit holds `live`. A month read on after that is added under them as it is read. */
-export const useHeldMoments = (month: YearMonth, live: MomentsResult): MomentsResult => {
+/** The album's cards as the visit holds them. A month read on after that is added under them as it is read. */
+export const useHeldMoments = (month: YearMonth): MomentsResult => {
+  const live = useMoments(month);
   const held = useArrival(month, {
     answer: live.status === "success" ? { months: live.months, hasMore: live.hasMore } : undefined,
     current:

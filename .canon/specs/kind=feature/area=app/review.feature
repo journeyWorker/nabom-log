@@ -254,3 +254,36 @@ Feature: app review
     Given 움직임 줄이기를 켜지 않은 돌아보기의 감정 단계에 큰 얼굴이 서 있다
     When 다른 감정을 골랐는데 새 얼굴의 그림이 늦게 준비된다
     Then 새 얼굴이 그려질 때까지 앞 얼굴이 그대로 있고 칸이 비지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T01:21:14Z","actor":{"agent_id":"FaceFade","role":"implementer","session_id":"mood-face-follow"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.25
+  Scenario: 폰이 바빠 새 얼굴이 늦게 나타나도 큰 칸이 비지 않는다
+    Given 390×844 창에서 돌아보기의 감정 단계에 큰 얼굴이 서 있고, 새 얼굴의 등장 애니메이션이 늦게 시작한다
+    When 다른 감정을 누른다
+    Then 새 얼굴이 보이기 시작할 때까지 앞 얼굴이 그대로 있고 큰 칸이 비지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T01:21:18Z","actor":{"agent_id":"FaceFade","role":"implementer","session_id":"mood-face-follow"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.26
+  Scenario: 긴 감정 이름은 있던 자리에서 그대로 옅어진다
+    Given 돌아보기의 감정 단계에서 긴 이름의 감정이 골라져 있다
+    When 이름이 더 짧은 감정을 누른다
+    Then 옅어지는 긴 이름은 누르기 전 자리와 줄 수 그대로 남는다
+
+  # canon: {"schema":1,"at":"2026-12-23T01:21:21Z","actor":{"agent_id":"FaceFade","role":"implementer","session_id":"mood-face-follow"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.27
+  Scenario: 새 얼굴을 기다리는 동안 동작 줄이기를 켜도 얼굴은 제 크기다
+    Given 390×844 창에서 다른 감정을 누른 뒤 새 얼굴의 그림을 기다리는 중이다
+    When 기기의 동작 줄이기를 켜고 그 그림이 준비된다
+    Then 새 얼굴은 큰 칸 안에 줄어들지 않은 제 크기로 선다

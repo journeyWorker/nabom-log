@@ -1,7 +1,56 @@
 import { animate, AnimatePresence, motion, useIsPresent, useMotionValue } from "motion/react";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { Component, useLayoutEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "./reduced-motion.ts";
 import { DURATIONS, EASES } from "./tokens.ts";
+
+/** Where a layer was on the screen, and its size. */
+interface Place {
+  readonly width: string;
+  readonly height: string;
+  readonly left: number;
+  readonly top: number;
+}
+
+/**
+ * A leaving inline layer stays where it was and as large. `inset-0` alone gives it the size of its slot, which is by
+ * then the size of what comes: a longer word was folded into a shorter one's width (감정 이름 `열정가득` → `불안함`),
+ * and a layer with nothing coming was folded to nothing. Read before the commit that changes the slot, as motion's
+ * `popLayout` does, but against the screen, so that a centred slot that narrows does not carry it along. The layer is
+ * `flow-root` while it stands too: a child's margin (`동네 고르기`'s `-my-2.5`) went through a block layer that stood
+ * and not through the positioned one that left, which drew the child 10px higher as it left.
+ */
+class KeepPlace extends Component<{
+  readonly present: boolean;
+  readonly layer: { readonly current: HTMLElement | null };
+  readonly children: ReactNode;
+}> {
+  override getSnapshotBeforeUpdate(was: KeepPlace["props"]): Place | null {
+    const layer = this.props.layer.current;
+    if (!was.present || this.props.present || layer === null) return null;
+    const { width, height } = getComputedStyle(layer);
+    const { left, top } = layer.getBoundingClientRect();
+    return { width, height, left, top };
+  }
+
+  override componentDidUpdate(was: KeepPlace["props"], _state: unknown, place: Place | null): void {
+    const layer = this.props.layer.current;
+    if (layer === null) return;
+    // back before it had gone: it is laid out by its slot again
+    if (this.props.present && !was.present)
+      Object.assign(layer.style, { width: "", height: "", left: "", top: "" });
+    if (place === null) return;
+    Object.assign(layer.style, { width: place.width, height: place.height });
+    const now = layer.getBoundingClientRect();
+    Object.assign(layer.style, {
+      left: `${place.left - now.left}px`,
+      top: `${place.top - now.top}px`,
+    });
+  }
+
+  override render(): ReactNode {
+    return this.props.children;
+  }
+}
 
 /** Keep a leaving surface visible but out of the focus order and layout. */
 function FadeLayer({
@@ -17,14 +66,18 @@ function FadeLayer({
 }) {
   const present = useIsPresent();
   const reduce = useReducedMotion();
+  const layer = useRef<HTMLElement | null>(null);
   const Layer = inline ? motion.span : motion.div;
-  return (
+  const drawn = (
     <Layer
+      ref={(element: HTMLElement | null) => {
+        layer.current = element;
+      }}
       inert={!present || !ready}
       aria-hidden={!present || !ready || undefined}
       data-fade-active={present && ready ? "" : undefined}
       className={
-        present ? (inline ? "block" : undefined) : "pointer-events-none absolute inset-0 block"
+        present ? (inline ? "flow-root" : undefined) : "pointer-events-none absolute inset-0 block"
       }
       initial={{ opacity: 0, x: slide }}
       animate={{
@@ -43,6 +96,14 @@ function FadeLayer({
     >
       {children}
     </Layer>
+  );
+  // a block slot has the width its parent gives it, whatever it holds
+  return inline ? (
+    <KeepPlace present={present} layer={layer}>
+      {drawn}
+    </KeepPlace>
+  ) : (
+    drawn
   );
 }
 

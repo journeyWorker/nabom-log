@@ -14,9 +14,11 @@ const PICTURE_WAIT = 500;
 /**
  * The big face of the emotion's step, filling a grid cell. Another emotion's face is drawn unseen over the one standing
  * and takes its place only once its picture can be drawn, so the face before does not leave a busy phone's tile empty
- * (`motion.md`: 새 그림과 옛 그림이 같은 칸에서 교차). A picture that cannot be opened takes the place at once. The face
- * before stands `PICTURE_WAIT` at the longest, counted from when the wait began however many are pressed past, and not
- * at all once its emotion is gone from `choices`.
+ * (`motion.md`: 새 그림과 옛 그림이 같은 칸에서 교차). The face before then stays until the new one is seen: each fade
+ * runs on its own off the main thread, and a busy phone can start the new one a frame after the old one is gone. A
+ * picture that cannot be opened takes the place at once. The face before waits for a picture `PICTURE_WAIT` at the
+ * longest, counted from when the wait began however many are pressed past, and not at all once its emotion is gone from
+ * `choices`.
  */
 export function BigFace({
   choices,
@@ -27,16 +29,24 @@ export function BigFace({
 }) {
   const reduce = useReducedMotion();
   /* `inTime`: its picture was drawn or could not be as it took the place, so the crossfade alone fades it (the
-     picture's own fade is a second clock, which can start a frame after the face before has gone) */
-  const [standing, setStanding] = useState({ id: current.id, inTime: false });
-  const before =
-    standing.id === current.id ? undefined : choices.find((emotion) => emotion.id === standing.id);
+     picture's own fade is a second clock, which can start a frame after the face before has gone). `under`: the face
+     that stays whole beneath this one until this one is seen */
+  const [standing, setStanding] = useState<{
+    readonly id: string;
+    readonly inTime: boolean;
+    readonly under?: string | undefined;
+  }>({ id: current.id, inTime: false });
+  const listed = (id: string | undefined) => choices.find((emotion) => emotion.id === id);
+  const before = standing.id === current.id ? undefined : listed(standing.id);
   const waiting = before !== undefined;
-  // the emotion that stood is gone from the list: there is no face to hold the next one back for
-  if (!waiting && standing.id !== current.id) setStanding({ id: current.id, inTime: false });
+  // the emotion that stood is gone from the list, or the one pressed is still whole beneath: nothing to wait for
+  if ((!waiting && standing.id !== current.id) || standing.under === current.id)
+    setStanding({ id: current.id, inTime: false });
+  const takePlace = (inTime: boolean): void =>
+    setStanding((was) => ({ id: current.id, inTime, under: was.under ?? was.id }));
 
   // the one asked for when the time is up, not when the wait began
-  const giveUp = useEffectEvent(() => setStanding({ id: current.id, inTime: false }));
+  const giveUp = useEffectEvent(() => takePlace(false));
   useEffect(() => {
     if (!waiting) return undefined;
     const late = setTimeout(giveUp, PICTURE_WAIT);
@@ -45,33 +55,44 @@ export function BigFace({
 
   return (
     <AnimatePresence initial={false} custom={reduce}>
-      {(before === undefined ? [current] : [before, current]).map((emotion) => (
-        <Face
-          key={emotion.id}
-          emotion={emotion}
-          reduce={reduce}
-          incoming={waiting && emotion.id === current.id}
-          quiet={standing.inTime && emotion.id === standing.id}
-          onSettled={() => setStanding({ id: emotion.id, inTime: true })}
-        />
-      ))}
+      {[listed(standing.under), before, current]
+        .filter((emotion) => emotion !== undefined)
+        .map((emotion) => (
+          <Face
+            key={emotion.id}
+            emotion={emotion}
+            reduce={reduce}
+            incoming={waiting && emotion.id === current.id}
+            arriving={standing.under !== undefined && emotion.id === standing.id}
+            quiet={standing.inTime && emotion.id === standing.id}
+            onSettled={() => takePlace(true)}
+            onSeen={() => setStanding(({ id, inTime }) => ({ id, inTime }))}
+          />
+        ))}
     </AnimatePresence>
   );
 }
 
-/** One face of the tile. While `incoming` it is not seen, and it says when its picture can be drawn, or cannot be. */
+/**
+ * One face of the tile. While `incoming` it is not seen, and it says when its picture can be drawn, or cannot be. While
+ * `arriving` it says when it is first seen, so that the face beneath it may go.
+ */
 function Face({
   emotion,
   reduce,
   incoming,
+  arriving,
   quiet,
   onSettled,
+  onSeen,
 }: {
   readonly emotion: EmotionState;
   readonly reduce: boolean;
   readonly incoming: boolean;
+  readonly arriving: boolean;
   readonly quiet: boolean;
   readonly onSettled: () => void;
+  readonly onSeen: () => void;
 }) {
   const present = useIsPresent();
   const face = useRef<HTMLSpanElement>(null);
@@ -83,6 +104,17 @@ function Face({
   useEffect(() => {
     if (present && incoming && settled) onSettled();
   }, [present, incoming, settled, onSettled]);
+  const seen = useEffectEvent(onSeen);
+  const watched = present && arriving;
+  useEffect(() => {
+    if (!watched) return undefined;
+    let frame = requestAnimationFrame(function look() {
+      // what this thread reads of the fade is never ahead of what the screen draws of it
+      if (face.current !== null && Number(getComputedStyle(face.current).opacity) > 0) seen();
+      else frame = requestAnimationFrame(look);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [watched]);
 
   const unseen = reduce ? { opacity: 0 } : { scale: 0.82, opacity: 0 };
   return (
@@ -93,10 +125,11 @@ function Face({
         incoming
           ? unseen
           : {
-              ...(reduce ? {} : { scale: 1 }),
+              // `scale: 1` when reduced too: a face added before the setting was turned on has the small one to leave
+              scale: 1,
               opacity: 1,
               transition: {
-                ...(reduce ? {} : { scale: { type: "spring", stiffness: 420, damping: 22 } }),
+                scale: reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 22 },
                 opacity: {
                   duration: reduce ? DURATIONS.fast : DURATIONS.base,
                   ease: EASES.enter,

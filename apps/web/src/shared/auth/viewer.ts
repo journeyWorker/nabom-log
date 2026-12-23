@@ -1,7 +1,7 @@
 import type { Whoami } from "@nabom/contract";
 import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
 import { ApiError, endsSession, NetworkError } from "../api/errors.ts";
-import { lastViewer } from "./device.ts";
+import { lastViewer, viewerReplaced } from "./device.ts";
 import { noteViewer } from "./forget.ts";
 import { fetchWhoami } from "./session.ts";
 
@@ -28,8 +28,8 @@ export const viewerQuery = queryOptions({
       await noteViewer(client, viewer);
       return viewer;
     } catch (error) {
-      // no answer, or an answer that says it cannot answer now (the store busy: a 5xx in the server's envelope): the person the device last had is who it opens for. Only the end of the login (401, 403) decides otherwise
-      const last = unansweredNow(error) ? lastViewer() : undefined;
+      // no answer, or an answer that says it cannot answer now (the store busy: a 5xx in the server's envelope): the person the device last had is who it opens for, unless this window already draws someone else (it is being opened anew). Only the end of the login (401, 403) decides otherwise
+      const last = unansweredNow(error) && !viewerReplaced() ? lastViewer() : undefined;
       if (last !== undefined) return last;
       throw error;
     }

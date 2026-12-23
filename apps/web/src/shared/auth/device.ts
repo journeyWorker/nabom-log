@@ -12,6 +12,7 @@ import type { Whoami } from "@nabom/contract";
 import { Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
 import { REQUEST_TIMEOUT_MS, withTimeout } from "../api/call.ts";
+import { whenIdle } from "../pwa/in-flight.ts";
 import { registerServiceWorker } from "../pwa/index.ts";
 
 const VIEWER = "nabom.lastViewer";
@@ -44,20 +45,30 @@ export const lastViewer = (): Whoami | undefined => {
   return Result.isSuccess(decoded) ? decoded.success : undefined;
 };
 
-/** Whether this window has seen the mark of who is signed in (put by it, or found by `onViewerForgotten`/`onViewerTaken`) and not seen it go: a device whose storage keeps no marks has none to see go. */
-let marked = false;
+/**
+ * The person this window draws: the one the mark named as this window put it, or found it, and has not seen it go. None
+ * after this window let them go, and none on a device whose storage keeps no marks.
+ */
+let drawn: string | undefined;
+/** This window has seen a mark, so the device's storage keeps them: from here on a mark that is not there was taken. */
+let marksKept = false;
+
+const draw = (id: string | undefined): void => {
+  drawn = id;
+  marksKept ||= id !== undefined;
+};
 
 export const rememberViewer = (viewer: Whoami): void => {
   try {
     localStorage.setItem(VIEWER, JSON.stringify(viewer));
-    marked = true;
+    draw(viewer.id);
   } catch {
     // failure-policy: the mark is what lets a closed app open with no connection; without it the next open asks the server
   }
 };
 
 export const forgetViewer = (): void => {
-  marked = false;
+  drawn = undefined;
   try {
     localStorage.removeItem(VIEWER);
   } catch {
@@ -65,9 +76,40 @@ export const forgetViewer = (): void => {
   }
 };
 
+let reopening = false;
+
+/** Opens the app anew, as whoever the mark names now. What is being put on the device for the person drawn is not cut (D82). */
+const reopen = (): void => {
+  if (reopening) return;
+  reopening = true;
+  void whenIdle().then(() => window.location.replace("/"));
+};
+
+/**
+ * Whether the mark names another account than the one this window draws: another window signed it in, and the cookie this
+ * window would send with is theirs. The app is then opened anew.
+ */
+export const viewerReplaced = (): boolean => {
+  const now = lastViewer()?.id;
+  if (drawn === undefined || now === undefined || now === drawn) return false;
+  reopen();
+  return true;
+};
+
+/**
+ * Whether this window may still send what `owner` wrote: the mark still names them. Not when it names another, nor when it
+ * was taken, which is also how it stands while another account is signing in.
+ */
+export const viewerStays = (owner: string): boolean => {
+  if (viewerReplaced()) return false;
+  const now = lastViewer()?.id;
+  return now === owner || (now === undefined && !marksKept);
+};
+
 /**
  * Calls `look` when the mark of who is signed in may have changed in another window: at the browser's storage event, and
- * as the window wakes or comes to the front (a window the browser froze is sent no storage event). Returns the way to stop.
+ * as the window wakes, comes to the front, comes back from the back/forward cache or has its connection again (a window
+ * the browser froze or put away is sent no storage event). Returns the way to stop.
  */
 const watchMark = (look: () => void): (() => void) => {
   const stored = (event: StorageEvent): void => {
@@ -77,10 +119,14 @@ const watchMark = (look: () => void): (() => void) => {
     if (document.visibilityState === "visible") look();
   };
   window.addEventListener("storage", stored);
+  window.addEventListener("pageshow", look);
+  window.addEventListener("online", look);
   document.addEventListener("resume", look);
   document.addEventListener("visibilitychange", front);
   return () => {
     window.removeEventListener("storage", stored);
+    window.removeEventListener("pageshow", look);
+    window.removeEventListener("online", look);
     document.removeEventListener("resume", look);
     document.removeEventListener("visibilitychange", front);
   };
@@ -88,13 +134,14 @@ const watchMark = (look: () => void): (() => void) => {
 
 /**
  * `listener` is called when another window of the device took the mark of who was signed in (a sign-out, the server's
- * 403, a login that ended), which this window, still drawing them, did not hear from the server. Returns the way to stop.
+ * 403, a login that ended), which this window, still drawing them, did not hear from the server. A mark that names
+ * another account instead opens the app anew (`viewerReplaced`). Returns the way to stop.
  */
 export const onViewerForgotten = (listener: () => void): (() => void) => {
-  marked ||= lastViewer() !== undefined;
+  if (drawn === undefined) draw(lastViewer()?.id);
   return watchMark(() => {
-    if (!marked || lastViewer() !== undefined) return;
-    marked = false;
+    if (drawn === undefined || viewerReplaced() || lastViewer() !== undefined) return;
+    drawn = undefined;
     listener();
   });
 };
@@ -104,11 +151,11 @@ export const onViewerForgotten = (listener: () => void): (() => void) => {
  * with none, did not hear from the server. Returns the way to stop.
  */
 export const onViewerTaken = (listener: () => void): (() => void) => {
-  marked ||= lastViewer() !== undefined;
+  if (drawn === undefined) draw(lastViewer()?.id);
   return watchMark(() => {
-    if (marked || lastViewer() === undefined) return;
-    marked = true;
-    listener();
+    if (drawn !== undefined) return;
+    draw(lastViewer()?.id);
+    if (drawn !== undefined) listener();
   });
 };
 
@@ -169,20 +216,24 @@ const signOutOnServer = async (): Promise<boolean> => {
 let settling: Promise<boolean> | undefined;
 
 /**
- * Finishes a sign-out that is waiting, before anything else is sent. True when none waits or the server has signed
- * out now; false while the server cannot be reached, so the request that asked must not go.
+ * What has to hold before anything is sent. A sign-out that is waiting is finished first, and the mark must not name
+ * another account than the one this window draws (`viewerReplaced`). False while the server cannot be reached for the
+ * sign-out, or once another account has the browser: the request that asked must not go.
  */
 export const settleLogout = async (): Promise<boolean> => {
-  if (!logoutWaiting()) return true;
-  settling ??= signOutOnServer()
-    .then((done) => {
-      if (done) setLogoutWaiting(false);
-      return done;
-    })
-    .finally(() => {
-      settling = undefined;
-    });
-  return settling;
+  if (logoutWaiting()) {
+    settling ??= signOutOnServer()
+      .then((done) => {
+        if (done) setLogoutWaiting(false);
+        return done;
+      })
+      .finally(() => {
+        settling = undefined;
+      });
+    if (!(await settling)) return false;
+  }
+  // asked last, after anything that was waited for: the request leaves right after this
+  return !viewerReplaced();
 };
 
 /**

@@ -20,7 +20,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { lastViewer, useViewer } from "~/shared/auth/index.ts";
+import { lastViewer, useViewer, viewerStays } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/errors.ts";
 import {
   photosList,
@@ -209,6 +209,7 @@ export function SyncProvider({
             if (refusal instanceof ApiError) trackRejection(row.operation, refusal);
           },
           stopped: () => undefined,
+          maySend: () => viewerStays(owner),
         },
         { steal: stealing },
       );

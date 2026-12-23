@@ -22,7 +22,7 @@ import { forgetSessionDrafts } from "../outbox/drafts.ts";
 import { forgetWatchedRows } from "../outbox/hooks.ts";
 import { forgetLineDraftsAhead } from "../outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "../outbox/settling.ts";
-import { forgetViewer, lastViewer, rememberViewer } from "./device.ts";
+import { forgetViewer, lastViewer, rememberViewer, viewerReplaced } from "./device.ts";
 import { forgetPersonalKeys } from "./personal.ts";
 import { forgetSavedReads } from "./persist.ts";
 
@@ -97,6 +97,8 @@ export const wipeDevice = (client: QueryClient): Promise<void> => {
  * reads anything (their writes stay in their store, which is closed).
  */
 export const noteViewer = async (client: QueryClient, viewer: Whoami): Promise<void> => {
+  // an answer that was on its way while another window signed another account in: the mark is theirs, and stays
+  if (viewerReplaced()) return;
   const last = lastViewer()?.id;
   if (last !== undefined && last !== viewer.id) await forgetReads(client, { keepViewer: true });
   rememberViewer(viewer);

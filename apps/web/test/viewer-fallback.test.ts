@@ -13,6 +13,7 @@ vi.mock("~/shared/auth/session.ts", () => ({ fetchWhoami: mocks.whoami }));
 vi.mock("~/shared/auth/forget.ts", () => ({ noteViewer: async () => undefined }));
 vi.mock("~/shared/auth/device.ts", () => ({
   lastViewer: () => ({ id: "usr_last", name: "또뚱이", operator: false }),
+  viewerReplaced: () => false,
 }));
 
 import { viewerQuery } from "~/shared/auth/viewer.ts";

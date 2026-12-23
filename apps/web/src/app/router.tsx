@@ -13,6 +13,30 @@ import { routeTree } from "../routeTree.gen.ts";
  */
 let drawn: ParsedLocation | undefined;
 
+/** The next frame the fades wait for (`holdFades`). */
+let holding = 0;
+
+/**
+ * Holds both fades of a page transition at their first moment, the screen before still whole, until the new screen's first
+ * picture is on the display. The clock of an animation goes from the frame that starts it, and that frame is the one that
+ * lays out and draws the whole new screen: on a phone it was shown up to 100ms later, with most of the fade gone by.
+ *
+ * It ends at the third frame. The browser takes up the second while the first is still being drawn, and the third only
+ * once that one has been handed on (on the Android emulator the second came before the first picture in 6 closes of 10,
+ * the third in none). The frames are the ones the transition itself goes on by: when none come (a hidden page) the browser
+ * skips the transition, and with no transition there is nothing the hold is on (`index.css`).
+ */
+const holdFades = (): void => {
+  const page = document.documentElement;
+  cancelAnimationFrame(holding);
+  page.setAttribute("data-page-held", "");
+  holding = requestAnimationFrame(() => {
+    holding = requestAnimationFrame(() => {
+      holding = requestAnimationFrame(() => page.removeAttribute("data-page-held"));
+    });
+  });
+};
+
 export const router = createRouter({
   routeTree,
   context: { queryClient },
@@ -42,7 +66,10 @@ export const router = createRouter({
 // must paint and receive input as live DOM, not as a view-transition snapshot.
 router.subscribe("onBeforeRouteMount", ({ toLocation }) => {
   drawn = toLocation;
+  // set only where a page transition was asked for (`types`)
+  if (!document.documentElement.hasAttribute("data-page-capture")) return;
   document.documentElement.removeAttribute("data-page-capture");
+  holdFades();
 });
 
 declare module "@tanstack/react-router" {

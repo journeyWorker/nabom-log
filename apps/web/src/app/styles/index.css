@@ -228,6 +228,14 @@
   animation: var(--motion-exit) var(--ease-in) both nabom-page-out;
   mix-blend-mode: normal;
 }
+/* all three stand at their first moment until the new screen's first picture is out, then start together (`holdFades`) */
+:root[data-page-held]:active-view-transition-type(page):not([data-page-capture]) #root {
+  animation-play-state: paused;
+}
+:root[data-page-held]::view-transition-group(root),
+:root[data-page-held]::view-transition-old(root) {
+  animation-play-state: paused;
+}
 @keyframes nabom-page-out {
   to {
     opacity: 0;

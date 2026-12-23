@@ -3,6 +3,7 @@
   "description": "Uses public built-in presets until journeyWorker/ci publishes its shared preset.",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "rangeStrategy": "update-lockfile",
+  "platformAutomerge": false,
   "packageRules": [
     {
       "matchPackageNames": ["effect", "@effect/**"],

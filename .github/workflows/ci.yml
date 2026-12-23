@@ -93,6 +93,8 @@ jobs:
           if [ "$FULL" = true ]; then
             bun run test --exclude tools/test/real-tree.test.ts \
               --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/unit-junit.xml
+            # every test file on disk is in the report: a run that leaves files out ends green otherwise
+            bun tools/check-junit-files.ts test-results/unit-junit.xml
           else
             bun run test --exclude tools/test/real-tree.test.ts --changed "origin/$BASE_REF" --passWithNoTests --maxWorkers=100%
           fi
@@ -190,6 +192,7 @@ jobs:
       # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the
       # tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
       - run: bun run test:e2e --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
+      - run: bun tools/check-junit-files.ts test-results/e2e-junit.xml --browser
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:

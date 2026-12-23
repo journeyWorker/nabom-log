@@ -51,8 +51,12 @@ export interface Tab {
   readonly thaw: () => Promise<void>;
   /** `source` runs in every page this tab opens from now on, before the page's own scripts. */
   readonly beforeLoad: (source: string) => Promise<void>;
-  /** The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. */
-  readonly viewport: (width: number, height: number) => Promise<void>;
+  /**
+   * The page has a window of `width` by `height` CSS pixels, as a phone has: a screen taller than it scrolls. `scale`:
+   * the device's pixels to one of them (1 when it is not given); from 1.5 the browser scrolls off the main thread what it
+   * would keep on it for the sake of its letters.
+   */
+  readonly viewport: (width: number, height: number, scale?: number) => Promise<void>;
   /**
    * The page is asked for the device's settings (`prefers-reduced-motion: reduce`, `prefers-color-scheme: dark`) as a
    * device with them on does; one not named is off (motion as it is, light). It can be asked again while the page is open.
@@ -373,10 +377,10 @@ export const launchBrowser = async (): Promise<Browser> => {
           await send("Page.navigate", { url }, sessionId);
         },
         evaluate,
-        viewport: async (width, height) => {
+        viewport: async (width, height, scale = 1) => {
           await send(
             "Emulation.setDeviceMetricsOverride",
-            { width, height, deviceScaleFactor: 1, mobile: false },
+            { width, height, deviceScaleFactor: scale, mobile: scale > 1 },
             sessionId,
           );
         },

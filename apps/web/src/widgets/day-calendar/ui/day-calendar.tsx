@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type Ref,
+} from "react";
 import { cx } from "~/shared/lib/classes/index.ts";
 import {
   addDays,
@@ -17,10 +26,14 @@ import {
 import { MonthSteps, WeekdayRow } from "~/shared/ui/index.ts";
 import { monthAt, LABEL_PX } from "../model/months.ts";
 import { nextPicked, standingIn, type Picked, type PickView } from "../model/selection.ts";
-import { PICK_WINDOW, useMonthScroll } from "../model/use-month-scroll.ts";
+import { PICK_WINDOW, useMonthScroll, type MonthScroll } from "../model/use-month-scroll.ts";
 import { MonthView } from "./month-view.tsx";
 
+/** What a head that stands outside the calendar moves it by (the calendar tab's): the calendar knows the month it is on its way to. */
+export type CalendarMoves = Pick<MonthScroll, "step" | "show">;
+
 interface Shared {
+  readonly ref?: Ref<CalendarMoves> | undefined;
   /** The earliest day that can be chosen; none when there is no such day (the past is chosen too). */
   readonly min?: LocalDate | undefined;
   /** The latest day that can be chosen. */
@@ -64,6 +77,17 @@ export type DayCalendarProps = Shared &
         readonly mode: "look";
       }
   );
+
+/** The keys the browser itself scrolls a focused scroller by. */
+const SCROLL_KEYS: ReadonlySet<string> = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+]);
 
 const KEY_STEP: Readonly<Record<string, number>> = {
   ArrowLeft: -1,
@@ -113,6 +137,8 @@ export function DayCalendar(props: DayCalendarProps) {
         : (selected ?? (min !== undefined && min > today ? min : today)),
     onVisibleMonth: props.onVisibleMonth,
   });
+  const { step, show } = scroll;
+  useImperativeHandle(props.ref, () => ({ step, show }), [step, show]);
   const [focus, setFocus] = useState<
     { readonly date: LocalDate; readonly turn: number } | undefined
   >(undefined);
@@ -175,7 +201,10 @@ export function DayCalendar(props: DayCalendarProps) {
   /* the arrow keys move between days, PageUp and PageDown between months; the day is scrolled to and then focused */
   const onKeyDown = (event: KeyboardEvent): void => {
     const here = (event.target as HTMLElement).closest("[data-date]")?.getAttribute("data-date");
-    if (here === null || here === undefined) return;
+    if (here === null || here === undefined) {
+      if (SCROLL_KEYS.has(event.key)) scroll.takeOver();
+      return;
+    }
     const next = movedTo(here, event.key);
     if (next === undefined) return;
     event.preventDefault();
@@ -254,7 +283,7 @@ export function DayCalendar(props: DayCalendarProps) {
         style={fill ? undefined : { height: props.height ?? PICK_WINDOW }}
         onScroll={scroll.onScroll}
         onKeyDown={onKeyDown}
-        {...scroll.swipe}
+        {...scroll.hand}
         className={cx(
           "relative min-h-0 touch-pan-y overflow-y-auto overscroll-contain [overflow-anchor:none]",
           fill && "flex-1",

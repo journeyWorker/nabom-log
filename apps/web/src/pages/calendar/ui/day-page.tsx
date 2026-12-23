@@ -19,6 +19,7 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { planNow } from "../model/plan-now.ts";
 import { useDayDoors } from "../model/use-day-doors.ts";
 import { useDayArrangement } from "../model/use-day-arrangement.ts";
+import { useDayDrawn } from "../model/use-day-drawn.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
@@ -124,17 +125,14 @@ export function DayPage({
   const dayRead = (result.status === "success" && (!result.placeholder || !online)) || unreachable;
   /* the day's rows are put in its lists once its own plans and its order are read (or cannot be): rows put there before would stand in the order they were written, under the place that is not seen yet, and the order that came would slide them (`Reorder.Item`) to their places in the frame the day is first seen (D40) */
   const read = dayRead && order.settled;
-  /* each day is drawn once its own plans, its order and the routines are read (or cannot be): until then its place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page is drawn the same way: not from the day before's rows, nor in the written order before its own order comes */
-  const settled = read && (routines.status !== "pending" || !online);
-  const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
-  if (settled && drawnDay !== date) setDrawnDay(date);
-  /* the memo is the last of the list, which does not wait for it: its line is held (`DayMemo`). In the timetable it stands over the hours, so they are drawn once it is read too. Once read (or refused) it stays so: a retry does not take the day away */
-  const recordRead = dayRecord.status !== "pending" || !online;
-  const [recordDay, setRecordDay] = useState(recordRead ? date : undefined);
-  if (recordRead && recordDay !== date) setRecordDay(date);
   const view = usePrefs((prefs) => prefs.dayView);
   const hours = view === "timetable";
-  const drawn = drawnDay === date && (!hours || recordDay === date);
+  const { drawn, recordKnown } = useDayDrawn({
+    date,
+    rowsRead: read && (routines.status !== "pending" || !online),
+    recordRead: dayRecord.status !== "pending" || !online,
+    hours,
+  });
   const { turning, ...turn } = useDayTurn(date, today);
   const visible = drawn && !turning;
   const slide = useSlideLength(lines, date, drawn && result.status === "success");
@@ -360,7 +358,7 @@ export function DayPage({
             hours={hours && !unreachable}
             reaches={arrangement !== "asIs"}
             fades={fuller && !unreachable}
-            known={recordDay === date}
+            known={recordKnown}
             room={scroll.room}
             onGo={turn.onGo}
           />

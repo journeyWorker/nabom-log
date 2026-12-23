@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:23.076119Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:fd0a069761d9fd44ea6caf9906707562e62137fceec66fcc5f98ece0883cff71",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "`다른 사진 고르기`는 파일을 받은 뒤에 위 방법으로 지우고, 같은 `order`를 `fill`로 넘겨 고른다. 못 읽은 자리에서는 `fill`에 누른 칸을 먼저, 이어서 같은 `batch`의 못 읽은 칸을 순서대로 넣는다. 그 밖의 원인은 누른 칸 하나만 넣는다. 고르기를 취소하면 아무것도 지우지 않는다. 시트를 연 채 올라갔거나 다른 창에서 지우거나 바꾼 사진에는 어느 방법도 부르지 않는다.",
+    "prefix": "는 사진의 attach가 남아 그 뒤의 쓰기를 막는다.\n\n",
+    "suffix": "\n\n`지우기`는 자기 사진을 자기가 지우는 것이라 기능을 "
+  },
+  "file_ref": ".canon/changes/photo-status/design.md:98",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 5,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] `다른 사진 고르기`가 옛 사진(행과 파일)을 먼저 지우고 따로 새 자리를 적는다. 그 사이에 앱이 닫히거나 기기 저장이 실패하면(keepPlaces는 메모리에만 남기고 진행) 옛 사진도 새 사진도 없이 조용히 사라진다. 고치기: 옛 attach/거절 행과 파일 삭제를 새 자리(photoSlots)를 쓰는 같은 트랜잭션에 넣고, 저장을 못 하면 옛 사진을 남긴다. 실패 경로와 시험을 F3에 적는다.",
+  "worktree_dirty": false
+}

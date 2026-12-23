@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:39.338584Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:4572dbbc0efc6c97008b4ad2830b359e1d928fd68435e9074cf03ebb8965f7ff",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "- `지우기`는 `이 사진을 지울까요?`와 `이 날에서 사라져요. 폰에 있는 원본은 그대로예요.`로 한 번 묻고, 단추는 `취소`와 `지우기`다. 지우면 시트가 닫히고 그날과 `반영하지 못한 기록`에서 사라지며 다시 나타나지 않는다.",
+    "prefix": "더한 사진은 못 올린 칸을 채우지 않고 맨 뒤에 붙는다.\n",
+    "suffix": "\n- 뒤로 가거나 바깥을 눌러 닫으면 스크롤 자리가 같다."
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:121",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 10,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] `지우기`와 `다른 사진 고르기`가 기기 저장 때문에 실패하는 경로가 흐름과 인수 기준에 없다(deleteRejected는 지금 void로 버려진다). 고치기: 기존 errors_device_full/errors_store_silent 알림을 띄우고 시트와 사진을 그대로 둔다고 적고 시험을 둔다.",
+  "worktree_dirty": false
+}

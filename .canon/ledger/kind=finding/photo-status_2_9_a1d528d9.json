@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:34.454283Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:62fd2aecc308ff927641989eab3eea845348441ec29a3530072d094acbbc640e",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "| 사진첩을 읽는 동안 | 윗줄은 말하지 않음 |",
+    "prefix": " 그 카드가 창 밖 | 윗줄. 그 카드는 말하지 않음 |\n",
+    "suffix": "\n\n- 고른 날은 윗줄의 날짜 단추가 가리키는 날이다. 다"
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:199",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 9,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] '사진첩을 읽는 동안 윗줄은 말하지 않음'은 연결이 없고 읽어 둔 적 없는 달에서는 읽기가 끝나지 않아 카드도 윗줄도 말하지 않는다. 거기서 고른 사진의 `연결되면 올려요`와 실패가 안 보인다. 고치기: 읽기가 멈췄거나(연결 없음) 실패하면 카드 없는 날로 보고 윗줄이 말한다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,32 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:58.449375Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:0472adf0018625e46bdc6cd0a922b0df73120a5a0b41eff53314d46d748c659b",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "- `다른 사진 고르기`로 바꾼 줄은 그 자리에 남아 새 사진의 상태를 말한다. 새 사진을 줄이는 동안에는 `줄이는 중`이다.",
+    "prefix": " 보이는 줄의 수다. 사람이 지운 줄은 지금처럼 접힌다.\n",
+    "suffix": "\n- 줄 높이는 모든 상태에서 90px, 줄 사이는 12p"
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:176",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MAGXZHF1THG9A5VB2B1TWK3K",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 3,
+  "schema": 3,
+  "seq": 1,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] 바꾼 기록 줄이 그 자리에 남으려면 use-records(병)가 옛 줄과 새 사진 id를 이어야 하는데, 새 id를 만드는 PhotoSheet(을)의 props(date, id)에는 돌려주는 길이 없다. 고치기: 계약 단계에서 PhotoSheet에 onReplaced(옛 id, 새 id)를 둔다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:18.806609Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:94d383f2da68c2f395fcebcb894f17efb2b9e568a09b0892ac6a3663e49ba418",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "- 크게 보기의 `떼기`는 올라가기 전 사진에도 지금처럼 둔다.",
+    "prefix": "는 카드, 윗줄, 기록 줄의 초점은 F8의 표를 따른다.\n",
+    "suffix": "\n\n## Out of scope\n\n- 크게 보기의 상태 칸"
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:285",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 4,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] 올라가기 전 사진의 크게 보기 `떼기`는 attach를 남기고 detach를 뒤에 붙인다. 계속 실패하는 사진이면 detach는 stopAt에 걸려 영영 못 가고, 상태 계산(design 47)은 attach 실패를 세므로 사진은 없는데 앱 바가 빨간 `1장`을 남긴다. 눌러도 갈 사진이 없다. 고치기: 뒤에 detach가 있는 attach는 상태·장수에서 빼고 그 detach가 앞의 실패에 막히지 않게 하며(되돌리기 유지), 인수 기준에 '못 올린 사진을 떼면 장수가 준다'를 넣는다.",
+  "worktree_dirty": false
+}

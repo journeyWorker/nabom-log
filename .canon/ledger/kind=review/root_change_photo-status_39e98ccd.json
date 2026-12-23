@@ -1,0 +1,26 @@
+{
+  "activity": "plan-review",
+  "actor": {
+    "agent_id": "DayBriefReview",
+    "role": "reviewer",
+    "session_id": "01a29fee-ea76-74c8-b9c5-b0f6dd6d3dde"
+  },
+  "at": "2026-12-22T23:33:14.485469Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "digest": "sha256:dc4e722b5441ff40367437b013fdbe483b7eebedb51e6268a68d1b82aa7b24e6",
+  "kind": "review",
+  "pin": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "plan": {
+    "digest": "sha256:4beab984c34c94ad01c3f5a5fd079c3e7346cfc29b693568c1175f3ec9e62f24",
+    "round": 1,
+    "verdict": "revise"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/photo-status/brief.md"
+  },
+  "review_id": "01MAG1M63NC31V77W1R59EE1KC",
+  "reviewer": "DayBriefReview",
+  "schema": 3
+}

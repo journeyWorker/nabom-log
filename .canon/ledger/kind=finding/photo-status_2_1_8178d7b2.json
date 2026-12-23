@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:47:46.716983Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:02ddd0ea2a3174475abfe311fc386c6dd118f2fcd4ea93bd34e3b6831ae971d5",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "- 카드를 그대로 두는 것은 `album-page.tsx`에서 한다. 이 방문과 이 달에서 처음 읽은 답의 카드 목록과 사진을 쥐고, 다시 읽은 답은 카드의 사진 구성과 새 카드에 쓰지 않는다. 달을 더 읽어 오는 것은 그대로 붙인다. `touched.ts`와 `useMoments`는 바꾸지 않는다. 성장 탭과 다른 읽기가 함께 쓴다.",
+    "prefix": "단추를 바꾸거나, 달을 바꾸거나, 화면을 떠나면 지운다.\n",
+    "suffix": "\n- 탭에 다시 들어오면 화면이 새로 서므로 새 답을 그린"
+  },
+  "file_ref": ".canon/changes/photo-status/design.md:105",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] 사진첩이 '처음 읽은 답'을 쥐면 그 답이 낡은 캐시일 때(하루 탭에서 더한 뒤, 올리는 중에 나갔다 온 뒤) 올라간 사진이 다시 들어온 방문에 안 보여 못 올린 줄 안다(brief 190·260과 어긋남). 고치기: 무효화된 캐시는 쥐지 말고 이 방문에서 서버가 새로 답한 것(또는 고른 순간의 화면)을 쥔다. '올린 뒤 다른 탭에서 돌아오면 카드에 있다'를 인수 기준에 넣는다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,27 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "StatusBrief",
+    "session_id": "01a2a00d-0f23-7578-9340-a49fdd3a27bc"
+  },
+  "at": "2026-12-22T23:36:04.986850Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:f73a0ca5fe5e97b1c2c7ab48e7b9c25d909beb4a6a7067f4ed56117e40bde760",
+  "disposition": "deferred",
+  "file_ref": ".canon/changes/photo-status/brief.md:148,151-156",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "창끼리 진행과 실패를 알리는 것은 이번에 하지 않는다. 한계는 Out of scope에 적고, 다른 창에서 지우거나 바꾼 사진의 시트 단추 규칙은 F3에 넣었다",
+  "review_id": "01MAG1M63NC31V77W1R59EE1KC",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "DayBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 2,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F1·F6·F7: 창이 둘(설치한 앱과 Chrome 탭)일 때가 없다. 올리기 실패와 진행은 보낸 창의 메모리에만 있어서, 또뚱이가 다른 창을 보면 같은 사진이 실패가 아니라 대기·올리는 중으로 남고 앱 바 장수도 없다. 고칠 문장: '진행과 실패는 창끼리 알려 모든 창이 같은 상태 칸과 장수를 말한다. 다른 창에서 지우거나 바꾼 사진의 열린 시트 단추는 아무것도 바꾸지 않고 닫는다.' 이번에 하지 않으면 그 한계를 Out of scope에 적는다.",
+  "worktree_dirty": false
+}

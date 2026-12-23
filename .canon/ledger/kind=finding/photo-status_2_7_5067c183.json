@@ -1,0 +1,35 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:48:29.826518Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:d77bb85e9e827e96a92f981388ad9efc03afa53f48bab206468ec9c270b7fb7c",
+  "disposition": "fixed",
+  "file_quote": {
+    "exact": "| 순위 | 다시 할 수 있는 실패, 연결 대기, 줄이는 중, 올리는 중, 방금 올림, 못 올림, 연결 없이 떼기만 함. 1과 6의 수는 그날 못 올린 전부 |",
+    "prefix": "바뀐다.\n\n| 항목 | 방법 |\n| --- | --- |\n",
+    "suffix": "\n| 거절된 사진의 그림 | 거절해도 기기의 `photos"
+  },
+  "file_ref": ".canon/changes/photo-status/design.md:59",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 7,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] 순위 7의 입력이 모든 대기 detach라서, 연결 없이 못 올린 사진을 `지우기`하면 상태 칸이 `아직 올리지 못했어요`, 앱 바가 안 보낸 기록 1, `반영하지 못한 기록`에 사진 떼기 줄이 남는다(brief 121 '사라지며'와 어긋남). 고치기: ignoreMissing 떼기는 순위 7, 안 보낸 기록 수, 기록 목록에서 뺀다.",
+  "worktree_dirty": false
+}

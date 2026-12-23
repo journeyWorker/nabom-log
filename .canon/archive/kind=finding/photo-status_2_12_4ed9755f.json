@@ -1,0 +1,31 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:36:25.232607Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:3263f5b6aba216d9bd13f87fc569e820555a8d2a8c71093fadf05a9631ab6838",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "| 상태 칸과 시트의 `다시 해보기`, `다시 보내기`, `다른 사진 고르기` | 그 사진. 사진 칸이 없는 카드와 윗줄은 그 자리의 `사진 추가`, 기록 화면은 그 줄 |",
+    "prefix": " |\n\n| 누른 것 | 초점 |\n| --- | --- |\n",
+    "suffix": "\n| `지우기`, `떼기` | 옆 사진이나 옆 줄. 없으면"
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:232",
+  "kind": "finding",
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 12,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] 기록 화면에서 `다른 사진 고르기`를 하면 옛 줄은 지워지고 새 대기 줄이 생겨 '초점은 그 줄'이 가리킬 것이 없다. 고치기: 새 사진의 대기 줄(없으면 옆 줄)로 적는다.",
+  "worktree_dirty": false
+}

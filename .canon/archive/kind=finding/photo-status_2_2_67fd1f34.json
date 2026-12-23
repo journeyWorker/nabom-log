@@ -1,0 +1,32 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:35:49.594966Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:ce620b80f811baefd68aa1ab0d1efcfa6f84c1fd731cdf4f6ca09aa4c7fdd03d",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "- `album-page.tsx`(와 `month-page.tsx`)가 \"이번에 윗줄이 말하는 날\" 하나를 쥔다. 윗줄의 고르기가 파일을 받아 돌아온 때에 그날 카드의 상태 칸 자리가 앱 바와 탭 막대 사이에 다 보이는지 한 번 재고 정한다. 스크롤을 듣지 않는다. 그날의 상태가 비거나, 날짜 단추를 바꾸거나, 달을 바꾸거나, 화면을 떠나면 지운다.",
+    "prefix": ".\n\n### 사진첩: 누가 말하나, 카드를 그대로 두기\n\n",
+    "suffix": "\n- 카드를 그대로 두는 것은 `album-page.tsx"
+  },
+  "file_ref": ".canon/changes/photo-status/design.md:104",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MAGX6FBJ17ERK6NGAJM40C4Y",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 2,
+  "schema": 3,
+  "seq": 2,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] 카드 고정이 album-page뿐이라 올리기 응답의 insights 다시 읽기가 `이 달의 한 장`의 MoodAndPhotos(사진·감정 없던 달은 카드가 새로 생겨 아래 Pair가 밀림)와 사진첩 머리의 MonthPageDoor RecordsOnly(폴더가 새로 생겨 모든 카드가 밀림)를 그대로 바꾼다(D40, brief 240). 고치기: month-page의 사진 카드와 문(door)도 같은 규칙으로 방문 동안 고정하고(맡는 이 병) 두 자리의 y 시험을 둔다.",
+  "worktree_dirty": false
+}

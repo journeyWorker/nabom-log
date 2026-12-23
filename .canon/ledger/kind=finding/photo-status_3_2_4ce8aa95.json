@@ -1,0 +1,32 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:49:00.893627Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:a41908d27caa758e3d9324e55b5176f8103b1141a5bbe86462013399c836ffb9",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "  - 실패: 두 장이 실패한 날에 한 장을 다른 사진으로 바꾸면 남은 실패 한 장과 상관없이 새 사진이 올라간다.",
+    "prefix": "`를 저장하지 못하면 알림이 뜨고 사진과 시트가 남는다.\n",
+    "suffix": "\n  - 실패: 고르는 동안 그 사진이 올라가면 올라간 사"
+  },
+  "file_ref": ".canon/changes/photo-status/brief.md:291",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MAGXZHF1THG9A5VB2B1TWK3K",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 3,
+  "schema": 3,
+  "seq": 2,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] 실패 사진과 새 사진 사이에 사진이 아닌 대기 기록(일기 등)이 있으면 지금의 stopAt이 새 사진을 보내지 않고 실패로 표시해 '남은 실패와 상관없이 올라간다'가 어긋난다. 고치기: stopAt은 아직 보내 보지 않은 사진 행을 실패로 표시하지 않고, 이 경우를 시험에 넣는다.",
+  "worktree_dirty": false
+}

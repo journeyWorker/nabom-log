@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "StatusBrief",
+    "session_id": "01a2a00d-0f23-7578-9340-a49fdd3a27bc"
+  },
+  "at": "2026-12-22T23:35:46.179344Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:6658d26c47706daeb088c1227940d7cd295e964a4c20cdb735a94b0b51eb7d49",
+  "disposition": "fixed",
+  "file_ref": ".canon/changes/photo-status/brief.md:92-113,134-150",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "resolution_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAG1M63NC31V77W1R59EE1KC",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "DayBriefReview",
+  "round": 1,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] F3·F6: 출시한 photo-pick-order F2는 고른 직후의 띠에서 다시 고르면 그 묶음의 못 읽은 칸을 앞에서부터 채운다. 이 brief는 띠를 없애고, 남는 길인 시트는 '첫 사진만 그 자리, 더 고른 사진은 맨 뒤'다. 또뚱이가 세 장을 고르다 앱이 닫힌 뒤 시트에서 세 장을 다시 고르면 한 장만 채워지고 두 장은 뒤에 붙으며, 회색 ! 칸 둘과 앱 바 2가 남아 또 실패한 줄 안다. 고른 순서도 깨진다. 고칠 문장(F3): '못 읽음(담기 전에 닫힘 포함) 사진의 다른 사진 고르기는 여러 장을 고르면 누른 칸부터, 이어서 그날 같은 묶음의 못 읽은 칸을 앞에서부터 채우고, 남는 사진만 맨 뒤에 붙는다.' 묶음 채우기를 버리려면 Questions에 photo-pick-order F2의 그 동작을 없앤다고 적고, 시트에서 한 장만 고르게 한다.",
+  "worktree_dirty": false
+}

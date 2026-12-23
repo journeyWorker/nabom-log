@@ -1,0 +1,31 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview2",
+    "role": "reviewer",
+    "session_id": "01a2a1cf-5e1f-758e-8edb-a8adfa7d411f"
+  },
+  "at": "2026-12-23T07:49:02.109978Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "5b7555ec608a7d6d287c989960566c20b46e4827",
+  "digest": "sha256:d07c308f0096f557a4b49de15b3e29a4cb78171dd2aa285e321a2a4b5c219304",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "| 자리(줄이는 중, 못 줄임, 못 읽음) | `erasePhotoSlot` | 없음 |",
+    "prefix": "서버에 보낼 떼기 |\n| --- | --- | --- |\n",
+    "suffix": "\n| 거절 | `deleteRejected`. 파일도 지운"
+  },
+  "file_ref": ".canon/changes/photo-status/design.md:94",
+  "kind": "finding",
+  "review_id": "01MAGXZHF1THG9A5VB2B1TWK3K",
+  "reviewed_sha": "abbb2d958fd654aa6d6f339aa232d89114836ae7",
+  "reviewer": "BriefReview2",
+  "round": 3,
+  "schema": 3,
+  "seq": 3,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] 바꾸기에서 짝 없는 파일은 고른 때에 맨 뒤에 담는데, 대상이 없어지면 '고른 파일 전부'를 다시 더해 두 번 담길 수 있다. 고치기: 이미 담은 파일은 빼고 더한다.",
+  "worktree_dirty": false
+}

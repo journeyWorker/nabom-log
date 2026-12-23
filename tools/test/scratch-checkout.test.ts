@@ -42,7 +42,7 @@ const checkout = (): string => {
   return repo;
 };
 
-test("app.seeded.03: a copy holds the files as they are now, files written in it stay in it, and the checkout is as it was", async () => {
+test("a copy holds the files as they are now, files written in it stay in it, and the checkout is as it was", async () => {
   const repo = checkout();
   const files = ["package.json", "src/tracked.ts", "src/untracked.ts"].map(
     (path) => [path, readFileSync(join(repo, path), "utf8")] as const,
@@ -65,7 +65,7 @@ test("app.seeded.03: a copy holds the files as they are now, files written in it
   expect(readFileSync(join(repo, "ignored.txt"), "utf8")).toBe("no\n");
 }, 120_000);
 
-test("app.seeded.03: a copy that would be made inside the checkout is refused", async () => {
+test("a copy that would be made inside the checkout is refused", async () => {
   const repo = checkout();
   const saved = process.env["TMPDIR"];
   process.env["TMPDIR"] = join(repo, "scratch");

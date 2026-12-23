@@ -3,7 +3,8 @@
 # pull request changed (`--changed`: the test files that import a changed file), none for a change of text only. The whole
 # suite, the real-Chrome tests (`e2e`) and the web tests on the dawn clocks (`web-dawn`) run only for a release: a pull
 # request whose title starts with `release ` (tools/pr/land.sh), the nightly on main, and a manual run (D95).
-# The tests run in the jobs of `tests`, split by the time each file takes; `check`, required on main with `atip`, holds them.
+# The tests run in the jobs of `tests`, split by the time each file takes; `check` holds them, and `tools/pr/ff.sh`
+# puts nothing on main without it and `atip` (GitHub itself does not require them yet: issue 149).
 # The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
 # No pack: the team's `pack-effect-ts` lives on a private registry that a GitHub-hosted runner cannot reach, so the
@@ -141,7 +142,7 @@ jobs:
           # a re-run of this job uploads this name again
           overwrite: true
 
-  # A required check of main, with `atip` (tools/pr/ff.sh and the branch's settings name both): every job of `tests` ended
+  # What tools/pr/ff.sh asks for before main moves, with `atip`: every job of `tests` ended
   # in success, and together they ran what had to run, each file once. GitHub counts a skipped required check as passed, and skips a
   # job whose needed job failed: `always()` runs this one whatever they did, and it reads their result itself. It writes
   # the reports as one, `unit-junit`, which `evidence:refresh --from-run` records.

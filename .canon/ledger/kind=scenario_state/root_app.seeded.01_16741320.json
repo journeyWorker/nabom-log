@@ -1,0 +1,34 @@
+{
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "orchestrator",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "approver": "journey",
+  "at": "2026-12-23T10:31:52.917733Z",
+  "authority": "decision:buzz:11fa1257",
+  "digest": "sha256:fd0203e01dc96860ba958e0cce3f175a0d861eb5ed24651a91d0bcaad0db04bc",
+  "kind": "scenario_state",
+  "on_behalf_of": "journey",
+  "project_id": "root",
+  "quoted_from": {
+    "exact": "나봄로그는.. 그. .억지로 에러 넣은건 하지말고. 그 테스트 좀 줄이고.",
+    "source": "buzz:11fa1257",
+    "via": "chat"
+  },
+  "reason": "나봄로그는.. 그. .억지로 에러 넣은건 하지말고. 그 테스트 좀 줄이고.",
+  "refs": [
+    "dir_4bea9c917660",
+    "https://github.com/journeyWorker/nabom-log/pull/139"
+  ],
+  "relay": {
+    "actor": "nabom-owner",
+    "answer": "나봄로그는.. 그. .억지로 에러 넣은건 하지말고. 그 테스트 좀 줄이고.",
+    "approver": "journey",
+    "role": "orchestrator",
+    "tool": "chat"
+  },
+  "scenario_id": "app.seeded.01",
+  "schema": 1,
+  "state": "retired"
+}

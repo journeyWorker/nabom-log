@@ -102,3 +102,5 @@ Source: `docs/design/decisions/decisions.gen.md#decision-d153`
 - 메모 검색과 모아보기, 지난 판 보기.
 - 서식, 체크 상자, 사진 넣기, 알림.
 - 돌아보기에서 낮의 메모를 보여 주기.
+
+Approved: journey 2026-12-23T16:37:21Z (approval) — "clean plan review: round 2 approve, no open blocker (review 01MAHVX7BZYMDZKD6S5X9A9C15)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAHVX7BZYMDZKD6S5X9A9C15) (code tree ef94d68692c604b69a4672b82e31b0c5f370f212) (brief sha256:814d671d18d62c9b4cc31a46eb425160ca37cda29d4535cfa0b7f087668417eb)

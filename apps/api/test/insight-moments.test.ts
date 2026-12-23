@@ -41,12 +41,13 @@ describe("moments", () => {
     for (let n = 0; n < 5; n += 1) b.push(await photo(p, "2026-11-12"));
     const got = await monthOf(api, p, "2026-11", ["moments"]);
     expect(got.moments).toEqual([
-      { day: "2026-11-12", photos: b.slice(0, 3), morePhotos: 2 },
+      { day: "2026-11-12", photos: b.slice(0, 3), photoOrders: [1, 2, 3], morePhotos: 2 },
       {
         day: "2026-11-10",
         mood: PROUD,
         diaryLines: ["첫째 줄", "둘째 줄"],
         photos: a,
+        photoOrders: [1, 2],
         morePhotos: 0,
       },
     ]);
@@ -65,7 +66,7 @@ describe("moments", () => {
     await text(api, p, "line", "2026-11-06", "사진과 한 줄");
     const got = await monthOf(api, p, "2026-11", ["moments"]);
     expect(got.moments).toEqual([
-      { day: "2026-11-06", line: "사진과 한 줄", photos: [kept], morePhotos: 0 },
+      { day: "2026-11-06", line: "사진과 한 줄", photos: [kept], photoOrders: [1], morePhotos: 0 },
     ]);
   });
 

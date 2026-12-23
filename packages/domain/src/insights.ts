@@ -168,6 +168,8 @@ export const MomentCard = Schema.Struct({
   line: Schema.optionalKey(Schema.String),
   /** The first photos of the day, in the order they were put there. */
   photos: Schema.Array(PhotoId),
+  /** Where each of those stands among the day's (`PhotoState.order`): a device puts a photo it has not sent between them. */
+  photoOrders: Schema.Array(Schema.Int),
   /** The photos after those: `+2`. */
   morePhotos: Schema.Int,
 });
@@ -209,6 +211,7 @@ export const momentCards = (
           ? {}
           : { line: state.line }),
       photos: own.slice(0, CARD_PHOTOS).map((photo) => photo.id),
+      photoOrders: own.slice(0, CARD_PHOTOS).map((photo) => photo.order),
       morePhotos: Math.max(0, own.length - CARD_PHOTOS),
     });
   }

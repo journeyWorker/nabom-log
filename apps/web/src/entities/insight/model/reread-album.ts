@@ -4,7 +4,7 @@
  * landed the writes are kept here, to be laid over what a visit begins with.
  */
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
-import { momentCards, type MomentCard } from "@nabom/domain";
+import { byPlace, momentCards, type MomentCard } from "@nabom/domain";
 import { insightsList, type Insight } from "~/shared/api/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import {
@@ -57,6 +57,7 @@ const inputOf = (row: AppliedRow) =>
     readonly day?: string;
     readonly text?: string;
     readonly emotionId?: string;
+    readonly order?: number;
   };
 
 /** The card after a write of its day's words or face; none when the card cannot be told from what is held. */
@@ -80,6 +81,19 @@ const written = (card: MomentCard, row: AppliedRow): MomentCard | undefined => {
   return { ...rest, diaryLines };
 };
 
+/** The card with a photo the server has put on its day: where it was picked, or after the others when the write says no place, as the server does. */
+const withPhoto = (card: MomentCard, id: string, order: number | undefined): MomentCard => {
+  const photos = card.photos
+    .map((photo, at) => ({ id: photo, order: card.photoOrders[at] ?? 0 }))
+    .concat({ id, order: order ?? Math.max(0, ...card.photoOrders) + 1 })
+    .toSorted(byPlace);
+  return {
+    ...card,
+    photos: photos.map((photo) => photo.id),
+    photoOrders: photos.map((photo) => photo.order),
+  };
+};
+
 interface Cards {
   readonly month: YearMonth;
   readonly cards: ReadonlyArray<MomentCard>;
@@ -100,13 +114,13 @@ export const cardsWith = <Month extends Cards>(
   for (const row of writes) {
     if (collectionOf(row) === "emotions") continue;
     if (row.operation === "photos.attach") {
-      const { id, day } = inputOf(row);
+      const { id, day, order } = inputOf(row);
       if (day === undefined) return undefined;
       const card = laid.flatMap((each) => each.cards).find((each) => each.day === day);
       if (card?.photos.includes(id) === true) continue;
       // a card of three counts the rest without naming them: whether this one is among them already cannot be told
       if (card !== undefined && card.photos.length >= 3) return undefined;
-      const put = (to: MomentCard): MomentCard => ({ ...to, photos: [...to.photos, id] });
+      const put = (to: MomentCard): MomentCard => withPhoto(to, id, order);
       // a month made for the card is made as `Month`: it has the two things a month of cards has
       laid = withCard(laid, day, put, upTo, hasMore) as typeof laid;
       continue;

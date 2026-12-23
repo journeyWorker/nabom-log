@@ -3,6 +3,7 @@
  * the server's answer the visit holds and what the device has, and what the card shows after it.
  */
 import { describe, expect, test } from "vite-plus/test";
+import { cardsWith } from "~/entities/insight/model/reread-album.ts";
 import {
   composeCards,
   NO_VISIT,
@@ -10,15 +11,15 @@ import {
   type VisitCards,
 } from "~/pages/album/model/compose-cards.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
-import type { DevicePhoto } from "~/shared/outbox/index.ts";
+import type { AppliedRow, DevicePhoto } from "~/shared/outbox/index.ts";
 
 const DAY = "2026-12-10";
 /** A moment the photos of a row were picked at, `n` apart in the order of picking. */
 const at = (n: number): number => Date.UTC(2026, 11, 10, 3, 0, n);
-/* the id of the photo picked at `n`: a UUIDv7 of that moment, the same at every call */
+/* the id of the photo picked at `n`, the same at every call: the ids of one picking are made first, before the photos have their places, so an id says nothing of the order */
 const ids = new Map<number, string>();
 const pho = (n: number): string => {
-  const id = ids.get(n) ?? `pho_${uuidv7(at(n))}`;
+  const id = ids.get(n) ?? `pho_${uuidv7(at(0))}`;
   ids.set(n, id);
   return id;
 };
@@ -51,6 +52,7 @@ const served = (shown: ReadonlyArray<number>, more = 0, day = DAY): Month => ({
     {
       day,
       photos: shown.map(pho),
+      photoOrders: shown.map(at),
       morePhotos: more,
       ...(shown.length === 0 ? { line: "한 줄" } : {}),
     },
@@ -213,4 +215,13 @@ describe("D150: the cards of a visit", () => {
       ],
     ],
   ])("%s", (_, steps) => walk(steps));
+});
+
+test("record.photo-status.47: a photo that went up after the others stands where it was picked, on the cards laid over an older read", () => {
+  const attached = {
+    operation: "photos.attach",
+    input: { id: pho(1), day: DAY, order: at(1) },
+  } as unknown as AppliedRow;
+  const [month] = cardsWith([served([2, 3])], [attached], "2026-12", false) ?? [];
+  expect(month?.cards[0]?.photos).toEqual([1, 2, 3].map(pho));
 });

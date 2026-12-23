@@ -37,6 +37,7 @@ export interface Numbers {
     diaryLines?: ReadonlyArray<string>;
     line?: string;
     photos: ReadonlyArray<string>;
+    photoOrders: ReadonlyArray<number>;
     morePhotos: number;
   }>;
 }

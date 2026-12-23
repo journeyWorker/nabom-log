@@ -280,7 +280,14 @@ describe("photos", () => {
       older,
     ]);
     const month = await monthOf(api, p, "2026-11", ["moments", "photos"]);
-    expect(month.moments).toEqual([{ day: TODAY, photos: [first, second, third], morePhotos: 1 }]);
+    expect(month.moments).toEqual([
+      {
+        day: TODAY,
+        photos: [first, second, third],
+        photoOrders: [FIXED_NOW, FIXED_NOW + 1, FIXED_NOW + 2],
+        morePhotos: 1,
+      },
+    ]);
     expect(month.photos?.map((each) => each.id)).toEqual([older, third, second]);
     // the same place twice (two devices in one millisecond): the id says which comes first, everywhere
     const tied = [photoId(), photoId(), photoId(), photoId()].toSorted();

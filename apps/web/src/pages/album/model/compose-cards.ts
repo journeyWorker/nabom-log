@@ -8,7 +8,6 @@
 import type { MomentCard } from "@nabom/domain";
 import { isRead, withCard } from "~/entities/insight/index.ts";
 import { monthOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
-import { timeOfId } from "~/shared/lib/ids.ts";
 import type { DevicePhoto } from "~/shared/outbox/index.ts";
 
 /** How many pictures a card holds (`momentCards`). */
@@ -26,6 +25,7 @@ interface Own {
 export interface CardState {
   /** The server's pile of the card as it was first held. */
   readonly photos: ReadonlyArray<string>;
+  readonly photoOrders: ReadonlyArray<number>;
   readonly morePhotos: number;
   /** The device's photos on the card beside it. */
   readonly own: ReadonlyArray<Own>;
@@ -80,6 +80,7 @@ const first = (card: MomentCard | undefined, device: ReadonlyArray<DevicePhoto>)
   );
   return {
     photos,
+    photoOrders: card?.photoOrders ?? [],
     morePhotos: card?.morePhotos ?? 0,
     own: beside.map(own),
     added: [],
@@ -123,16 +124,22 @@ const next = (
 };
 
 /** The pile of a card: the three the person picked first that can be told apart, and how many more. */
-const pileOf = (state: CardState): Pick<MomentCard, "photos" | "morePhotos"> => {
-  /* the server's photos keep their order; when one of them was picked (its id says) places the device's among them */
-  const all = state.photos.map((id) => ({ id, order: timeOfId(id), counted: true }));
+const pileOf = (state: CardState): Pick<MomentCard, "photos" | "photoOrders" | "morePhotos"> => {
+  /* the server's photos keep their order; where each stands among the day's places the device's among them */
+  const all = state.photos.map((id, at) => ({
+    id,
+    order: state.photoOrders[at] ?? 0,
+    counted: true,
+  }));
   for (const photo of state.own.toSorted((a, b) => a.order - b.order)) {
     if (state.photos.includes(photo.id)) continue;
     const after = all.findIndex((each) => each.order > photo.order);
     all.splice(after < 0 ? all.length : after, 0, photo);
   }
+  const shown = all.slice(0, SHOWN);
   return {
-    photos: all.slice(0, SHOWN).map((each) => each.id),
+    photos: shown.map((each) => each.id),
+    photoOrders: shown.map((each) => each.order),
     morePhotos: state.morePhotos + all.slice(SHOWN).filter((each) => each.counted).length,
   };
 };
@@ -186,9 +193,7 @@ export const composeCards = (
   let composed = months;
   const emptied = new Set<LocalDate>();
   for (const [day, state] of cards) {
-    const pile = state.pile
-      ? pileOf(state)
-      : { photos: state.photos, morePhotos: state.morePhotos };
+    const pile = pileOf(state);
     /* a day with neither words nor a pile has no card */
     if (!state.pile && !served.has(day)) continue;
     if (state.pile && pile.photos.length === 0) emptied.add(day);

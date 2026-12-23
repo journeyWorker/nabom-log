@@ -33,7 +33,7 @@ export const withCard = <Month extends Cards>(
   if (!isRead(months, month, upTo, hasMore)) return months;
   const held = months.find((each) => each.month === month);
   const card = held?.cards.find((each) => each.day === day);
-  const next = change(card ?? { day, photos: [], morePhotos: 0 });
+  const next = change(card ?? { day, photos: [], photoOrders: [], morePhotos: 0 });
   if (held === undefined)
     return [...months, { month, cards: [next] }].toSorted((a, b) => (a.month < b.month ? 1 : -1));
   const cards =

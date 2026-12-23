@@ -159,7 +159,7 @@ describe("schedule.actual-web.01: the time a plan really took", () => {
 
   test("schedule.actual-web.01: done, a plan at a time with an end has the time it was planned at beside it, and writing it gives the time it took", () => {
     const { shown, server } = both(
-      [create("p1", "독서 모임", timed("21:30")), create("p2", "산책", timed())],
+      [create("p1", "정기 모임", timed("21:30")), create("p2", "산책", timed())],
       [
         ["plan-items.complete", { id: "p1", today }],
         ["plan-items.complete", { id: "p2", today }],
@@ -173,7 +173,7 @@ describe("schedule.actual-web.01: the time a plan really took", () => {
     expect(one?.when).toEqual({ kind: "timed", start: "19:30", end: "21:30" });
     // a plan with no end has no time it took until one is written
     expect(server.find((each) => each.id === "p2")?.actual).toBeUndefined();
-    expect(datedEntries(shown).find((each) => each.title === "독서 모임")?.actual).toEqual({
+    expect(datedEntries(shown).find((each) => each.title === "정기 모임")?.actual).toEqual({
       start: "19:40",
       end: "22:10",
     });
@@ -216,7 +216,7 @@ describe("schedule.actual-web.02: the time a plan really took goes when the chec
   test("schedule.actual-web.02: unchecked, a plan has only the time it was planned at again", () => {
     const { shown, server } = both(
       [
-        create("p1", "독서 모임", {
+        create("p1", "정기 모임", {
           when: { kind: "timed", start: "19:30", end: "21:30" },
           placement: { kind: "date", on: today },
         }),
@@ -246,7 +246,7 @@ describe("schedule.actual-web.03: a time that cannot be written is not drawn, an
     }) as unknown as RejectedRow;
 
   test("schedule.actual-web.03: a plan that is not done, an all-day plan and an end that is not after the start leave the plan as it is", () => {
-    const base = create("p1", "독서 모임", {
+    const base = create("p1", "정기 모임", {
       when: { kind: "timed", start: "19:30", end: "21:30" },
       placement: { kind: "date", on: today },
     });

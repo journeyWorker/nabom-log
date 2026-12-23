@@ -1,12 +1,12 @@
 # 0008. 서버 권위, outbox, PWA(iOS와 Android)
 
-상태: 제안(2026-11-25에 고침). 근거: PWA가 iOS와 Android 둘 다라는 것, Linear sync engine 분석을 참고하라는 것, Dexie를 써도 된다는 것은 지정(2026-11-25의 말, 아래 맥락). "신뢰가 필요한 쓰기는 서버 use case"는 oqa의 후회에서 온 지정이다. 구조와 세부는 제안이다.
+상태: 제안(2026-11-25에 고침). 근거: PWA가 iOS와 Android 둘 다라는 것, Linear sync engine 분석을 참고하라는 것, Dexie를 써도 된다는 것은 지정(2026-11-25, 아래 맥락). "신뢰가 필요한 쓰기는 서버 use case"는 oqa의 후회에서 온 지정이다. 구조와 세부는 제안이다.
 
 ## 맥락
 
-journey의 말(2026-11-25): "일단 PWA 는 ios, android 둘 다야. 그 나는 ios 지만 또뚱이는 android 를 쓰거든." "client server sync 는 linear-sync-engine 분석자료가 있을꺼야. 참고하면 되고." "그.. indexedDB. 써도 되는데, dexie 같은거 끼어서 써도 돼. 왠만하면 관리되면 좋으니까."
+사용자의 요청(2026-11-25): PWA는 iOS와 Android를 둘 다 지원한다. client-server 동기화는 Linear sync engine 분석 자료를 참고한다. IndexedDB를 쓰되 Dexie처럼 관리되는 라이브러리를 거쳐도 된다.
 
-이 ADR의 앞 판은 또뚱이가 아이폰을 쓴다고 전제했다. 틀렸다. 또뚱이는 Android(Chrome)에 설치한 PWA로, journey는 iOS(Safari)에 설치한 PWA로 쓴다. 지하철에서도 적는다. 프로토타입은 기록을 localStorage에만 두어 기기를 바꾸면 잃고, 저장 실패를 알리지 않았다(`docs/reverse-spec/prototype-analysis.md` §6).
+이 ADR의 앞 판은 iPhone만 전제했다. 틀렸다. 대상은 Android(Chrome)에 설치한 PWA와 iOS(Safari)에 설치한 PWA 둘이다. 연결이 끊긴 곳에서도 적는다. 프로토타입은 기록을 localStorage에만 두어 기기를 바꾸면 잃고, 저장 실패를 알리지 않았다(`docs/reverse-spec/prototype-analysis.md` §6).
 
 필요한 것은 여러 사람의 변경을 합치는 일이 아니다. 한 사람의 쓰기를 끊기는 네트워크 너머로 한 번씩만 전하는 일이다.
 
@@ -33,7 +33,7 @@ journey의 말(2026-11-25): "일단 PWA 는 ios, android 둘 다야. 그 나는 
 
 두 플랫폼의 차이(비공개 자료 `05-platform-and-sync` 4.1이 WebKit의 글, MDN browser-compat-data, Chromium 문서에서 확인).
 
-| 항목 | iOS(Safari, 홈 화면 앱). journey | Android(Chrome, WebAPK). 또뚱이 | 나봄로그에서 |
+| 항목 | iOS(Safari, 홈 화면 앱) | Android(Chrome, WebAPK) | 나봄로그에서 |
 |---|---|---|---|
 | 설치 | 공유 → "홈 화면에 추가". 설치 event가 없다. iOS 26부터 홈 화면에 추가한 사이트는 web app으로 열린다 | `beforeinstallprompt`로 자체 설치 버튼을 둘 수 있다 | 설치 안내만 다르다 |
 | Background Sync | 없다 | 있다 | 어느 쪽에도 쓰지 않는다 |
@@ -72,7 +72,7 @@ journey의 말(2026-11-25): "일단 PWA 는 ios, android 둘 다야. 그 나는 
 14. **service worker는 앱 shell과 사진 bytes의 `GET`만 캐시한다.** `/v1/*`의 다른 응답은 route로 잡지 않는다.
 15. **앱 갱신.** 새 service worker는 outbox가 빈 뒤에 켜진다. 옛 형식의 command가 새 서버로 가지 않는다.
 16. **PWA 자산.** icon은 PNG 192·512·maskable과 `apple-touch-icon` 180이다. `user-scalable=no`를 쓰지 않는다. `navigator.storage.persist()`를 요청하고 `persisted()`의 결과를 제보의 자동 첨부에 넣는다. manifest를 정적 파일로 둘지 PWA plugin이 만들지는 증분 0에서 정한다.
-17. **확인은 두 기기에서 한다.** Android(Chrome)에 설치한 또뚱이의 상태, iOS(Safari)에 설치한 journey의 상태.
+17. **확인은 두 기기에서 한다.** Android(Chrome)에 설치한 상태, iOS(Safari)에 설치한 상태.
 18. **로그아웃은 기기에서 그 사람의 것을 모두 지운다.** 누르면 먼저 대기 쓰기를 올린다(시간을 정해 기다린다). 모두 올라가면 묻지 않고 지운다. 올리지 못한 쓰기나 거절된 기록이 남으면 그 수를 알리고 한 번 묻는다. 확인하면 그 사람의 DB를 통째로, 읽기 캐시, 사진 파일, 메모리, 쓴 사람이 적힌 브라우저 저장소의 키를 지우고, 취소하면 아무것도 지우지 않는다. 지운 뒤에는 로그인 화면에도 다음 사람의 화면에도 그 기록을 알리지 않는다. 초대 취소(403)는 영영 올릴 수 없으므로 묻지 않고 같이 지운다. 로그인 만료(401)는 읽기와 사진 캐시만 지우고, 쓴 것은 그 사람의 DB에만 남아 그 사람이 다시 로그인하면 올라간다.
 19. **한 기기에 창이 몇 개든 모든 창이 쓰고 보낼 수 있다.** 설치한 앱과 브라우저 탭은 한 출처의 같은 IndexedDB와 같은 Web Locks를 쓴다. 답하는 창은 서로를 막지 않는다(Dexie는 다른 창이 새 버전이나 삭제를 요청하면 연결을 닫고 다음 질의에서 다시 연다). 막는 것은 답하지 못하는 창이다(브라우저가 얼린 탭, 읽기 한가운데서 멈춘 창). 실제 Chrome 세 창으로 확인했다(`apps/web/test/windows-three-browser.test.ts`).
     - **런타임에 DB 버전을 올리지 않는다.** 모양을 바꿀 때만 `connectStore`에 새 `version(…)`을 명시한다. 버전 2에서 `photoIntake`를 추가했다. 같은 번호에 표나 색인을 더하면 Dexie가 창마다 버전을 스스로 올린다. 새 버전·삭제 요청은 기존 연결이 닫힐 때까지 기다린다. `store-version-dom.test.ts`에서 기존 데이터의 이동과 같은 버전으로 다시 열기를 확인한다.
@@ -94,7 +94,7 @@ cloud-sync, pwa-install, 전 기능의 offline 쓰기.
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
 | effect-local | 참고만 | 서버가 SQL 트랜잭션에 기대는데 `@effect/sql-d1`은 트랜잭션을 지원하지 않는다. npm에 없다. peer가 `effect ~4.0.0`이다. 한 사람의 pre-v1이다. 기기 쪽(OPFS의 SQLite)이 두 플랫폼의 설치한 PWA에서 도는지 문서가 말하지 않는다(비공개 자료 `04-effect-ecosystem` 3.7) | npm에 1.0이 나오고 effect 4.1 이상을 받는다. 서버를 Durable Object나 Postgres 위에 두게 된다 |
-| IndexedDB를 직접 쓰기 | 안 씀 | journey가 관리되는 library를 허용했다. transaction과 schema upgrade를 직접 쓰지 않는다 | — |
+| IndexedDB를 직접 쓰기 | 안 씀 | 사용자가 관리되는 library를 허용했다. transaction과 schema upgrade를 직접 쓰지 않는다 | — |
 | Effect의 `@effect/platform-browser` `IndexedDb*` | 안 씀 | unstable 표시가 붙어 있다(비공개 자료 `04-effect-ecosystem` 10장) | stable이 된다 |
 | Background Sync(Android에서만) | 안 씀 | iOS에 없다. outbox를 비우는 길이 둘이 된다 | 두 플랫폼이 모두 지원한다 |
 | Zero | 안 씀 | zero-cache container와 Postgres가 필요하다(https://zero.rocicorp.dev/docs/deployment) | — |

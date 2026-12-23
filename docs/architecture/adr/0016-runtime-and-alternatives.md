@@ -1,15 +1,15 @@
 # 0016. 런타임: Workers 하나, B안과 전환 조건
 
-상태: 제안(2026-11-25). 근거: "가능한 한 전부 Cloudflare"는 지정. Workers 하나로 가는 것과 B안의 문턱은 제안.
+상태: 제안(2026-11-25). 근거: 가능한 한 전부 Cloudflare로 하는 것은 지정. Workers 하나로 가는 것과 B안의 문턱은 제안.
 
 ## 맥락
 
-journey의 말(오타까지 그대로다).
+사용자의 요청:
 
-- "기술스택은 가능하먄 모두 cloudflare 기반으로."
-- "cf 에 workers 말고도 container 서비스도 있어."
-- "그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만."
-- "free plan 기준 vercel 로 갈 수도 있고."
+- 기술 스택은 가능하면 모두 Cloudflare 기반으로 한다.
+- Workers 말고 Cloudflare의 Containers도 검토한다.
+- durable은 받은 일을 잃지 않는 성질로 읽는다. Durable Object를 써도 된다.
+- 무료 요금제를 기준으로 Vercel로 갈 수도 있다.
 
 지금까지의 ADR은 Workers를 전제로만 썼고 다른 런타임을 견주지 않았다. 이 ADR이 그 결정과 대안의 문턱을 적는다. 수치는 비공개 자료 `05-platform-and-sync` 2절이 Cloudflare와 Vercel의 문서에서 확인한 것이다. 이 세션에서 직접 확인한 것에는 `[확인]`을 달았다.
 
@@ -52,7 +52,7 @@ B안과 전환 조건.
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
 | Containers를 처음부터 | 안 씀 | Workers Paid 전용이다. 무거운 계산이 없다. cold start가 요청 경로에 맞지 않는다 | 위 표 |
-| Vercel Hobby로 시작 | 안 씀 | CPU 위험 하나를 풀려고 저장과 실행 엔진을 모두 바꾼다. 같은 위험이 월 $5로 풀린다. "가능한 한 전부 Cloudflare"와 어긋난다 | 위 표 |
+| Vercel Hobby로 시작 | 안 씀 | CPU 위험 하나를 풀려고 저장과 실행 엔진을 모두 바꾼다. 같은 위험이 월 $5로 풀린다. 가능한 한 전부 Cloudflare로 한다는 요청과 어긋난다 | 위 표 |
 | Durable Object를 처음부터 | 안 씀 | 지금 푸는 문제가 없다. 저장소가 둘이 된다 | 위 표 |
 | API와 정적 에셋을 다른 출처에 | 안 씀 | cookie가 3rd-party가 되고 CORS와 QUERY의 preflight가 생긴다 | — |
 | Worker를 plugin마다 나누기 | 안 씀 | 배포가 여럿이 되고 plugin 사이 호출이 network가 된다. module이 일곱 개다 | 한 plugin의 배포 주기가 따로 필요하다 |
@@ -66,7 +66,7 @@ B안과 전환 조건.
 - 치르는 것: Workers의 제약(isolate, 긴 process 없음, native binary 없음) 안에서 설계한다. MCP가 요청 scope로 도는 것([0003](0003-one-declaration-three-surfaces.md))과 사진을 기기에서 줄이는 것([0010](0010-photo-pipeline.md))이 그 결과다.
 - hexagonal 덕에 남는 것: 어느 B안으로 가도 domain, application, contract, 웹은 바뀌지 않는다. 바뀌는 것은 adapter와 `apps/api`의 entry다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
 - CPU p99가 7 ms를 넘으면 월 $5를 쓸 것인가, Vercel로 옮길 것인가. $5를 제안한다.
 

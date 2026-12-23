@@ -14,12 +14,13 @@ export const QA_DOMAIN = "qa.nabom.test";
 /** The password of every test account. They hold fake data on a Worker that is not production; the point is that anyone testing can get in. */
 const QA_PASSWORD = "qa-nabom-log-dev";
 
-export const QA_PERSONA_KEYS = ["ttottungi", "journey", "empty"] as const;
+export const QA_PERSONA_KEYS = ["user-a", "user-b", "empty"] as const;
 type QaPersonaKey = (typeof QA_PERSONA_KEYS)[number];
-const NAMES = { ttottungi: "qa 또뚱이", journey: "qa 승상", empty: "qa 빈 계정" } satisfies Record<
-  QaPersonaKey,
-  string
->;
+const NAMES = {
+  "user-a": "qa 사용자 A",
+  "user-b": "qa 사용자 B",
+  empty: "qa 빈 계정",
+} satisfies Record<QaPersonaKey, string>;
 
 const emailOf = (runId: string, persona: QaPersonaKey): string =>
   `qa-${persona}+${runId}@${QA_DOMAIN}`;
@@ -121,7 +122,7 @@ export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure)
   return {
     reserve: runs.reserve,
     hasOperator: async (email: string): Promise<boolean> =>
-      email.startsWith("qa-journey+") &&
+      email.startsWith("qa-user-b+") &&
       email.endsWith(`@${QA_DOMAIN}`) &&
       (await runs.hasOperator(email)),
     join: async (runId: string, persona: QaPersonaKey, headers: Headers): Promise<Response> => {
@@ -144,7 +145,7 @@ export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure)
         const writes = [
           db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(email),
         ];
-        if (persona !== "journey") {
+        if (persona !== "user-b") {
           // ambient-time: the dev Worker's wall clock stamps new QA invitations
           const now = Date.now();
           writes.push(

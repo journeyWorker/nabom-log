@@ -17,7 +17,7 @@ test("account.qa-run.03 — an opening address prefills the dev login without su
   const fetch = vi.spyOn(globalThis, "fetch");
   render(<LoginPage reason="signed-out" />);
   expect(screen.getByRole("textbox", { name: "run id" })).toHaveProperty("value", "mixed-1");
-  expect(screen.getByRole("button", { name: m.qa_ttottungi() })).toHaveProperty("disabled", false);
+  expect(screen.getByRole("button", { name: m.qa_user_a() })).toHaveProperty("disabled", false);
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -33,7 +33,7 @@ test.each([
     const fetch = vi.spyOn(globalThis, "fetch").mockReturnValue(response.promise);
     render(<LoginPage reason="signed-out" />);
     const input = screen.getByRole("textbox", { name: "run id" });
-    const button = screen.getByRole("button", { name: m.qa_ttottungi() });
+    const button = screen.getByRole("button", { name: m.qa_user_a() });
     expect(button).toHaveProperty("disabled", true);
     expect(screen.getByText(m.qa_run_required())).toBeTruthy();
     fireEvent.change(input, { target: { value: "not-ready" } });
@@ -42,11 +42,11 @@ test.each([
       expect(fetch).toHaveBeenCalledWith(
         "/api/qa/login",
         expect.objectContaining({
-          body: JSON.stringify({ runId: "not-ready", persona: "ttottungi" }),
+          body: JSON.stringify({ runId: "not-ready", persona: "user-a" }),
         }),
       ),
     );
-    expect(screen.getByRole("button", { name: m.qa_journey() })).toHaveProperty("disabled", true);
+    expect(screen.getByRole("button", { name: m.qa_user_b() })).toHaveProperty("disabled", true);
     response.resolve(Response.json({ error: code }, { status }));
     await screen.findByText(message);
     expect(button).toHaveProperty("disabled", false);

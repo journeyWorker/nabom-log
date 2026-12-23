@@ -100,7 +100,7 @@ scenario(
   },
 );
 
-const BOOK = "독서 모임";
+const BOOK = "정기 모임";
 const EVENING = { kind: "timed", start: "19:30", end: "21:30" } as const;
 
 /** A plan of the evening with the to-dos written under it (`titles`), and a to-do waiting in 언젠가 of its own. */

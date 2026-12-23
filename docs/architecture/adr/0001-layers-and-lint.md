@@ -1,12 +1,12 @@
 # 0001. oqa의 layer와 검사 장치를 첫 커밋부터 켠다
 
-상태: 제안(2026-11-25에 고침). 근거: 지정. journey가 oqa의 effect-ts 구현과 아키텍처 lint를 그대로 상속하라고 했다(Main이 전달). 의존을 최신으로 쓰는 것도 지정이다(2026-11-25의 말, 아래 결정 5). 고정하는 버전과 test runner는 제안이다.
+상태: 제안(2026-11-25에 고침). 근거: 지정. 사용자의 요청: oqa의 effect-ts 구현과 아키텍처 lint를 그대로 상속한다. 의존을 최신으로 쓰는 것도 지정이다(2026-11-25, 아래 결정 5). 고정하는 버전과 test runner는 제안이다.
 
 ## 맥락
 
-journey가 직접 든 실패 사례는 둘이다. hexagonal을 파일 배치로만 하고 파일이 수천 줄이 된 것, oxfmt를 설정하지 않은 것. oqa의 담당 세션이 전한 후회도 같다: 600줄 제한이 늦게 걸리면 PR 끝에 기계적 분할이 몰리고, 생성 문서를 손으로 고치는 일이 잦았다.
+피해야 할 실패 사례는 둘이다. hexagonal을 파일 배치로만 하고 파일이 수천 줄이 된 것, oxfmt를 설정하지 않은 것. oqa의 담당 세션이 전한 후회도 같다: 600줄 제한이 늦게 걸리면 PR 끝에 기계적 분할이 몰리고, 생성 문서를 손으로 고치는 일이 잦았다.
 
-journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 oqa다(2026-11-24). kino의 규칙을 이어받아 일반화했고, 검사가 실제로 실패하는지를 확인하는 장치까지 있다(`oqa/docs/agents/architecture-backend.md` 4절).
+팀 저장소 가운데 layer와 lint가 가장 최근에 정리된 곳이 oqa다(2026-11-24). kino의 규칙을 이어받아 일반화했고, 검사가 실제로 실패하는지를 확인하는 장치까지 있다(`oqa/docs/agents/architecture-backend.md` 4절).
 
 ## 결정
 
@@ -24,11 +24,11 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
 | 웹 layer | steiger(FSD) | `oqa/docs/agents/architecture-frontend.md` |
 | 생성물 | `bun run gen:check`: 생성기 출력과 체크인된 파일을 바이트로 비교 | `kino/package.json`의 `outputs:check` |
 
-3. 줄 수: source 파일 600줄, 웹 UI 컴포넌트 파일(`ui/*.tsx`) 400줄(journey: "너무 타이트하게 잡진마. 너무 루즈하게도 하지말고". kino의 250보다 느슨하고 일괄 600보다 빡빡하다). 기준선 파일을 두지 않는다. 처음부터 넘는 파일이 없다.
+3. 줄 수: source 파일 600줄, 웹 UI 컴포넌트 파일(`ui/*.tsx`) 400줄(사용자의 요청: 너무 빡빡하지도 느슨하지도 않게 잡는다. kino의 250보다 느슨하고 일괄 600보다 빡빡하다). 기준선 파일을 두지 않는다. 처음부터 넘는 파일이 없다.
 4. Effect 결정은 oqa의 것을 쓴다: `Schema.TaggedError`, port는 application이 모양만 선언하는 `Context.Service`, layer 이름은 `<Port><Impl>`(`BlobsR2`), test fake는 `<Port>Memory`, service id는 tsgo의 `deterministicKeys`(error), port method와 use case는 `Effect.fn`, 시간은 `Clock`, 실패를 값으로 바꾸는 catch에는 `// failure-policy:` 주석(`oqa/docs/agents/architecture-backend.md` 2절).
    - port의 service tag는 published와 needed 모두 `packages/application/src/ports`에 둔다. id는 `deterministicKeys`의 기본 공식을 따른다: `@nabom/application/ports/schedule`, class 이름이 파일 이름과 다르면 `/<Class>`가 붙는다. tsconfig의 `keyPatterns`는 oqa와 같다(`{ target: "service", pattern: "default", skipLeadingPath: ["src/"] }`, `oqa/tsconfig.json`).
    - `packages/contract`에는 published port의 spec(collection과 operation의 선언)만 있다. spec은 data와 type이고 `Context.Service`가 아니다. spec의 논리 이름(`schedule/Schedule`)은 service id가 아니다([0002](0002-kernel-and-modules.md), [0003](0003-one-declaration-three-surfaces.md)).
-5. **버전은 루트 `package.json`의 `catalog` 한 곳에 고정한다.** journey의 말(2026-11-25): "deps-cruiser 최신은 ts 7.1 beta 까지 지원해. deps 최신 상태로 봐야지. 쓰는 라이브러리들을." 아래 표는 2026-11-25의 npm 기준이다. 비공개 자료 `05-platform-and-sync` 7.1이 registry에서 확인했고 이 세션에서 다시 조회하지 않았다. 범위가 아니라 정확한 버전을 적는다(제안).
+5. **버전은 루트 `package.json`의 `catalog` 한 곳에 고정한다.** 사용자의 요청(2026-11-25): 쓰는 라이브러리를 최신으로 맞춘다. dependency-cruiser 최신판은 TypeScript 7.1 beta까지 지원한다. 아래 표는 2026-11-25의 npm 기준이다. 비공개 자료 `05-platform-and-sync` 7.1이 registry에서 확인했고 이 세션에서 다시 조회하지 않았다. 범위가 아니라 정확한 버전을 적는다(제안).
 
 | 묶음 | package와 버전 | 메모 |
 |---|---|---|
@@ -73,10 +73,10 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
 |---|---|---|---|
 | 단일 package의 폴더 경계(agent-memory) | 안 씀 | 웹이 domain의 순수 함수를, CLI가 contract를 써야 한다. oqa의 pack `layers`가 package 경계를 전제한다(`oqa/.agent-packs.yaml`) | — |
 | kino의 자체 `tools/arch-check` 전체와 224개 규칙 | 안 씀 | 일반 규칙은 pack이 가져갔고(oqa가 그렇게 옮겼다), 규칙 수는 영역이 커진 결과다 | 영역마다 registry가 늘면 그 영역의 규칙을 더한다 |
-| 줄 수 규칙 없음(sprix) | 안 씀 | journey가 든 실패 사례가 수천 줄 파일이다. 가장 최근 레포(oqa)가 600이다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 파일 줄 수 행) | — |
+| 줄 수 규칙 없음(sprix) | 안 씀 | 피해야 할 실패 사례가 수천 줄 파일이다. 가장 최근 레포(oqa)가 600이다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 파일 줄 수 행) | — |
 | 400줄(agent-governance) | 안 씀 | 그 레포의 기준선에 여섯 파일이 걸려 있다(`agent-governance/.effect-ts-baseline.json`). 값이 현실과 맞지 않는다는 신호다 | — |
 | vivid 디자인 검사 | 공개 CI에서 설치·CLI self-test 확인 | `@journeykit/vivid-ui` 4.75.0을 사용한다. 제품의 lint와 audit은 수동으로 돌리고 결과를 기록한다([0011](0011-frontend-state.md)). | — |
-| TypeScript latest(7.0.2) | 안 씀 | JS compiler API가 없어 dependency-cruiser가 읽지 못한다. journey가 7.1 beta를 짚었다 | 7.1이 stable이 된다. 그때 그 버전으로 올린다 |
+| TypeScript latest(7.0.2) | 안 씀 | JS compiler API가 없어 dependency-cruiser가 읽지 못한다. 사용자가 7.1 beta를 지정했다 | 7.1이 stable이 된다. 그때 그 버전으로 올린다 |
 | dependency-cruiser에만 TypeScript 5.9(oqa의 우회) | 안 씀 | 18.8이 문제를 풀었다. 한 레포에 TypeScript가 둘이면 검사가 읽는 것과 compile이 읽는 것이 갈릴 수 있다 `[INFERENCE]` | — |
 | `bun test`와 시험용 `bun:sqlite` driver | 안 씀 | 같은 SQL을 두 engine에서 돌리게 된다. D1의 batch와 trigger는 D1에서 확인해야 한다 | — |
 | `@cloudflare/vitest-pool-workers` | 안 씀 | peer가 vitest 4다. vite-plus의 vitest를 내려야 한다. 0.23.0은 또 다른 miniflare(5.20260815.0-alpha)를 묶는다 `[확인: registry manifest]` | pool이 vitest 5를 받고 같은 workerd를 쓴다 |
@@ -89,7 +89,7 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
 
 - 좋아지는 것: 규칙이 문서가 아니라 실패하는 검사다. 새 사람이나 agent가 layer를 어기면 compile이나 check에서 멈춘다.
 - 치르는 것: 증분 0이 길다. 기능 없이 검사만 세우는 커밋이 먼저다.
-- 팀의 `pack-effect-ts`는 npm 공개 registry에 없다 `[확인: 2026-11-24 조회]`. 사설 registry에서 받는다(팀 관례 조사(비공개 자료) 9.3절 "설치 접근 리스크"). 검사를 어디서 돌릴지는 journey가 정한다. 팩을 받을 수 없는 곳에서 돌린다면 팩을 쓰지 않고 같은 규칙(layer는 dependency-cruiser, 600줄과 나머지는 `tools/arch-check`)을 이 레포에 쓴다. 두 가지를 함께 두지 않는다.
+- 팀의 `pack-effect-ts`는 npm 공개 registry에 없다 `[확인: 2026-11-24 조회]`. 사설 registry에서 받는다(팀 관례 조사(비공개 자료) 9.3절 "설치 접근 리스크"). 검사를 어디서 돌릴지는 사용자가 정한다. 팩을 받을 수 없는 곳에서 돌린다면 팩을 쓰지 않고 같은 규칙(layer는 dependency-cruiser, 600줄과 나머지는 `tools/arch-check`)을 이 레포에 쓴다. 두 가지를 함께 두지 않는다.
 - 배포 산출물은 사설 package에 기대지 않는다. pack과 `@vivid/ui`는 Worker bundle에 들어가지 않는다.
 
 ## 확인하지 못한 것

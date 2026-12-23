@@ -61,7 +61,7 @@ const openWindow = async (): Promise<string> => {
   openDeviceStore(SEED_OWNER);
   const row = await enqueue(SEED_OWNER, "days.line", { id: today, text: "기다리는 줄", today });
   const client = new QueryClient();
-  client.setQueryData(viewerQuery.queryKey, { id: SEED_OWNER, name: "또뚱", operator: false });
+  client.setQueryData(viewerQuery.queryKey, { id: SEED_OWNER, name: "사용자", operator: false });
   render(
     <QueryClientProvider client={client}>
       <SyncProvider onChange={async () => {}} onWrite={async () => {}}>

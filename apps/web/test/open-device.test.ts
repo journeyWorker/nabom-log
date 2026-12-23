@@ -16,7 +16,7 @@ vi.mock("~/shared/outbox/index.ts", () => ({
   },
 }));
 vi.mock("~/shared/auth/index.ts", () => ({
-  lastViewer: () => ({ id: "usr_seed001", name: "또뚱", operator: false }),
+  lastViewer: () => ({ id: "usr_seed001", name: "사용자", operator: false }),
 }));
 
 import { LEGACY_WAIT_MS, openDevice } from "~/app/open-device.ts";

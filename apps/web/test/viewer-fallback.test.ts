@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({ whoami: vi.fn() }));
 vi.mock("~/shared/auth/session.ts", () => ({ fetchWhoami: mocks.whoami }));
 vi.mock("~/shared/auth/forget.ts", () => ({ noteViewer: async () => undefined }));
 vi.mock("~/shared/auth/device.ts", () => ({
-  lastViewer: () => ({ id: "usr_last", name: "또뚱이", operator: false }),
+  lastViewer: () => ({ id: "usr_last", name: "사용자 A", operator: false }),
   viewerReplaced: () => false,
 }));
 

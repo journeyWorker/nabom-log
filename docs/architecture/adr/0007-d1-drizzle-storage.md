@@ -1,12 +1,12 @@
 # 0007. D1과 drizzle. Neon은 B안, Durable Object는 허용된 선택지
 
-상태: 제안(2026-11-25에 고침). 근거: Cloudflare와 drizzle은 지정. DB가 확실하지 않으면 Neon을 쓴다는 조건, Supabase를 쓰지 않는다는 것, Durable Object를 써도 된다는 것도 지정이다(2026-11-25의 말, 아래 맥락). 기록원본을 D1 하나로 두는 것은 제안.
+상태: 제안(2026-11-25에 고침). 근거: Cloudflare와 drizzle은 지정. DB가 확실하지 않으면 Neon을 쓴다는 조건, Supabase를 쓰지 않는다는 것, Durable Object를 써도 된다는 것도 지정이다(2026-11-25, 아래 맥락). 기록원본을 D1 하나로 두는 것은 제안.
 
 ## 맥락
 
-journey가 지정한 것: 가능한 한 전부 Cloudflare, ORM은 drizzle, 인증은 better-auth.
+사용자가 지정한 것: 가능한 한 전부 Cloudflare, ORM은 drizzle, 인증은 better-auth.
 
-journey의 말(2026-11-25): "음.. db 가 확실하지 않으면. neon 을 쓸까해. supabase 는 싫더라. 그냥 pg 가 아니여서." "그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만." "그리고 처음부터 설계는 나랑 또뚱이 둘만 올 수 있는 구조가 아니라 여러명이 쓸 수 있는 구조는 맞지?" Workers에서 Neon에 닿는 길로 Hyperdrive를 붙인 것은 journey의 말이 아니라 조사의 선택이다(비공개 자료 `05-platform-and-sync` 1.2).
+사용자의 요청(2026-11-25): DB가 확실하지 않으면 Neon을 쓴다. Supabase는 순수한 Postgres가 아니라서 제외한다. Durable Object는 써도 된다. 처음부터 여러 사람이 쓸 수 있는 구조로 한다. Workers에서 Neon에 닿는 길로 Hyperdrive를 붙인 것은 요청에 없는 조사의 선택이다(비공개 자료 `05-platform-and-sync` 1.2).
 
 Cloudflare에서 관계형 기록을 둘 곳은 둘이다 `[확인: 2026-11-24]`.
 
@@ -22,7 +22,7 @@ Cloudflare에서 관계형 기록을 둘 곳은 둘이다 `[확인: 2026-11-24]`
 | drizzle의 `toSQL()` 결과를 D1에 넘길 수 있는가 | `{ sql, params }`를 `prepare(sql).bind(...params)`로 넘겨 `batch()`에 실었다. params는 이미 driver의 값이었다 |
 | D1의 제약 | 아래 결정 11의 표 |
 
-journey의 조건은 "db가 확실하지 않으면"이다. 불확실이 로컬에서 풀렸다. 남은 것은 원격 D1에서의 같은 확인이다.
+요청의 조건은 DB가 확실하지 않을 때다. 불확실이 로컬에서 풀렸다. 남은 것은 원격 D1에서의 같은 확인이다.
 
 ## 결정
 
@@ -86,11 +86,11 @@ D1과 Neon을 함께 두지 않는다. 옮기면 D1 adapter를 지운다.
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
-| 사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | (1) 저장소가 둘이 된다. better-auth는 로그인 전에 읽는 전역 표가 필요하다. (2) migration이 객체마다 돈다. (3) journey가 한 곳에서 SQL로 들여다볼 수 없다. (4) 한 사람의 쓰기는 유일 제약 재시도로 직렬화된다(로컬 실험). (5) 내부 선례가 없다(팀 관례 조사 5절. 비공개 자료) | 동시 쓰기 재시도가 하루 10회를 넘는다. DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다. 기기 사이 실시간 반영이 요구되면 저장이 아니라 hint 채널이 먼저다([0016](0016-runtime-and-alternatives.md)). 그때의 driver는 `drizzle-orm/effect-sqlite-do`다 |
+| 사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | (1) 저장소가 둘이 된다. better-auth는 로그인 전에 읽는 전역 표가 필요하다. (2) migration이 객체마다 돈다. (3) 운영자가 한 곳에서 SQL로 들여다볼 수 없다. (4) 한 사람의 쓰기는 유일 제약 재시도로 직렬화된다(로컬 실험). (5) 내부 선례가 없다(팀 관례 조사 5절. 비공개 자료) | 동시 쓰기 재시도가 하루 10회를 넘는다. DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다. 기기 사이 실시간 반영이 요구되면 저장이 아니라 hint 채널이 먼저다([0016](0016-runtime-and-alternatives.md)). 그때의 driver는 `drizzle-orm/effect-sqlite-do`다 |
 | Neon(Postgres) + Hyperdrive | 지금은 안 씀(B안) | 위 표. D1의 불확실이 로컬에서 풀렸다. 옮기면 운영이 두 곳이 되고 한국에서 가장 가까운 region이 싱가포르다 | 위 전환 조건 |
-| Supabase | 안 씀 | journey: "supabase 는 싫더라. 그냥 pg 가 아니여서." | — |
+| Supabase | 안 씀 | 사용자의 요청: 순수한 Postgres가 아니라서 제외한다 | — |
 | D1을 사람마다 하나씩 | 안 씀 | 무료 계정의 DB는 10개다. binding이 배포 때 정해진다 | — |
-| drizzle 없이 `@effect/sql-d1`만(agent-memory, oqa의 방식) | 안 씀 | journey가 drizzle을 지정했다. better-auth의 adapter도 drizzle이다. `@effect/sql-d1`은 `commit`의 batch에만 쓴다 | — |
+| drizzle 없이 `@effect/sql-d1`만(agent-memory, oqa의 방식) | 안 씀 | 사용자가 drizzle을 지정했다. better-auth의 adapter도 drizzle이다. `@effect/sql-d1`은 `commit`의 batch에만 쓴다 | — |
 | drizzle `latest`(0.45) | 안 씀 | Effect driver(`effect-d1`)가 1.0.0-rc에만 있다 `[확인: package exports]`. kino가 rc를 쓴다 | — |
 | D1의 `transaction`에 기대기 | 안 씀 | D1에는 대화형 트랜잭션이 없다. batch만 원자적이다 `[확인: https://developers.cloudflare.com/d1/worker-api/d1-database/]` | — |
 | 시험용 `bun:sqlite` driver(앞 판) | 안 씀 | SQL이 두 engine에서 돈다. D1의 batch와 유일 제약의 동작은 D1에서 확인해야 한다 | — |
@@ -106,7 +106,7 @@ D1과 Neon을 함께 두지 않는다. 옮기면 D1 adapter를 지운다.
 - 치르는 것: 한 command의 읽기와 쓰기가 한 트랜잭션이 아니다. 그 사이의 경쟁은 유일 제약과 재시도가 받는다.
 - drizzle 1.0은 rc다(rc.6). kino는 rc.4에 patch를 댔다. 버전을 catalog 한 곳에 고정한다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
 - 증분 0의 원격 확인이 로컬과 같으면 D1로 간다. 이 판단에 동의하는가.
 

@@ -23,9 +23,9 @@
 | <a id="area-r15"></a>관측·비용·개인 자료 | 내용 없는 구조화 로그, 무료 한도, 수집하지 않는 것의 목록 | 지정(원칙), 제안(방법) | [0015](adr/0015-observability-cost-privacy.md) |
 | <a id="area-r16"></a>런타임 | Workers 하나. Containers와 Vercel Hobby는 전환 조건이 있는 B안 | 지정(Cloudflare), 제안(Workers 하나) | [0016](adr/0016-runtime-and-alternatives.md) |
 
-## 1. 아키텍처 방향 원문과 뜻
+## 1. 아키텍처 방향 요청과 뜻
 
-| journey의 말 | 이 설계에서의 뜻 | 치르는 것 | 어디 |
+| 사용자의 요청 | 이 설계에서의 뜻 | 치르는 것 | 어디 |
 | --- | --- | --- | --- |
 | <a id="arch-quote-r01"></a>hexagonal | 업무 규칙은 port만 알고 기술은 adapter에 있다. D1, R2, better-auth, GitHub가 바뀌어도 규칙이 남는다 | port와 옮기는 코드 | 3.3 |
 | <a id="arch-quote-r02"></a>microkernel | 작은 kernel 위에 제품 자신의 plugin을 setup에서 골라 꽂는다. 기능을 하나씩 더하고 뺀다 | plugin 계약의 칸은 바꾸기 어렵다 | 3.2, 4.1 |
@@ -34,23 +34,23 @@
 | <a id="arch-quote-r05"></a>effect-ts | 위 넷을 type으로 적는 언어다: Schema(계약), `Context.Service`(port), Layer(조립), tagged error(failure) | 4.13의 검사 장치 | 4.2, 4.13 |
 | <a id="arch-quote-r06"></a>rust | 계산이 무거운 부분의 언어다. 나봄로그에는 지금 그런 부분이 없어 쓰지 않는다. 옮길 조건을 적었다 | — | 4.14 |
 
-## 1. 설계 보고 원문과 반영
+## 1. 설계 보고 뒤의 요청과 반영
 
-| journey의 말 | 이 설계에서 | 근거 | 어디 |
+| 사용자의 요청 | 이 설계에서 | 근거 | 어디 |
 | --- | --- | --- | --- |
-| <a id="design-quote-r01"></a>"일단 PWA 는 ios, android 둘 다야. 그 나는 ios 지만 또뚱이는 android 를 쓰거든." | 코드는 하나다. 두 플랫폼의 차이 표와 시험 절차를 두었다. 확인은 두 기기에서 한다 | 지정 | 4.6, 4.7, 4.8, 8장 |
-| <a id="design-quote-r02"></a>"그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만." | durable은 "받은 일을 잃지 않는다"는 성질이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다 | 지정 | 4.5, 0012, 0016 |
-| <a id="design-quote-r03"></a>"첨부할 수 있는 이미지 수는 당장은 제한하지말고. 대신 클라이언트에서 미리 압축해서 주거나 서버에서 압축하는 cloudflare 의 image 관련 기능을 쓰든 해야겠지." | 장수 제한이 없다. 기기에서 압축한다. Cloudflare Images는 B안이다 | 지정(제한 없음), 제안(기기에서) | 4.8, 0010 |
-| <a id="design-quote-r04"></a>"client server sync 는 linear-sync-engine 분석자료가 있을꺼야. 참고하면 되고." | 그 분석과 맞춰 봤다. 구조는 그대로이고 오래된 캐시를 버리는 규칙을 더했다 | 지정(참고), 제안(유지) | 4.6, 0008 |
-| <a id="design-quote-r05"></a>"deps-cruiser 최신은 ts 7.1 beta 까지 지원해. deps 최신 상태로 봐야지. 쓰는 라이브러리들을." | 버전을 2026-11-25의 npm 기준으로 고정했다. TypeScript는 7.1.0-beta다 | 지정 | 4.13, 0001 |
-| <a id="design-quote-r06"></a>"cf 에 workers 말고도 container 서비스도 있어." | Workers 하나로 간다. Containers는 B안이다 | 제안 | 0016 |
-| <a id="design-quote-r07"></a>"그 cli, mcp, http 한 표면은 이미 구현해놓은게 있지 않아 다른데서?" | kino `apps/kino`의 구조를 선례로 삼는다. 콜론 경로는 따르지 않는다 | 지정 | 4.2, 0003 |
-| <a id="design-quote-r08"></a>"내가 http 의 QUERY 메소드를 쓰라고 했는데 가이드 문서가 잘못된듯." "아니 :query 는 안쓰고. QUERY http method 로 하는게 맞지?" "쿼리 body 는 mongodb 규격인거 알지?" "내가 저거 콜론 쓰지말라고 했던거 같은데." | 읽기는 `GET`과 `QUERY`, 조건은 `{ where, sort, include }`, 경로에 콜론이 없다 | 지정 | 4.2, 0003 |
-| <a id="design-quote-r09"></a>"음.. db 가 확실하지 않으면. neon 을 쓸까해. supabase 는 싫더라. 그냥 pg 가 아니여서." | D1의 불확실은 실험으로 풀렸다. D1을 유지하고 Neon을 B안으로 둔다(Workers에서 닿는 길은 Hyperdrive다). Supabase는 후보가 아니다 | 지정(조건, Supabase 제외), 제안(D1 유지) | 4.5, 0007 |
-| <a id="design-quote-r10"></a>"free plan 기준 vercel 로 갈 수도 있고." | B안이다. 전환 조건을 적었다 | 제안 | 0016 |
-| <a id="design-quote-r11"></a>"https://github.com/lucas-barake/effect-local 뭐 이런것도 있더라."와 awesome-effect 목록 | effect-local은 참고만 한다. Cloudflare용 Effect library는 의존에 넣지 않는다 | 제안 | 5.2, 5.4 |
-| <a id="design-quote-r12"></a>"그리고 처음부터 설계는 나랑 또뚱이 둘만 올 수 있는 구조가 아니라 여러명이 쓸 수 있는 구조는 맞지?" | 맞다. 사람 수의 상한은 구조에 없다 | 지정 | 2.4 |
-| <a id="design-quote-r13"></a>"그.. indexedDB. 써도 되는데, dexie 같은거 끼어서 써도 돼. 왠만하면 관리되면 좋으니까." | outbox와 캐시의 저장소는 Dexie다 | 지정(허용), 제안(채택) | 4.6, 0008 |
+| <a id="design-quote-r01"></a>PWA는 iOS와 Android를 둘 다 지원한다 | 코드는 하나다. 두 플랫폼의 차이 표와 시험 절차를 두었다. 확인은 두 기기에서 한다 | 지정 | 4.6, 4.7, 4.8, 8장 |
+| <a id="design-quote-r02"></a>durable은 받은 일을 잃지 않는 성질로 읽는다. Durable Object를 써도 된다 | durable은 "받은 일을 잃지 않는다"는 성질이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다 | 지정 | 4.5, 0012, 0016 |
+| <a id="design-quote-r03"></a>첨부할 이미지 수는 당장 제한하지 않는다. 대신 기기에서 미리 압축하거나 서버에서 Cloudflare의 이미지 기능으로 압축한다 | 장수 제한이 없다. 기기에서 압축한다. Cloudflare Images는 B안이다 | 지정(제한 없음), 제안(기기에서) | 4.8, 0010 |
+| <a id="design-quote-r04"></a>client-server 동기화는 Linear sync engine 분석 자료를 참고한다 | 그 분석과 맞춰 봤다. 구조는 그대로이고 오래된 캐시를 버리는 규칙을 더했다 | 지정(참고), 제안(유지) | 4.6, 0008 |
+| <a id="design-quote-r05"></a>쓰는 라이브러리를 최신으로 맞춘다. dependency-cruiser 최신판은 TypeScript 7.1 beta까지 지원한다 | 버전을 2026-11-25의 npm 기준으로 고정했다. TypeScript는 7.1.0-beta다 | 지정 | 4.13, 0001 |
+| <a id="design-quote-r06"></a>Workers 말고 Cloudflare의 Containers도 검토한다 | Workers 하나로 간다. Containers는 B안이다 | 제안 | 0016 |
+| <a id="design-quote-r07"></a>CLI, MCP, HTTP를 한 표면으로 구현한 선례를 찾아 참고한다 | kino `apps/kino`의 구조를 선례로 삼는다. 콜론 경로는 따르지 않는다 | 지정 | 4.2, 0003 |
+| <a id="design-quote-r08"></a>읽기는 `:query` 접미사 없이 HTTP QUERY method로 한다. query body는 MongoDB 규격을 따르고 경로에 콜론을 쓰지 않는다 | 읽기는 `GET`과 `QUERY`, 조건은 `{ where, sort, include }`, 경로에 콜론이 없다 | 지정 | 4.2, 0003 |
+| <a id="design-quote-r09"></a>DB가 확실하지 않으면 Neon을 쓴다. Supabase는 순수한 Postgres가 아니라서 제외한다 | D1의 불확실은 실험으로 풀렸다. D1을 유지하고 Neon을 B안으로 둔다(Workers에서 닿는 길은 Hyperdrive다). Supabase는 후보가 아니다 | 지정(조건, Supabase 제외), 제안(D1 유지) | 4.5, 0007 |
+| <a id="design-quote-r10"></a>무료 요금제를 기준으로 Vercel로 갈 수도 있다 | B안이다. 전환 조건을 적었다 | 제안 | 0016 |
+| <a id="design-quote-r11"></a>effect-local(https://github.com/lucas-barake/effect-local)과 awesome-effect 목록을 살펴본다 | effect-local은 참고만 한다. Cloudflare용 Effect library는 의존에 넣지 않는다 | 제안 | 5.2, 5.4 |
+| <a id="design-quote-r12"></a>처음부터 여러 사람이 쓸 수 있는 구조로 한다 | 맞다. 사람 수의 상한은 구조에 없다 | 지정 | 2.4 |
+| <a id="design-quote-r13"></a>IndexedDB를 쓰되 Dexie처럼 관리되는 라이브러리를 거쳐도 된다 | outbox와 캐시의 저장소는 Dexie다 | 지정(허용), 제안(채택) | 4.6, 0008 |
 
 ## 2.2 약속과 실패의 정의
 
@@ -60,7 +60,7 @@
 | <a id="promise-r02"></a>모든 변경은 기록으로 남는다 | projection의 행이 journal을 처음부터 접은 결과와 다르다. journal의 행이 고쳐지거나 지워진다 | 주 1회 전체 재생과 비교, DB trigger |
 | <a id="promise-r03"></a>옮긴 일은 원래 자리에 흔적이 남고, 한 번만 센다 | 한 옮김 chain에 열린 항목이 둘이다. 같은 일이 원래 날과 목적지 양쪽 분모에 들어간다 | domain property test, canon scenario |
 | <a id="promise-r04"></a>쉬는 날과 미룬 일은 완료율을 깎지 않는다 | 쉬는 날이 분모에 있다. 미룬 일이 원래 날짜의 안함으로 세어진다 | canon scenario |
-| <a id="promise-r05"></a>앱은 계획과 기록을 스스로 바꾸지 않는다 | 또뚱이가 하지 않은 변경이 그의 journal에 있다(자정 자동 이월, 자동 함, 추천 자동 적용) | journal의 actor 검사: 모든 event의 actor가 그 사람이거나 그가 승인한 가져오기다 |
+| <a id="promise-r05"></a>앱은 계획과 기록을 스스로 바꾸지 않는다 | 사용자가 하지 않은 변경이 그 사람의 journal에 있다(자정 자동 이월, 자동 함, 추천 자동 적용) | journal의 actor 검사: 모든 event의 actor가 그 사람이거나 그가 승인한 가져오기다 |
 | <a id="promise-r06"></a>다른 사람의 기록은 읽히지 않는다 | 응답에 요청한 사람의 것이 아닌 행이 있다 | port마다 conformance suite의 거절 사례 |
 | <a id="promise-r07"></a>개인 자료는 수집하지 않는다 | 로그, 제보의 자동 첨부, GitHub issue 본문에 제목·일기·한 줄·감정이 들어 있다 | 로그와 자동 첨부의 Schema에 자유 글 필드가 없다(4.12) |
 | <a id="promise-r08"></a>사진의 위치 정보는 저장되지 않는다 | R2 객체에 EXIF가 있다 | 업로드 때 검사해 거절 |
@@ -96,7 +96,7 @@
 | <a id="dep-rule-r15"></a>setup의 plugin, 서버와 웹의 `plugins` 배열, CLI가 접는 spec이 같다. event `type`의 첫 마디는 plugin id다. collection과 표는 한 plugin의 것이고 이름이 겹치지 않는다 | tsc(`defineApp`, `defineWeb`의 type), `tools/arch-check` `plugin-owns-its-names` | better-auth의 서버 plugin과 client plugin의 짝(https://www.better-auth.com/docs/concepts/plugins) |
 | <a id="dep-rule-r16"></a>`dexie`는 `apps/web/src/shared/outbox`와 `shared/api`의 캐시 persister만 import한다 | `dexie-only-in-storage` | `pixel-forge/vite.config.ts`의 zustand import 제한과 같은 방식 |
 | <a id="dep-rule-r17"></a>source 파일은 600줄, 웹 `ui/*.tsx`는 400줄을 넘지 않는다. 기준선 파일을 두지 않는다 | `tools/arch-check` `max-file-lines`, `max-component-size` | `oqa/.agent-packs.yaml`, `kino/tools/arch-check/config.ts` |
-| <a id="dep-rule-r18"></a>생성물은 생성기로만 만든다 | `bun run gen:check`(바이트 비교) | oqa의 후회(Main이 전달), `kino/package.json` `outputs:check` |
+| <a id="dep-rule-r18"></a>생성물은 생성기로만 만든다 | `bun run gen:check`(바이트 비교) | oqa의 후회, `kino/package.json` `outputs:check` |
 | <a id="dep-rule-r19"></a>화면 문구는 `apps/web/messages/ko/*.json`에만 있고 Paraglide JS가 컴파일한 메시지 함수(`m.day_add()`)로 읽는다. 금지어가 없다 | tsc(없는 키와 빠진 매개변수는 compile되지 않는다), `bun run i18n:check`(컴파일러가 삼키는 경고, 파일 목록, 중괄호, 안 쓰는 문구), `tools/arch-check` `no-raw-korean`, `copy-denylist` | `oqa/tools/arch-check/rules-i18n.ts`, `kino/docs/agents/architecture-frontend.md` §5, `docs/design/system/copy.md` |
 | <a id="dep-rule-r20"></a>화면의 상호작용은 `apps/web/src/shared/ui`의 component로만 한다. pages, widgets, features, entities, app은 생 `<button>`, `<input>`, `<select>`, `<textarea>`, `<a>`와 `onClick`을 쓰지 않는다 | `tools/arch-check` `interaction-via-shared-ui` | `docs/design/decisions.md`의 "컴포넌트의 바탕" 결정, `docs/design/system/components.md` |
 
@@ -130,7 +130,7 @@
 | <a id="struct-feat-r04"></a>루틴 회차(요일 이력)와 쉬는 기간 | routine-check, routine-manage, extra-sticker, growth-stats(루틴 성취) |
 | <a id="struct-feat-r05"></a>달력 날짜와 기록 시각의 분리 | 전 기능의 소급 기록, growth-stats, month-banner |
 | <a id="struct-feat-r06"></a>command outbox(Dexie) + idempotency key | cloud-sync, pwa-install(오프라인에서 적기) |
-| <a id="struct-feat-r07"></a>port의 spec → 세 표면 | 전 기능의 API. journey의 CLI·MCP 운영 |
+| <a id="struct-feat-r07"></a>port의 spec → 세 표면 | 전 기능의 API. 운영자의 CLI·MCP 운영 |
 | <a id="struct-feat-r08"></a>R2 사진 경로 | day-photo, moments-gallery, calendar-month(사진 표시) |
 | <a id="struct-feat-r09"></a>`pending` outcome + Workflows | feedback-report, backup-export, backup-restore |
 | <a id="struct-feat-r10"></a>better-auth + 초대 | google-login |
@@ -420,13 +420,13 @@
 | 표 | 담는 것 | 규칙 |
 | --- | --- | --- |
 | <a id="client-table-r01"></a>`outbox` | 보낼 command(쓴 사람, operation 이름, 입력, idempotency key) | 넣은 순서로 나간다. `put`은 transaction이 끝난 뒤에만 돌아온다. 로그인한 사람의 DB에 있는 행만 보낸다. 다른 사람은 그 DB를 열지 않는다(4.7의 로그아웃) |
-| <a id="client-table-r02"></a>`rejected` | 거절된 command와 그 failure | 앱이 오래됐다는 이유로 지우지 않는다. "반영하지 못한 기록"으로 또뚱이가 보고 지운다. 로그아웃과 초대 취소에서만 같이 지워진다 |
+| <a id="client-table-r02"></a>`rejected` | 거절된 command와 그 failure | 앱이 오래됐다는 이유로 지우지 않는다. "반영하지 못한 기록"으로 사용자가 보고 지운다. 로그아웃과 초대 취소에서만 같이 지워진다 |
 | <a id="client-table-r03"></a>`photos` | 아직 올리지 못한 사진 bytes | 올라가면 지운다(4.8) |
 | <a id="client-table-r04"></a>`queryCache` | TanStack Query의 영속 캐시 | 정본이 아니다. 버려도 된다 |
 
 ## 4.6 iOS와 Android PWA 차이
 
-| 항목 | iOS(Safari, 홈 화면 앱). journey | Android(Chrome, WebAPK). 또뚱이 | 나봄로그에서 |
+| 항목 | iOS(Safari, 홈 화면 앱) | Android(Chrome, WebAPK) | 나봄로그에서 |
 | --- | --- | --- | --- |
 | <a id="pwa-platform-r01"></a>설치 | 공유 → "홈 화면에 추가". 설치 event가 없다. iOS 26부터 홈 화면에 추가한 사이트는 web app으로 열린다 | `beforeinstallprompt`로 자체 설치 버튼을 둘 수 있다 | 설치 안내만 다르다. Android는 버튼, iOS는 순서 안내 |
 | <a id="pwa-platform-r02"></a>Background Sync | 없다 | 있다 | 어느 쪽에도 쓰지 않는다 |
@@ -486,7 +486,7 @@
 
 | 구분 | 들어가는 것 | 들어가지 않는 것 |
 | --- | --- | --- |
-| <a id="feedback-scope-r01"></a>또뚱이가 쓰는 것 | 종류(제안, 불편), 글, 직접 고른 스크린샷(선택) | — |
+| <a id="feedback-scope-r01"></a>사용자가 쓰는 것 | 종류(제안, 불편), 글, 직접 고른 스크린샷(선택) | — |
 | <a id="feedback-scope-r02"></a>자동 첨부 | 보고 있던 화면의 경로, 앱 build와 계약 버전, 기기 정보(OS 버전, 홈 화면 앱 여부, 화면 크기, 언어, 시간대), 아직 올리지 못한 기록 수, 최근 failure 5개의 code와 request id | 일정 제목, 일기, 한 줄, 감정, 사진, 이메일 |
 | <a id="feedback-scope-r03"></a>보내기 전 | 기본 화면에는 함께 가는 정보의 종류와 개수만 보인다. `보낼 내용 보기`를 펼치면 서버로 가는 내용이 그대로 보인다. 화면에 펼쳐 보이는 것과 보내는 것은 같은 값이다(`docs/design/decisions.md`의 "제안·불편 보내기의 함께 가는 정보" 결정) | failure code 같은 내부 이름은 펼치기 전의 화면에 나오지 않는다 |
 
@@ -584,7 +584,7 @@
 | <a id="rust-cand-r03"></a>projection 재생 | 한 사람 한 해 약 7만 event | TypeScript | 주 1회 Workflow가 나눠서 돈다. 시간은 계산보다 D1 읽기와 쓰기가 쓴다 `[INFERENCE]` | 한 step(무료 CPU 10 ms)에 접는 event 수가 적어 재생이 하루 3,000 step 안에 끝나지 않는다 |
 | <a id="rust-cand-r04"></a>사진 줄이기와 EXIF | 사진 한 장씩 | 기기의 `createImageBitmap`과 canvas(브라우저의 구현) | 서버 CPU를 쓰지 않는다(4.8) | 두 플랫폼 가운데 하나에서 방향이나 큰 사진을 다루지 못해 codec을 직접 실어야 한다. 그 전에 Cloudflare Images(4.8의 B안)와 견준다 |
 | <a id="rust-cand-r05"></a>SHA-256, HMAC | — | WebCrypto | 이미 runtime의 구현이다 | — |
-| <a id="rust-cand-r06"></a>CLI 문법 검사 | — | Rust(`atip check`) | journey의 Rust 도구를 CI에서 부른다 | — |
+| <a id="rust-cand-r06"></a>CLI 문법 검사 | — | Rust(`atip check`) | 팀의 Rust 도구를 CI에서 부른다 | — |
 
 ## 5.1 내부 선례 상속
 
@@ -668,7 +668,7 @@
 | <a id="not-adopted-r06"></a>Saga, bridge module, composite, registry, tracer | effectrum | v1에 module 둘을 함께 바꾸는 쓰기가 없고, module이 일곱 개다 |
 | <a id="not-adopted-r07"></a>사람 전용 command와 위임 기록 | kino | 감독과 agent 승인 흐름이 없다 |
 | <a id="not-adopted-r08"></a>연체, 감점, 연속 기록, 자동 이월, 행동 추천 | 다른 제품들 | 비공개 자료 `00-synthesis` 4절 |
-| <a id="not-adopted-r09"></a>콜론 경로(`POST …:query`), operation마다의 MCP tool, stdio MCP | kino | 이전 방식이다(journey). Worker에는 오래 사는 process가 없다 |
+| <a id="not-adopted-r09"></a>콜론 경로(`POST …:query`), operation마다의 MCP tool, stdio MCP | kino | 이전 방식이다. Worker에는 오래 사는 process가 없다 |
 | <a id="not-adopted-r10"></a>Cloudflare용 Effect library(effect-cf 등) | awesome-effect 목록 | core의 `@effect/sql-d1`, `HttpRouter.toWebHandler`, `McpServer`로 된다. 0.x이고 자주 바뀐다(비공개 자료 `04-effect-ecosystem` 4장) |
 | <a id="not-adopted-r11"></a>better-auth-effect | 같은 목록 | D1에는 pool도 트랜잭션도 없어 이점이 없다(같은 문서 6장) |
 | <a id="not-adopted-r12"></a>effect-local의 기기 쪽 SQLite 복제본, Cluster 서버 | effect-local | 기기가 정본의 복제본을 가지면 정본이 둘로 보인다. 서버가 D1에서 돌지 못한다 |
@@ -677,33 +677,33 @@
 
 | 옵션 | 지금 | 이유와 그것이 기대는 근거 | 다시 볼 조건 |
 | --- | --- | --- | --- |
-| <a id="rejected-opt-r01"></a>사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | 저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인) | 두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 hint 채널부터 검토한다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다 |
-| <a id="rejected-opt-r02"></a>Neon(Postgres) + Hyperdrive | 지금은 안 씀(B안) | journey의 조건은 "db 가 확실하지 않으면"이다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다 | 4.5의 전환 조건 |
-| <a id="rejected-opt-r03"></a>Supabase | 안 씀 | journey: "supabase 는 싫더라. 그냥 pg 가 아니여서." | — |
+| <a id="rejected-opt-r01"></a>사용자당 Durable Object + SQLite가 기록원본 | 지금은 안 씀(허용된 선택지) | 저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. 운영자가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인) | 두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 hint 채널부터 검토한다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다 |
+| <a id="rejected-opt-r02"></a>Neon(Postgres) + Hyperdrive | 지금은 안 씀(B안) | 요청의 조건은 DB가 확실하지 않을 때다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다 | 4.5의 전환 조건 |
+| <a id="rejected-opt-r03"></a>Supabase | 안 씀 | 사용자의 요청: 순수한 Postgres가 아니라서 제외한다 | — |
 | <a id="rejected-opt-r04"></a>Cloudflare Containers, Vercel Hobby | 지금은 안 씀(B안) | Workers 하나로 된다. Containers는 Workers Paid 전용이고, Vercel은 저장과 실행 엔진을 함께 바꾼다 | [0016](adr/0016-runtime-and-alternatives.md)의 전환 조건 |
-| <a id="rejected-opt-r05"></a>읽기를 `GET`의 URL query나 `POST …:query`로 | 안 씀 | journey: 읽기는 QUERY method, 콜론을 쓰지 않는다 | 한 경로에서 QUERY가 막힌다. 그 경로에만 GET을 더한다 |
-| <a id="rejected-opt-r06"></a>사진 장수의 한도 | 안 씀 | journey: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표) | — |
+| <a id="rejected-opt-r05"></a>읽기를 `GET`의 URL query나 `POST …:query`로 | 안 씀 | 사용자의 요청: 읽기는 QUERY method, 콜론을 쓰지 않는다 | 한 경로에서 QUERY가 막힌다. 그 경로에만 GET을 더한다 |
+| <a id="rejected-opt-r06"></a>사진 장수의 한도 | 안 씀 | 사용자의 요청: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표) | — |
 | <a id="rejected-opt-r07"></a>Background Sync(Android에서만) | 안 씀 | iOS에 없다. 한쪽에서만 쓰면 outbox를 비우는 길이 둘이 된다 | 두 플랫폼이 모두 지원한다 |
-| <a id="rejected-opt-r08"></a>IndexedDB를 직접 쓰거나 Effect의 `IndexedDb*`로 | 안 씀 | journey가 Dexie를 허용했다. `IndexedDb*`는 unstable이다 | `IndexedDb*`가 stable이 된다 |
+| <a id="rejected-opt-r08"></a>IndexedDB를 직접 쓰거나 Effect의 `IndexedDb*`로 | 안 씀 | 사용자가 Dexie를 허용했다. `IndexedDb*`는 unstable이다 | `IndexedDb*`가 stable이 된다 |
 | <a id="rejected-opt-r09"></a>시험용 bun:sqlite driver, `@cloudflare/vitest-pool-workers`, miniflare의 `latest` tag(4.x) | 안 씀 | test의 D1은 개발 서버와 같은 workerd에서 돈다. pool은 vitest 5를 받지 못한다. miniflare 4는 지금의 도구가 쓰지 않는 판이다 | pool이 vitest 5를 받고 같은 workerd를 쓴다 |
 | <a id="rejected-opt-r10"></a>로컬 우선 동기화 엔진(Zero, Replicache, LiveStore, CRDT) | 안 씀 | Zero는 Postgres와 container가 필요하다(Zero 문서). Replicache는 유지보수 모드다(Replicache 홈). LiveStore는 0.x이고 정본이 기기다. 셋 다 "신뢰가 필요한 쓰기는 서버 use case"와 맞지 않는다(oqa의 후회) | 두 사람 이상이 같은 기록을 함께 고친다 |
 | <a id="rejected-opt-r11"></a>상태 표 + 변경 이력 표 | 안 씀 | 이력이 부산물이면 빠뜨려도 모른다. 내보내기에 chain을 담으려면 결국 event가 필요하다 `[INFERENCE]` | "모든 변경은 기록"이 철회된다 |
 | <a id="rejected-opt-r12"></a>module마다 package | 지금은 안 씀 | oqa의 lint(pack의 `layers`, dependency-cruiser)가 layer package를 전제한다. effectrum도 package를 배포 형태로만 본다 | effectrum이 library와 lint를 낸다 |
 | <a id="rejected-opt-r13"></a>effectrum의 module별 outbox 표 | 지금은 안 씀 | 내보내기와 동기화가 한 사람의 변경을 한 순서로 읽는다. DB가 하나다 | module이 자기 DB를 갖는다 |
-| <a id="rejected-opt-r14"></a>effectrum 초안의 소문자 failure code | 안 씀 | atip 1.6이 더 나중이고 journey의 계약이다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 에러 코드 형식 행) | effectrum이 atip을 따르지 않기로 정한다 |
+| <a id="rejected-opt-r14"></a>effectrum 초안의 소문자 failure code | 안 씀 | atip 1.6이 더 나중에 정해진 계약이다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 에러 코드 형식 행) | effectrum이 atip을 따르지 않기로 정한다 |
 | <a id="rejected-opt-r15"></a>Saga | 지금은 안 씀 | module 둘을 함께 바꾸는 쓰기가 없다. effectrum의 saga는 모델만 있다 | 보상이 필요한 module 간 쓰기가 생긴다 |
 | <a id="rejected-opt-r16"></a>operation마다 MCP tool 하나(kino) | 안 씀 | operation 약 60개가 tool 60개가 된다. forca가 영역마다 하나로 한다. 팀 규칙에서는 아직 수정안이다(9장 결정 19) | 수정안이 기각된다. agent가 `{ op, args }`에서 자주 틀린다는 측정이 나온다 |
 | <a id="rejected-opt-r17"></a>Cloudflare Queues | 안 씀 | 무료 요금제의 message 보존이 24시간이다 `[확인: https://developers.cloudflare.com/queues/platform/pricing/]`. 재시도와 여러 step은 Workflows가 한다. 같은 일을 하는 port는 하나다 | 초당 여러 건의 fan-out이 생긴다 |
-| <a id="rejected-opt-r18"></a>Cloudflare Access로 로그인 | 안 씀 | journey가 better-auth를 지정했다. 로그인 화면과 초대 관리를 우리가 통제하지 못한다 | — |
+| <a id="rejected-opt-r18"></a>Cloudflare Access로 로그인 | 안 씀 | 사용자가 better-auth를 지정했다. 로그인 화면과 초대 관리를 우리가 통제하지 못한다 | — |
 | <a id="rejected-opt-r19"></a>OAuth 직접 구현 | 안 씀 | 이미 있는 것을 다시 만들지 않는다. better-auth가 session, cookie, callback을 갖는다 | better-auth가 Workers에서 CPU 한도를 넘는다 |
 | <a id="rejected-opt-r20"></a>Cloudflare Images 변환 | 지금은 안 씀(B안) | 쓰기 경로에 넣으면 원본이 서버를 지난다. 무료는 월 5,000 unique 변환이고 사진 수에 한도가 없으면 넘는다 `[확인: https://developers.cloudflare.com/images/pricing/]` | 기기 압축이 한 플랫폼에서 서지 않는다(4.8). 여러 크기나 형식이 필요해지면 읽는 쪽에서 쓴다 |
 | <a id="rejected-opt-r21"></a>R2 presigned URL | 안 씀 | R2 binding이 만들지 못하고 S3 자격 증명이 필요하다(R2 문서). 사진은 1.5 MB 이하라 Worker를 거쳐도 된다 | 수십 MB 파일을 올린다 |
-| <a id="rejected-opt-r22"></a>GitHub fine-grained personal access token | 안 씀 | journey 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다 | App 설치가 저장소 정책에 막힌다 |
+| <a id="rejected-opt-r22"></a>GitHub fine-grained personal access token | 안 씀 | 운영자 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다 | App 설치가 저장소 정책에 막힌다 |
 | <a id="rejected-opt-r23"></a>GitHub webhook으로 상태 받기 | 지금은 안 씀 | endpoint와 secret이 하나씩 는다. 목록을 열 때 읽으면 된다 | 제보 상태를 즉시 알려야 한다 |
 | <a id="rejected-opt-r24"></a>TanStack Query의 mutation 저장을 쓰기 대기열로 | 안 씀 | 저장이 persister의 주기에 달려 "쓰고 나서 받았다"를 지키기 어렵다 `[기억]` | — |
 | <a id="rejected-opt-r25"></a>`@vivid/ui` | 공개 배포판 4.75.0을 CLI로만 설치 | 기존 부품과 테마를 유지한다(ADR 0011). | 공개 CI 설치·CLI 실행과 Android 전후 0픽셀 차이를 확인하면 감사 항목을 닫는다(D141). |
 | <a id="rejected-opt-r26"></a>trace 내보내기 | 안 씀 | 2026-12-01부터 로그와 수집 한도를 나눠 쓴다. URL에 자격 증명이 섞일 수 있다 | 로그만으로 원인을 못 찾는 장애가 난다 |
-| <a id="rejected-opt-r27"></a>제3자 plugin, 런타임 plugin 로딩과 격리 | 안 씀 | journey의 말은 "자체 플러그인들을 골라서 셋업"이다. 고르는 일은 build 때 끝나고 배포가 하나다 | 남이 만든 plugin을 실어야 한다 |
+| <a id="rejected-opt-r27"></a>제3자 plugin, 런타임 plugin 로딩과 격리 | 안 씀 | 요청은 자체 plugin을 골라 setup하는 것이다. 고르는 일은 build 때 끝나고 배포가 하나다 | 남이 만든 plugin을 실어야 한다 |
 | <a id="rejected-opt-r28"></a>optional service 조회로 꺼진 plugin을 견디기 | 안 씀 | effectrum이 module 코드에서 금한다(`effectrum/docs/design/module.md`). "없을 때"의 가지가 코드 곳곳에 생긴다. slot으로 한다 | — |
 | <a id="rejected-opt-r29"></a>고르지 않은 전략 후보를 함께 싣고 runtime에 고르기 | 안 씀 | 이중 경로다. setup에서 하나를 고른다 | — |
 | <a id="rejected-opt-r30"></a>plugin이 다른 plugin의 event를 구독 | 지금은 안 씀 | v1에 그런 반응이 없다. 읽는 쪽은 slot과 `JournalReader`로 충분하다 | 한 plugin의 event에 다른 plugin이 써야 한다(예: 알림) |
@@ -735,7 +735,7 @@
 | --- | --- | --- |
 | <a id="reversibility-r01"></a>event의 종류와 payload의 뜻 | 어렵다 | journal은 영구다 |
 | <a id="reversibility-r02"></a>kernel 계약, port 선언의 모양, plugin 계약의 칸 | 어렵다 | 모든 plugin이 기댄다 |
-| <a id="reversibility-r03"></a>operation과 collection의 이름, 입력 | 중간 | 새 이름으로 바꾸고 옛 client는 거절한다. 그래서 collection의 이름은 증분 1 전에 journey가 본다(9장 결정 21) |
+| <a id="reversibility-r03"></a>operation과 collection의 이름, 입력 | 중간 | 새 이름으로 바꾸고 옛 client는 거절한다. 그래서 collection의 이름은 증분 1 전에 사용자가 본다(9장 결정 21) |
 | <a id="reversibility-r04"></a>D1인가 Durable Object인가 | 쉽다 | 같은 port의 다른 adapter. journal을 옮기고 projection을 다시 만든다 |
 | <a id="reversibility-r05"></a>D1인가 Neon인가 | 중간 | schema 파일과 SQL adapter를 다시 쓰고 journal을 옮긴다. domain과 application은 그대로다 |
 | <a id="reversibility-r06"></a>Workers인가 다른 런타임인가 | 어렵다 | 저장, 실행 엔진, 배포가 함께 바뀐다([0016](adr/0016-runtime-and-alternatives.md)) |
@@ -749,7 +749,7 @@
 | --- | --- | --- |
 | <a id="increment-r01"></a>0. 뼈대 | 모노레포, `bun run check`의 모든 검사, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조 | 위반을 심으면 각 검사가 실패한다. `atip check` L1 통과. 대표 요청의 CPU p99를 쟀다. D1 batch 위의 idempotency suite가 로컬과 원격에서 통과한다. trigger가 든 migration이 `--local`과 `--remote`에 적용된다. `curl -X QUERY`가 dev Worker에 닿고 두 기기의 앱 안 `fetch`가 QUERY를 보낸다. test용 plugin을 setup에서 빼면 그 route와 명령이 사라지고, 배열에서만 빼면 compile되지 않는다 |
 | <a id="increment-r02"></a>1. 얇은 한 줄기 | Google 로그인(초대)과 로그아웃, 단건 일정 추가·함·삭제, 월 보기, journal + projection, outbox 뼈대(Dexie), PWA 설치 | 두 기기의 설치한 앱에서 로그인하고 일정을 적고 함으로 바꾼다. 4.7의 절차로 로그인 뒤 session이 남는지 두 기기에서 확인했다. 로그아웃 뒤 다른 계정이 로그인해도 앞 사람의 대기 쓰기가 올라가지 않고 남는다 |
-| <a id="increment-r03"></a>2. 제보 | 제보 화면, Workflow, GitHub issue, 내가 보낸 제안 | 또뚱이가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다 |
+| <a id="increment-r03"></a>2. 제보 | 제보 화면, Workflow, GitHub issue, 내가 보낸 제안 | 사용자가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다 |
 | <a id="increment-r04"></a>3. 미룸, 언젠가, 반복 | schedule-status, someday-list, monthly-repeat, plan-suggest | brief의 흐름대로 된다 |
 | <a id="increment-r05"></a>4. 루틴 | routine-manage, routine-check, 쉬는 날, extra-sticker | 쉬는 날이 분모에 없다. 요일을 바꾸거나 보관해도 지난 주의 회차 수와 스티커가 그대로다. 오늘 스티커를 붙인 루틴의 요일 변경은 내일부터 적용된다 |
 | <a id="increment-r06"></a>5. 하루 기록 | 감정(목록 편집), 한 줄, 일기, 사진 여러 장 | 사진이 EXIF 없이 저장되고 로그인 없이는 열리지 않는다. iPhone에서 고른 HEIC와 큰 사진, Android에서 고른 사진이 줄어서 올라간다 |
@@ -758,7 +758,7 @@
 | <a id="increment-r09"></a>8. data 안전 | 내보내기(JSON, `.ics`), 미리보기 뒤 가져오기, 주간 백업, 첫 달의 시작 동작(onboarding-empty) | 내보낸 번들을 빈 계정에 가져오면 같은 화면이 된다. 충돌하는 기록은 건너뛰고 미리보기와 결과에 이유별 수가 보인다. 새 계정에 샘플 기록이 없다 |
 | <a id="increment-r10"></a>9. CLI와 MCP 넓히기 | CLI level L2, `/mcp` | `atip check` L2. MCP client로 일정을 더한다 |
 
-## 9.1 journey가 정할 결정
+## 9.1 사용자가 정할 결정
 
 | # | 결정 | 제안 | 답이 다르면 바뀌는 것 |
 | --- | --- | --- | --- |
@@ -773,15 +773,15 @@
 | <a id="open-dec-r09"></a>8 | GitHub 인증 | GitHub App | [0013](adr/0013-feedback-to-github.md) |
 | <a id="open-dec-r10"></a>9 | 바꾼 이유를 `change`와 `correction`으로 나누나 | 나눈다. 화면의 흔적은 `change`만 | [0004](adr/0004-journal-and-projections.md) |
 | <a id="open-dec-r11"></a>10 | CLI와 MCP의 자격 증명을 better-auth의 무엇으로 내나 | 웹 설정에서 발급하는 개인 token | [0009](adr/0009-auth-better-auth.md) |
-| <a id="open-dec-r12"></a>11 | 내가 보낸 제안에 journey의 답글을 보이나 | 상태만 | [0013](adr/0013-feedback-to-github.md) |
-| <a id="open-dec-r13"></a>12 | 프로토타입 기록 이관. **결정됨(위임)**: 증분 8에 넣지 않는다. 또뚱이의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(`docs/design/decisions.md`의 "프로토타입 기록 이관" 결정) | — | [0014](adr/0014-backup-export.md) |
+| <a id="open-dec-r12"></a>11 | 내가 보낸 제안에 운영자의 답글을 보이나 | 상태만 | [0013](adr/0013-feedback-to-github.md) |
+| <a id="open-dec-r13"></a>12 | 프로토타입 기록 이관. **결정됨(위임)**: 증분 8에 넣지 않는다. 사용자의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(`docs/design/decisions.md`의 "프로토타입 기록 이관" 결정) | — | [0014](adr/0014-backup-export.md) |
 | <a id="open-dec-r14"></a>13 | 이 달의 한 장과 늦은 기록. **결정됨(위임)**: 뒤늦은 기록을 반영한다. 한 장은 볼 때마다 계산한다(`docs/design/decisions.md`의 "이 달의 한 장과 늦은 기록" 결정) | — | [0005](adr/0005-time-and-metrics.md) |
 | <a id="open-dec-r15"></a>14 | 이번 달 숫자의 범위. **결정됨(위임)**: 오늘까지다. 오늘 아직 안함인 일정도 분모에 든다. 달력 아래 한 줄과 성장 탭이 같은 규칙으로 센다(`docs/design/decisions.md`의 "이번 달 숫자의 범위" 결정) | — | [0005](adr/0005-time-and-metrics.md) |
 | <a id="open-dec-r16"></a>15 | 반복의 "전체 삭제"는 지난 회차의 기록을 남기나 | 남긴다(어제까지로 끝낸다) | [0006](adr/0006-plan-model.md) |
 | <a id="open-dec-r17"></a>16 | "더 해냄"을 일정에도 기록하나 | 루틴의 회차 없는 날 스티커로만 | [0006](adr/0006-plan-model.md) |
 | <a id="open-dec-r18"></a>17 | Cloudflare 계정과 도메인, issue 저장소. 계정은 `personal` profile, 도메인은 `nabom.chorok.day`로 정해져 배포됐다(3.4). 남은 것은 issue 저장소다 | private 저장소 | 3.4 |
 | <a id="open-dec-r19"></a>19 | MCP tool의 단위. 승인된 팀 규칙은 operation마다 tool 하나이고 "영역마다 tool 하나, `op`는 operation 이름"은 승인을 기다리는 수정안이다 | 수정안대로(plugin마다 tool 하나) | [0003](adr/0003-one-declaration-three-surfaces.md) |
-| <a id="open-dec-r20"></a>20 | 읽기의 paging을 어디에 두나. Main이 전한 지시는 body에 `page`를 적었고, 승인된 팀 규칙은 `limit`과 `cursor`를 URL에 두고 body에 넣지 않는다 | 팀 규칙대로(URL) | [0003](adr/0003-one-declaration-three-surfaces.md) |
+| <a id="open-dec-r20"></a>20 | 읽기의 paging을 어디에 두나. 요청은 body에 `page`를 두는 것이었고, 승인된 팀 규칙은 `limit`과 `cursor`를 URL에 두고 body에 넣지 않는다 | 팀 규칙대로(URL) | [0003](adr/0003-one-declaration-three-surfaces.md) |
 | <a id="open-dec-r21"></a>21 | collection의 이름(`plan-items`, `plan-series`, `feedback-reports`, 뿌리의 `summarize` 등) | 4.2의 표 | [0003](adr/0003-one-declaration-three-surfaces.md) |
 | <a id="open-dec-r22"></a>22 | 기기 압축이 한 플랫폼에서 서지 않으면 Cloudflare Images로 가나. 원본이 서버를 지나게 된다 | 증분 5의 기기 확인 뒤에 정한다 | [0010](adr/0010-photo-pipeline.md) |
 

@@ -73,7 +73,7 @@ export class Life {
     const midnight = Date.parse(`${this.day(offset)}T00:00:00Z`) - SEOUL;
     const dawn = Number(h) < DEFAULT_DAY_START ? DAY : 0;
     const moment = midnight + dawn + Number(h) * HOUR + Number(m) * 60_000;
-    // a time of today that has not come yet is a minute ago, but not before today began: what a person does today is on the page when she opens it, and on today's page
+    // a time of today that has not come yet is a minute ago, but not before today began: what a person does today is on the page when the page is opened, and on today's page
     return offset === 0 && moment > this.now ? Math.max(this.begun, this.now - 60_000) : moment;
   }
 

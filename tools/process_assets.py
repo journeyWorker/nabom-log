@@ -9,7 +9,7 @@ the edges that takes the white floor and its soft shadow away. Then:
   with a 3px white edge around it (a die-cut sticker on paper); the corners stay clear.
 - `cell`: the face of a small circle (`emotion-cell-N.webp`, a calendar cell and a row of a list): the same round cut
   at 96x96 with no white edge, the pastel running to the rim as the eight before it do.
-- `cutout`: a character with no circle (`ttottungi-*.webp`): the alpha grown by 3px into a white edge, 256px tall.
+- `cutout`: a character with no circle (`squirrel-*.webp`): the alpha grown by 3px into a white edge, 256px tall.
 
 `--ground "L C H"` (OKLCH, a face or a cell): the pastel circle is moved to that colour before it is cut, its shading
 and the soft edge where it meets the outline kept. The tile token of the emotion (`--emotion-N`) is this ground mixed

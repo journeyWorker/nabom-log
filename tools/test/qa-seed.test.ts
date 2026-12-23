@@ -63,40 +63,40 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
   const ran = await seed("--run", "Evidence");
   expect(ran.status, `${ran.stdout}\n${ran.stderr}`).toBe(0);
 
-  const tt = await login("evidence", "ttottungi");
-  const routines = await items(tt, "/v1/routines");
+  const a = await login("evidence", "user-a");
+  const routines = await items(a, "/v1/routines");
   expect(routines.map((routine) => routine.name).toSorted((a, b) => a.localeCompare(b))).toEqual(
-    ["물 마시기", "시 한 편 쓰기", "아침 스트레칭", "책 읽기", "필사"].toSorted((a, b) =>
+    ["물 마시기", "방 청소 십 분", "아침 스트레칭", "책 읽기", "산책"].toSorted((a, b) =>
       a.localeCompare(b),
     ),
   );
-  const stickers = await items(tt, "/v1/stickers");
+  const stickers = await items(a, "/v1/stickers");
   expect(stickers.length).toBeGreaterThan(40);
-  // a postponement chain of three hops, a monthly club, a someday list
-  const plans = await items(tt, "/v1/plan-items", { on: { $gte: "2000-01-01" } });
+  // a postponement chain of three hops, a monthly check, a someday list
+  const plans = await items(a, "/v1/plan-items", { on: { $gte: "2000-01-01" } });
   expect(plans.filter((plan) => plan.movedTo !== undefined).length).toBeGreaterThanOrEqual(3);
   expect(
-    plans.some((plan) => plan.title === "시 합평 원고 마무리" && plan.outcome === "open"),
+    plans.some((plan) => plan.title === "집 사진 정리 마무리" && plan.outcome === "open"),
   ).toBe(true);
-  const series = await items(tt, "/v1/plan-series");
+  const series = await items(a, "/v1/plan-series");
   expect(series.map((each) => each.title).toSorted((a, b) => a.localeCompare(b))).toEqual([
-    "독서 모임",
-    "월급 통장 나누기",
+    "정기 점검",
+    "관리비 이체 하기",
   ]);
-  const someday = await items(tt, "/v1/plan-items", { placement: "someday" });
-  expect(someday.map((plan) => plan.title)).toContain("피아노 배우기");
-  const days = await items(tt, "/v1/days");
+  const someday = await items(a, "/v1/plan-items", { placement: "someday" });
+  expect(someday.map((plan) => plan.title)).toContain("자전거 배우기");
+  const days = await items(a, "/v1/days");
   expect(days.length).toBeGreaterThanOrEqual(12);
   expect(days.some((day) => day.diaryLength !== undefined && day.diaryLength > 0)).toBe(true);
-  expect((await items(tt, "/v1/emotions")).some((emotion) => emotion.name === "몽글몽글")).toBe(
+  expect((await items(a, "/v1/emotions")).some((emotion) => emotion.name === "보송보송")).toBe(
     true,
   );
 
-  for (const persona of ["journey", "empty", "ttottungi"]) {
+  for (const persona of ["user-b", "empty", "user-a"]) {
     const who = await (
       await fetch(`${api.url}/v1/whoami`, { headers: { cookie: await login("evidence", persona) } })
     ).json<{ data: { email: string; operator: boolean } }>();
-    expect(who.data.operator).toBe(persona === "journey");
+    expect(who.data.operator).toBe(persona === "user-b");
     expect(who.data.email).toBe(`qa-${persona}+evidence@qa.nabom.test`);
     expect(ran.stdout).toContain(`${persona}: ${who.data.email} 준비됨`);
   }
@@ -108,9 +108,9 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
     .first<{ at: number }>();
   expect(Date.now() - (oldest?.at ?? Date.now())).toBeGreaterThan(19 * 24 * 60 * 60 * 1000);
 
-  const again = await seed("--run", "EVIDENCE", "--only", "ttottungi");
+  const again = await seed("--run", "EVIDENCE", "--only", "user-a");
   expect(again.status).not.toBe(0);
-  expect((await items(tt, "/v1/routines")).length).toBe(5);
+  expect((await items(a, "/v1/routines")).length).toBe(5);
 }, 240_000);
 
 test("account.qa-run.06 — one refused write keeps that persona unready and fails the run", async () => {
@@ -129,13 +129,13 @@ test("account.qa-run.06 — one refused write keeps that persona unready and fai
     },
   });
   try {
-    const ran = await run(["--url", broken.url, "--run", "failed", "--only", "ttottungi,empty"]);
+    const ran = await run(["--url", broken.url, "--run", "failed", "--only", "user-a,empty"]);
     expect(ran.status).not.toBe(0);
-    expect(ran.stdout).toContain("ttottungi: qa-ttottungi+failed@qa.nabom.test 실패");
+    expect(ran.stdout).toContain("user-a: qa-user-a+failed@qa.nabom.test 실패");
     expect(ran.stdout).toContain("empty: qa-empty+failed@qa.nabom.test 준비됨");
     const diagnostic = ran.stderr.split("409 (SEED_WRITE_REFUSED): ")[1]?.split("\n")[0];
     expect(diagnostic).toBe(message.replace("\n", " ").slice(0, 160));
-    expect(await login("failed", "ttottungi", 409, broken.url)).toBe("");
+    expect(await login("failed", "user-a", 409, broken.url)).toBe("");
     const ready = await login("failed", "empty", 200, broken.url);
     expect(await items(ready, "/v1/routines", {}, broken.url)).toEqual([]);
   } finally {
@@ -180,9 +180,9 @@ test.concurrent.each([
   "the seed run at %s Korean time is taken whole",
   async (_, at) => {
     const id = `clock-${at.replace(/\D/g, "")}`;
-    const ran = await seed("--run", id, "--only", "ttottungi", "--now", at);
+    const ran = await seed("--run", id, "--only", "user-a", "--now", at);
     expect(ran.status, `${ran.stdout}\n${ran.stderr}`).toBe(0);
-    expect((await items(await login(id, "ttottungi"), "/v1/routines")).length).toBe(5);
+    expect((await items(await login(id, "user-a"), "/v1/routines")).length).toBe(5);
   },
   240_000,
 );

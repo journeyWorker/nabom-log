@@ -82,7 +82,7 @@ const openSeeded = async (
 const SUMMARY = "document.querySelector('[data-part=done]')?.closest('p')";
 
 test("schedule.day-scroll.12: a long title is cut on the plan's line, what was done and the holiday's name are whole, and the line is 20px", async () => {
-  const title = "독서 모임 발제 정리하고 책방에 자리 예약한 다음 다 같이 저녁 먹을 곳까지 알아보기";
+  const title = "정기 모임 자료 정리하고 카페에 자리 예약한 다음 다 같이 저녁 먹을 곳까지 알아보기";
   const tab = await openSeeded(
     { items: [plan(title, { when: { kind: "timed", start: "13:30", end: "15:00" } })] },
     360,

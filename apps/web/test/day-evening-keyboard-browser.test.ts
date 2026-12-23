@@ -109,7 +109,7 @@ describe("the evening question's picture", () => {
       // and the property it sets again once the picture is in the page
       await tab.beforeLoad(
         `{
-          const asked = (value) => String(value).includes("ttottungi-wave") ? ${JSON.stringify(address)} : value;
+          const asked = (value) => String(value).includes("squirrel-wave") ? ${JSON.stringify(address)} : value;
           const set = Element.prototype.setAttribute;
           Element.prototype.setAttribute = function (name, value) { set.call(this, name, name === "src" && this instanceof HTMLImageElement ? asked(value) : value); };
           const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
@@ -123,7 +123,7 @@ describe("the evening question's picture", () => {
       const waiting = await tab.evaluate<number>(WORDS_LEFT);
 
       const picture = readFileSync(
-        new URL("../src/shared/brand/characters/ttottungi-wave.webp", import.meta.url),
+        new URL("../src/shared/brand/characters/squirrel-wave.webp", import.meta.url),
       );
       for (const response of held) {
         response.writeHead(200, { "content-type": "image/webp", "cache-control": "no-store" });

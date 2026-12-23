@@ -46,7 +46,7 @@ export function MoodStep({
 }) {
   const reduce = useReducedMotion();
   /* a wide window lower than it is wide (a tablet on its side, a desktop): the big face and its name stand left of the
-     faces, whose five rows and `감정 관리` then fit under the head (단두대 #153, D134). The window's own height decides it,
+     faces, whose five rows and `감정 관리` then fit under the head (D134). The window's own height decides it,
      the keyboard not counted, so nothing is laid out anew while a keyboard comes or goes; phones and an open fold keep the
      big face over the faces (D132) */
   const windowClass = useWindowClass();

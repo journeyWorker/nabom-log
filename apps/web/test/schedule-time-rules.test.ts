@@ -53,7 +53,7 @@ describe("schedule.time-web.03: what a plan shows is what the writes waiting on 
       [
         row("plan-items.create", {
           id: "a",
-          title: "독서 모임",
+          title: "정기 모임",
           category: "appointment",
           placement: { kind: "date", on: "2026-11-26" },
           when: { kind: "timed", start: "19:30", end: "21:30" },

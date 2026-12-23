@@ -16,7 +16,7 @@ import { RoutineBars, useStepFrom } from "./routine-bars.tsx";
 /**
  * The cards of one month: the plans, the routines, the moods and the plans taken up again, all in counts. A card whose
  * reads are going keeps its frame; when a read cannot be made the screen says so once (not in each card). A month with
- * nothing has no card but the empty one (`EmptyStart`, growth-stats F5): 똥구리, what gathers here in one line that points at
+ * nothing has no card but the empty one (`EmptyStart`, growth-stats F5): the red panda, what gathers here in one line that points at
  * no month, and one way on: this month's is the day's first plan, another month's is this month (J-2 of the design review
  * of 2026.12.02-7). When a read cannot be made but the month's counts were read before (a closed app, no connection),
  * what was read is shown as it was last seen, said in the status slot as the other tabs say it (`useStaleMark`); the
@@ -94,7 +94,7 @@ export function MonthCards({
     if (nothing)
       return (
         <EmptyStart
-          picture={<ImageFade src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
+          picture={<ImageFade src={characters.redPanda.sit} alt="" className="h-16 w-auto" />}
           line={m.growth_empty()}
           start={
             month === monthOf(todayOf())

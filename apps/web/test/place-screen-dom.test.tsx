@@ -28,7 +28,7 @@ const hourName = (hour: number): string =>
 
 const SHOES = "새 운동화 알아보기";
 const CLOSET = "옷장 정리";
-const BIRTHDAY = "똥구리 생일";
+const BIRTHDAY = "동생 생일";
 
 /** A to-do with no day, as the server has it. */
 const waiting = (title: string, extra: Record<string, unknown> = {}) =>
@@ -261,7 +261,7 @@ scenario(
       empty: true,
       seed: (state) => {
         state.items = [
-          plan(today, "독서 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
+          plan(today, "정기 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
         ] as never;
       },
     });
@@ -270,10 +270,10 @@ scenario(
     const day = await screen.findByRole("region", { name: formatFullDate(today) });
     await waitFor(() => expect(blocks(day)).toHaveLength(1));
     await user.click(
-      within(day).getByRole("button", { name: m.day_detail({ title: "독서 모임" }) }),
+      within(day).getByRole("button", { name: m.day_detail({ title: "정기 모임" }) }),
     );
     const title = await screen.findByRole("textbox", { name: m.day_title_label() });
-    expect((title as HTMLInputElement).value).toBe("독서 모임");
+    expect((title as HTMLInputElement).value).toBe("정기 모임");
     // the tab stays the calendar, and the plan is in the column at the right
     expect(window.location.pathname).toBe("/calendar");
     expect(window.location.search).toContain("e=");
@@ -290,7 +290,7 @@ scenario(
   "app.place.09",
   "일정 페이지에서 따로 놓기를 누르면 놓기 화면이 그 할 일을 들고 열린다",
   async () => {
-    const parent = plan(today, "독서 모임", {
+    const parent = plan(today, "정기 모임", {
       when: { kind: "timed", start: "19:30", end: "21:30" },
     });
     seed(parent, waiting("간식 사기", { parent: { kind: "item", id: parent.id } }));

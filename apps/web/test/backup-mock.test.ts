@@ -179,7 +179,7 @@ describe("an export", () => {
     const types = bundle.events.map((event) => event.type);
     expect(types).toContain("schedule/ItemMoved");
     expect(types).toContain("record/DiarySaved");
-    expect(JSON.stringify(bundle)).not.toMatch(/@example\.com|또뚱이/);
+    expect(JSON.stringify(bundle)).not.toMatch(/@example\.com|사용자 A/);
   });
 
   test("gives the calendar files: the plans with a day, and the someday ones apart", async () => {

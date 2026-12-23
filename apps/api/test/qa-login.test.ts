@@ -91,15 +91,15 @@ describe("the test sign-in of the dev Worker", () => {
       "K",
       "a\n",
     ]) {
-      expect((await post(runs, { runId, personas: ["ttottungi"] })).status).toBe(400);
+      expect((await post(runs, { runId, personas: ["user-a"] })).status).toBe(400);
     }
     const results = await Promise.all([
-      post(runs, { runId: "Mixed-ID", personas: ["ttottungi"] }),
-      post(runs, { runId: "mixed-id", personas: ["journey"] }),
+      post(runs, { runId: "Mixed-ID", personas: ["user-a"] }),
+      post(runs, { runId: "mixed-id", personas: ["user-b"] }),
     ]);
     expect(results.map((response) => response.status).sort((a, b) => a - b)).toEqual([201, 409]);
-    const selected = results[0]?.status === 201 ? "ttottungi" : "journey";
-    const other = selected === "journey" ? "ttottungi" : "journey";
+    const selected = results[0]?.status === 201 ? "user-a" : "user-b";
+    const other = selected === "user-b" ? "user-a" : "user-b";
     expect((await post(path("mixed-id", selected), { email: "someone@example.com" })).status).toBe(
       400,
     );
@@ -110,8 +110,8 @@ describe("the test sign-in of the dev Worker", () => {
         .prepare("SELECT id FROM auth_user WHERE email IN (?, ?, ?)")
         .bind(
           "someone@example.com",
-          "qa-journey+mixed-id@qa.nabom.test",
-          "qa-ttottungi+mixed-id@qa.nabom.test",
+          "qa-user-b+mixed-id@qa.nabom.test",
+          "qa-user-a+mixed-id@qa.nabom.test",
         )
         .first(),
     ).toBeNull();
@@ -119,28 +119,28 @@ describe("the test sign-in of the dev Worker", () => {
 
   test("account.qa-run.03 — only the registered dev operator gets the role, even before seeding", async () => {
     const runId = "roles";
-    const personas = ["ttottungi", "journey", "empty"] as const;
+    const personas = ["user-a", "user-b", "empty"] as const;
     expect((await post(runs, { runId, personas })).status).toBe(201);
     for (const persona of personas) {
       const cookie = await join(runId, persona);
       const seedIdentity = await whoami(cookie);
       expect(seedIdentity.status, persona).toBe(200);
-      expect(seedIdentity.body.data?.operator, persona).toBe(persona === "journey");
+      expect(seedIdentity.body.data?.operator, persona).toBe(persona === "user-b");
       expect((await finish(runId, persona, cookie)).status).toBe(204);
       const response = await login("ROLES", persona);
       expect(response.status, persona).toBe(200);
       expect((await whoami(cookieOf(response))).body.data?.id).toBe(seedIdentity.body.data?.id);
-      if (persona === "journey") {
+      if (persona === "user-b") {
         await api.db
           .prepare("UPDATE auth_user SET email_verified = 0 WHERE email = ?")
-          .bind("qa-journey+roles@qa.nabom.test")
+          .bind("qa-user-b+roles@qa.nabom.test")
           .run();
         expect((await whoami(cookieOf(response))).status).toBe(403);
       }
     }
     const unregistered = await signInAs(api.db, {
       id: "qa-imitation",
-      email: "qa-journey+unregistered@qa.nabom.test",
+      email: "qa-user-b+unregistered@qa.nabom.test",
     });
     expect((await whoami(unregistered)).status).toBe(403);
   });
@@ -164,13 +164,13 @@ describe("the test sign-in of the dev Worker", () => {
 
   test("account.qa-run.04 — sign-in never creates an account or opens an unfinished one", async () => {
     const runId = "unfinished";
-    expect((await post(runs, { runId, personas: ["empty", "ttottungi"] })).status).toBe(201);
+    expect((await post(runs, { runId, personas: ["empty", "user-a"] })).status).toBe(201);
     expect((await post("/api/qa/login", { persona: "empty" })).status).toBe(400);
     expect((await post("/api/qa/reset", { persona: "empty" })).ok).toBe(false);
     const missing = await login("no-run", "empty");
     expect(missing.status).toBe(404);
     expect(await missing.json()).toEqual({ error: "QA_PERSONA_NOT_FOUND" });
-    const unselected = await login(runId, "journey");
+    const unselected = await login(runId, "user-b");
     expect(unselected.status).toBe(404);
     expect(await unselected.json()).toEqual({ error: "QA_PERSONA_NOT_SELECTED" });
     expect(cookieOf(unselected)).toBe("");
@@ -188,11 +188,11 @@ describe("the test sign-in of the dev Worker", () => {
     // The seed process stopped before reporting a result. A different session may not finish on its behalf.
     expect((await finish(runId, "empty", "")).status).toBe(403);
     expect((await login(runId, "empty")).status).toBe(409);
-    const tt = await join(runId, "ttottungi");
-    expect((await finish(runId, "empty", tt)).status).toBe(403);
-    expect((await finish(runId, "ttottungi", tt, false)).status).toBe(204);
-    expect((await finish(runId, "ttottungi", tt)).status).toBe(409);
-    const failed = await login(runId, "ttottungi");
+    const a = await join(runId, "user-a");
+    expect((await finish(runId, "empty", a)).status).toBe(403);
+    expect((await finish(runId, "user-a", a, false)).status).toBe(204);
+    expect((await finish(runId, "user-a", a)).status).toBe(409);
+    const failed = await login(runId, "user-a");
     expect(failed.status).toBe(409);
     expect(await failed.json()).toEqual({ error: "QA_PERSONA_FAILED" });
     expect(cookieOf(failed)).toBe("");
@@ -201,9 +201,9 @@ describe("the test sign-in of the dev Worker", () => {
   });
 
   test("a request that names a moment is answered as of it, and one that does not is answered now", async () => {
-    const reserved = await post(runs, { runId: "clock", personas: ["ttottungi"] });
+    const reserved = await post(runs, { runId: "clock", personas: ["user-a"] });
     expect(reserved.status).toBe(201);
-    const cookie = await join("clock", "ttottungi");
+    const cookie = await join("clock", "user-a");
     const threeWeeks = Date.now() - 21 * 24 * 60 * 60 * 1000;
     const day = new Date(threeWeeks).toISOString().slice(0, 10);
     const id = `rtn_${uuid7(threeWeeks)}`;
@@ -261,12 +261,12 @@ describe("the test sign-in of the dev Worker", () => {
       const response = await fetch(`${plain.url}/api/qa/login`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ runId: "plain", persona: "ttottungi" }),
+        body: JSON.stringify({ runId: "plain", persona: "user-a" }),
       });
       expect(response.ok).toBe(false);
       const qaAddress = await signInAs(plain.db, {
         id: "plain-qa",
-        email: "qa-journey+plain@qa.nabom.test",
+        email: "qa-user-b+plain@qa.nabom.test",
       });
       const configured = await signInAs(plain.db, { id: "plain-ops", email: "boss@example.com" });
       expect((await whoami(qaAddress, plain.url)).status).toBe(403);

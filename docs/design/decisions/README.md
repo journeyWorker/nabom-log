@@ -8,7 +8,7 @@
 
 ## 주요 항목
 
-- 첫 결정: [D1 "얼마나 했는지" 보여주기](decisions.gen.md#decision-d1)
+- 첫 결정: [D1 해낸 양 보여주기](decisions.gen.md#decision-d1)
 - 디자인 시스템과 바탕 컴포넌트: [D38](decisions.gen.md#decision-d38), [D55](decisions.gen.md#decision-d55), [D92](decisions.gen.md#decision-d92)
 - 달력과 하루 보기: [D42](decisions.gen.md#decision-d42), [D45](decisions.gen.md#decision-d45), [D63](decisions.gen.md#decision-d63), [D65](decisions.gen.md#decision-d65), [D100](decisions.gen.md#decision-d100)
 - 감정과 돌아보기: [D129](decisions.gen.md#decision-d129), [D130](decisions.gen.md#decision-d130), [D138](decisions.gen.md#decision-d138)

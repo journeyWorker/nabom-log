@@ -4,7 +4,7 @@ import { useLayoutEffect } from "react";
 import { characters } from "~/shared/brand/index.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
-/** How long 똥구리 stays after the acorn is stuck. */
+/** How long the red panda stays after the acorn is stuck. */
 export const MOMENT_MS = 1600;
 
 function Visit() {
@@ -38,13 +38,13 @@ function Visit() {
       }}
       className="pointer-events-none absolute -top-5 right-16 origin-bottom"
     >
-      <ImageFade src={characters.ttongguri.wave} alt="" className="h-14 w-auto" />
+      <ImageFade src={characters.redPanda.wave} alt="" className="h-14 w-auto" />
     </motion.div>
   );
 }
 
 /**
- * 똥구리 beside the acorn that was just stuck (D12: the moment a bonus sticker is stuck, and nowhere else). It waves
+ * The red panda beside the acorn that was just stuck (D12: the moment a bonus sticker is stuck, and nowhere else). It waves
  * once and leaves; with reduced motion the picture alone shows and goes. There is no word with it. Put it in a
  * `relative` row, `show` true for `MOMENT_MS`.
  */

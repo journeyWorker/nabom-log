@@ -1,20 +1,20 @@
 /**
- * `bun run dev:seed-qa --run <id> [--url <dev Worker>] [--only ttottungi,journey,empty]`.
+ * `bun run dev:seed-qa --run <id> [--url <dev Worker>] [--only user-a,user-b,empty]`.
  * Reserves a new dev QA run, registers the selected personas and seeds through the application's usual writes.
  * Each write names the time it happened (`x-qa-now`) and an idempotency key made then.
  *
  * Dev only: it refuses the production host and any build that is not "dev" (the tests run it against the app in process, whose build is "test"). It prints what it did, never a cookie.
  */
 import { parseArgs } from "node:util";
-import { journey } from "./journey.ts";
+import { userB } from "./user-b.ts";
 import { Life, type Step, uuid7 } from "./script.ts";
-import { ttottungi } from "./ttottungi.ts";
+import { userA } from "./user-a.ts";
 
 const DEV_WORKER = "https://nabom-log-dev.itmnext13.workers.dev";
 
 const PERSONAS: Readonly<Record<string, (life: Life) => void>> = {
-  ttottungi,
-  journey,
+  "user-a": userA,
+  "user-b": userB,
   empty: () => undefined,
 };
 

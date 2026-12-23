@@ -316,7 +316,7 @@ describe("app.logout.14: another window of the device signed a person in", () =>
   /** What the other window leaves on the device when it signs in: the server's login and the mark of who is signed in. */
   const otherWindowSignsIn = (): string => {
     mockState().session = "user";
-    const mark = JSON.stringify({ id: "usr_seed001", name: "또뚱이", operator: false });
+    const mark = JSON.stringify({ id: "usr_seed001", name: "사용자 A", operator: false });
     localStorage.setItem(MARK, mark);
     return mark;
   };

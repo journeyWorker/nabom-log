@@ -115,7 +115,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
   ...insightImplementations,
   ...feedbackImplementations,
   whoami: impl((state) => ({
-    data: { id: "usr_seed001", name: "또뚱이", operator: state.session === "operator" },
+    data: { id: "usr_seed001", name: "사용자 A", operator: state.session === "operator" },
   })),
 
   "plan-items.list": impl((state, input: QueryRequest) => {

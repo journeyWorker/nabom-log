@@ -60,7 +60,7 @@ const http = async (
   return { status: response.status, body: await response.json() };
 };
 
-interface Journey {
+interface Invited {
   readonly id: string;
   readonly cookie: string;
   /** The environment of a `nabom` that may read and write. */
@@ -69,7 +69,7 @@ interface Journey {
 }
 
 /** A person invited by the operator and signed in, with a token of the given mode: the token is `NABOM_TOKEN`. */
-const person = async (name: string, mode: "read" | "write" = "write"): Promise<Journey> => {
+const person = async (name: string, mode: "read" | "write" = "write"): Promise<Invited> => {
   const email = `${name}@example.com`;
   await http({ cookie: boss }, "POST", "/v1/invites", { id: `inv_${uuid7()}`, email });
   const id = `usr_${name}`;
@@ -87,10 +87,10 @@ const itemId = (): string => `itm_${uuid7()}`;
 
 const DECEMBER = { where: { on: { $gte: "2026-12-01", $lte: "2026-12-31" } } };
 
-const month = async (who: Journey) =>
+const month = async (who: Invited) =>
   (await http({ token: who.token }, "QUERY", "/v1/plan-items?limit=200", DECEMBER)).body.data.items;
 
-const write = (who: Journey, title: string, on: string) => {
+const write = (who: Invited, title: string, on: string) => {
   const id = itemId();
   return http({ token: who.token }, "POST", "/v1/plan-items", {
     id,

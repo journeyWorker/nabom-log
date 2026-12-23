@@ -4,7 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
-/** What Ttottungi says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed. */
+/** What the squirrel says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed. */
 export const doneSceneText = (
   summary: { readonly done: number; readonly postponed: number; readonly total: number },
   date: LocalDate,
@@ -32,7 +32,7 @@ export function useDoneScene(
   date: LocalDate,
   lines: ReadonlyArray<Entry>,
 ): {
-  /** What Ttottungi says over the day, while the scene is there. */
+  /** What the squirrel says over the day, while the scene is there. */
   readonly text: string | undefined;
   readonly cover: (key: string, text: string) => void;
   readonly close: () => void;

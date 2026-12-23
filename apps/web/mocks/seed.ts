@@ -81,7 +81,7 @@ export const seedState = (today: LocalDate): MockState => {
     done("관리비 납부", "fixed", d(-5)),
     done("건강검진 예약", "important", d(-5)),
     done("결혼식 축하 카드", "anniversary", d(-5)),
-    dated("독서 모임 발제", "important", d(-3), { outcome: "done", doneOn: d(-5) }),
+    dated("정기 모임 준비", "important", d(-3), { outcome: "done", doneOn: d(-5) }),
     done("장 보기", "todo", d(-4)),
     done("도서관 책 반납", "appointment", d(-4)),
     done("영양제 챙기기", "fixed", d(-3)),
@@ -109,7 +109,7 @@ export const seedState = (today: LocalDate): MockState => {
     movedTo(closetOrigin, { kind: "someday" }, d(-20)),
     someday("사진 앨범 만들기", "todo"),
     someday("새 운동화 알아보기", "todo"),
-    someday("제주도 여행 계획", "appointment"),
+    someday("새 이불 알아보기", "appointment"),
   ];
   return {
     session: "user",
@@ -132,7 +132,7 @@ export const seedState = (today: LocalDate): MockState => {
     ],
     overrides: [],
     orders: [],
-    invites: [{ id: seedId("inv"), email: "ttottungi@example.com" }],
+    invites: [{ id: seedId("inv"), email: "user-a@example.com" }],
     routine: seedRoutine(today),
     record: seedRecord(today),
     data: emptyData(),

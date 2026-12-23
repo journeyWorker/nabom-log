@@ -228,7 +228,7 @@ describe("the place of a plan", () => {
     const series = `ser_${uuid7()}`;
     const made = await as(api, p.cookie).write("POST", "/v1/plan-series", {
       id: series,
-      title: "독서 모임",
+      title: "정기 모임",
       category: "appointment",
       rrule: "FREQ=WEEKLY;BYDAY=MO",
       start: "2026-12-07",

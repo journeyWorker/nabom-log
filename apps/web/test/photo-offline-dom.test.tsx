@@ -44,7 +44,7 @@ const withFourPhotos = (): void => {
         day: DAY,
         order,
       }));
-      state.record.days = [{ day: DAY, mood: FEELING as string, line: "독서 모임 책을 골랐다" }];
+      state.record.days = [{ day: DAY, mood: FEELING as string, line: "정기 모임 날을 골랐다" }];
       state.record.photos = photos;
       state.record.uploads = photos.map((each) => each.id);
     },

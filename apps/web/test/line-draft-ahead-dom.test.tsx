@@ -30,8 +30,8 @@ import { useLineDraft } from "~/shared/outbox/use-line-draft.ts";
 import { AddLine } from "~/shared/ui/add-line.tsx";
 import { deleteAllDatabases } from "./support/device-store.ts";
 
-const A = { id: "usr_a", name: "또뚱이", operator: false };
-const B = { id: "usr_b", name: "똥구리", operator: false };
+const A = { id: "usr_a", name: "사용자 A", operator: false };
+const B = { id: "usr_b", name: "사용자 B", operator: false };
 const LINE = "day:2026-12-04";
 const KEY = pageDraftKey(`line:${LINE}`);
 

@@ -130,7 +130,7 @@ const types = async (p: Who) => (await journalOf(api, p.id)).map((row) => row.ty
 describe("to-dos that hang on a plan or an event", () => {
   test("schedule.child.01: four to-dos written under an event are four lines in order, with no day, and are not on the someday list", async () => {
     const p = await person(api, boss, "ch1");
-    const event = await addPlan(p, "2026-12-20", "똥구리 생일", "anniversary");
+    const event = await addPlan(p, "2026-12-20", "동생 생일", "anniversary");
     for (const title of ["선물 고르기", "케이크 예약", "카드 쓰기", "식당 예약"]) {
       const made = await hang(p, onItem(event), title);
       expect(made.status).toBe(200);
@@ -376,7 +376,7 @@ describe("to-dos that hang on a plan or an event", () => {
     const series = `ser_${uuid7()}`;
     const made = await as(api, p.cookie).write("POST", "/v1/plan-series", {
       id: series,
-      title: "독서 모임",
+      title: "정기 모임",
       category: "appointment",
       rrule: "FREQ=WEEKLY;BYDAY=MO",
       start: "2026-12-07",

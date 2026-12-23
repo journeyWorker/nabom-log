@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The six emotions that came after the first eight (또뚱이 #79): Ttottungi's faces in the choice, on the calendar, in the
+ * The six emotions that came after the first eight (the six added later): the squirrel's faces in the choice, on the calendar, in the
  * list to change and on the growth tab, like the eight.
  */
 import { expect } from "vite-plus/test";

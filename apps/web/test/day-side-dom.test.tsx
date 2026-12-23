@@ -34,7 +34,7 @@ scenario(
   "from 600px a block opens the plan in the column at the right with the day still there, another block takes its place, × closes it, and folding makes it the whole screen as the same element",
   async () => {
     dayHolds(past, [
-      plan(past, "독서 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
+      plan(past, "정기 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
       plan(past, "병원", { when: { kind: "timed", start: "10:00", end: "11:00" } }),
     ]);
     device.viewport(802, 740);
@@ -44,7 +44,7 @@ scenario(
     await waitFor(() => expect(blocks(day)).toHaveLength(2));
     const open = (title: string) =>
       user.click(within(day).getByRole("button", { name: m.day_detail({ title }) }));
-    await open("독서 모임");
+    await open("정기 모임");
     const heading = await screen.findByRole("heading", {
       level: 1,
       name: m.day_form_title_edit(),
@@ -63,7 +63,7 @@ scenario(
     expect(
       ((await screen.findByRole("textbox", { name: m.day_title_label() })) as HTMLInputElement)
         .value,
-    ).toBe("독서 모임");
+    ).toBe("정기 모임");
     // a way out that closes
     expect(screen.getByRole("button", { name: m.common_close() })).toBeTruthy();
     // another block takes the place of the page: the way back is still the day

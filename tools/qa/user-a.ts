@@ -1,8 +1,7 @@
 import { DEFAULT_EMOTIONS, monthlyRrule } from "@nabom/domain";
 /**
- * 또뚱이 역: three weeks of a person who runs a reading club (the private persona note 06): a poet who works
- * at something else now, and who writes things down as she means them. Routines of reading, copying poems and stretching;
- * a club that meets monthly; money days; a postponed manuscript; moods and some days she writes about.
+ * 사용자 A: three weeks of a person who writes their days down: routines of reading, walking and tidying; a check that comes
+ * every month; money days; a task that is put off; moods and some days written about.
  */
 import { Life } from "./script.ts";
 
@@ -12,7 +11,7 @@ interface Routine {
   readonly name: string;
   readonly color: "green" | "coral" | "yellow" | "blue" | "purple";
   readonly days: ReadonlyArray<number>;
-  /** How often she keeps it, from 0 to 1. */
+  /** How often it is kept, from 0 to 1. */
   readonly keeps: number;
   /** When in the day the sticker goes on. */
   readonly when: string;
@@ -20,11 +19,11 @@ interface Routine {
 
 const ROUTINES: ReadonlyArray<Routine> = [
   { name: "책 읽기", color: "blue", days: [0, 1, 2, 3, 4, 5, 6], keeps: 0.9, when: "22:10" },
-  /* no weekday (D68): copied whenever she does, so every day is one she could have */
-  { name: "필사", color: "purple", days: [], keeps: 0.4, when: "21:30" },
+  /* no weekday (D68): done whenever there is time, so every day is one it could be on */
+  { name: "산책", color: "purple", days: [], keeps: 0.4, when: "21:30" },
   { name: "아침 스트레칭", color: "coral", days: [2, 4, 6], keeps: 0.6, when: "07:40" },
   { name: "물 마시기", color: "green", days: [1, 2, 3, 4, 5], keeps: 0.55, when: "18:00" },
-  { name: "시 한 편 쓰기", color: "yellow", days: [0, 6], keeps: 0.6, when: "23:00" },
+  { name: "방 청소 십 분", color: "yellow", days: [0, 6], keeps: 0.6, when: "23:00" },
 ];
 
 const MOODS: Readonly<Record<number, number>> = {
@@ -50,34 +49,34 @@ const MOODS: Readonly<Record<number, number>> = {
 };
 
 const LINES: Readonly<Record<number, string>> = {
-  [-19]: "책장 맨 아래 칸에서 오래된 시집을 찾았다.",
-  [-15]: "축의금 봉투에 쓴 글씨가 마음에 들었다.",
-  [-12]: "합평 원고가 마음에 안 들어서 미뤘다.",
-  [-6]: "공지를 올리자마자 답이 세 개 달렸다.",
-  [-3]: "엄마 목소리가 평소보다 밝았다.",
-  [-1]: "비가 와서 모임 장소 생각이 길어졌다.",
+  [-19]: "서랍 맨 아래 칸에서 오래된 사진을 찾았다.",
+  [-15]: "달력 첫 장에 쓴 글씨가 마음에 들었다.",
+  [-12]: "사진 정리가 마음에 안 들어서 미뤘다.",
+  [-6]: "사진을 올리자마자 답이 세 개 달렸다.",
+  [-3]: "가족 목소리가 평소보다 밝았다.",
+  [-1]: "비가 와서 저녁 메뉴 생각이 길어졌다.",
 };
 
 const DIARIES: Readonly<Record<number, string>> = {
   [-19]:
-    "오랜만에 시집을 꺼냈다. 한 편을 천천히 읽는데 마지막 줄에서 오래 멈췄다.\n전공할 때는 줄마다 이유를 찾았는데, 지금은 그냥 소리 내어 읽는 게 좋다.\n올해는 필사를 매일 하나씩 해 보려고 한다. 길게 못 해도 좋으니 끊기지만 않게.",
+    "오랜만에 앨범을 꺼냈다. 한 장을 천천히 보는데 마지막 쪽에서 오래 멈췄다.\n그때는 사진마다 날짜를 적었는데, 지금은 그냥 넘겨 가며 보는 게 더 좋다.\n올해는 산책을 매일 조금씩 해 보려고 한다. 멀리 못 가도 좋으니 끊기지만 않게.",
   [-12]:
-    "원고를 열었다가 닫았다. 첫 연이 자꾸 설명을 한다. 시는 설명하지 않아야 하는데.\n그래서 합평 날을 미루기로 했다. 미루는 건 포기가 아니라 시간을 더 쓰겠다는 뜻이라고 적어 둔다.",
-  [-8]: "독서 모임 공지를 쓰다가 문장이 너무 딱딱해서 세 번 고쳤다. 읽는 사람이 웃었으면 해서 마지막 줄에 책 이야기 말고 간식 이야기를 넣었다.\n모임은 적어도 한 달에 한 번은 열자는 게 내가 나한테 한 약속이다.",
-  [-5]: "필사하다가 같은 시를 두 번 옮겨 적었다. 두 번째가 글씨가 더 예뻤다.\n승상이 저녁에 같이 걷자고 했다. 걸으면서 합평 원고 이야기를 했더니 마음이 가벼워졌다.",
-  [-2]: "통장을 목적별로 나누다 보니 똥구리 통장이 제일 두툼하다. 승상 생일에 쓸 건데 아직 뭘 살지 모르겠다. 책은 이미 많이 줬고.\n작은 것 여러 개가 나을지, 큰 것 하나가 나을지 이번 주 안에 정해 보자.",
-  [0]: "아침에 스트레칭을 하고 물을 마셨다. 오늘은 원고를 삼십 분만 보기로 했다.\n짧게 하기로 정하니 오히려 시작이 쉽다.",
+    "서랍을 열었다가 닫았다. 첫째 칸에 자꾸 물건이 쌓인다. 이렇게 두면 안 되겠는데.\n그래서 정리 날을 미루기로 했다. 미루는 건 포기가 아니라 시간을 더 쓰겠다는 뜻이라고 적어 둔다.",
+  [-8]: "장 볼 목록을 적다가 글씨가 너무 삐뚤어서 세 번 고쳐 썼다. 다시 봐도 잘 읽혔으면 해서 마지막 줄에 채소 이름 말고 간식 이름을 넣었다.\n청소는 적어도 한 달에 한 번은 하자는 게 내가 나한테 한 약속이다.",
+  [-5]: "산책하다가 같은 길을 두 번 돌아서 걸었다. 두 번째는 바람이 더 셌다.\n친구가 저녁에 같이 걷자고 했다. 걸으면서 밀린 정리 이야기를 했더니 마음이 가벼워졌다.",
+  [-2]: "서랍을 칸마다 나누다 보니 겨울 양말 칸이 제일 두툼하다. 안 신는 것도 많은데 뭘 버릴지 모르겠다. 새 것도 몇 개 있고.\n작은 상자 여러 개가 나을지, 큰 상자 하나가 나을지 이번 주 안에 정해 보자.",
+  [0]: "아침에 스트레칭을 하고 물을 마셨다. 오늘은 서류를 삼십 분만 보기로 했다.\n짧게 하기로 정하니 오히려 시작이 쉽다.",
 };
 
 const SOMEDAY = [
-  "시집 필사 노트 만들기",
-  "승상이랑 제주 여행 계획",
-  "독서 모임 새 장소 알아보기",
-  "피아노 배우기",
-  "내 시 열 편 묶어 보기",
+  "사진 모아 앨범 만들기",
+  "주말마다 옷장 정리 계획",
+  "동네 근처 새 식당 알아보기",
+  "자전거 배우기",
+  "내 옷 열 벌 골라 보기",
 ];
 
-export const ttottungi = (life: Life): void => {
+export const userA = (life: Life): void => {
   // routines: made on the first day, each at its own minute
   const made = ROUTINES.map((routine, index) => {
     const at = life.at(FIRST, "09:00") + index * 60_000;
@@ -104,7 +103,7 @@ export const ttottungi = (life: Life): void => {
       today: life.d(rest),
     });
 
-  // stickers: what she kept, on the day or the morning after
+  // stickers: what was kept, on the day or the morning after
   for (let offset = FIRST; offset <= 0; offset += 1) {
     const weekday = life.weekday(offset);
     made.forEach((routine, index) => {
@@ -159,7 +158,7 @@ export const ttottungi = (life: Life): void => {
   };
 
   plan(
-    "축의금 이체",
+    "공과금 이체",
     "important",
     -15,
     { offset: -16, hhmm: "21:00" },
@@ -179,31 +178,31 @@ export const ttottungi = (life: Life): void => {
     { offset: -18, hhmm: "10:00" },
     { offset: -7, hhmm: "15:30" },
   );
-  plan("모임 책 고르기", "todo", -4, { offset: -9, hhmm: "21:00" }, { offset: -4, hhmm: "23:10" });
+  plan("새 수건 고르기", "todo", -4, { offset: -9, hhmm: "21:00" }, { offset: -4, hhmm: "23:10" });
   plan(
-    "독서 모임 공지 올리기",
+    "주말 장보기 목록 적기",
     "todo",
     -6,
     { offset: -7, hhmm: "22:00" },
     { offset: -6, hhmm: "21:00" },
   );
-  plan("엄마 안부 전화", "todo", -3, { offset: -4, hhmm: "21:00" }, { offset: -3, hhmm: "19:20" });
+  plan("가족 안부 전화", "todo", -3, { offset: -4, hhmm: "21:00" }, { offset: -3, hhmm: "19:20" });
   plan("소포 부치기", "todo", -2, { offset: -3, hhmm: "21:30" });
-  plan("원고 퇴고 30분", "todo", 0, { offset: -1, hhmm: "22:30" }, { offset: 0, hhmm: "11:00" });
+  plan("서류 정리 30분", "todo", 0, { offset: -1, hhmm: "22:30" }, { offset: 0, hhmm: "11:00" });
   plan("책 반납 연장", "todo", 0, { offset: -1, hhmm: "22:31" });
-  plan("시 낭독 모임 준비", "appointment", 0, { offset: -2, hhmm: "20:00" });
+  plan("집 정기 점검 준비", "appointment", 0, { offset: -2, hhmm: "20:00" });
   plan("비상 통장 점검", "important", 2, { offset: -1, hhmm: "22:40" });
-  plan("병원 검진 결과 듣기", "appointment", 3, { offset: -5, hhmm: "09:30" });
-  plan("독서 모임 장소 확인", "todo", 3, { offset: -2, hhmm: "20:10" });
+  plan("세탁소 맡긴 옷 찾기", "appointment", 3, { offset: -5, hhmm: "09:30" });
+  plan("에어컨 필터 청소하기", "todo", 3, { offset: -2, hhmm: "20:10" });
   plan("적금 만기 확인", "important", 5, { offset: -3, hhmm: "21:50" });
-  plan("승상 생일 선물 알아보기", "anniversary", 9, { offset: -3, hhmm: "22:20" });
+  plan("친구 선물 미리 알아보기", "anniversary", 9, { offset: -3, hhmm: "22:20" });
 
-  // a manuscript put off three times: it is the same plan, moved on each time it was not the day
+  // a task put off three times: it is the same plan, moved on each time it was not the day
   const first = life.at(-12, "09:00");
   let current = life.id("itm", first);
-  life.do(first, "POST", "/v1/plan-items", "plan 시 합평 원고 마무리", {
+  life.do(first, "POST", "/v1/plan-items", "plan 집 사진 정리 마무리", {
     id: current,
-    title: "시 합평 원고 마무리",
+    title: "집 사진 정리 마무리",
     category: "todo",
     placement: { kind: "date", on: life.day(-12) },
   });
@@ -222,20 +221,20 @@ export const ttottungi = (life: Life): void => {
     current = next;
   }
 
-  // a club that meets every month, and the day the salary is shared out
-  const club = life.at(-20, "09:30");
-  const clubDay = Number(life.day(6).slice(8));
-  life.do(club, "POST", "/v1/plan-series", "series 독서 모임", {
-    id: life.id("ser", club),
-    title: "독서 모임",
+  // a check that comes every month, and the day the fees are paid
+  const check = life.at(-20, "09:30");
+  const checkDay = Number(life.day(6).slice(8));
+  life.do(check, "POST", "/v1/plan-series", "series 정기 점검", {
+    id: life.id("ser", check),
+    title: "정기 점검",
     category: "appointment",
-    rrule: monthlyRrule(clubDay),
+    rrule: monthlyRrule(checkDay),
     start: life.day(-40),
   });
-  const salary = life.at(-20, "09:31");
-  life.do(salary, "POST", "/v1/plan-series", "series 월급 통장 나누기", {
-    id: life.id("ser", salary),
-    title: "월급 통장 나누기",
+  const fee = life.at(-20, "09:31");
+  life.do(fee, "POST", "/v1/plan-series", "series 관리비 이체 하기", {
+    id: life.id("ser", fee),
+    title: "관리비 이체 하기",
     category: "fixed",
     rrule: monthlyRrule(25),
     start: life.day(-60),
@@ -262,12 +261,12 @@ export const ttottungi = (life: Life): void => {
       today: life.d(promote),
     });
 
-  // a feeling of her own, then the moods of the days, a line here and there, and the days she wrote about
+  // a feeling of the person's own, then the moods of the days, a line here and there, and the days written about
   const custom = life.at(-19, "08:00");
   const emotion = life.id("emo", custom);
-  life.do(custom, "POST", "/v1/emotions", "emotion 몽글몽글", {
+  life.do(custom, "POST", "/v1/emotions", "emotion 보송보송", {
     id: emotion,
-    name: "몽글몽글",
+    name: "보송보송",
     emoji: "🫧",
     today: life.d(custom),
   });

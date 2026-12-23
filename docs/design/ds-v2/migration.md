@@ -135,7 +135,7 @@ React Aria 위의 부품을 Base UI 위의 부품으로 바꾼다. 모양은 건
 - 화면 하나를 옮기면 그 화면이 쓰던 옛 부품을 같이 지운다. 마지막 사용처가 사라진 부품이 `shared/ui`에 남지 않는다.
 - 화면 PR은 새 부품을 만들지 않는다. 모자란 부품이 나오면 3단계 방식으로 부품 PR을 먼저 낸다.
 - 화면마다 주 동작이 하나인지, 채운 초록 면이 둘을 넘지 않는지, 빨강이 제자리에 있는지 본다([tokens.md](tokens.md) 7절). 디자인 리뷰의 확인 항목으로 넣는다.
-- 검증은 또뚱이의 Android Chrome PWA와 승상의 iOS Safari PWA에서 한다.
+- 검증은 Android Chrome PWA와 iOS Safari PWA에서 한다.
 
 ## 문서의 자리
 

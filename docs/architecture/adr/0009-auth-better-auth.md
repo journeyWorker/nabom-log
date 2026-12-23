@@ -1,12 +1,12 @@
 # 0009. better-auth + Google + 초대
 
-상태: 제안(2026-11-26에 고침). 근거: 지정. journey가 better-auth, Google 로그인, 초대한 사람만 쓰는 것을 정했다. 기기가 iOS와 Android 둘이라는 것도 지정이다(2026-11-25의 말). 2026-11-26에 결정 9의 `OPERATOR_EMAILS`를 배포 설정에 맞춰 secret으로 고쳤다.
+상태: 제안(2026-11-26에 고침). 근거: 지정. 사용자가 better-auth, Google 로그인, 초대한 사람만 쓰는 것을 정했다. 기기가 iOS와 Android 둘이라는 것도 지정이다(2026-11-25). 2026-11-26에 결정 9의 `OPERATOR_EMAILS`를 배포 설정에 맞춰 secret으로 고쳤다.
 
 ## 맥락
 
-쓰는 사람은 또뚱이(Android, Chrome)와 journey(iOS, Safari)로 시작한다. 구조는 여러 사람이고 몇 명이 쓰는지는 초대 목록이 정한다. 로그인은 또뚱이가 가장 먼저 만나는 일이다.
+Android(Chrome)와 iOS(Safari)에서 쓰기 시작한다. 구조는 여러 사람이고 몇 명이 쓰는지는 초대 목록이 정한다. 로그인은 사용자가 가장 먼저 만나는 일이다.
 
-journey 레포의 선례는 bard다: `betterAuth` + `drizzleAdapter` + `bearer` plugin(`bard/apps/gateway/src/auth.ts`). 거기는 Postgres이고 Node다. Workers와 D1 위의 선례는 내부에 없다.
+팀 저장소의 선례는 bard다: `betterAuth` + `drizzleAdapter` + `bearer` plugin(`bard/apps/gateway/src/auth.ts`). 거기는 Postgres이고 Node다. Workers와 D1 위의 선례는 내부에 없다.
 
 better-auth 1.7의 사실 `[확인: 2026-11-24, 공식 문서와 npm]`.
 
@@ -30,9 +30,9 @@ better-auth 1.7의 사실 `[확인: 2026-11-24, 공식 문서와 npm]`.
 11. **Google Cloud.** 동의 화면은 External, 게시 상태는 Testing(test user 100명) `[확인: https://support.google.com/cloud/answer/15549945]`. 초대한 사람을 test user로도 넣는다.
 12. **CLI와 MCP.** 웹 설정에서 발급한 개인 token으로 부른다(제안). 같은 `Authenticator`가 cookie와 token을 둘 다 principal로 바꾼다. `/mcp`에서는 `HttpRouter`의 middleware가 `Authenticator`를 부른다([0003](0003-one-declaration-three-surfaces.md)).
 13. **설치한 앱에서의 로그인은 두 기기로 확인한다.** iOS의 홈 화면 앱은 Safari와 저장소가 분리돼 있고 홈 화면에 추가하는 순간 cookie만 복사된다. Google로 나갔다 돌아올 때 session cookie가 어느 컨테이너에 남는지는 1차 출처에서 찾지 못했다. Android의 설치한 앱(WebAPK)은 Chrome을 껍데기로 쓴다. Chrome과 같은 profile을 쓰는지는 문서에 없다(모두 비공개 자료 `05-platform-and-sync` 4.1–4.2). 그래서 문서가 아니라 기기로 확인한다. 증분 1의 절차다.
-    1. journey의 iPhone에서 dev Worker를 홈 화면에 추가하고 앱 안에서 로그인한다.
+    1. iPhone을 쓰는 사용자의 기기에서 dev Worker를 홈 화면에 추가하고 앱 안에서 로그인한다.
     2. 앱을 완전히 닫았다가 다시 열어 session이 남는지 본다. 이틀 뒤에도 본다.
-    3. 또뚱이의 Android(Chrome이 설치한 앱)에서 같은 절차를 한다.
+    3. Android를 쓰는 사용자의 기기(Chrome이 설치한 앱)에서 같은 절차를 한다.
     4. 한쪽이라도 실패하면 Google의 ID token을 받아 better-auth의 `idToken` 로그인으로 바꾼다(redirect가 없다). redirect 방식과 함께 두지 않고 두 플랫폼 모두 교체한다.
 14. **로그아웃(증분 1).** 웹이 better-auth의 sign-out endpoint(`POST /api/auth/sign-out` `[기억]`)를 불러 session을 끝내고 로그인 화면으로 간다. 다른 계정으로 로그인할 수 있다. 기기의 대기 쓰기는 지우지 않는다. `outbox`의 행에는 쓴 사람이 적혀 있고 outbox는 로그인한 사람의 행만 보낸다. 다른 계정이 로그인하면 앞 사람의 행은 보내지 않고 남으며, 같은 계정으로 다시 로그인하면 이어서 올라간다([0008](0008-sync-outbox-pwa.md). 승인된 brief `.canon/changes/cloud-sync/brief.md`의 "대기와 재시도"). 보내지 않은 기록이 있으면 로그아웃 전에 수와 함께 알리고 `로그아웃`과 `취소`를 보인다. 조회 캐시(`queryCache`)는 로그아웃할 때 지운다(제안. brief에 없는 것이다). 다음에 로그인한 사람에게 앞 사람의 기록이 보이지 않게 한다.
 
@@ -44,13 +44,13 @@ google-login, cloud-sync(사람마다의 기록), 전 기능의 "다른 사람�
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
-| Cloudflare Access | 안 씀 | journey가 better-auth를 지정했다. 로그인 화면이 Cloudflare의 것이고 초대 관리가 dashboard에 있다 | — |
+| Cloudflare Access | 안 씀 | 사용자가 better-auth를 지정했다. 로그인 화면이 Cloudflare의 것이고 초대 관리가 dashboard에 있다 | — |
 | OAuth 직접 구현 | 안 씀 | session, cookie, callback, CSRF를 다시 만든다 | better-auth가 Workers의 CPU 한도를 넘는다 |
 | 이메일을 식별자로 | 안 씀 | Google 문서가 금한다. 이메일은 바뀔 수 있다 | — |
 | 초대를 Google Cloud의 test user 목록으로만 | 안 씀 | 앱 안에서 관리하지 못하고 취소가 바로 듣지 않는다 | — |
 | API를 다른 도메인에 | 안 씀 | 3rd-party cookie가 되어 Safari ITP에 걸린다(https://www.better-auth.com/docs/concepts/cookies) | — |
 | KV를 session의 secondary storage로 | 안 씀 | better-auth의 Cloudflare 지침이 쓸 수 없다고 한다 | — |
-| magic link, passkey | 지금은 안 씀 | 메일 발송이 필요하다. Google 하나로 시작한다 | 또뚱이가 Google 로그인을 불편해한다 |
+| magic link, passkey | 지금은 안 씀 | 메일 발송이 필요하다. Google 하나로 시작한다 | 사용자가 Google 로그인을 불편해한다 |
 | 운영자 역할을 DB에 | 지금은 안 씀 | 운영자가 한 명이다. Var 하나면 된다 | 운영자가 여럿이 된다 |
 
 ## 결과
@@ -59,7 +59,7 @@ google-login, cloud-sync(사람마다의 기록), 전 기능의 "다른 사람�
 - 치르는 것: better-auth의 표와 버전 올리기를 따라가야 한다. 요청마다 session 조회가 한 번 든다(cookie cache로 줄인다).
 - 치르는 것: Testing 상태의 Google 앱은 refresh token이 7일에 끝난다 `[기억]`. 나봄로그는 Google API를 부르지 않고 로그인만 하므로 better-auth의 session에는 영향이 없다 `[INFERENCE]`. 증분 1에서 확인한다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
 - CLI와 MCP의 자격 증명을 better-auth의 무엇으로 낼 것인가. MCP의 최신 revision은 서버를 OAuth 2.1 resource server로 본다. 개인 token으로 시작하는 것을 제안한다.
 

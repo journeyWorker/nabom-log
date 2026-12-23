@@ -34,7 +34,7 @@ function Line({
         compact
         media={
           <ImageFade
-            src={characters.ttottungi.wave}
+            src={characters.squirrel.wave}
             /* the file's own size: the picture's place is held before it is loaded, so the words beside it do not move when it comes */
             width={267}
             height={256}
@@ -175,9 +175,9 @@ export function useAskRoom(): readonly [
 }
 
 /**
- * The evening question: an `Alert` of Ttottungi's (`brand`) with his waving picture, `오늘 하루 어땠어요?`, `돌아보기`
+ * The evening question: an `Alert` of the squirrel's (`brand`) with its waving picture, `오늘 하루 어땠어요?`, `돌아보기`
  * (it opens the look back, the same name as the door of the date line and of the scene of the day's last check) and `×`
- * (it is not asked again that day). It is Ttottungi's one word on the page. It is drawn one of two ways, and the way is
+ * (it is not asked again that day). It is the squirrel's one word on the page. It is drawn one of two ways, and the way is
  * the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line (`EveningLine`), a place the page
  * has from its first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over the foot of
  * the day (`EveningCard`), in no place of the page's own (the emotion was read after the day was opened, and a line pushed

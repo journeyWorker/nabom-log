@@ -5,7 +5,7 @@ import { IconAlert, IconInfo } from "./art/index.ts";
 import { Button } from "./waiting-button.tsx";
 
 /**
- * The colour each tone tints the card with, a role of `tokens.css`: `brand` is Ttottungi speaking (the evening question,
+ * The colour each tone tints the card with, a role of `tokens.css`: `brand` is the squirrel speaking (the evening question,
  * a word under a plan), `info` a plain fact, `success` what went well, `warning` what stands in the way and can pass (no
  * place to keep records, an app out of date), `error` what failed and needs the person.
  */

@@ -29,7 +29,7 @@ import { whenIdle } from "~/shared/pwa/in-flight.ts";
 import { touches } from "~/shared/sync/touched.ts";
 import { deleteAllDatabases, rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
 
-const VIEWER = { id: SEED_OWNER, name: "또뚱이", operator: false };
+const VIEWER = { id: SEED_OWNER, name: "사용자 A", operator: false };
 const DAY = ["plan-items.list", { on: "2026-12-04" }] as const;
 const WRITE: AppliedWrite = {
   key: "k-1",

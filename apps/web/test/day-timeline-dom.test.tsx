@@ -185,7 +185,7 @@ scenario(
   "a plan with a time is a block with its circle and its time, the circle makes it 함 and leaves its place, and the block opens the plan's page",
   async () => {
     dayHolds(past, [
-      plan(past, "독서 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
+      plan(past, "정기 모임", { when: { kind: "timed", start: "19:30", end: "21:30" } }),
     ]);
     const { user } = await openApp(dayAt(past));
     const day = await theDayAsDrawn(past);
@@ -195,20 +195,20 @@ scenario(
       return found;
     });
     if (block === undefined) throw new Error("no block");
-    expect(block.textContent).toContain("독서 모임");
+    expect(block.textContent).toContain("정기 모임");
     expect(block.textContent).toContain("오후 7:30 – 9:30");
     const top = block.style.top;
     const height = block.style.height;
     await user.click(
-      within(block).getByRole("button", { name: m.day_row_open({ title: "독서 모임" }) }),
+      within(block).getByRole("button", { name: m.day_row_open({ title: "정기 모임" }) }),
     );
-    await within(block).findByRole("button", { name: m.day_row_done({ title: "독서 모임" }) });
+    await within(block).findByRole("button", { name: m.day_row_done({ title: "정기 모임" }) });
     // the block did not move or change its size
     expect(blocks(day)[0]?.style.top).toBe(top);
     expect(blocks(day)[0]?.style.height).toBe(height);
     expect(mockState().items.length).toBeGreaterThanOrEqual(0);
     await user.click(
-      within(block).getByRole("button", { name: m.day_detail({ title: "독서 모임" }) }),
+      within(block).getByRole("button", { name: m.day_detail({ title: "정기 모임" }) }),
     );
     await waitFor(() => expect(window.location.pathname).toMatch(/\/items\//));
   },

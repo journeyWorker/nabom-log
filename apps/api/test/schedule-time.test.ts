@@ -107,19 +107,19 @@ describe("the time of a plan", () => {
   test("schedule.time.03: changing the title leaves the time, the days, the memo and the day as they were", async () => {
     const p = await person(api, boss, "time03");
     const made = await make(p, {
-      title: "독서 모임",
+      title: "정기 모임",
       placement: on("2026-11-26"),
       when: { kind: "timed", start: "19:30", end: "21:30" },
-      memo: "합정 책방",
+      memo: "합정 카페",
     });
     const id: string = made.body.data.id;
-    const changed = await change(p, id, { title: "독서 모임 (시집)" });
+    const changed = await change(p, id, { title: "정기 모임 (저녁)" });
     expect(changed.status).toBe(200);
     expect(changed.body.data).toMatchObject({
-      title: "독서 모임 (시집)",
+      title: "정기 모임 (저녁)",
       placement: on("2026-11-26"),
       when: { kind: "timed", start: "19:30", end: "21:30" },
-      memo: "합정 책방",
+      memo: "합정 카페",
     });
     await sameAsJournal(p);
   });
@@ -166,7 +166,7 @@ describe("the time of a plan", () => {
   test("schedule.time.06: 19:30 to 21:30 is read back as it was written, and the end may be left out", async () => {
     const p = await person(api, boss, "time06");
     const made = await make(p, {
-      title: "독서 모임",
+      title: "정기 모임",
       placement: on("2026-11-26"),
       when: { kind: "timed", start: "19:30", end: "21:30" },
     });
@@ -302,8 +302,8 @@ describe("a plan over several days", () => {
 describe("the memo of a plan", () => {
   test("schedule.time.11: a memo of several lines is kept, changed and taken off, and an address stays text", async () => {
     const p = await person(api, boss, "time11");
-    const memo = "합정 책방\nhttps://example.com/book?id=1\n시집 두 권 챙기기";
-    const made = await make(p, { title: "독서 모임", placement: on("2026-11-26"), memo });
+    const memo = "합정 카페\nhttps://example.com/book?id=1\n서류 두 장 챙기기";
+    const made = await make(p, { title: "정기 모임", placement: on("2026-11-26"), memo });
     expect(made.body.data.memo).toBe(memo);
     const id: string = made.body.data.id;
     expect((await change(p, id, { memo: "장소 바뀜" })).body.data.memo).toBe("장소 바뀜");
@@ -400,10 +400,10 @@ describe("the day of a plan", () => {
     const p = await person(api, boss, "time15");
     const timed: string = (
       await make(p, {
-        title: "독서 모임",
+        title: "정기 모임",
         placement: on("2026-11-26"),
         when: { kind: "timed", start: "19:30", end: "21:30" },
-        memo: "합정 책방",
+        memo: "합정 카페",
       })
     ).body.data.id;
     const trip: string = (
@@ -423,7 +423,7 @@ describe("the day of a plan", () => {
     expect(second.body.data).toMatchObject({
       placement: on("2026-11-29"),
       when: { kind: "timed", start: "19:30", end: "21:30" },
-      memo: "합정 책방",
+      memo: "합정 카페",
       movedFrom: { id: timed },
     });
     const away = await postpone(trip, "2026-11-29");

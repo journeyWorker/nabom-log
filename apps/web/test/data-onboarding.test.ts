@@ -87,7 +87,7 @@ describe("the someday tab", () => {
   ];
   test("data.onboarding.05: with nothing written, the line to write a to-do is the only line of 언젠가", () => {
     const html = screenOf(list(), held([]));
-    expect(html).not.toContain(characters.ttongguri.sit);
+    expect(html).not.toContain(characters.redPanda.sit);
     expect(html).toContain(`aria-label="${m.someday_add()}"`);
   });
 

@@ -2,7 +2,7 @@
 
 Source: [01-directions.md](01-directions.md)의 방향 A, 현재 값 `docs/design/ds-v2/tokens.md`와 ds-base worktree의 `apps/web/src/app/styles/palette.css`·`tokens.css`·`product.css`. 작성일 2026-11-27. 코드는 고치지 않았다.
 
-이 문서는 승상이 방향 A를 고르면 ds-v2 token에서 무엇이 어떤 값으로 바뀌는지 적는다. D41대로 바탕(Base UI, token 세 층, 규칙 검사)은 그대로 두고 값과 쓰는 규칙만 바꾼다. A의 대비 수치는 ds-v2 표의 hex로 WCAG 2.x 식을 써서 직접 계산했다. `oklch()`에서 계산한 ds-v2 표와 0.03 안쪽으로 다를 수 있다.
+이 문서는 사용자이 방향 A를 고르면 ds-v2 token에서 무엇이 어떤 값으로 바뀌는지 적는다. D41대로 바탕(Base UI, token 세 층, 규칙 검사)은 그대로 두고 값과 쓰는 규칙만 바꾼다. A의 대비 수치는 ds-v2 표의 hex로 WCAG 2.x 식을 써서 직접 계산했다. `oklch()`에서 계산한 ds-v2 표와 0.03 안쪽으로 다를 수 있다.
 
 ## 1. 요약
 

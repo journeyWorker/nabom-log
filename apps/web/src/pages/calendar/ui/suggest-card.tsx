@@ -23,7 +23,7 @@ import { CARD_LIMIT, useSuggestion } from "../model/use-suggestion.ts";
 const LIST = "list";
 
 /**
- * On the first open of a new week or month, one `Alert` of Ttottungi's under the calendar: what waits in 언젠가, as the
+ * On the first open of a new week or month, one `Alert` of the squirrel's under the calendar: what waits in 언젠가, as the
  * head of an `Accordion`. Pressing the head opens the plans to pick from and send to one day. Ignoring it changes nothing;
  * `onPromote` is the only write and runs only when a day is chosen.
  */

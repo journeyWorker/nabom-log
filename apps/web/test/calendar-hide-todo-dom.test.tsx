@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The cells draw no to-do (D108, 또뚱이 #80): a plan of the kind 할 일 has no circle, sticker, title, band, acorn or arrow
+ * The cells draw no to-do (D108): a plan of the kind 할 일 has no circle, sticker, title, band, acorn or arrow
  * in any calendar, and is not in a cell's `+N` or its name. Its day page, the to-do tab and the growth tab's numbers
  * still have it. The days are last month's: all of it is over whatever day the tests run on.
  */

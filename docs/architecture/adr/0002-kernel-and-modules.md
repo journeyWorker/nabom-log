@@ -1,14 +1,14 @@
 # 0002. kernel과 plugin: better-auth식 setup, effectrum의 계약
 
-상태: 제안(2026-11-25에 고침). 근거: microkernel의 뜻은 지정(journey의 원문). kernel 계약의 모양과 plugin 계약의 칸은 제안.
+상태: 제안(2026-11-25에 고침). 근거: microkernel의 뜻은 지정(사용자의 요청). kernel 계약의 모양과 plugin 계약의 칸은 제안.
 
 ## 맥락
 
-journey가 구조에 대해 한 말이다(2026-11-25에 Main이 전달했다. forca 세션이 journey에게 직접 받은 원문이다).
+구조에 대한 요청은 다음과 같다(2026-11-25).
 
-> 마이크로 커널은 얼만큼 확장성있게인가인데. … 구조 자체가 유연해야한다는거지. better-auth 가 하는 식으로 자체 플러그인들을 골라서 셋업할 수 있다거나. 그래서 hexagonal, microkernel, eda, 를 말한거야. 기본적인 DDD 적인 사고도 필요한거고. 그래서 effect-ts 를 쓰는거지. computational, mathmatical 한 부분은 rust로 하고. 그래서 atip 도 rust, effect 이렇게 있는거잖닝
+사용자의 요청: 구조를 확장하기 쉽고 유연하게 한다. better-auth처럼 자체 plugin을 골라 setup할 수 있어야 한다. 그래서 hexagonal, microkernel, EDA를 쓰고 DDD의 사고를 바탕에 둔다. 이를 위해 effect-ts를 쓰고, 계산과 수학이 무거운 부분은 Rust로 한다.
 
-이 ADR의 앞 판은 "microkernel"을 effectrum의 kernel과 module로 읽은 가정이었다. 원문이 뜻을 정했다. microkernel은 "제품 자신의 plugin을 setup에서 골라 꽂는 유연한 구조"다. forca 세션은 여기에 해석 둘을 붙였다: 외부 제3자 plugin은 목표가 아니다, 내부 전략 후보를 켜고 끌 수 있어야 한다.
+이 ADR의 앞 판은 "microkernel"을 effectrum의 kernel과 module로 읽은 가정이었다. 요청에서 뜻이 정해졌다. microkernel은 제품 자신의 plugin을 setup에서 골라 꽂는 유연한 구조다. 여기에 내 해석 둘을 붙였다: 외부 제3자 plugin은 목표가 아니다, 내부 전략 후보를 켜고 끌 수 있어야 한다.
 
 본보기는 better-auth다. core가 기본을 갖고, plugin이 endpoint와 표(schema)와 hook을 더하며, 앱은 `plugins: [...]` 배열에서 고른다. 서버 plugin과 client plugin이 짝이다 `[확인: https://www.better-auth.com/docs/concepts/plugins]`.
 
@@ -62,11 +62,11 @@ canon subject가 plugin 경계다. subject에 change를 더하면 그 plugin의 
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
-| 제3자 plugin, 런타임 plugin 로딩과 격리 | 안 씀 | journey의 말은 "자체 플러그인들을 골라서 셋업"이다. 고르는 일은 build 때 끝나고 배포가 하나다. effectrum도 조립을 앱 코드의 library 호출로 한다(`composition.md` "Why there is no resolver tool") | 남이 만든 plugin을 실어야 한다 |
-| 고르는 장치 없이 module을 고정으로 묶기(이 ADR의 앞 판) | 안 씀 | journey의 원문이 "골라서 셋업"을 요구한다. 끄려면 `insight`와 `data`의 코드를 고쳐야 했다 | — |
+| 제3자 plugin, 런타임 plugin 로딩과 격리 | 안 씀 | 요청은 자체 plugin을 골라 setup하는 것이다. 고르는 일은 build 때 끝나고 배포가 하나다. effectrum도 조립을 앱 코드의 library 호출로 한다(`composition.md` "Why there is no resolver tool") | 남이 만든 plugin을 실어야 한다 |
+| 고르는 장치 없이 module을 고정으로 묶기(이 ADR의 앞 판) | 안 씀 | 요청대로 골라서 setup할 수 있어야 한다. 끄려면 `insight`와 `data`의 코드를 고쳐야 했다 | — |
 | optional service 조회로 꺼진 plugin을 견디기 | 안 씀 | effectrum이 module 코드에서 금한다(`module.md`의 lint 표 "Optional lookups"). "없을 때"의 가지가 코드 곳곳에 생긴다 | — |
 | 서버와 웹의 plugin 배열을 사람이 맞추기(better-auth 그대로) | 안 씀 | CLI까지 셋이 맞아야 한다. 한 곳에서 고르고 type이 맞춘다 | type으로 맞추는 방법이 지어지지 않는다 |
-| 고르지 않은 전략 후보를 함께 싣고 runtime에 고르기 | 안 씀 | 이중 경로다(journey의 규칙) | — |
+| 고르지 않은 전략 후보를 함께 싣고 runtime에 고르기 | 안 씀 | 이중 경로다(두지 않는 것이 원칙이다) | — |
 | kino식 registry만(kernel 계약 없이) | 안 씀 | 표면마다의 공통 규칙(누가 부르나, 재시도, 실패 형식)을 module마다 다시 쓰게 된다. effectrum의 조사: 일곱 앱에 `Unauthorized` 오류가 다섯 가지였다(`kernel.md`) | — |
 | plugin마다 package | 지금은 안 씀 | oqa의 lint가 layer package를 전제한다([0001](0001-layers-and-lint.md)). effectrum도 package를 배포 형태로만 본다(`vocabulary.md` "Module") | effectrum이 library와 lint를 낸다 |
 | Saga, bridge module, composite, registry, tracer | 지금은 안 씀 | plugin 둘을 함께 바꾸는 쓰기가 v1에 없고 plugin이 일곱 개다 | 보상이 필요한 plugin 간 쓰기가 생긴다. plugin이 수십 개가 된다 |
@@ -80,9 +80,9 @@ canon subject가 plugin 경계다. subject에 change를 더하면 그 plugin의 
 - 치르는 것: 두 사람이 쓰는 제품에서 plugin을 실제로 끌 일은 드물다. 이 구조의 값은 "끌 수 있다"보다 "plugin이 서로를 모른다"가 검사로 지켜진다는 데 있다 `[INFERENCE]`.
 - 위험: 검증되지 않은 초안(effectrum)의 계약을 따른다. edge의 type 검사는 effectrum에서 설계되지 않았다. 나봄로그의 edge는 spec을 접어 route와 tool을 만드는 데까지만 한다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
-- forca 세션의 해석 둘이 맞는가(가정): 제3자 plugin은 목표가 아니다, 전략 후보도 setup에서 고른다.
+- 내 해석 둘이 맞는가(가정): 제3자 plugin은 목표가 아니다, 전략 후보도 setup에서 고른다.
 - 나봄로그를 effectrum의 pilot으로 삼을 것인가. effectrum의 계획은 pilot module을 지은 뒤 kernel 0.1을 낸다(`effectrum/docs/design/kernel.md` 머리말).
 
 ## 확인하지 못한 것

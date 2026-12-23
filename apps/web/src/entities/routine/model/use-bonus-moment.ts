@@ -4,7 +4,7 @@ import { MOMENT_MS } from "../ui/bonus-moment.tsx";
 /**
  * The acorn that was stuck while this page was open: its sticker id for `MOMENT_MS`, then nothing. The acorns that were
  * there when the page first had its answer (and the ones a later read brings that this device did not stick) are not new,
- * so 똥구리 comes only at the moment a bonus is stuck.
+ * so the red panda comes only at the moment a bonus is stuck.
  */
 export const useBonusMoment = (
   acornIds: ReadonlyArray<string>,

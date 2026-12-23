@@ -50,7 +50,7 @@ export interface MonthWorld {
   readonly failing?: ReadonlyArray<"items" | "occurrences" | "insight" | "photos">;
 }
 
-export const VIEWER = { id: "usr_a", name: "또뚱이", operator: false };
+export const VIEWER = { id: "usr_a", name: "사용자 A", operator: false };
 
 /**
  * The reads of the 할 일 tab's 다가오는 날 group answered with nothing coming (the plans of the next 30 days, the series'

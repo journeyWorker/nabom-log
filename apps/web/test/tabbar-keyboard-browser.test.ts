@@ -1,6 +1,6 @@
 /**
- * The tab bar and a window made lower while a field has the focus, in a real Chrome over the mock server (또뚱이,
- * 2026-12-03: on a call, the calendar had no tab bar and no way to another tab). On a phone a field can keep the focus
+ * The tab bar and a window made lower while a field has the focus, in a real Chrome over the mock server
+ * (the calendar was left with no tab bar and no way to another tab). On a phone a field can keep the focus
  * with no keyboard up (the keyboard put away with the phone's back), and the window can get lower at the same width for
  * something else than the keyboard (a call's pop-up, a split screen): the app cannot tell that from the keyboard while
  * the field has the focus, and the bar steps aside. Once the field lets go of the focus nothing is typed in, and the bar

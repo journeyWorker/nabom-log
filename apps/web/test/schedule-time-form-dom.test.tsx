@@ -103,7 +103,7 @@ const chooseTime = async (
 
 describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day", () => {
   test("schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head", async () => {
-    const { user } = await openPlan("독서 모임");
+    const { user } = await openPlan("정기 모임");
     expect(
       (
         (await screen.findByRole("radio", { name: m.day_all_day() })) as HTMLInputElement
@@ -123,7 +123,7 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
     // the page leaves for the day, and the head says the time once
     expect(await screen.findByText("오후 7:30 – 9:30")).toBeTruthy();
     await untilSettled();
-    const written = mockState().items.find((each) => each.title === "독서 모임");
+    const written = mockState().items.find((each) => each.title === "정기 모임");
     expect(written?.when).toEqual({ kind: "timed", start: "19:30", end: "21:30" });
   });
 
@@ -305,7 +305,7 @@ describe("schedule.time-web.12: a plan that is gone", () => {
 
 describe("schedule.time-web.21: changing only the title leaves the time, the note and the day as they were", () => {
   test("schedule.time-web.21: the write says the title alone, and the plan on the server keeps the rest", async () => {
-    const plan = planOf("독서 모임", addDays(today, 2), {
+    const plan = planOf("정기 모임", addDays(today, 2), {
       when: { kind: "timed", start: "19:30", end: "21:30" },
       memo: "합정 책방",
     });
@@ -315,19 +315,19 @@ describe("schedule.time-web.21: changing only the title leaves the time, the not
     const title = (await screen.findByRole("textbox", {
       name: m.day_title_label(),
     })) as HTMLInputElement;
-    expect(title.value).toBe("독서 모임");
+    expect(title.value).toBe("정기 모임");
     expect(
       ((await screen.findByRole("textbox", { name: m.day_memo_label() })) as HTMLTextAreaElement)
         .value,
     ).toBe("합정 책방");
     await rowOf(m.day_time_start(), "오후 7:30");
     await user.clear(title);
-    await user.type(title, "독서 토론");
+    await user.type(title, "정기 토론");
     await user.click(await SAVE());
     await untilSettled();
     const kept = mockState().items.find((each) => each.id === plan.id);
     expect(kept).toMatchObject({
-      title: "독서 토론",
+      title: "정기 토론",
       when: { kind: "timed", start: "19:30", end: "21:30" },
       memo: "합정 책방",
       placement: { kind: "date", on: addDays(today, 2) },

@@ -11,7 +11,7 @@ const entry = (extra: Partial<Entry>): Entry =>
   ({
     key: "itm_1",
     ref: { kind: "item", id: "itm_1" },
-    title: "독서 모임",
+    title: "정기 모임",
     category: "appointment",
     on: "2026-11-27",
     lastOn: "2026-11-27",

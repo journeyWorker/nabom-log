@@ -163,91 +163,91 @@
   "designReportQuotes": [
     {
       "id": "r01",
-      "quote": "\"일단 PWA 는 ios, android 둘 다야. 그 나는 ios 지만 또뚱이는 android 를 쓰거든.\"",
+      "quote": "PWA는 iOS와 Android를 둘 다 지원한다",
       "design": "코드는 하나다. 두 플랫폼의 차이 표와 시험 절차를 두었다. 확인은 두 기기에서 한다",
       "basis": "지정",
       "section": "4.6, 4.7, 4.8, 8장"
     },
     {
       "id": "r02",
-      "quote": "\"그리고 durable 은.. 뭐 너가 해석한게 맞아. durable object 를 써도 되긴하지만.\"",
+      "quote": "durable은 받은 일을 잃지 않는 성질로 읽는다. Durable Object를 써도 된다",
       "design": "durable은 \"받은 일을 잃지 않는다\"는 성질이다. Durable Object는 허용된 선택지이고 지금은 쓸 이유가 없다",
       "basis": "지정",
       "section": "4.5, 0012, 0016"
     },
     {
       "id": "r03",
-      "quote": "\"첨부할 수 있는 이미지 수는 당장은 제한하지말고. 대신 클라이언트에서 미리 압축해서 주거나 서버에서 압축하는 cloudflare 의 image 관련 기능을 쓰든 해야겠지.\"",
+      "quote": "첨부할 이미지 수는 당장 제한하지 않는다. 대신 기기에서 미리 압축하거나 서버에서 Cloudflare의 이미지 기능으로 압축한다",
       "design": "장수 제한이 없다. 기기에서 압축한다. Cloudflare Images는 B안이다",
       "basis": "지정(제한 없음), 제안(기기에서)",
       "section": "4.8, 0010"
     },
     {
       "id": "r04",
-      "quote": "\"client server sync 는 linear-sync-engine 분석자료가 있을꺼야. 참고하면 되고.\"",
+      "quote": "client-server 동기화는 Linear sync engine 분석 자료를 참고한다",
       "design": "그 분석과 맞춰 봤다. 구조는 그대로이고 오래된 캐시를 버리는 규칙을 더했다",
       "basis": "지정(참고), 제안(유지)",
       "section": "4.6, 0008"
     },
     {
       "id": "r05",
-      "quote": "\"deps-cruiser 최신은 ts 7.1 beta 까지 지원해. deps 최신 상태로 봐야지. 쓰는 라이브러리들을.\"",
+      "quote": "쓰는 라이브러리를 최신으로 맞춘다. dependency-cruiser 최신판은 TypeScript 7.1 beta까지 지원한다",
       "design": "버전을 2026-11-25의 npm 기준으로 고정했다. TypeScript는 7.1.0-beta다",
       "basis": "지정",
       "section": "4.13, 0001"
     },
     {
       "id": "r06",
-      "quote": "\"cf 에 workers 말고도 container 서비스도 있어.\"",
+      "quote": "Workers 말고 Cloudflare의 Containers도 검토한다",
       "design": "Workers 하나로 간다. Containers는 B안이다",
       "basis": "제안",
       "section": "0016"
     },
     {
       "id": "r07",
-      "quote": "\"그 cli, mcp, http 한 표면은 이미 구현해놓은게 있지 않아 다른데서?\"",
+      "quote": "CLI, MCP, HTTP를 한 표면으로 구현한 선례를 찾아 참고한다",
       "design": "kino `apps/kino`의 구조를 선례로 삼는다. 콜론 경로는 따르지 않는다",
       "basis": "지정",
       "section": "4.2, 0003"
     },
     {
       "id": "r08",
-      "quote": "\"내가 http 의 QUERY 메소드를 쓰라고 했는데 가이드 문서가 잘못된듯.\" \"아니 :query 는 안쓰고. QUERY http method 로 하는게 맞지?\" \"쿼리 body 는 mongodb 규격인거 알지?\" \"내가 저거 콜론 쓰지말라고 했던거 같은데.\"",
+      "quote": "읽기는 `:query` 접미사 없이 HTTP QUERY method로 한다. query body는 MongoDB 규격을 따르고 경로에 콜론을 쓰지 않는다",
       "design": "읽기는 `GET`과 `QUERY`, 조건은 `{ where, sort, include }`, 경로에 콜론이 없다",
       "basis": "지정",
       "section": "4.2, 0003"
     },
     {
       "id": "r09",
-      "quote": "\"음.. db 가 확실하지 않으면. neon 을 쓸까해. supabase 는 싫더라. 그냥 pg 가 아니여서.\"",
+      "quote": "DB가 확실하지 않으면 Neon을 쓴다. Supabase는 순수한 Postgres가 아니라서 제외한다",
       "design": "D1의 불확실은 실험으로 풀렸다. D1을 유지하고 Neon을 B안으로 둔다(Workers에서 닿는 길은 Hyperdrive다). Supabase는 후보가 아니다",
       "basis": "지정(조건, Supabase 제외), 제안(D1 유지)",
       "section": "4.5, 0007"
     },
     {
       "id": "r10",
-      "quote": "\"free plan 기준 vercel 로 갈 수도 있고.\"",
+      "quote": "무료 요금제를 기준으로 Vercel로 갈 수도 있다",
       "design": "B안이다. 전환 조건을 적었다",
       "basis": "제안",
       "section": "0016"
     },
     {
       "id": "r11",
-      "quote": "\"https://github.com/lucas-barake/effect-local 뭐 이런것도 있더라.\"와 awesome-effect 목록",
+      "quote": "effect-local(https://github.com/lucas-barake/effect-local)과 awesome-effect 목록을 살펴본다",
       "design": "effect-local은 참고만 한다. Cloudflare용 Effect library는 의존에 넣지 않는다",
       "basis": "제안",
       "section": "5.2, 5.4"
     },
     {
       "id": "r12",
-      "quote": "\"그리고 처음부터 설계는 나랑 또뚱이 둘만 올 수 있는 구조가 아니라 여러명이 쓸 수 있는 구조는 맞지?\"",
+      "quote": "처음부터 여러 사람이 쓸 수 있는 구조로 한다",
       "design": "맞다. 사람 수의 상한은 구조에 없다",
       "basis": "지정",
       "section": "2.4"
     },
     {
       "id": "r13",
-      "quote": "\"그.. indexedDB. 써도 되는데, dexie 같은거 끼어서 써도 돼. 왠만하면 관리되면 좋으니까.\"",
+      "quote": "IndexedDB를 쓰되 Dexie처럼 관리되는 라이브러리를 거쳐도 된다",
       "design": "outbox와 캐시의 저장소는 Dexie다",
       "basis": "지정(허용), 제안(채택)",
       "section": "4.6, 0008"
@@ -281,7 +281,7 @@
     {
       "id": "r05",
       "promise": "앱은 계획과 기록을 스스로 바꾸지 않는다",
-      "failureDefinition": "또뚱이가 하지 않은 변경이 그의 journal에 있다(자정 자동 이월, 자동 함, 추천 자동 적용)",
+      "failureDefinition": "사용자가 하지 않은 변경이 그 사람의 journal에 있다(자정 자동 이월, 자동 함, 추천 자동 적용)",
       "verification": "journal의 actor 검사: 모든 event의 actor가 그 사람이거나 그가 승인한 가져오기다"
     },
     {
@@ -445,7 +445,7 @@
       "id": "r18",
       "rule": "생성물은 생성기로만 만든다",
       "check": "`bun run gen:check`(바이트 비교)",
-      "origin": "oqa의 후회(Main이 전달), `kino/package.json` `outputs:check`"
+      "origin": "oqa의 후회, `kino/package.json` `outputs:check`"
     },
     {
       "id": "r19",
@@ -571,7 +571,7 @@
     {
       "id": "r07",
       "structure": "port의 spec → 세 표면",
-      "supportedFeatures": "전 기능의 API. journey의 CLI·MCP 운영"
+      "supportedFeatures": "전 기능의 API. 운영자의 CLI·MCP 운영"
     },
     {
       "id": "r08",
@@ -1730,7 +1730,7 @@
       "id": "r02",
       "table": "`rejected`",
       "stores": "거절된 command와 그 failure",
-      "rule": "앱이 오래됐다는 이유로 지우지 않는다. \"반영하지 못한 기록\"으로 또뚱이가 보고 지운다. 로그아웃과 초대 취소에서만 같이 지워진다"
+      "rule": "앱이 오래됐다는 이유로 지우지 않는다. \"반영하지 못한 기록\"으로 사용자가 보고 지운다. 로그아웃과 초대 취소에서만 같이 지워진다"
     },
     {
       "id": "r03",
@@ -1964,7 +1964,7 @@
   "feedbackPayloadScope": [
     {
       "id": "r01",
-      "category": "또뚱이가 쓰는 것",
+      "category": "사용자가 쓰는 것",
       "included": "종류(제안, 불편), 글, 직접 고른 스크린샷(선택)",
       "excluded": "—"
     },
@@ -2363,7 +2363,7 @@
       "candidate": "CLI 문법 검사",
       "size": "—",
       "current": "Rust(`atip check`)",
-      "rationale": "journey의 Rust 도구를 CI에서 부른다",
+      "rationale": "팀의 Rust 도구를 CI에서 부른다",
       "moveCondition": "—"
     }
   ],
@@ -2832,7 +2832,7 @@
       "id": "r09",
       "item": "콜론 경로(`POST …:query`), operation마다의 MCP tool, stdio MCP",
       "source": "kino",
-      "rationale": "이전 방식이다(journey). Worker에는 오래 사는 process가 없다"
+      "rationale": "이전 방식이다. Worker에는 오래 사는 process가 없다"
     },
     {
       "id": "r10",
@@ -2858,21 +2858,21 @@
       "id": "r01",
       "option": "사용자당 Durable Object + SQLite가 기록원본",
       "current": "지금은 안 씀(허용된 선택지)",
-      "rationale": "저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. journey가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인)",
+      "rationale": "저장소가 둘이 된다(better-auth는 D1이 필요하다. better-auth 문서). migration이 객체마다 돈다. 운영자가 한 사람의 data를 한 곳에서 SQL로 볼 수 없다. 단일 작성자에서는 D1의 유일 제약 재시도로 직렬화가 된다(로컬 실험으로 확인)",
       "revisitCondition": "두 기기의 동시 쓰기 재시도가 하루 10회를 넘는다. 기기 사이 실시간 반영이 요구된다(그때는 hint 채널부터 검토한다). DB 하나의 크기 한도에 닿는다. 사람별 격리나 삭제가 요구된다"
     },
     {
       "id": "r02",
       "option": "Neon(Postgres) + Hyperdrive",
       "current": "지금은 안 씀(B안)",
-      "rationale": "journey의 조건은 \"db 가 확실하지 않으면\"이다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다",
+      "rationale": "요청의 조건은 DB가 확실하지 않을 때다. D1의 불확실은 실험으로 풀렸다. 옮기면 schema 파일과 adapter를 다시 쓰고 운영이 두 곳이 된다",
       "revisitCondition": "4.5의 전환 조건"
     },
     {
       "id": "r03",
       "option": "Supabase",
       "current": "안 씀",
-      "rationale": "journey: \"supabase 는 싫더라. 그냥 pg 가 아니여서.\"",
+      "rationale": "사용자의 요청: 순수한 Postgres가 아니라서 제외한다",
       "revisitCondition": "—"
     },
     {
@@ -2886,14 +2886,14 @@
       "id": "r05",
       "option": "읽기를 `GET`의 URL query나 `POST …:query`로",
       "current": "안 씀",
-      "rationale": "journey: 읽기는 QUERY method, 콜론을 쓰지 않는다",
+      "rationale": "사용자의 요청: 읽기는 QUERY method, 콜론을 쓰지 않는다",
       "revisitCondition": "한 경로에서 QUERY가 막힌다. 그 경로에만 GET을 더한다"
     },
     {
       "id": "r06",
       "option": "사진 장수의 한도",
       "current": "안 씀",
-      "rationale": "journey: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표)",
+      "rationale": "사용자의 요청: 당장은 제한하지 않는다. 비용이 한도를 요구하지도 않는다(4.8의 표)",
       "revisitCondition": "—"
     },
     {
@@ -2907,7 +2907,7 @@
       "id": "r08",
       "option": "IndexedDB를 직접 쓰거나 Effect의 `IndexedDb*`로",
       "current": "안 씀",
-      "rationale": "journey가 Dexie를 허용했다. `IndexedDb*`는 unstable이다",
+      "rationale": "사용자가 Dexie를 허용했다. `IndexedDb*`는 unstable이다",
       "revisitCondition": "`IndexedDb*`가 stable이 된다"
     },
     {
@@ -2949,7 +2949,7 @@
       "id": "r14",
       "option": "effectrum 초안의 소문자 failure code",
       "current": "안 씀",
-      "rationale": "atip 1.6이 더 나중이고 journey의 계약이다(팀 관례 조사(비공개 자료)의 \"충돌·불일치\" 표에서 에러 코드 형식 행)",
+      "rationale": "atip 1.6이 더 나중에 정해진 계약이다(팀 관례 조사(비공개 자료)의 \"충돌·불일치\" 표에서 에러 코드 형식 행)",
       "revisitCondition": "effectrum이 atip을 따르지 않기로 정한다"
     },
     {
@@ -2977,7 +2977,7 @@
       "id": "r18",
       "option": "Cloudflare Access로 로그인",
       "current": "안 씀",
-      "rationale": "journey가 better-auth를 지정했다. 로그인 화면과 초대 관리를 우리가 통제하지 못한다",
+      "rationale": "사용자가 better-auth를 지정했다. 로그인 화면과 초대 관리를 우리가 통제하지 못한다",
       "revisitCondition": "—"
     },
     {
@@ -3005,7 +3005,7 @@
       "id": "r22",
       "option": "GitHub fine-grained personal access token",
       "current": "안 씀",
-      "rationale": "journey 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다",
+      "rationale": "운영자 개인에 묶이고 만료마다 바꿔야 한다. GitHub 문서가 오래 가는 연동에는 App을 권한다. 둘을 함께 받는 fallback은 두지 않는다",
       "revisitCondition": "App 설치가 저장소 정책에 막힌다"
     },
     {
@@ -3040,7 +3040,7 @@
       "id": "r27",
       "option": "제3자 plugin, 런타임 plugin 로딩과 격리",
       "current": "안 씀",
-      "rationale": "journey의 말은 \"자체 플러그인들을 골라서 셋업\"이다. 고르는 일은 build 때 끝나고 배포가 하나다",
+      "rationale": "요청은 자체 plugin을 골라 setup하는 것이다. 고르는 일은 build 때 끝나고 배포가 하나다",
       "revisitCondition": "남이 만든 plugin을 실어야 한다"
     },
     {
@@ -3196,7 +3196,7 @@
       "id": "r03",
       "decision": "operation과 collection의 이름, 입력",
       "reversibility": "중간",
-      "why": "새 이름으로 바꾸고 옛 client는 거절한다. 그래서 collection의 이름은 증분 1 전에 journey가 본다(9장 결정 21)"
+      "why": "새 이름으로 바꾸고 옛 client는 거절한다. 그래서 collection의 이름은 증분 1 전에 사용자가 본다(9장 결정 21)"
     },
     {
       "id": "r04",
@@ -3252,7 +3252,7 @@
       "id": "r03",
       "increment": "2. 제보",
       "deliverables": "제보 화면, Workflow, GitHub issue, 내가 보낸 제안",
-      "doneCondition": "또뚱이가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다"
+      "doneCondition": "사용자가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다"
     },
     {
       "id": "r04",
@@ -3378,14 +3378,14 @@
     {
       "id": "r12",
       "number": "11",
-      "decision": "내가 보낸 제안에 journey의 답글을 보이나",
+      "decision": "내가 보낸 제안에 운영자의 답글을 보이나",
       "proposal": "상태만",
       "impactIfDifferent": "[0013](adr/0013-feedback-to-github.md)"
     },
     {
       "id": "r13",
       "number": "12",
-      "decision": "프로토타입 기록 이관. **결정됨(위임)**: 증분 8에 넣지 않는다. 또뚱이의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(`docs/design/decisions.md`의 \"프로토타입 기록 이관\" 결정)",
+      "decision": "프로토타입 기록 이관. **결정됨(위임)**: 증분 8에 넣지 않는다. 사용자의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(`docs/design/decisions.md`의 \"프로토타입 기록 이관\" 결정)",
       "proposal": "—",
       "impactIfDifferent": "[0014](adr/0014-backup-export.md)"
     },
@@ -3434,7 +3434,7 @@
     {
       "id": "r20",
       "number": "20",
-      "decision": "읽기의 paging을 어디에 두나. Main이 전한 지시는 body에 `page`를 적었고, 승인된 팀 규칙은 `limit`과 `cursor`를 URL에 두고 body에 넣지 않는다",
+      "decision": "읽기의 paging을 어디에 두나. 요청은 body에 `page`를 두는 것이었고, 승인된 팀 규칙은 `limit`과 `cursor`를 URL에 두고 body에 넣지 않는다",
       "proposal": "팀 규칙대로(URL)",
       "impactIfDifferent": "[0003](adr/0003-one-declaration-three-surfaces.md)"
     },

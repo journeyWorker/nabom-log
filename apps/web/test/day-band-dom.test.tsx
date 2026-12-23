@@ -47,7 +47,7 @@ scenario(
         state.items = [
           plan(today, "편지지 사기", { category: "todo" }),
           plan(today, "책 반납 연장", { category: "todo" }),
-          plan(today, "원고 퇴고", { category: "todo", outcome: "done", doneOn: today }),
+          plan(today, "서류 검토", { category: "todo", outcome: "done", doneOn: today }),
         ] as never;
       },
     });
@@ -59,7 +59,7 @@ scenario(
     });
     expect(line.textContent).toContain("편지지 사기");
     expect(line.textContent).toContain("책 반납 연장");
-    expect(line.textContent).not.toContain("원고 퇴고");
+    expect(line.textContent).not.toContain("서류 검토");
     const circles = line.querySelectorAll("[data-slot=routine-circle]").length;
     expect(line.textContent?.startsWith(`${m.day_fold_left({ count: circles + 2 })} · `)).toBe(
       true,

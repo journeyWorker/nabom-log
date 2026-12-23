@@ -1,6 +1,6 @@
 # 0014. 백업과 내보내기
 
-상태: 제안(2026-11-26에 고침). 근거: 제안. "기록은 또뚱이의 것이고 들고 나갈 수 있다"는 비공개 자료 `00-synthesis`의 원칙에서 온다. 2026-11-26에 가져오기의 충돌 처리와 프로토타입 기록 이관을 `docs/design/decisions.md`의 결정에 맞췄다.
+상태: 제안(2026-11-26에 고침). 근거: 제안. 기록은 사용자의 것이고 들고 나갈 수 있다는 원칙은 비공개 자료 `00-synthesis`에서 온다. 2026-11-26에 가져오기의 충돌 처리와 프로토타입 기록 이관을 `docs/design/decisions.md`의 결정에 맞췄다.
 
 ## 맥락
 
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | 플랫폼 | D1 Time Travel | 7일(무료) `[확인: https://developers.cloudflare.com/d1/reference/time-travel/]` | 방금의 대량 손상 |
 | 자체 백업 | 주 1회 Cron이 사람마다 journal을 R2 `backups/<owner>/<date>.json`에 쓴다 | 8주치 | 7일을 넘긴 손상, D1의 사고 |
-| 내보내기 | 또뚱이가 요청해 자기 기기에 받는다 | 요청할 때 | 서비스를 접음, 계정을 잃음 |
+| 내보내기 | 사용자가 요청해 자기 기기에 받는다 | 요청할 때 | 서비스를 접음, 계정을 잃음 |
 
 2. **정본은 JSON 번들이다.** `{ format: "nabom-log/export/1", exportedAt, zone, owner, events[], snapshot, photos[] }`. journal 전체와 현재 snapshot을 함께 담는다. snapshot만 읽어도 지금 상태를 알고, events를 접으면 같은 snapshot이 나온다.
 3. **event는 CloudEvents 1.0 JSON 형식이다.** kernel의 Event를 아래 표로 옮긴다. 확장 attribute 이름은 소문자와 숫자만 쓰고(spec의 MUST) 20자를 넘지 않는다(SHOULD). `subject`는 문자열이다 `[확인: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md]`.
@@ -84,17 +84,17 @@ backup-export, backup-restore, onboarding-empty(빈 상태에서 가져오기).
 | Time Travel만 믿기 | 안 씀 | 7일이다. 한 주 뒤에 알아챈 손상을 못 되돌린다. DB 전체가 돌아가 다른 사람의 기록도 되돌린다 | — |
 | 서버에서 zip 만들기 | 안 씀 | CPU 10 ms | 유료 요금제로 간다 |
 | 복원이 덮어쓰기(프로토타입) | 안 씀 | 지금의 기록을 잃는다. atip의 파괴적 명령 규칙이 미리보기와 digest를 요구한다(`atip/spec/atip-1.md` 11장) | — |
-| R2 밖의 곳에 2차 백업 | 지금은 안 씀 | 가능한 한 전부 Cloudflare. 또뚱이 기기의 내보내기가 밖의 사본이다 | Cloudflare 계정을 잃을 위험이 걱정된다 |
+| R2 밖의 곳에 2차 백업 | 지금은 안 씀 | 가능한 한 전부 Cloudflare. 사용자 기기의 내보내기가 밖의 사본이다 | Cloudflare 계정을 잃을 위험이 걱정된다 |
 
 ## 결과
 
-- 좋아지는 것: 서비스가 없어져도 또뚱이의 기록은 읽을 수 있는 파일로 남는다. 일정은 표준 캘린더에서 열린다.
+- 좋아지는 것: 서비스가 없어져도 사용자의 기록은 읽을 수 있는 파일로 남는다. 일정은 표준 캘린더에서 열린다.
 - 치르는 것: 번들의 형식(`nabom-log/export/1`)은 계약이다. 바꾸면 옛 번들을 읽는 코드가 필요하다. 그래서 형식에 버전이 있고 event는 표준을 쓴다.
 - 치르는 것: 주간 백업이 R2를 쓴다. 한 사람 10년의 journal이 약 350 MB다 `[INFERENCE: event 0.5 KB × 70만]`. 8주치를 두면 나중에는 gzip과 증분이 필요하다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
-- 프로토타입 기록 이관은 정해졌다(`docs/design/decisions.md`의 "프로토타입 기록 이관" 결정). 증분 8에 넣지 않는다. 또뚱이의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다.
+- 프로토타입 기록 이관은 정해졌다(`docs/design/decisions.md`의 "프로토타입 기록 이관" 결정). 증분 8에 넣지 않는다. 사용자의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다.
 
 ## 확인하지 못한 것
 

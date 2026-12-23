@@ -1,12 +1,12 @@
-/** 승상 역: the operator, ten days of a person who builds the app and writes his own days down less than she does. */
+/** 사용자 B: the operator, ten days of a person who writes fewer days down than 사용자 A does. */
 import { DEFAULT_EMOTIONS } from "@nabom/domain";
 import { Life } from "./script.ts";
 
-export const journey = (life: Life): void => {
+export const userB = (life: Life): void => {
   const FIRST = -10;
   const routines = [
     { name: "운동", color: "green", days: [1, 3, 5], keeps: 0.8, when: "19:30" },
-    { name: "코드 리뷰", color: "blue", days: [1, 2, 3, 4, 5], keeps: 0.85, when: "17:50" },
+    { name: "영어 공부", color: "blue", days: [1, 2, 3, 4, 5], keeps: 0.85, when: "17:50" },
   ] as const;
   const made = routines.map((routine, index) => {
     const at = life.at(FIRST, "09:00") + index * 60_000;
@@ -60,11 +60,11 @@ export const journey = (life: Life): void => {
       });
     }
   };
-  plan("주간 회의", "appointment", -7, -9, -7);
-  plan("배포 확인", "important", -4, -6, -4);
-  plan("리뷰 코멘트 정리", "todo", -2, -3, -2);
-  plan("또뚱이 생일 케이크 예약", "anniversary", 10, -2);
-  plan("주간 회의", "appointment", 0, -7, 0);
+  plan("분리 수거", "appointment", -7, -9, -7);
+  plan("우편 확인", "important", -4, -6, -4);
+  plan("책상 서랍장 정리", "todo", -2, -3, -2);
+  plan("가족 기념일 꽃 주문하기", "anniversary", 10, -2);
+  plan("분리 수거", "appointment", 0, -7, 0);
   plan("장 보기", "todo", 1, -1);
   plan("치과 정기 검진", "appointment", 6, -4);
 
@@ -92,7 +92,7 @@ export const journey = (life: Life): void => {
   });
   const diary = life.at(-4, "23:20");
   life.do(diary, "POST", `/v1/days/${life.day(-4)}/diary`, "diary", {
-    text: "배포가 한 번에 됐다. 이럴 때일수록 확인을 한 번 더 한다.\n또뚱이가 쓰는 걸 옆에서 보니 화면 문구가 어색한 곳을 바로 짚는다. 고맙다.",
+    text: "빨래가 한 번에 말랐다. 이런 날일수록 창문을 한 번 더 연다.\n저녁을 먹고 동네를 천천히 걸으니 하루 동안 뭉친 어깨가 좀 풀린다. 좋다.",
     today: life.d(diary),
   });
 };

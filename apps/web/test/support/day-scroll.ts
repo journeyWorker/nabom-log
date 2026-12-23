@@ -79,7 +79,7 @@ export const dayWorld = (more = 6): string => {
       ...(start === undefined || end === undefined ? {} : { when: { kind: "timed", start, end } }),
     });
   };
-  put("독서 모임", TODAY, "13:30", "15:00");
+  put("정기 모임", TODAY, "13:30", "15:00");
   put("은행 상담", TODAY, "15:30", "16:30");
   put("저녁 약속", TODAY, "19:00", "21:00");
   put("아침 회의", TOMORROW, "09:00", "10:00");

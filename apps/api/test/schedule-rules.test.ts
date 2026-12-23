@@ -65,7 +65,7 @@ describe("the rule of a repeat", () => {
   test("schedule.rule.01: made on 11/28 as the second Saturday of every month, the first occurrence is 12/12", async () => {
     const p = await person(api, boss, "rr01");
     const got = await start(p, {
-      title: "독서 모임",
+      title: "정기 모임",
       rrule: "FREQ=MONTHLY;BYDAY=2SA",
       start: "2026-11-28",
     });
@@ -73,7 +73,7 @@ describe("the rule of a repeat", () => {
     expect(got.body.data).toMatchObject({ rrule: "FREQ=MONTHLY;BYDAY=2SA", start: "2026-11-28" });
     const list = await expand(p, "2026-11-01", "2027-03-31");
     expect(daysOf(list)).toEqual(["2026-12-12", "2027-01-09", "2027-02-13", "2027-03-13"]);
-    expect(list[0]).toMatchObject({ title: "독서 모임", rrule: "FREQ=MONTHLY;BYDAY=2SA" });
+    expect(list[0]).toMatchObject({ title: "정기 모임", rrule: "FREQ=MONTHLY;BYDAY=2SA" });
     // the rule is kept as its one text, whatever order it was written in
     const other = await start(p, {
       rrule: "BYDAY=TU,TH;INTERVAL=2;FREQ=WEEKLY",
@@ -150,7 +150,7 @@ describe("a plan made to repeat", () => {
     const id = itemId();
     const got = await as(api, p.cookie).write("POST", "/v1/plan-items", {
       id,
-      title: "독서 모임",
+      title: "정기 모임",
       placement: { kind: "date", on: "2026-11-26" },
       ...body,
     });
@@ -170,7 +170,7 @@ describe("a plan made to repeat", () => {
     expect(got.status).toBe(200);
     expect(got.body.data).toMatchObject({
       id: into,
-      title: "독서 모임",
+      title: "정기 모임",
       start: "2026-11-26",
       when: EVENING,
       memo: "합정 책방",

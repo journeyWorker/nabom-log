@@ -69,7 +69,7 @@ export function ShellSections() {
   return (
     <>
       <Specimen
-        name="Alert (Avara alert, soft): a word of Ttottungi, a notice, a failed read"
+        name="Alert (Avara alert, soft): a word of the squirrel, a notice, a failed read"
         note="The tone comes in from the left. Buttons stand under the words on a phone, beside them from 640px."
         cells={{
           default: (
@@ -78,7 +78,7 @@ export function ShellSections() {
                 tone="brand"
                 media={
                   <ImageFade
-                    src={characters.ttottungi.wave}
+                    src={characters.squirrel.wave}
                     width={267}
                     height={256}
                     alt=""
@@ -135,7 +135,7 @@ export function ShellSections() {
         cells={{
           default: (
             <EmptyStart
-              picture={<ImageFade src={characters.ttongguri.sit} alt="" className="h-16 w-auto" />}
+              picture={<ImageFade src={characters.redPanda.sit} alt="" className="h-16 w-auto" />}
               line="A month of days gathers here."
               start={{ label: "Write today", onClick: noop }}
               className="mx-0 my-0"
@@ -151,7 +151,7 @@ export function ShellSections() {
               <CardContent className="flex flex-col gap-1 pt-5">
                 <p className="text-title font-bold">All done today</p>
                 <p className="text-label text-muted-foreground">Three of three.</p>
-                <ImageFade src={characters.ttottungi.jump} alt="" className="h-20 w-auto" />
+                <ImageFade src={characters.squirrel.jump} alt="" className="h-20 w-auto" />
               </CardContent>
               <CardFooter>
                 <Button size="touch" onClick={noop}>

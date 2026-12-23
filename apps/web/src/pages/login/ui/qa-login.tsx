@@ -4,7 +4,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { Button, Input } from "~/shared/ui/index.ts";
 import { afterSignIn } from "../model/after-sign-in.ts";
 
-const PERSONAS = ["ttottungi", "journey", "empty"] as const;
+const PERSONAS = ["user-a", "user-b", "empty"] as const;
 type Persona = (typeof PERSONAS)[number];
 
 type Issue = "invalid" | "not-found" | "not-selected" | "not-ready" | "seed-failed" | "unavailable";
@@ -127,10 +127,10 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
               });
           }}
         >
-          {persona === "ttottungi"
-            ? m.qa_ttottungi()
-            : persona === "journey"
-              ? m.qa_journey()
+          {persona === "user-a"
+            ? m.qa_user_a()
+            : persona === "user-b"
+              ? m.qa_user_b()
               : m.qa_empty()}
         </Button>
       ))}

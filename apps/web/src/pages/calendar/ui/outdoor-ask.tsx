@@ -7,7 +7,7 @@ import { Alert, Button } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
 
 /**
- * The line under `야외` of a plan's page when it is turned on: an `Alert` of Ttottungi's (`brand`, no title) `비나 눈 소식이 생기면 알려 줄까요?` with `알림 받기` (the
+ * The line under `야외` of a plan's page when it is turned on: an `Alert` of the squirrel's (`brand`, no title) `비나 눈 소식이 생기면 알려 줄까요?` with `알림 받기` (the
  * browser asks for the permission in that press) and `괜찮아요` (this device is not asked again; the settings turn it on).
  * In an iPhone's Safari tab, where notifications cannot be had, it says to add the app to the home screen and shows the
  * steps. It opens in 200ms when the switch is turned on and only then: a plan that was outdoors when its page opened

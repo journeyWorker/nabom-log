@@ -103,7 +103,7 @@ const dev = () => {
     ...base,
     workersDev: true,
     // The Worker runs next to D1 (region APAC): a request asks D1 several times one after another, and each round trip from
-    // another colo cost ~0.17 s (docs/architecture/measurements/insights-latency.md). Both people are in Korea.
+    // another colo cost ~0.17 s (docs/architecture/measurements/insights-latency.md). The users are in Korea.
     placement: { region: "aws:ap-southeast-1" },
     env: { ...base.env, ...posthog() },
   };

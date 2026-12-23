@@ -1,16 +1,16 @@
 # 운영 나봄로그가 느린 이유: Worker와 D1의 자리, 첫 화면의 500 ms
 
-2026-12-20에 "요새 사이트 로딩이 느리다"는 지적(지시 242항)을 받고 운영(`nabom.chorok.day`)을 쟀다. 숫자는 운영 Workers Logs와 Workers Traces(보관 7일, 2026-12-13~12-20), PostHog `$web_vitals`(45일), 이 맥의 한국 회선(`loc=KR`)에서 보낸 `curl`에서 읽었다.
+사용자의 요청(2026-12-20): 사이트 로딩이 느린 원인을 찾는다. 그래서 운영(`nabom.chorok.day`)을 쟀다. 숫자는 운영 Workers Logs와 Workers Traces(보관 7일, 2026-12-13~12-20), PostHog `$web_vitals`(45일), 이 맥의 한국 회선(`loc=KR`)에서 보낸 `curl`에서 읽었다.
 
 ## 결론
 
 1. **운영 API 요청 하나에 서버 안에서만 0.4~0.6초가 든다.** 그중 대부분은 D1 왕복이다. D1 문장 자체는 0.06~0.3 ms인데 D1 호출 span은 중앙값 약 0.11초이고, 로그인한 요청은 D1을 4~6번 차례로 부른다.
 2. **운영 Worker는 SIN에서 돌고 운영 D1 primary는 SIN에 없다.** `placement.region`이 `aws:ap-southeast-1`이어서 응답마다 `cf-placement: remote-SIN`이 붙는다. 운영 D1 span의 `served_by_colo`는 2026-12-15 16:22 UTC까지 ICN, 그 뒤로 KIX다. 보관된 7일 동안 SIN은 한 번도 없다. 이 설정은 dev D1(SIN)을 기준으로 정했다(`insights-latency.md`). 운영 D1도 SIN이라고 가정했던 것으로 본다[INFERENCE: 설정 커밋에 운영 D1 위치를 잰 기록이 없다].
-3. **이 맥의 요청은 한국이 아닌 미국 서부 colo로 들어온다.** 이 맥의 한국 회선은 SEA(가끔 LAX)로 들어온다. 또뚱이의 Android(Korea Telecom)도 SEA로 들어왔다는 것은 앞 세션이 운영 Workers Logs에서 읽은 것이고 원자료 경로를 남기지 않았다[INFERENCE]. 승상의 iOS는 재지 않았다. 그래서 이 맥의 요청은 한국에서 SEA, SEA에서 SIN, SIN에서 KIX를 차례로 거친다.
+3. **이 맥의 요청은 한국이 아닌 미국 서부 colo로 들어온다.** 이 맥의 한국 회선은 SEA(가끔 LAX)로 들어온다. Android를 쓰는 사용자의 기기도 SEA로 들어왔다는 것은 앞 세션이 운영 Workers Logs에서 읽은 것이고 원자료 경로를 남기지 않았다[INFERENCE]. iPhone을 쓰는 사용자의 기기는 재지 않았다. 그래서 이 맥의 요청은 한국에서 SEA, SEA에서 SIN, SIN에서 KIX를 차례로 거친다.
 4. **고친 것 하나(서버):** 운영 `env.production.placement.region`을 `aws:ap-northeast-3`(오사카, KIX 근처)로 바꿨다(#115). dev는 D1이 SIN이므로 그대로 둔다. 코드에서 바꿨고 운영에는 아직 없다(2026-12-21 확인: 운영 응답이 아직 `remote-SIN`). 서버 답이 오는 시각, 처음 여는 열기, 31일 뒤 열기를 당길 것으로 본다[INFERENCE]. 따뜻한 다시 열기의 첫 그림은 서버를 기다리지 않으므로(아래 "첫 화면") 이 변경과 상관없다. 배포 뒤 다시 재기 전에는 줄어든 양을 모른다.
-5. **고친 것 둘(첫 화면):** 앱을 열 때마다 첫 화면의 틀이 0.5초 더 머물렀다. `/_app` 라우트는 `pendingMs: 0`으로 기다림 화면(`AppPending`)을 바로 그린다. 그런데 TanStack Router는 한 번 그린 기다림 화면을 `defaultPendingMinMs`(500 ms) 동안 붙잡는다. 기기에 남은 읽기로 사람을 바로 알아도 목록은 그 뒤에 그려진다. `pendingMinMs: 0`을 주어 사람을 읽는 즉시 화면이 바뀌게 고쳤다(#118, D143). 이 설정은 처음 커밋(2026-11-28)부터 있었다. 또뚱이가 매일 하는 따뜻한 다시 열기에서 줄어드는 것은 이 0.5초다. 이것도 운영에는 아직 없다(2026-12-21 확인).
+5. **고친 것 둘(첫 화면):** 앱을 열 때마다 첫 화면의 틀이 0.5초 더 머물렀다. `/_app` 라우트는 `pendingMs: 0`으로 기다림 화면(`AppPending`)을 바로 그린다. 그런데 TanStack Router는 한 번 그린 기다림 화면을 `defaultPendingMinMs`(500 ms) 동안 붙잡는다. 기기에 남은 읽기로 사람을 바로 알아도 목록은 그 뒤에 그려진다. `pendingMinMs: 0`을 주어 사람을 읽는 즉시 화면이 바뀌게 고쳤다(#118, D143). 이 설정은 처음 커밋(2026-11-28)부터 있었다. 매일 하는 따뜻한 다시 열기에서 줄어드는 것은 이 0.5초다. 이것도 운영에는 아직 없다(2026-12-21 확인).
 6. **고친 것 셋(처음 여는 열기의 빈 화면):** 앱의 스타일시트가 첫 그림을 붙잡아 Fast 3G에서 처음 열면 흰 화면이 수 초 섰다. 종이색을 첫 바이트부터 칠하고 스타일시트가 첫 그림을 막지 않게 했다(PR 120, D143). 쓸 수 있는 화면이 오는 시각은 그대로이고 빈 화면만 정리한다. 운영에는 아직 없다.
-7. **242항이 다 풀린 것은 아니다.** 아래 "남은 것"이 그대로 있다. 배포 뒤 `cf-placement: remote-KIX`와 Android 따뜻한 열기의 LCP 중앙값을 다시 재서 판정한다. 기준은 12-06 이전 중앙값 0.5~0.85초다.
+7. **느린 로딩이 다 풀린 것은 아니다.** 아래 "남은 것"이 그대로 있다. 배포 뒤 `cf-placement: remote-KIX`와 Android 따뜻한 열기의 LCP 중앙값을 다시 재서 판정한다. 기준은 12-06 이전 중앙값 0.5~0.85초다.
 
 ## 숫자
 
@@ -52,7 +52,7 @@ D1이 ICN에서 KIX로 옮긴 뒤에도 중앙값은 같다. 그래서 최근 �
 
 ### 첫 화면 (dev Worker와 mock 개발 서버, WebKit, 2026-12-20)
 
-dev Worker에 QA 사람(`perf242a`, 또뚱이)을 시드하고 `/`를 열어 머리 제목(`h2.text-title`)과 첫 목록 항목이 DOM에 생기는 시각, `/v1` 요청의 시작과 끝을 쟀다.
+dev Worker에 QA 사람(`perf242a`, 페르소나 `user-a`)을 시드하고 `/`를 열어 머리 제목(`h2.text-title`)과 첫 목록 항목이 DOM에 생기는 시각, `/v1` 요청의 시작과 끝을 쟀다.
 
 | 열기 | 제목 ms | 첫 항목 ms | 첫 `/v1` 요청 시작 ms |
 |---|---|---|---|
@@ -113,4 +113,4 @@ curl -sD - -o /dev/null https://nabom.chorok.day/v1/status | grep -i cf-placemen
 
 - D1 span 통계에는 `*/10` cron의 D1 호출도 섞인다. 배치(placement)는 `scheduled()`에 적용되지 않으므로 요청의 D1 왕복은 요청 trace에서 따로 센다.
 - D1 primary가 다시 옮겨 가면(`served_by_colo`가 바뀌면) 이 설정도 함께 옮긴다.
-- 첫 화면은 dev Worker에 `bun run dev:seed-qa --run <id> --only ttottungi`로 사람을 만들고 `POST /api/qa/login` 뒤 `/`를 다시 열며, 제목과 목록 항목이 DOM에 생기는 시각을 `MutationObserver`로 잰다.
+- 첫 화면은 dev Worker에 `bun run dev:seed-qa --run <id> --only user-a`로 사람을 만들고 `POST /api/qa/login` 뒤 `/`를 다시 열며, 제목과 목록 항목이 DOM에 생기는 시각을 `MutationObserver`로 잰다.

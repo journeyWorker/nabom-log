@@ -1,15 +1,15 @@
 # 0003. 한 번 선언한 port에서 API·CLI·MCP를 만든다
 
-상태: 제안(2026-11-25에 고침). 근거: 지정. journey가 정한 것은 넷이다: CLI·MCP·API가 같은 계약, 응답은 atip, 읽기는 HTTP QUERY 메소드, query body는 MongoDB 규격. collection 이름과 operation 목록은 제안이다.
+상태: 제안(2026-11-25에 고침). 근거: 지정. 사용자가 정한 것은 넷이다: CLI·MCP·API가 같은 계약, 응답은 atip, 읽기는 HTTP QUERY 메소드, query body는 MongoDB 규격. collection 이름과 operation 목록은 제안이다.
 
 ## 맥락
 
-journey의 말.
+사용자의 요청:
 
-- 2026-11-21: "effect 기반이어도 cli, mcp, api가 같은 인터페이스로 헥사고날하게 작동해야 해."
-- 2026-11-25: "내가 http 의 QUERY 메소드를 쓰라고 했는데 가이드 문서가 잘못된듯." "아니 :query 는 안쓰고. QUERY http method 로 하는게 맞지? 쿼리 body 는 mongodb 규격인거 알지? 내가 저거 콜론 쓰지말라고 했던거 같은데. kino 는 이전에 만든거라 그렇지만." "cli, mcp, http 한 표면은 이미 구현해놓은게 있지 않아 다른데서?"
+- 2026-11-21: CLI, MCP, API가 Effect 기반의 같은 인터페이스로 hexagonal하게 작동한다.
+- 2026-11-25: 읽기는 `:query` 접미사 없이 HTTP QUERY method로 한다. query body는 MongoDB 규격을 따르고 경로에 콜론을 쓰지 않는다. kino의 콜론 경로는 이전 방식이라 따르지 않는다. CLI, MCP, HTTP를 한 표면으로 구현한 선례를 찾아 참고한다.
 
-이 ADR의 앞 판은 경로를 `/v1/<module>/<noun>/<verb>`로 하고 읽기를 `GET`의 URL query로 했다. 둘 다 팀의 URL 규칙과 어긋난다. 규칙은 journey가 2026-11-19에 승인한 것이다(팀의 URL 규칙 문서. 비공개 자료. 팀 메모리의 "URL paths: GET lists, QUERY lists with conditions" 지침과 "Reads take a Mongo-style JSON query" 지침이 요약한다). 이 판은 그 규칙을 따른다.
+이 ADR의 앞 판은 경로를 `/v1/<module>/<noun>/<verb>`로 하고 읽기를 `GET`의 URL query로 했다. 둘 다 팀의 URL 규칙과 어긋난다. 규칙은 2026-11-19에 승인됐다(팀의 URL 규칙 문서. 비공개 자료. 목록은 GET, 조건이 있는 목록은 QUERY로 읽고 조건은 MongoDB 방식의 JSON으로 받는다). 이 판은 그 규칙을 따른다.
 
 표준과 선례.
 
@@ -28,7 +28,7 @@ journey의 말.
 | 조립 | `apps/kino/src/app-layer.ts` | `apps/api/src/app-layer.ts` |
 | envelope | `apps/kino/src/response.ts`, `apps/kino/src/operations/envelope.ts` | atip envelope로 바꾼다 |
 
-kino에서 따르지 않는 것: `POST /v1/{collection}:query`와 경로의 콜론(journey: 이전 방식), operation마다 MCP tool 하나, 소문자 failure code, stdio MCP, CLI가 use case를 직접 실행하는 것.
+kino에서 따르지 않는 것: `POST /v1/{collection}:query`와 경로의 콜론(이전 방식이다), operation마다 MCP tool 하나, 소문자 failure code, stdio MCP, CLI가 use case를 직접 실행하는 것.
 
 - forca(Rust)는 정의 하나에서 CLI와 MCP를 만들고 MCP는 영역마다 tool 하나 `{ op, args }`다(`forca/crates/forca-cli/src/{cli,schema,mcp,docargs}.rs`).
 - query의 검증은 oqa가 가깝다. `parseQuery`가 요청을 collection의 registry에 맞춰 검증하고, 문제마다 JSON pointer와 허용 집합을 돌려주며, CLI가 같은 검증을 보내기 전에 돈다(`oqa/packages/contract/src/{query,query-collections}.ts`).
@@ -77,7 +77,7 @@ kino에서 따르지 않는 것: `POST /v1/{collection}:query`와 경로의 콜�
 18. **버전.** 출력은 `schemaVersion` `<major>.<minor>`. 뜻이 바뀌면 새 operation 이름이다. 옛 이름을 호환용으로 남기지 않는다. 옛 client는 `CLIENT_UNSUPPORTED`로 거절한다.
 19. **미리 선언하지 않는다.** 구현하지 않은 operation은 spec에 없다. collection이 다섯 표준 동사를 다 가져야 하는 것도 아니다.
 
-collection과 operation(제안). 이름은 내가 골랐다. journey나 canon의 brief가 다른 낱말을 쓰면 그 낱말로 바꾼다.
+collection과 operation(제안). 이름은 내가 골랐다. 사용자나 canon의 brief가 다른 낱말을 쓰면 그 낱말로 바꾼다.
 
 | plugin | collection | 표준 동사 | action |
 |---|---|---|---|
@@ -121,26 +121,26 @@ Content-Type: application/json
 
 ## 받치는 기능
 
-모든 기능의 API. journey가 CLI와 MCP로 초대를 관리하고 제보를 보고 자기 기록을 다루는 일.
+모든 기능의 API. 운영자가 CLI와 MCP로 초대를 관리하고 제보를 보고 자기 기록을 다루는 일.
 
 ## 버린 옵션
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
 | 표면마다 손으로 쓴 route, 명령, tool | 안 씀 | 어긋난다. forca와 kino가 둘 다 이것을 없앴다 | — |
-| `POST /v1/{collection}:query`와 콜론 접미사(kino) | 안 씀 | journey: 콜론을 쓰지 않는다. kino는 이전 방식이다. method가 "읽기만 한다"를 말하지 못한다 | — |
+| `POST /v1/{collection}:query`와 콜론 접미사(kino) | 안 씀 | 사용자의 요청: 콜론을 쓰지 않는다. kino는 이전 방식이다. method가 "읽기만 한다"를 말하지 못한다 | — |
 | 조건을 `GET`의 URL에 JSON 문자열로 | 안 씀 | 팀 규칙: URL-encode된 JSON은 MCP의 인자와 모양이 달라지고 길이 한도가 있다 | — |
 | `/v1/<plugin>/<noun>/<verb>`(이 ADR의 앞 판) | 안 씀 | 팀 규칙: 경로는 resource를 가리키고 표준 연산에는 동사가 없다. 읽기가 `GET`의 query string이었다 | — |
 | QUERY 옆에 GET 판을 함께 | 안 씀 | 쓰는 층이 모두 QUERY를 통과시킨다. 두 길을 두지 않는다 | 증분 0의 smoke가 막힌다. 그 경로에만 더한다 |
 | service worker가 QUERY 응답을 캐시 | 안 씀 | Cache API가 GET만 저장한다. 캐시가 둘이면 어느 것이 최신인지 모른다 | — |
 | kino의 envelope와 소문자 code | 안 씀 | atip 이전의 모양이다. `hint`가 없다(팀 관례 조사(비공개 자료)의 "충돌·불일치" 표에서 응답 envelope 행과 에러 코드 형식 행) | — |
-| MCP 표면을 두지 않음 | 안 씀 | journey의 지정(CLI·MCP·API가 같은 계약). 같은 spec의 fold라 따로 드는 것이 edge 하나다 | journey가 MCP를 쓰지 않는다 |
-| operation마다 MCP tool 하나 | 안 씀 | operation 약 60개가 tool 60개가 된다. tool의 이름과 설명은 매 turn context에 실린다. forca가 영역마다 하나로 한다 | 팀 규칙의 수정안이 기각된다(아래 "journey가 정할 것") |
+| MCP 표면을 두지 않음 | 안 씀 | 지정된 조건이다(CLI·MCP·API가 같은 계약). 같은 spec의 fold라 따로 드는 것이 edge 하나다 | 운영자가 MCP를 쓰지 않는다 |
+| operation마다 MCP tool 하나 | 안 씀 | operation 약 60개가 tool 60개가 된다. tool의 이름과 설명은 매 turn context에 실린다. forca가 영역마다 하나로 한다 | 팀 규칙의 수정안이 기각된다(아래 "사용자가 정할 것") |
 | stdio MCP(`nabom mcp`) | 지금은 안 씀 | CLI가 HTTP를 부르는 구도다. client에는 `/mcp` 주소를 넣는다 | stdio만 되는 client를 써야 한다 |
 | `effect/cli`로 CLI를 쓰고 자기 서술을 따로 | 안 씀 | 입력 type을 두 번 쓴다. atip의 지침이 `defineCommand`를 권한다(`atip/approaches/typescript.md` 3.6) | — |
 | effect-actions(action 하나를 HTTP·MCP·RPC·CLI로) | 참고만 | 생각은 같다. 오류가 atip envelope가 아니고 MCP가 action마다 tool이다. 한 사람의 0.x다(비공개 자료 `04-effect-ecosystem` 7장) | — |
 | CLI가 use case를 직접 실행 | 안 씀 | oqa의 후회: 서버가 정책을 지키지 못했다 | — |
-| 옛 operation 이름을 일정 기간 유지 | 안 씀 | journey: 하위호환과 shim을 두지 않는다. 앱은 outbox가 빈 뒤에 갱신된다([0008](0008-sync-outbox-pwa.md)) | — |
+| 옛 operation 이름을 일정 기간 유지 | 안 씀 | 하위호환과 shim을 두지 않는다. 앱은 outbox가 빈 뒤에 갱신된다([0008](0008-sync-outbox-pwa.md)) | — |
 
 ## 결과
 
@@ -154,7 +154,7 @@ Content-Type: application/json
 
 ## 정해진 것 (2026-11-25)
 
-- **MCP tool의 단위: plugin마다 하나(지정).** journey: "그 mcp 표면 줄이는건 하면 돼". `op`는 operation 이름이다.
+- **MCP tool의 단위: plugin마다 하나(지정).** 사용자의 요청: MCP 표면을 줄인다. `op`는 operation 이름이다.
 - **뿌리의 `summarize`는 `insights`로 바꾼다(제안, UX 판단 위임).** 성장 화면의 읽기는 `QUERY /v1/insights` body `{ from, to, asOf }`다. 팀 규칙의 `summarize`(collection을 세고 묶는 action)와 낱말이 겹치지 않는다.
 - **paging은 URL에 둔다(팀 규칙).** `limit`·`cursor`는 URL, body는 `{ where, sort, include }`다.
 - collection 이름은 위 표의 제안대로 간다.

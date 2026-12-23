@@ -99,7 +99,7 @@ N=5에서 commit된 3개의 seq는 1, 2, 3이고 빈틈과 중복이 없으며 i
 
 QUERY가 Cloudflare의 edge와 workerd를 통과한다. GET 판을 더할 이유가 이 경로에서는 없다([0003](../adr/0003-one-declaration-three-surfaces.md) 결정 9). 로컬 `vp dev`(포트 5173, workerd)에서도 같은 요청이 200이다.
 
-**두 기기의 앱 안 `fetch`: 미확인.** 사람 손이 필요하다. 확인용 페이지는 https://nabom-log-dev.<subdomain>.workers.dev/query-check.html 이다(주소는 `/query-check`로 넘어간다). 열면 `fetch`로 `QUERY /v1/trial-items?limit=2`를 보내고 결과를 보여 준다: 통과하면 초록 "200 ok"와 `accept-query` 값, 막히면 빨간 "not sent"나 상태 코드와 기기의 UA. 확인할 곳은 Android Chrome(또뚱이)과 iOS Safari(journey), 둘 다 홈 화면에 설치한 PWA가 아니라 지금은 브라우저 탭이다. PWA 설치는 증분 1이라, 설치한 앱 안의 확인은 그때 다시 한다. 둘 다 아직 확인하지 않았다.
+**두 기기의 앱 안 `fetch`: 미확인.** 사람 손이 필요하다. 확인용 페이지는 https://nabom-log-dev.<subdomain>.workers.dev/query-check.html 이다(주소는 `/query-check`로 넘어간다). 열면 `fetch`로 `QUERY /v1/trial-items?limit=2`를 보내고 결과를 보여 준다: 통과하면 초록 "200 ok"와 `accept-query` 값, 막히면 빨간 "not sent"나 상태 코드와 기기의 UA. 확인할 곳은 Android Chrome과 iOS Safari, 둘 다 홈 화면에 설치한 PWA가 아니라 지금은 브라우저 탭이다. PWA 설치는 증분 1이라, 설치한 앱 안의 확인은 그때 다시 한다. 둘 다 아직 확인하지 않았다.
 
 **로컬 개발.** `bun run dev`는 `apps/api`에서 Vite(포트 5173)로 Worker를 띄운다. 루트 `.env`는 `apps/api/.dev.vars` 링크로 읽힌다("Using secrets defined in .dev.vars"). 5173은 Google OAuth 승인 원본과 같은 포트다.
 
@@ -126,7 +126,7 @@ QUERY가 Cloudflare의 edge와 workerd를 통과한다. GET 판을 더할 이유
 | `QUERY /v1/trial-items` | 25 ms(첫 호출 뺀 21 ms) | 넘는다 | **넘는다.** 호출의 5.4%(11/202)가 10 ms 이상 |
 | 쓰기 `commit` | 28 ms(첫 호출 뺀 29 ms) | 넘는다 | **넘는다.** 호출의 5.7%(17/300)가 10 ms 이상 |
 
-쓰기와 QUERY의 p99는 무료 한도 10 ms와 전환선 7 ms를 모두 넘는다. 이 숫자만 보면 architecture.md 9.1 결정 4의 조건(p99가 7 ms를 넘으면 유료)에 닿는다. 유료 전환이나 Vercel Hobby 검토는 journey가 정한다. 이 문서는 정하지 않는다.
+쓰기와 QUERY의 p99는 무료 한도 10 ms와 전환선 7 ms를 모두 넘는다. 이 숫자만 보면 architecture.md 9.1 결정 4의 조건(p99가 7 ms를 넘으면 유료)에 닿는다. 유료 전환이나 Vercel Hobby 검토는 사용자가 정한다. 이 문서는 정하지 않는다.
 
 **설명하지 못한 두 가지.**
 
@@ -136,6 +136,6 @@ QUERY가 Cloudflare의 edge와 workerd를 통과한다. GET 판을 더할 이유
 **방법.**
 
 - **commit.** `tools/remote-suite`의 임시 Worker(`nabom-log-dev-suite`)에 `POST /commit-once`를 더하고 observability를 켜서 다시 배포했다. 한 호출은 무작위 owner와 새 UUIDv7 key로 `commit` 하나를 하고(`trial_items` 한 행과 journal event 하나, idempotency 행 하나), bearer 비밀로 보호한다. 순차 `curl`로 서로 다른 호출 300번을 보냈다(한 호출에 commit 하나, 호출 사이에 겹침 없음). 첫 호출은 배포 직후의 첫 요청이다. 호출마다 D1 client layer와 drizzle 객체를 새로 만들고 비밀을 SHA-256으로 견주는 일도 CPU에 든다. 실제 route가 layer를 얼마나 자주 만드는지는 이 측정에 없다. suite Worker는 시험 코드(`cases.ts`)까지 묶인 별도의 Worker라서 dev Worker의 bundle과 다르다.
-- **status와 QUERY.** dev Worker `nabom-log-dev`에 journey 쪽 세션이 각 200번을 보냈고, 로그에는 앞서 손으로 보낸 호출 2번씩이 더 있다(위 호출 수 202). QUERY는 `limit` 20, 조건 `status`와 `on`, 정렬 `name`이다. body는 로그에 남지 않아서 이 조건은 보낸 쪽의 말이다.
+- **status와 QUERY.** dev Worker `nabom-log-dev`에 다른 세션이 각 200번을 보냈고, 로그에는 앞서 손으로 보낸 호출 2번씩이 더 있다(위 호출 수 202). QUERY는 `limit` 20, 조건 `status`와 `on`, 정렬 `name`이다. body는 로그에 남지 않아서 이 조건은 보낸 쪽이 알려 준 것이다.
 - **읽기.** `cf o11y telemetry query --view events`로 `$metadata.type`이 `cf-worker-event`인 호출 로그(호출마다 하나)를 service와 `$metadata.trigger`로 걸러 읽고, 한 행에서 `$workers.cpuTimeMs`, `$workers.wallTimeMs`, `outcome`을 뽑았다. 계정은 `--profile personal`로 고정했고 응답의 `accountId`가 personal 계정(`829448b0…`)인지 확인하고 읽었다. 로그가 모두 올라오는 데 1–2분이 걸려서 300개가 다 보인 뒤에 계산했다.
 - **정리.** 측정 뒤 suite Worker를 `cf workers delete`로 지웠다. 같은 주소는 404이고 `cf workers list`에는 `nabom-log-dev`만 남았다. 비밀 파일은 지웠다. 원격 D1에는 commit 300번이 남긴 행(journal, idempotency, `trial_items`가 300개씩)이 있다.

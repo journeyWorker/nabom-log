@@ -29,12 +29,12 @@
     },
     {
       "id": "arch-quote",
-      "title": "1. 아키텍처 방향 원문과 뜻",
+      "title": "1. 아키텍처 방향 요청과 뜻",
       "rows": "$.architectureQuotes[*]",
       "anchor": "arch-quote",
       "columns": [
         {
-          "title": "journey의 말",
+          "title": "사용자의 요청",
           "value": "$.quote"
         },
         {
@@ -53,12 +53,12 @@
     },
     {
       "id": "design-quote",
-      "title": "1. 설계 보고 원문과 반영",
+      "title": "1. 설계 보고 뒤의 요청과 반영",
       "rows": "$.designReportQuotes[*]",
       "anchor": "design-quote",
       "columns": [
         {
-          "title": "journey의 말",
+          "title": "사용자의 요청",
           "value": "$.quote"
         },
         {
@@ -734,11 +734,11 @@
           "value": "$.item"
         },
         {
-          "title": "iOS(Safari, 홈 화면 앱). journey",
+          "title": "iOS(Safari, 홈 화면 앱)",
           "value": "$.iosSafari"
         },
         {
-          "title": "Android(Chrome, WebAPK). 또뚱이",
+          "title": "Android(Chrome, WebAPK)",
           "value": "$.androidChrome"
         },
         {
@@ -1213,7 +1213,7 @@
     },
     {
       "id": "open-dec",
-      "title": "9.1 journey가 정할 결정",
+      "title": "9.1 사용자가 정할 결정",
       "rows": "$.openDecisions[*]",
       "anchor": "open-dec",
       "columns": [

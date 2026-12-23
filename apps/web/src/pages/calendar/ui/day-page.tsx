@@ -60,7 +60,7 @@ const LEAVES =
 /**
  * The day tab. The head names the week and steps it, the week's seven days are pressed to open one (a face under a day
  * that has its emotion), and the date line holds the date, the place of the weather, the door to the look back (the face
- * spot; in the evening Ttottungi asks under it, once) and the choice of the view (D100), which the device keeps. Under
+ * spot; in the evening the squirrel asks under it, once) and the choice of the view (D100), which the device keeps. Under
  * them is the day in that view, and a change of the view changes that alone. `목록`, the first: the routines in one line,
  * every row of the day in the order it was written (a plan at a time with its time under its title), and the line to
  * write one. `시간표`: the band of what has no time (the routines, the plans with no time, the line to write one) over

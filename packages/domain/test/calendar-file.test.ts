@@ -93,7 +93,7 @@ describe("the calendar file of a place", () => {
         series: [
           {
             id: "ser_club",
-            title: "독서 모임",
+            title: "정기 모임",
             category: "appointment",
             rrule: "FREQ=WEEKLY;BYDAY=TH",
             start: "2026-12-03",
@@ -148,7 +148,7 @@ describe("the calendar file of the time a plan really took", () => {
         series: [
           {
             id: "ser_club",
-            title: "독서 모임",
+            title: "정기 모임",
             category: "appointment",
             rrule: "FREQ=WEEKLY;BYDAY=TH",
             start: "2026-12-03",
@@ -186,7 +186,7 @@ describe("the calendar file of a repeat", () => {
   test("schedule.rule.16: each stretch has its rule, an end is an UNTIL, and what was changed for one day is a RECURRENCE-ID", () => {
     const series: SeriesState = {
       id: "ser_club",
-      title: "독서 모임",
+      title: "정기 모임",
       category: "appointment",
       rrule: "FREQ=WEEKLY;BYDAY=TH;COUNT=10",
       start: "2026-12-03",
@@ -195,7 +195,7 @@ describe("the calendar file of a repeat", () => {
       later: [
         {
           from: "2026-12-17",
-          title: "독서 모임",
+          title: "정기 모임",
           category: "appointment",
           rrule: "FREQ=WEEKLY;BYDAY=TH",
           when: { kind: "timed", start: "20:00" },

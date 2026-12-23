@@ -4,7 +4,7 @@ CREATE TABLE qa_runs (
 --> statement-breakpoint
 CREATE TABLE qa_run_personas (
     run_id TEXT NOT NULL REFERENCES qa_runs (id),
-    persona TEXT NOT NULL CHECK (persona IN ('ttottungi', 'journey', 'empty')),
+    persona TEXT NOT NULL CHECK (persona IN ('user-a', 'user-b', 'empty')),
     state TEXT NOT NULL DEFAULT 'selected' CHECK (state IN ('selected', 'joining', 'joined', 'ready', 'failed')),
     user_id TEXT REFERENCES auth_user (id),
     seed_session_id TEXT,

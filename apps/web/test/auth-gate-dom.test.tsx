@@ -80,7 +80,7 @@ describe("the screen's frame before the app knows who is there", () => {
     // meanwhile the device comes to know the person (the mark the answer puts as it is taken in), and the router's state moves while it still waits (as it does while it loads the screen's code): the paper is drawn again
     localStorage.setItem(
       "nabom.lastViewer",
-      JSON.stringify({ id: SEED_OWNER, name: "또뚱이", operator: false }),
+      JSON.stringify({ id: SEED_OWNER, name: "사용자 A", operator: false }),
     );
     // dynamic on purpose, as `openApp`'s are: this launch's router
     const { router } = await import("~/app/router.tsx");

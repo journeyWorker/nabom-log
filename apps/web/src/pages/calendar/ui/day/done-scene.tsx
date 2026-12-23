@@ -8,7 +8,7 @@ import { useLayerEntry } from "~/shared/lib/history/index.ts";
 import { Button, Card, CardContent, CardFooter } from "~/shared/ui/index.ts";
 
 /**
- * The scene that covers the day when its last plan is checked (once a day): a `Card` with Ttottungi and what he saw, in a
+ * The scene that covers the day when its last plan is checked (once a day): a `Card` with the squirrel and what it saw, in a
  * line, and the way into the look back in its foot. Under 600px the scene covers the whole page; from 600px it covers the
  * day's column and the card is 480px at most. On a day whose emotion is already left there is one button, `닫기`; otherwise
  * `돌아보기` (the door's one name, as the date line's) and `나중에`. What is behind it is inert (the page puts that on it),
@@ -80,7 +80,7 @@ export function DoneScene({
       <Card className="w-full max-w-[480px] text-center">
         <CardContent className="flex flex-col items-center gap-6 pt-6">
           <ImageFade
-            src={characters.ttottungi.jump}
+            src={characters.squirrel.jump}
             alt=""
             draggable={false}
             className="h-40 w-auto"

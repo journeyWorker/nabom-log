@@ -178,7 +178,7 @@ describe("schedule.day-scroll.08: `시간표` pressed leaves the head where it w
     expect(await hourLine(tab, 10)).toBeGreaterThanOrEqual(at.line.bottom - 1);
 
     await scrollTo(tab, at.top);
-    const block = `[...document.querySelectorAll("[data-slot=time-block]")].find((each) => each.textContent.includes("독서 모임"))`;
+    const block = `[...document.querySelectorAll("[data-slot=time-block]")].find((each) => each.textContent.includes("정기 모임"))`;
     const from = await boxOf(tab, block);
     if (from === null) throw new Error("the block");
     const x = (from.left + from.right) / 2;

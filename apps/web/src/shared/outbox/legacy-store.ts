@@ -7,8 +7,8 @@
  * not a way to keep using it.
  *
  * DELETE THIS FILE (with its export in `index.ts`, its call in `app/open-device.ts` and `test/legacy-store-dom.test.tsx`)
- * when no device can still hold `nabom`: every install of the app has opened a build that has this file. The app has
- * two installs (journey's on iOS, 또뚱이's on Android); once both are known to have updated and opened it once, a
+ * when no device can still hold `nabom`: every install of the app has opened a build that has this file. There are only
+ * a few installs; once each is known to have updated and opened it once, a
  * `nabom` that is left is on a device nobody opens, and its rows are no one's to want.
  *
  * The move puts each row where it was, none over a row the person's own store already has: one that is cut short (the app

@@ -48,11 +48,11 @@ export function LoginPage({
           </Alert>
         </div>
       )}
-      {/* Avara's login-form (minimal), the Google button alone: the two people come in with Google only (no address, no password) */}
+      {/* Avara's login-form (minimal), the Google button alone: people come in with Google only (no address, no password) */}
       <Card className="w-full items-center gap-6 px-6 py-8">
         {/* the file's own size: the picture's place is held before it is loaded, so the title does not move when it comes */}
         <ImageFade
-          src={characters.ttottungi.sit}
+          src={characters.squirrel.sit}
           width={250}
           height={256}
           alt=""

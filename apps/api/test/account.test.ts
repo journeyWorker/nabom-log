@@ -51,10 +51,10 @@ const invite = (email: string) =>
 
 describe("sign-in", () => {
   test("account.login.01: an invited, verified Google account signs up and whoami answers with it", async () => {
-    expect((await invite("tto@example.com")).status).toBe(200);
-    const id = await signUp("tto@example.com", true);
+    expect((await invite("member@example.com")).status).toBe(200);
+    const id = await signUp("member@example.com", true);
     expect(id).toBeDefined();
-    const cookie = await signInAs(api.db, { id: id ?? "", email: "tto@example.com" });
+    const cookie = await signInAs(api.db, { id: id ?? "", email: "member@example.com" });
     const who = await as(api, cookie).get("/v1/whoami");
     expect(who.status).toBe(200);
     expect(who.body.data).toMatchObject({ id, operator: false });
@@ -81,7 +81,7 @@ describe("sign-in", () => {
     expect(none.body.error).toMatchObject({ code: "AUTH_REQUIRED", retryable: false });
     const old = await signInAs(
       api.db,
-      { id: "usr_old", email: "tto@example.com" },
+      { id: "usr_old", email: "member@example.com" },
       { expired: true },
     );
     const expired = await as(api, old).get("/v1/whoami");

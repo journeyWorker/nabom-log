@@ -41,7 +41,7 @@ const thisGridLabel = (): string =>
     month: Number(todayOf().slice(5, 7)),
   });
 
-const BOOK = "독서 모임";
+const BOOK = "정기 모임";
 const evening = { kind: "timed", start: "19:30", end: "21:30" } as const;
 
 const openPlan = async (title = BOOK) => {

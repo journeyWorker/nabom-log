@@ -229,7 +229,7 @@ function Probe({
 /** The probe inside the app's sync, for the person the mock server says is signed in. */
 const open = async (planKey = "", plans: ReadonlyArray<string> = []): Promise<Opened> => {
   openDeviceStore(SEED_OWNER);
-  const viewer = { id: SEED_OWNER, name: "또뚱", operator: false };
+  const viewer = { id: SEED_OWNER, name: "사용자", operator: false };
   // as on every page of the app that draws a person, the device's mark names them: their writes go only while it does
   localStorage.setItem("nabom.lastViewer", JSON.stringify(viewer));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -384,7 +384,7 @@ describe("schedule.child-web.07: a to-do hung on a plan with no connection", () 
       empty: true,
       seed: (state) =>
         state.items.push(
-          eventOn("e1", "똥구리 생일", later),
+          eventOn("e1", "동생 생일", later),
           todo("t1", "선물 고르기"),
           todo("t2", "카드 쓰기"),
         ),
@@ -418,7 +418,7 @@ describe("schedule.child-web.08: a to-do let go of its plan with no connection",
       empty: true,
       seed: (state) =>
         state.items.push(
-          eventOn("e1", "똥구리 생일", later),
+          eventOn("e1", "동생 생일", later),
           todo("t1", "선물 고르기", { parent: { kind: "item", id: idOf("e1") } }),
         ),
     });
@@ -445,14 +445,14 @@ describe("schedule.child-web.09: a plan postponed with no connection", () => {
       empty: true,
       seed: (state) =>
         state.items.push(
-          eventOn("e1", "똥구리 생일", later),
+          eventOn("e1", "동생 생일", later),
           todo("t1", "선물", { parent: { kind: "item", id: idOf("e1") } }),
         ),
     });
     const probe = await open(idOf("e1"), []);
     await waitFor(() => expect(probe.list("hung")).toEqual(["선물"]));
     await waitFor(() =>
-      expect(probe.list("days").some((line) => line.startsWith("똥구리 생일"))).toBe(true),
+      expect(probe.list("days").some((line) => line.startsWith("동생 생일"))).toBe(true),
     );
     cutConnection();
 
@@ -461,9 +461,9 @@ describe("schedule.child-web.09: a plan postponed with no connection", () => {
       expect(
         probe
           .list("days")
-          .filter((line) => line.startsWith("똥구리 생일"))
+          .filter((line) => line.startsWith("동생 생일"))
           .toSorted(),
-      ).toEqual(["똥구리 생일 | open", "똥구리 생일 | postponed"]),
+      ).toEqual(["동생 생일 | open", "동생 생일 | postponed"]),
     );
     expect(probe.list("hung")).toEqual(["선물"]);
     probe.reset();

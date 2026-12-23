@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The day and the calendar on Avara's parts (brief avara-redesign F6): Ttottungi's word is an `Alert`, what has no time
+ * The day and the calendar on Avara's parts (brief avara-redesign F6): the squirrel's word is an `Alert`, what has no time
  * past the third folds in an `Accordion`, and the days that come are a timeline; and what comes late moves no line of the
  * day, nor takes a plan of the small hours off its axis. Read as a person reads it: by roles, names and words.
  */
@@ -40,13 +40,13 @@ const todo = (title: string) => plan("2026-12-10", title, { category: "todo" });
 
 scenario(
   "app.design.75",
-  "the evening word is Ttottungi's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n",
+  "the evening word is the squirrel's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n",
   async () => {
     at(19);
     dayHolds("2026-12-10", TITLES.map(todo));
     const { user } = await openApp("/day");
     const day = await theDayAsDrawn();
-    // Ttottungi's word: one card with his picture, the sentence and its two answers
+    // the squirrel's word: one card with its picture, the sentence and its two answers
     const word = (await screen.findByText(m.day_evening_ask())).closest<HTMLElement>(
       "[data-slot=alert]",
     );

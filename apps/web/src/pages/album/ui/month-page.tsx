@@ -140,8 +140,8 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
 }
 
 /**
- * Ttongguri and ttottungi as a pair, 64px, beside the line that is the same whatever the month was. On the first opening
- * of the month's page ttongguri jumps once, after the page has settled (not while it slides in), and never when motion
+ * The red panda and the squirrel as a pair, 64px, beside the line that is the same whatever the month was. On the first opening
+ * of the month's page the red panda jumps once, after the page has settled (not while it slides in), and never when motion
  * is reduced; it wears the jumping picture only while it jumps.
  */
 function Pair({ first }: { readonly first: boolean }) {
@@ -172,7 +172,7 @@ function Pair({ first }: { readonly first: boolean }) {
       >
         {/* the files' own sizes hold their places, so neither the two nor the words beside them move as they come */}
         <ImageFade
-          src={characters.ttottungi.sit}
+          src={characters.squirrel.sit}
           width={250}
           height={256}
           alt=""
@@ -180,7 +180,7 @@ function Pair({ first }: { readonly first: boolean }) {
         />
         <ImageFade
           ref={jumper}
-          src={jumping ? characters.ttongguri.jump : characters.ttongguri.sit}
+          src={jumping ? characters.redPanda.jump : characters.redPanda.sit}
           width={jumping ? 260 : 235}
           height={256}
           alt=""

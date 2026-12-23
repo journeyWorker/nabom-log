@@ -122,7 +122,7 @@ describe("the chain of what Esc takes away", () => {
 });
 
 test("(arch-024-04) the page beside the day keeps its Esc registration while what is under it is written and read again (one listener, not one per render)", async () => {
-  const book = plan(today, "독서 모임", {
+  const book = plan(today, "정기 모임", {
     when: { kind: "timed", start: "19:30", end: "21:30" },
   });
   serverIs({
@@ -135,7 +135,7 @@ test("(arch-024-04) the page beside the day keeps its Esc registration while wha
   const { user } = await openApp(dayAt(today));
   const day = await theDayAsDrawn(today);
   await user.click(
-    await within(day).findByRole("button", { name: m.day_detail({ title: "독서 모임" }) }),
+    await within(day).findByRole("button", { name: m.day_detail({ title: "정기 모임" }) }),
   );
   const field = await screen.findByRole("textbox", { name: m.plan_todos_add_plan() });
   await settle(400);

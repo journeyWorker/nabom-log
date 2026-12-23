@@ -47,7 +47,7 @@ filing을 세 step으로 나눈 뒤(`1fb0498e`): step 1 `authorize`(JWT 서명�
 
 ## 확인하지 못한 것
 
-- 또뚱이의 Android 설치한 앱에서 보낸 제보가 issue로 뜨는 것(사람 손이 필요하다).
+- Android에 설치한 앱에서 보낸 제보가 issue로 뜨는 것(사람 손이 필요하다).
 - GitHub가 끊긴 때와 끝내 실패한 때는 진짜 GitHub로 보지 못했다(메모리 속 GitHub로 테스트한다. `apps/api/test/feedback.test.ts`).
 - Workflow의 재시도 간격(30초부터 두 배씩, 5번)이 실제로 도는 것. step 사이에서 isolate가 바뀌어도 token이 다시 발급되는 것(메모리에 없으면 step 2가 직접 받는다. 테스트하지 않았다).
 - Cron이 `failed` 제보를 하루 뒤 다시 시작하는 것(테스트는 시계를 옮긴다).

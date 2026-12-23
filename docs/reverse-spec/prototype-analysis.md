@@ -96,7 +96,7 @@ type DayEntry = {            // key: 'YYYY-MM-DD'
 |---|---|
 | MoodId (8) | proud 😊 뿌듯함 · happy 🥰 행복해 · calm 🌿 평온함 · relaxed 😌 여유로움 · fire 🔥 열정가득 · sparkle ✨ 설렘 · tired 😴 피곤함 · sad 😢 속상함 |
 | CategoryId (5) | todo 할 일 · promise 약속 · anniversary 기념일 · important 중요일정 · fixed 고정일정 |
-| 기본 루틴 | 운동 · 스트레칭 · 독서 · 물 2L |
+| 기본 루틴 | 4개 |
 | 루틴 팔레트 | 8색 정의, UI는 앞 5색만 노출 |
 
 저장: `localStorage` `nabomlog_routines_v1` / `nabomlog_entries_v1` / `nabomlog_recurring_v1`. 첫 로드 시 이전 이름 `harulog_*` 키를 읽어 옮김(앱 이름이 "하루로그"였던 흔적). 저장소가 비어 있으면 2026년 11월 샘플 기록 6일치를 넣는다.

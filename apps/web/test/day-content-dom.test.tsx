@@ -60,7 +60,7 @@ scenario(
   async () => {
     holds([
       timed("치과 검진", "10:00", "11:00", { outcome: "done", doneOn: TODAY }),
-      timed("독서 모임", "13:30", "15:00"),
+      timed("정기 모임", "13:30", "15:00"),
       timed("미룬 상담", "14:00", "15:00", {
         movedTo: { kind: "date", on: "2026-12-23" },
       }),
@@ -70,7 +70,7 @@ scenario(
     ]);
     const { user } = await openApp("/day");
     const day = await theDay(TODAY);
-    await waitFor(() => expect(planLine(day)).toBe(m.day_plan_now({ title: "독서 모임" })));
+    await waitFor(() => expect(planLine(day)).toBe(m.day_plan_now({ title: "정기 모임" })));
     const done = m.day_summary_done({ total: 4, done: 1 });
     const rest = `${m.day_summary_postponed({ count: 1 })} · ${m.day_summary_bonus({ count: 1 })}`;
     /* beside the plan only what was done is drawn; a reader is told the rest too */
@@ -78,7 +78,7 @@ scenario(
     expect(summaryOf(day).said).toBe(`${done} · ${rest}`);
 
     await user.click(
-      within(day).getByRole("button", { name: m.day_row_open({ title: "독서 모임" }) }),
+      within(day).getByRole("button", { name: m.day_row_open({ title: "정기 모임" }) }),
     );
     await waitFor(() => expect(planLine(day)).toBe(m.day_plan_next({ title: "은행 상담" })));
 

@@ -1,6 +1,6 @@
 # 나봄로그 아키텍처
 
-작성일 2026-11-24. 상태: 제안(journey 승인 전). 이 문서는 나봄로그의 전체 구조, 영역마다 어떻게 작동하는지, 어떤 순서로 만드는지를 정한다. 읽고 나면 어느 package에 무엇을 두는지, API·CLI·MCP가 어떤 선언 하나에서 나오는지, 각 결정이 어느 ADR에 있는지 알 수 있다.
+작성일 2026-11-24. 상태: 제안(승인 전). 이 문서는 나봄로그의 전체 구조, 영역마다 어떻게 작동하는지, 어떤 순서로 만드는지를 정한다. 읽고 나면 어느 package에 무엇을 두는지, API·CLI·MCP가 어떤 선언 하나에서 나오는지, 각 결정이 어느 ADR에 있는지 알 수 있다.
 
 읽는 순서는 전체 아키텍처(3장), 영역별 작동 방식(4장), 적용 순서(8장)다. 선례와 버린 옵션은 5장과 6장에 모았다.
 
@@ -8,34 +8,34 @@
 
 표기:
 
-- **지정**: journey가 말한 것이다. **제안**: journey가 말하지 않아 내가 고른 것이다. **가정**: journey의 말을 내가 해석한 것이다. 가정은 9장 열린 결정의 맨 위에 있다.
+- **지정**: 사용자가 요청한 것이다. **제안**: 요청에 없어 내가 고른 것이다. **가정**: 사용자의 요청을 내가 해석한 것이다. 가정은 9장 열린 결정의 맨 위에 있다.
 - `[확인]`: 이 세션에서 1차 출처(파일, 공식 문서, package)를 직접 읽었다. `[기억]`: 내 지식에서 왔고 구현 전에 확인해야 한다. `[INFERENCE]`: 근거에서 내가 끌어낸 추론이다.
 - 레포 약칭: kino, oqa, sprix, agent-memory, agent-governance, forca, vivid-ui, eevee, atip, effectrum은 이 저장소 밖의 팀 저장소다. 공개되지 않은 것이 많고, 본문의 경로는 각 저장소의 루트에서 시작한다. effectrum은 2026-11-22 판을 읽었다.
-- 사용자는 또뚱이, 운영자는 journey다.
+- 사용자는 이 앱에 기록을 남기는 사람이다. 운영자는 서비스를 운영하고 제보를 처리하는 사람이다.
 
 ## 1. 한눈에
 
-나봄로그는 Cloudflare Worker 하나가 PWA와 API를 같은 출처로 내보내는 Effect 4 모노레포다. PWA는 Android(Chrome)와 iOS(Safari) 둘 다에서 같은 코드로 돈다. 또뚱이는 Android를, journey는 iOS를 쓴다. 작은 kernel(공유 계약) 위에 제품 자신의 plugin 일곱 개(canon subject마다 하나)를 setup에서 골라 꽂는다. better-auth가 자기 plugin을 `plugins: [...]`에서 고르는 것과 같은 방식이다. plugin의 port를 한 번 선언하면 API·CLI·MCP가 그 선언에서 나온다. 또뚱이의 모든 변경은 지워지지 않는 journal에 event로 쌓이고, 화면이 읽는 표와 뒤에서 도는 일은 commit된 event와 사실에서 시작한다.
+나봄로그는 Cloudflare Worker 하나가 PWA와 API를 같은 출처로 내보내는 Effect 4 모노레포다. PWA는 Android(Chrome)와 iOS(Safari) 둘 다에서 같은 코드로 돈다. 작은 kernel(공유 계약) 위에 제품 자신의 plugin 일곱 개(canon subject마다 하나)를 setup에서 골라 꽂는다. better-auth가 자기 plugin을 `plugins: [...]`에서 고르는 것과 같은 방식이다. plugin의 port를 한 번 선언하면 API·CLI·MCP가 그 선언에서 나온다. 사용자의 모든 변경은 지워지지 않는 journal에 event로 쌓이고, 화면이 읽는 표와 뒤에서 도는 일은 commit된 event와 사실에서 시작한다.
 
 표 데이터는 [1. 영역별 설계 요약](architecture-tables.gen.md#area-r01)(16행)에 있다.
 
-journey가 정해야 할 것은 9장에 있다. 맨 위는 가정이다: effectrum을 library로 쓰지 않고 모양만 따른다는 것, 일찍 해낸 일을 분모에 넣지 않는다는 것.
+사용자가 정해야 할 것은 9장에 있다. 맨 위는 가정이다: effectrum을 library로 쓰지 않고 모양만 따른다는 것, 일찍 해낸 일을 분모에 넣지 않는다는 것.
 
-journey가 구조에 대해 한 말이다(2026-11-25에 Main이 전달했다. forca 세션이 journey에게 직접 받은 원문이다).
+구조에 대한 요청은 다음과 같다(2026-11-25).
 
-> 마이크로 커널은 얼만큼 확장성있게인가인데. … 구조 자체가 유연해야한다는거지. better-auth 가 하는 식으로 자체 플러그인들을 골라서 셋업할 수 있다거나. 그래서 hexagonal, microkernel, eda, 를 말한거야. 기본적인 DDD 적인 사고도 필요한거고. 그래서 effect-ts 를 쓰는거지. computational, mathmatical 한 부분은 rust로 하고. 그래서 atip 도 rust, effect 이렇게 있는거잖닝
+사용자의 요청: 구조를 확장하기 쉽고 유연하게 한다. better-auth처럼 자체 plugin을 골라 setup할 수 있어야 한다. 그래서 hexagonal, microkernel, EDA를 쓰고 DDD의 사고를 바탕에 둔다. 이를 위해 effect-ts를 쓰고, 계산과 수학이 무거운 부분은 Rust로 한다.
 
-표 데이터는 [1. 아키텍처 방향 원문과 뜻](architecture-tables.gen.md#arch-quote-r01)(6행)에 있다.
+표 데이터는 [1. 아키텍처 방향 요청과 뜻](architecture-tables.gen.md#arch-quote-r01)(6행)에 있다.
 
-journey가 설계 보고를 보고 한 말이다(2026-11-25. 띄어쓰기까지 원문 그대로 옮겼다). 조사는 비공개 자료 `04-effect-ecosystem`과 `05-platform-and-sync`가 했다.
+설계 보고 뒤에 받은 요청이다(2026-11-25). 조사는 비공개 자료 `04-effect-ecosystem`과 `05-platform-and-sync`가 했다.
 
-표 데이터는 [1. 설계 보고 원문과 반영](architecture-tables.gen.md#design-quote-r01)(13행)에 있다.
+표 데이터는 [1. 설계 보고 뒤의 요청과 반영](architecture-tables.gen.md#design-quote-r01)(13행)에 있다.
 
 ## 2. 무엇을 풀고 무엇을 지키나
 
 ### 2.1 문제
 
-또뚱이는 계획을 세우고, 한 일을 표시하고, 미룬 일을 다시 잡고, 하루의 감정·한 줄·일기·사진을 남긴다. 종이로는 "얼마나 했는지"가 보이지 않는다. Gemini 프로토타입은 기록을 기기 한 대의 localStorage에 두어 사진 몇 장에 저장이 조용히 실패한다(`docs/reverse-spec/prototype-analysis.md` §6).
+사용자는 계획을 세우고, 한 일을 표시하고, 미룬 일을 다시 잡고, 하루의 감정·한 줄·일기·사진을 남긴다. 종이로는 계획을 얼마나 해냈는지 보이지 않는다. Gemini 프로토타입은 기록을 기기 한 대의 localStorage에 두어 사진 몇 장에 저장이 조용히 실패한다(`docs/reverse-spec/prototype-analysis.md` §6).
 
 도메인 어휘를 걷어내면 구조는 넷이다. 선례는 이 모양으로 찾았다(5장).
 
@@ -48,7 +48,7 @@ journey가 설계 보고를 보고 한 말이다(2026-11-25. 띄어쓰기까지 
 
 ### 2.2 약속과 실패의 정의
 
-설계가 지켜야 하는 문장과, 무엇을 실패로 보는지, 어떻게 확인하는지다. 또뚱이가 마음을 바꾼 것은 실패가 아니다. 실패는 바뀌었어야 할 것이 둘 다 유효하게 남는 것이다.
+설계가 지켜야 하는 문장과, 무엇을 실패로 보는지, 어떻게 확인하는지다. 사용자가 마음을 바꾼 것은 실패가 아니다. 실패는 바뀌었어야 할 것이 둘 다 유효하게 남는 것이다.
 
 표 데이터는 [2.2 약속과 실패의 정의](architecture-tables.gen.md#promise-r01)(10행)에 있다.
 
@@ -56,16 +56,16 @@ journey가 설계 보고를 보고 한 말이다(2026-11-25. 띄어쓰기까지 
 
 ### 2.3 개인 자료 원칙
 
-라이프로그는 전부 개인 자료다. journey의 원칙은 "개인 자료는 수집하지 않는다, 자동으로 바뀌는 것은 없다"이다(Main이 전달한 agent-memory 설계의 원칙). 이 설계에서의 뜻은 다음과 같다.
+라이프로그는 전부 개인 자료다. 사용자의 요청: 개인 자료를 수집하지 않고, 기록을 자동으로 바꾸지 않는다. 이 설계에서의 뜻은 다음과 같다.
 
-- 기록은 또뚱이의 D1 행과 R2 객체에만 있다. 분석 도구, 오류 수집 SaaS, 광고 SDK를 넣지 않는다.
+- 기록은 사용자의 D1 행과 R2 객체에만 있다. 분석 도구, 오류 수집 SaaS, 광고 SDK를 넣지 않는다.
 - 운영자는 다른 사람의 기록 내용을 읽는 method를 갖지 않는다. CLI와 MCP는 로그인한 본인의 기록만 다룬다(제안. 9장 결정 6).
-- 외부로 보내는 정보는 두 종류다. Google에는 로그인(이메일, 계정 식별자), GitHub에는 또뚱이가 직접 쓴 제보 글과 4.9의 자동 첨부.
+- 외부로 보내는 정보는 두 종류다. Google에는 로그인(이메일, 계정 식별자), GitHub에는 사용자가 직접 쓴 제보 글과 4.9의 자동 첨부.
 - 무엇이 로그와 제보에 들어가고 들어가지 않는지는 4.9와 4.12의 표에 있다.
 
 ### 2.4 규모, 제약, 비목표
 
-- **사용자 수**: 구조는 처음부터 여러 사람이다(journey의 물음 "여러명이 쓸 수 있는 구조는 맞지?"의 답). 사람마다 principal이 있고, journal의 순서(`seq`)가 사람마다 따로이며, 모든 행이 주인(owner)을 갖고, `Authorizer`의 규칙이 "자기 route의 resource만"이다. 몇 명이 쓰는지는 초대 목록이 정하고 code에 상한이 없다.
+- **사용자 수**: 구조는 처음부터 여러 사람이다(사용자의 요청: 여러 사람이 쓸 수 있는 구조). 사람마다 principal이 있고, journal의 순서(`seq`)가 사람마다 따로이며, 모든 행이 주인(owner)을 갖고, `Authorizer`의 규칙이 "자기 route의 resource만"이다. 몇 명이 쓰는지는 초대 목록이 정하고 code에 상한이 없다.
 - **한 사람의 크기(추정)**: 하루 command 200개 이하, 사진 하루 3장 안팎(장수 제한은 없다). 10년이면 event 약 70만 건이다 `[INFERENCE]`.
 - **용량 추정**: 아래 표는 무료 한도에 언제 닿는지의 계산이고 구조의 제한이 아니다. 2명으로 시작한다.
 
@@ -82,8 +82,8 @@ journey가 설계 보고를 보고 한 말이다(2026-11-25. 띄어쓰기까지 
 
 ```mermaid
 flowchart LR
-  user["또뚱이: Android Chrome PWA<br/>journey: iOS Safari PWA"]
-  op["journey<br/>CLI nabom, MCP client"]
+  user["사용자<br/>Android Chrome PWA, iOS Safari PWA"]
+  op["운영자<br/>CLI nabom, MCP client"]
   subgraph cf["Cloudflare"]
     worker["Worker nabom-log<br/>정적 에셋, /v1, /api/auth, /mcp"]
     d1[("D1<br/>auth, journal, projection, 제보")]
@@ -139,7 +139,7 @@ flowchart TB
 - **setup**은 이 제품이 어떤 plugin을 어떤 option으로 켰는지 적은 data다. 서버, 웹, CLI가 같은 setup을 읽는다.
 - **app 정의**는 setup에 맞는 plugin과 adapter를 묶어 Layer 하나를 만드는 앱 자신의 코드다. 도구가 배선을 쓰지 않는다.
 
-구조의 뜻은 journey의 것이다(1장의 원문). kernel 계약 여섯 개와 port, module, edge라는 낱말은 effectrum에서 가져왔다(`effectrum/docs/design/{vocabulary,kernel,module,composition}.md`). effectrum은 연구 초안이라 무엇을 따르고 무엇이 검증되지 않았는지는 4.1에 나눠 적었다.
+구조의 방향은 사용자의 요청이다(1장). kernel 계약 여섯 개와 port, module, edge라는 낱말은 effectrum에서 가져왔다(`effectrum/docs/design/{vocabulary,kernel,module,composition}.md`). effectrum은 연구 초안이라 무엇을 따르고 무엇이 검증되지 않았는지는 4.1에 나눠 적었다.
 
 ### 3.3 package와 의존 규칙
 
@@ -218,21 +218,21 @@ flowchart TB
 
 ### 4.1 kernel과 plugin
 
-이론. journey의 말은 "구조 자체가 유연해야 한다, better-auth가 하는 식으로 자체 플러그인들을 골라서 셋업"이다(1장의 원문. 지정). better-auth는 core가 기본을 갖고, plugin이 endpoint와 표(schema)와 hook을 더하며, 앱은 `plugins: [...]` 배열에서 고른다. 서버 plugin과 client plugin이 짝이다 `[확인: https://www.better-auth.com/docs/concepts/plugins]`. 이 방식이 서려면 두 가지가 필요하다. 모두가 기대는 계약(kernel)이 작고 드물게 바뀌어야 하고, plugin이 더하는 것이 정해진 칸으로만 들어와야 한다. effectrum이 같은 순서를 hardware IP 재사용에서 가져왔다: bus(kernel)를 먼저 합의하고, 각 block을 port로 기술하고, 조립할 때 연결을 검사한다(`effectrum/README.md`). kernel 계약의 모양은 거기서 가져온다(제안).
+이론. 사용자의 요청: 구조를 유연하게 하고, better-auth처럼 자체 plugin을 골라 setup한다(1장. 지정). better-auth는 core가 기본을 갖고, plugin이 endpoint와 표(schema)와 hook을 더하며, 앱은 `plugins: [...]` 배열에서 고른다. 서버 plugin과 client plugin이 짝이다 `[확인: https://www.better-auth.com/docs/concepts/plugins]`. 이 방식이 서려면 두 가지가 필요하다. 모두가 기대는 계약(kernel)이 작고 드물게 바뀌어야 하고, plugin이 더하는 것이 정해진 칸으로만 들어와야 한다. effectrum이 같은 순서를 hardware IP 재사용에서 가져왔다: bus(kernel)를 먼저 합의하고, 각 block을 port로 기술하고, 조립할 때 연결을 검사한다(`effectrum/README.md`). kernel 계약의 모양은 거기서 가져온다(제안).
 
 **전략.**
 
-- plugin은 제품 자신의 것이다. 외부 제3자 plugin은 목표가 아니다(forca 세션의 해석이다. journey의 "자체 플러그인"에 기댄다). 그래서 런타임 로딩, 격리, plugin의 버전 협상을 만들지 않는다. 고르는 일은 build 때 끝난다.
+- plugin은 제품 자신의 것이다. 외부 제3자 plugin은 목표가 아니다(내 해석이다. 자체 plugin을 고른다는 요청에 기댄다). 그래서 런타임 로딩, 격리, plugin의 버전 협상을 만들지 않는다. 고르는 일은 build 때 끝난다.
 - plugin이 기여하는 칸은 정해져 있다(세부의 plugin 계약). 칸 밖으로는 더하지 못한다. 다른 plugin의 표를 읽지 못하고, kernel의 계약을 바꾸지 못하고, edge를 직접 만지지 못한다.
 - plugin끼리는 서로의 이름을 모른다. 만나는 길은 둘이다. 하나짜리 port(provider가 정확히 하나)와 slot(한 plugin이 열고 여러 plugin이 채우는 자리)이다. 꺼질 수 있는 plugin에 기대는 일은 slot으로 한다. "있으면 쓰고 없으면 건너뛰는" optional service 조회는 쓰지 않는다. effectrum이 module 코드에서 금한다(`effectrum/docs/design/module.md`의 lint 표 "Optional lookups").
-- 전략 후보도 setup에서 고른다(forca 세션의 해석이다). 길은 둘이다. plugin의 option(예: `schedule`이 켜는 반복 종류의 목록)과 adapter 선택(예: `app/IssueTracker`를 GitHub로)이다. 후보가 하나뿐인 자리에는 option을 만들지 않는다. 두 번째 후보를 실제로 지을 때 생긴다. 고르지 않은 후보는 bundle에 없고 runtime에 갈아타는 길도 없다(journey의 "이중 경로와 fallback을 두지 않는다").
+- 전략 후보도 setup에서 고른다(내 해석이다). 길은 둘이다. plugin의 option(예: `schedule`이 켜는 반복 종류의 목록)과 adapter 선택(예: `app/IssueTracker`를 GitHub로)이다. 후보가 하나뿐인 자리에는 option을 만들지 않는다. 두 번째 후보를 실제로 지을 때 생긴다. 고르지 않은 후보는 bundle에 없고 runtime에 갈아타는 길도 없다(이중 경로와 fallback을 두지 않는다는 원칙).
 
 effectrum에서 가져오는 것과 검증되지 않은 것.
 
 표 데이터는 [4.1 effectrum 채택과 미검증 범위](architecture-tables.gen.md#effectrum-r01)(5행)에 있다.
 
-- 나봄로그는 effectrum library에 의존하지 않는다. 아직 없기 때문이다. `@nabom/kernel`에 같은 모양을 작게 쓴다(port 선언 helper, module 선언의 type, 여섯 계약의 Schema). effectrum이 library를 내면 그 package로 바꾼다. 나봄로그를 effectrum의 pilot으로 삼을지는 journey가 정한다(9장 결정 3).
-- effectrum 초안과 다르게 가는 곳이 넷 있다. failure code는 effectrum 초안의 소문자가 아니라 atip의 `<SUBJECT>_<CONDITION>`을 쓴다(더 나중에 정해진 journey의 계약이다. 4.2). journal은 module마다가 아니라 사람마다 하나의 순서를 갖는다(4.3). port 선언을 spec(contract)과 service tag(application)로 나눈다(4.2). 여러 plugin이 채우는 slot을 둔다(effectrum의 port는 provider가 하나다).
+- 나봄로그는 effectrum library에 의존하지 않는다. 아직 없기 때문이다. `@nabom/kernel`에 같은 모양을 작게 쓴다(port 선언 helper, module 선언의 type, 여섯 계약의 Schema). effectrum이 library를 내면 그 package로 바꾼다. 나봄로그를 effectrum의 pilot으로 삼을지는 사용자가 정한다(9장 결정 3).
+- effectrum 초안과 다르게 가는 곳이 넷 있다. failure code는 effectrum 초안의 소문자가 아니라 atip의 `<SUBJECT>_<CONDITION>`을 쓴다(더 나중에 정해진 계약이다. 4.2). journal은 module마다가 아니라 사람마다 하나의 순서를 갖는다(4.3). port 선언을 spec(contract)과 service tag(application)로 나눈다(4.2). 여러 plugin이 채우는 slot을 둔다(effectrum의 port는 provider가 하나다).
 - Saga는 넣지 않는다. module 둘을 함께 바꾸는 쓰기가 v1에 없다. 가져오기는 module마다 자기 command를 차례로 부르는 일이고 Workflows가 그 순서를 끝까지 민다(4.10).
 
 세부. kernel 계약 여섯 개.
@@ -303,7 +303,7 @@ slot은 셋이다.
 
 ### 4.2 계약: 한 번 선언, 세 표면
 
-이론. journey의 말은 "cli, mcp, api가 같은 인터페이스로 헥사고날하게 작동해야 한다"(2026-11-21), "아니 :query 는 안쓰고. QUERY http method 로 하는게 맞지?" "쿼리 body 는 mongodb 규격인거 알지?" "내가 저거 콜론 쓰지말라고 했던거 같은데. kino 는 이전에 만든거라 그렇지만"(2026-11-25)이다. 표면마다 손으로 나열하면 어긋난다. 그래서 동작 하나를 한 번 선언하고 표면은 그 선언을 접어서(fold) 만든다. forca가 Rust에서 CLI와 MCP를 이렇게 만들고(`forca/crates/forca-cli/src/{cli,schema,mcp,docargs}.rs`), kino가 TypeScript에서 HTTP·MCP를 이렇게 만든다(`kino/packages/contract/src/operations/{spec,catalog,table}.ts`, `apps/kino/src/{operations,http,mcp,app-layer}.ts`). 경로와 method는 팀의 URL 규칙을 따른다(journey가 2026-11-19에 승인했다. 비공개 자료).
+이론. 사용자의 요청: CLI, MCP, API가 같은 인터페이스로 hexagonal하게 작동한다(2026-11-21). 경로에 콜론을 쓰지 않고 읽기는 HTTP QUERY method로 하며, query body는 MongoDB 규격을 따른다(2026-11-25). 표면마다 손으로 나열하면 어긋난다. 그래서 동작 하나를 한 번 선언하고 표면은 그 선언을 접어서(fold) 만든다. forca가 Rust에서 CLI와 MCP를 이렇게 만들고(`forca/crates/forca-cli/src/{cli,schema,mcp,docargs}.rs`), kino가 TypeScript에서 HTTP·MCP를 이렇게 만든다(`kino/packages/contract/src/operations/{spec,catalog,table}.ts`, `apps/kino/src/{operations,http,mcp,app-layer}.ts`). 경로와 method는 팀의 URL 규칙을 따른다(2026-11-19 승인. 비공개 자료).
 
 **전략.**
 
@@ -425,18 +425,18 @@ idempotency key의 계약(제안). 세 표면에 같다. [0003](adr/0003-one-dec
 - 시계가 뒤진 기기: 89일 넘게 뒤졌으면 새 command가 모두 `OPERATION_EXPIRED`가 된다. 조용히 사라지지 않고 "반영하지 못한 기록"에 이유와 함께 보인다. 그보다 적게 뒤진 것은 해가 없다.
 - `OPERATION_EXPIRED`는 나봄로그의 code이고 condition이 atip의 `EXPIRED`다(exit 2, retryable 아님. `atip/spec/atip-1.md` 7.2). atip은 key를 문서에 적은 보존 기간 뒤에 다시 쓰지 말라고 한다(같은 문서 12.4). 그 기간이 89일이다.
 
-버전: operation의 출력은 `schemaVersion` `<major>.<minor>`를 갖는다. 필드 추가는 minor다. 뜻이 바뀌는 변경은 새 operation 이름으로 한다. 옛 이름을 호환용으로 남기지 않는다. 옛 client는 `CLIENT_UNSUPPORTED`로 거절하고 갱신을 안내한다(`agent-memory/src/http/errors.ts`의 같은 code. journey의 "하위호환·shim을 두지 않는다").
+버전: operation의 출력은 `schemaVersion` `<major>.<minor>`를 갖는다. 필드 추가는 minor다. 뜻이 바뀌는 변경은 새 operation 이름으로 한다. 옛 이름을 호환용으로 남기지 않는다. 옛 client는 `CLIENT_UNSUPPORTED`로 거절하고 갱신을 안내한다(`agent-memory/src/http/errors.ts`의 같은 code. 하위호환과 shim을 두지 않는다는 원칙).
 
 ### 4.3 기록: journal과 projection
 
-이론. "모든 변경은 기록으로 남는다"(비공개 자료 `00-synthesis` 6절의 불변식 가운데 마지막)를 이력 표를 따로 쓰는 것으로 지키면, 빠뜨린 변경이 생겨도 아무도 모른다. 변경 자체를 기록원본으로 삼으면 빠뜨릴 수 없다. agent-memory가 같은 구조다: 모든 쓰기는 journal의 항목이고 읽는 표는 그 projection이며, 쓰기 때의 fold와 밤마다의 전체 재생이 같은 행을 내야 한다(`agent-memory/src/domain/{journal,projection}.ts`).
+이론. 모든 변경을 기록으로 남긴다는 불변식(비공개 자료 `00-synthesis` 6절)을 이력 표를 따로 쓰는 것으로 지키면, 빠뜨린 변경이 생겨도 아무도 모른다. 변경 자체를 기록원본으로 삼으면 빠뜨릴 수 없다. agent-memory가 같은 구조다: 모든 쓰기는 journal의 항목이고 읽는 표는 그 projection이며, 쓰기 때의 fold와 밤마다의 전체 재생이 같은 행을 내야 한다(`agent-memory/src/domain/{journal,projection}.ts`).
 
 **전략.**
 
 - 쓰기 경로는 하나다. method의 `body`는 event를 돌려주고 port wrapper가 commit한다. module 코드는 저장소에 직접 쓰지 못한다.
 - event는 의도를 담는다. `date = 내일`이 아니라 `ItemMoved { from, to }`다. 되돌림은 지우기가 아니라 보상 event다(비공개 자료 `03-models-and-interop` E절).
 - kernel의 Event 모양을 그대로 쓴다. `occurredAt`과 `recordedAt`이 처음부터 따로 있어서 소급 기록을 담는다(4.4).
-- event sourcing은 또뚱이의 기록(`schedule`, `routine`, `record`)에만 쓴다. 초대, 제보, 작업 상태는 평범한 표다. Azure의 지침도 "선택 적용"이다(같은 문서 E절).
+- event sourcing은 사용자의 기록(`schedule`, `routine`, `record`)에만 쓴다. 초대, 제보, 작업 상태는 평범한 표다. Azure의 지침도 "선택 적용"이다(같은 문서 E절).
 - effectrum 초안은 module마다 outbox 표를 둔다. 나봄로그는 사람마다 하나의 순서(`seq`)를 가진 journal 표 하나를 둔다. 이유: 내보내기와 동기화가 한 사람의 변경을 한 순서로 읽어야 하고, DB가 하나다. 각 행은 `module` 열로 주인을 밝히고 module은 자기 행만 쓴다. module이 자기 DB를 가져야 할 때 다시 본다.
 - 바꾼 이유를 둘로 나눈다(제안. 9장 결정 9). 앞의 사실을 대신하는 event는 `cause`를 갖는다: `change`(마음이나 계획이 바뀜)와 `correction`(잘못 누른 것을 바로잡음). agent-memory의 최신 설계가 기록의 대체를 이렇게 나눈다(`…/areas/K3a-records.md`의 `replace`의 `cause`). 둘 다 journal에 남고, 화면의 흔적은 `change`만 보인다.
 
@@ -463,9 +463,9 @@ export const EventEnvelope = <D extends Schema.Top>(type: `${string}/${string}`,
 
 projection은 켠 plugin의 event에서 모르는 `type`을 만나면 건너뛰지 않고 실패한다. 조용히 틀리지 않기 위해서다. 꺼진 plugin의 event(`type`의 첫 마디가 setup에 없는 것)는 접지 않고 그대로 둔다(4.1).
 
-세부: event-driven 구조. journey가 말한 EDA는 이 순서다. 사실을 먼저 commit하고, 반응은 commit된 사실에서 시작한다. 쓰는 쪽은 누가 읽는지 모른다. broker와 Queues는 없다. 순서 있는 journal 표가 log이고, 읽는 쪽이 자기 위치(`seq`)를 든다. 새 인프라는 없고 이미 있는 것을 이 이름으로 묶었다.
+세부: event-driven 구조. 요청의 EDA는 이 순서로 읽었다. 사실을 먼저 commit하고, 반응은 commit된 사실에서 시작한다. 쓰는 쪽은 누가 읽는지 모른다. broker와 Queues는 없다. 순서 있는 journal 표가 log이고, 읽는 쪽이 자기 위치(`seq`)를 든다. 새 인프라는 없고 이미 있는 것을 이 이름으로 묶었다.
 
-journal event는 또뚱이의 기록이다(`schedule`, `routine`, `record`, 가져오기). 운영 사실은 "제보를 받았다", "내보내기를 요청했다", "사진을 올렸다"이고 평범한 표의 행이다. 운영 사실은 journal에 넣지 않는다(전략의 선택 적용).
+journal event는 사용자의 기록이다(`schedule`, `routine`, `record`, 가져오기). 운영 사실은 "제보를 받았다", "내보내기를 요청했다", "사진을 올렸다"이고 평범한 표의 행이다. 운영 사실은 journal에 넣지 않는다(전략의 선택 적용).
 
 표 데이터는 [4.3 commit된 사실과 반응](architecture-tables.gen.md#event-react-r01)(8행)에 있다.
 
@@ -514,7 +514,7 @@ erDiagram
 - **계획 항목.** `outcome`은 `open`(안함)과 `done`(함) 둘이다. 화면의 미룸은 `movedTo` link가 있다는 사실에서 나온다.
 - **옮김 link.** `{ from, to, kind }`. `from`은 계획 항목(`ItemId`)이거나 반복의 회차(`OccurrenceRef`)이고 `to`는 항상 계획 항목이다. `kind`는 `postponed`(날짜에서 날짜나 언젠가로)와 `promoted`(언젠가에서 날짜로)다. 한 chain은 `chainRoot`를 나눠 갖는다. `chainRoot`의 type은 `ItemId | OccurrenceRef`다. 회차에서 시작한 chain의 뿌리는 그 회차다. 흔적은 목적지를 가리킨다("→ 11/26", "→ 언젠가").
 - **미룸 취소.** chain의 끝 항목이 안함일 때만 할 수 있고 chain 전체를 되돌린다(`docs/design/decisions.md`의 "여러 번 옮긴 일의 미룸 취소" 결정). 되돌림은 `schedule/MoveChainReverted` event다. 목적지 항목은 projection에서 사라지고 journal에는 남는다. 뿌리가 회차면 그 회차의 override에서 옮김 link가 빠지고 원래 날짜에서 다시 열린다. 그 반복이 끝났거나 지워져 원래 날짜에 회차가 더는 없으면 `PLAN_ITEM_CONFLICT`로 거절한다(제안).
-- **반복.** 규칙과 시작일이다. 규칙은 종류의 합집합이고 v1은 `monthly`다: `{ freq: "monthly", byMonthDay: 1..31 | -1, skip: "backward" | "omit" }`. 말일은 `-1`, "31일"은 `31`로 따로 저장한다(iCalendar의 `BYMONTHDAY=-1`). 29–31일의 `skip` 기본값은 `backward`(그 날이 없는 달은 말일에)다. 프로토타입에서 짧은 달에 일정이 사라진 것을 또뚱이가 틀린 정보로 겪었기 때문이다(`docs/reverse-spec/prototype-analysis.md` §6의 결함 목록).
+- **반복.** 규칙과 시작일이다. 규칙은 종류의 합집합이고 v1은 `monthly`다: `{ freq: "monthly", byMonthDay: 1..31 | -1, skip: "backward" | "omit" }`. 말일은 `-1`, "31일"은 `31`로 따로 저장한다(iCalendar의 `BYMONTHDAY=-1`). 29–31일의 `skip` 기본값은 `backward`(그 날이 없는 달은 말일에)다. 프로토타입에서 짧은 달에 일정이 사라진 것을 사용자가 틀린 정보로 겪었기 때문이다(`docs/reverse-spec/prototype-analysis.md` §6의 결함 목록).
 - **회차 override.** 키는 규칙이 만든 원래 날짜다. 값은 결과(`outcome`, `doneOn`), 제외("이 날만 삭제"), 옮김 link다. 규칙을 바꿔도 기록된 override는 남는다.
 - **회차를 옮기면** 목적지에 단건 항목이 생긴다. 언젠가로 옮긴 회차는 반복에서 떨어진 독립 항목이다. 규칙을 바꿔도 독립 항목은 바뀌지 않는다. chain은 이어져 있어서 원래 회차로 미룸 취소를 할 수 있다.
 - **언젠가.** 배치가 `someday`인 항목의 목록이다. 오늘 화면과 지표에 들어가지 않는다. 나가는 길은 날짜로 올리기(`promoted` link)와 버리기 둘이다.
@@ -552,13 +552,13 @@ erDiagram
 
 ### 4.5 저장: D1과 drizzle
 
-이론. journey의 "durable"은 "받은 일은 잃지 않는다"는 성질이다. journey가 이 해석을 확인했고 Durable Object도 써도 된다고 했다(2026-11-25. 지정). effectrum은 그 성질을 `durability` guarantee로 적고 규모를 profile로 적는다: T0은 한 process에 아무것도 durable하지 않고, T1은 한 node에 durable store다. 작은 앱은 adapter와 topology가 단순할 뿐 계약은 단순하지 않다(`effectrum/docs/design/scale.md`). 나봄로그는 Cloudflare 위의 T1이다. 배포에서는 in-memory adapter를 거절하고, published port는 처음부터 `Call`(idempotency key), `Outcome`, `Page`를 갖는다.
+이론. 요청의 durable은 받은 일을 잃지 않는다는 성질이다. 사용자가 이 해석을 확인했고 Durable Object도 허용했다(2026-11-25. 지정). effectrum은 그 성질을 `durability` guarantee로 적고 규모를 profile로 적는다: T0은 한 process에 아무것도 durable하지 않고, T1은 한 node에 durable store다. 작은 앱은 adapter와 topology가 단순할 뿐 계약은 단순하지 않다(`effectrum/docs/design/scale.md`). 나봄로그는 Cloudflare 위의 T1이다. 배포에서는 in-memory adapter를 거절하고, published port는 처음부터 `Call`(idempotency key), `Outcome`, `Page`를 갖는다.
 
 **전략.**
 
-- 기록원본은 D1 하나다(제안). journey의 조건은 "db 가 확실하지 않으면. neon 을 쓸까해."이다. 앞 판이 확인하지 못했던 것들(batch의 원자성, 유일 제약 충돌, trigger, drizzle `toSQL()`의 bind)은 로컬 workerd의 D1 실험에서 모두 동작했다(비공개 자료 `05-platform-and-sync` 1.1의 실험. 이 세션에서 다시 돌리지 않았다). 불확실이 풀렸으므로 D1을 유지한다. 원격 D1에서의 확인은 증분 0에 남는다.
-- B안은 Neon(Postgres) + Hyperdrive다. Hyperdrive는 journey의 말이 아니라 Workers에서 Postgres에 닿는 길로 조사가 고른 것이다. Supabase는 후보가 아니다(journey: "그냥 pg 가 아니여서"). 전환 조건과 바뀌는 것은 세부의 표에 있다.
-- Durable Object는 허용된 선택지다(journey). 지금은 쓸 이유가 없다. 한 사람의 쓰기를 직렬화하는 일은 D1의 유일 제약 재시도로 되고, 열린 기기에 변경을 밀어 주는 일은 요구되지 않았다. 쓰게 되면 저장이 아니라 상태 없는 hint 채널이 먼저다: 사람별 객체가 WebSocket을 쥐고 command 성공 뒤 head를 민다. 정본은 D1 그대로다([0016](adr/0016-runtime-and-alternatives.md)).
+- 기록원본은 D1 하나다(제안). 사용자의 요청: DB가 확실하지 않으면 Neon을 쓴다. 앞 판이 확인하지 못했던 것들(batch의 원자성, 유일 제약 충돌, trigger, drizzle `toSQL()`의 bind)은 로컬 workerd의 D1 실험에서 모두 동작했다(비공개 자료 `05-platform-and-sync` 1.1의 실험. 이 세션에서 다시 돌리지 않았다). 불확실이 풀렸으므로 D1을 유지한다. 원격 D1에서의 확인은 증분 0에 남는다.
+- B안은 Neon(Postgres) + Hyperdrive다. Hyperdrive는 요청에 없고, Workers에서 Postgres에 닿는 길로 조사가 고른 것이다. Supabase는 후보가 아니다(사용자의 요청: 순수한 Postgres가 아니라서 제외한다). 전환 조건과 바뀌는 것은 세부의 표에 있다.
+- Durable Object는 허용된 선택지다. 지금은 쓸 이유가 없다. 한 사람의 쓰기를 직렬화하는 일은 D1의 유일 제약 재시도로 되고, 열린 기기에 변경을 밀어 주는 일은 요구되지 않았다. 쓰게 되면 저장이 아니라 상태 없는 hint 채널이 먼저다: 사람별 객체가 WebSocket을 쥐고 command 성공 뒤 head를 민다. 정본은 D1 그대로다([0016](adr/0016-runtime-and-alternatives.md)).
 - route(사람) 안에서만 순서와 원자성을 약속한다. 나중에 사용자별 Durable Object나 DB로 옮기면 같은 port의 adapter만 바꾼다.
 - ORM은 drizzle이다(지정). drizzle은 adapter 안에만 있다. 표 정의는 domain의 Schema와 별개이고 adapter가 옮긴다(`kino/docs/agents/architecture-backend.md`의 adapter 규칙).
 
@@ -600,14 +600,14 @@ drizzle schema와 journal·projection의 관계.
 
 ### 4.6 동기화와 오프라인
 
-이론. 연결이 끊겨도 한 사람의 쓰기를 각각 한 번씩만 서버에 전한다. Replicache의 구조가 이 문제의 정석이다: client의 변경을 이름 있는 mutation으로 쌓아 순서대로 push하고, 서버가 다시 실행해 권위 상태를 만들고, 알림은 내용 없는 힌트다 `[확인: https://doc.replicache.dev/concepts/how-it-works]`. oqa의 CLI outbox가 같은 계약을 파일로 쓴다(`oqa/packages/application/src/ports/state-client.ts`의 머리 주석). journey가 가리킨 Linear sync engine 분석(팀의 비공개 study `33-sync-engine-crdt-ot`)도 같은 뼈대다: 서버가 주는 하나의 순서, 낙관적 적용, 재시작에도 남는 로컬 queue, client가 만든 id. 그 분석의 결론은 이 문제의 "충돌"이 갈라진 복사본이 아니라 오래된 화면이나 잃은 의도이고, 한 사람의 journal이 서버에서 직렬이면 CRDT가 답할 질문이 없다는 것이다(비공개 자료 `05-platform-and-sync` 5.1이 항목마다 맞춰 봤다. 이 세션에서 study를 직접 읽지는 않았다).
+이론. 연결이 끊겨도 한 사람의 쓰기를 각각 한 번씩만 서버에 전한다. Replicache의 구조가 이 문제의 정석이다: client의 변경을 이름 있는 mutation으로 쌓아 순서대로 push하고, 서버가 다시 실행해 권위 상태를 만들고, 알림은 내용 없는 힌트다 `[확인: https://doc.replicache.dev/concepts/how-it-works]`. oqa의 CLI outbox가 같은 계약을 파일로 쓴다(`oqa/packages/application/src/ports/state-client.ts`의 머리 주석). 사용자가 참고하라고 한 Linear sync engine 분석(팀의 비공개 study `33-sync-engine-crdt-ot`)도 같은 뼈대다: 서버가 주는 하나의 순서, 낙관적 적용, 재시작에도 남는 로컬 queue, client가 만든 id. 그 분석의 결론은 이 문제의 "충돌"이 갈라진 복사본이 아니라 오래된 화면이나 잃은 의도이고, 한 사람의 journal이 서버에서 직렬이면 CRDT가 답할 질문이 없다는 것이다(비공개 자료 `05-platform-and-sync` 5.1이 항목마다 맞춰 봤다. 이 세션에서 study를 직접 읽지는 않았다).
 
 **전략.**
 
 - 서버가 권위다. 저장되는 판정(옮김 chain, journal, 완료율)은 서버 use case가 한다. 기기는 낙관적으로 그릴 뿐이다.
 - 로컬 우선 동기화 엔진(Replicache, Zero, LiveStore, CRDT)은 들이지 않는다(6장). effect-local은 같은 계약을 library로 낸 선례이고 참고만 한다. 서버가 SQL 트랜잭션에 기대어 D1에서 돌지 못하고, npm에 없고, peer가 `effect ~4.0.0`이다(비공개 자료 `04-effect-ecosystem` 3.7).
 - 쓰기는 자체 outbox, 읽기는 TanStack Query 캐시의 영속화다. TanStack Query의 paused mutation 저장을 쓰기 대기열로 쓰지 않는다. outbox는 "기기에 쓴 뒤에만 화면이 받았다고 한다"를 지켜야 한다.
-- 기기의 저장소는 Dexie(4.4.7)로 여는 IndexedDB DB이고 사람마다 하나다(`nabom:<쓴 사람의 id>`; journey가 허용했다. 채택은 제안). Dexie는 transaction, schema 버전과 upgrade, 구독(`liveQuery`)을 준다. 순서와 "거절된 것을 지우지 않는다"는 우리 계약이라 그대로 우리가 쓴다. Dexie Cloud는 쓰지 않는다. Effect의 `@effect/platform-browser` `IndexedDb*`도 후보였지만 unstable 표시가 붙어 있다(비공개 자료 `04-effect-ecosystem` 10장).
+- 기기의 저장소는 Dexie(4.4.7)로 여는 IndexedDB DB이고 사람마다 하나다(`nabom:<쓴 사람의 id>`; 사용자가 허용했다. 채택은 제안). Dexie는 transaction, schema 버전과 upgrade, 구독(`liveQuery`)을 준다. 순서와 "거절된 것을 지우지 않는다"는 우리 계약이라 그대로 우리가 쓴다. Dexie Cloud는 쓰지 않는다. Effect의 `@effect/platform-browser` `IndexedDb*`도 후보였지만 unstable 표시가 붙어 있다(비공개 자료 `04-effect-ecosystem` 10장).
 - outbox를 비우는 길은 하나다. Background Sync는 Android Chrome에 있고 iOS Safari에 없다 `[확인: MDN browser-compat-data의 SyncManager]`. Android에서만 쓰면 둘째 길이 생긴다. 어느 쪽에도 쓰지 않고, 앱이 열릴 때, 보일 때, online이 될 때 비운다.
 - 코드는 하나다. 같은 service worker, outbox, manifest가 두 플랫폼에 올라간다. 플랫폼마다 다른 것은 설치 안내와 시험 절차뿐이다.
 
@@ -638,7 +638,7 @@ PWA의 공통 결정.
 
 ### 4.7 인증
 
-이론. 로그인은 또뚱이가 가장 먼저 만나는 일이고 실패하면 아무것도 못 한다. 직접 만들 이유가 없는 영역이다. better-auth는 data와 보안을 가진 코드를 package로 두고 앱 코드에서 조립하는 방식이고(`effectrum/README.md`가 드는 예), journey 레포에 선례가 있다(`bard/apps/gateway/src/auth.ts`: `betterAuth` + `drizzleAdapter` + `bearer`).
+이론. 로그인은 사용자가 가장 먼저 만나는 일이고 실패하면 아무것도 못 한다. 직접 만들 이유가 없는 영역이다. better-auth는 data와 보안을 가진 코드를 package로 두고 앱 코드에서 조립하는 방식이고(`effectrum/README.md`가 드는 예), 팀 저장소에 선례가 있다(`bard/apps/gateway/src/auth.ts`: `betterAuth` + `drizzleAdapter` + `bearer`).
 
 **전략.**
 
@@ -675,14 +675,14 @@ sequenceDiagram
 
 설치한 앱에서의 로그인은 문서로 풀리지 않는다. iOS의 홈 화면 앱은 Safari와 저장소가 분리돼 있고, Google로 나갔다 돌아올 때 cookie가 어느 컨테이너에 남는지 1차 출처에서 찾지 못했다(비공개 자료 `05-platform-and-sync` 4.2). 그래서 증분 1에서 두 기기로 확인한다.
 
-1. journey의 iPhone에서 dev Worker를 홈 화면에 추가하고 앱 안에서 로그인한다.
+1. iPhone을 쓰는 사용자의 기기에서 dev Worker를 홈 화면에 추가하고 앱 안에서 로그인한다.
 2. 앱을 완전히 닫았다가 다시 열어 session이 남는지 본다. 이틀 뒤에도 본다.
-3. 또뚱이의 Android(Chrome이 설치한 앱)에서 같은 절차를 한다.
+3. Android를 쓰는 사용자의 기기(Chrome이 설치한 앱)에서 같은 절차를 한다.
 4. 한쪽이라도 실패하면 Google의 ID token을 받아 better-auth의 `idToken` 로그인으로 바꾼다(redirect가 없다). redirect 방식과 함께 두지 않고 교체한다.
 
 ### 4.8 사진
 
-이론. 프로토타입은 사진을 원본 크기 그대로 localStorage에 넣어 저장이 조용히 실패했다. journey의 말은 "첨부할 수 있는 이미지 수는 당장은 제한하지말고. 대신 클라이언트에서 미리 압축해서 주거나 서버에서 압축하는 cloudflare 의 image 관련 기능을 쓰든 해야겠지."이다(2026-11-25). 둘 가운데 기기에서 압축하는 쪽을 고른다(제안). 서버가 원본을 받으면 위치 정보가 든 bytes가 서버를 지난다. Workers 무료 요금제의 CPU 10 ms로는 서버에서 다시 인코딩할 수도 없다 `[확인: https://developers.cloudflare.com/workers/platform/limits/]`.
+이론. 프로토타입은 사진을 원본 크기 그대로 localStorage에 넣어 저장이 조용히 실패했다. 사용자의 요청: 첨부할 이미지 수는 당장 제한하지 않는다. 대신 기기에서 미리 압축하거나 서버에서 Cloudflare의 이미지 기능으로 압축한다(2026-11-25). 둘 가운데 기기에서 압축하는 쪽을 고른다(제안). 서버가 원본을 받으면 위치 정보가 든 bytes가 서버를 지난다. Workers 무료 요금제의 CPU 10 ms로는 서버에서 다시 인코딩할 수도 없다 `[확인: https://developers.cloudflare.com/workers/platform/limits/]`.
 
 **전략.**
 
@@ -703,7 +703,7 @@ sequenceDiagram
 5. 읽기는 `GET /v1/photos/{id}/image`와 `GET /v1/photos/{id}/thumbnail`이다. session과 주인을 확인하고 내보낸다. R2 bucket은 공개하지 않는다. 응답은 `Cache-Control: private, immutable`이고 service worker가 캐시한다. 그날의 사진과 순간 모음은 같은 list다: `QUERY /v1/photos`에 `{ "where": { "day": { "$gte": …, "$lte": … } } }`.
 
 - 올렸지만 붙이지 않은 업로드는 24시간 뒤 Cron이 지운다.
-- 뗀 사진의 bytes를 언제 지우는지는 journey가 정한다(9장 결정 7). event는 남는다.
+- 뗀 사진의 bytes를 언제 지우는지는 사용자가 정한다(9장 결정 7). event는 남는다.
 - 여러 장일 때 달력과 "이 달의 한 장"이 어느 사진을 보이는지는 디자인이 정한다. 모델은 순서 있는 여러 장이다.
 
 용량(추정. 장당 본과 thumbnail을 합쳐 1.2 MB, 두 사람).
@@ -716,19 +716,19 @@ B안: Cloudflare Images(비공개 자료 `05-platform-and-sync` 3.3이 Cloudflar
 
 표 데이터는 [4.8 기기 압축·Cloudflare Images](architecture-tables.gen.md#photo-cmp-r01)(4행)에 있다.
 
-전환 조건: 두 플랫폼 가운데 하나에서 기기 압축이 서지 않는다(HEIC가 그대로 넘어오거나 큰 사진에서 죽는다). 그때 쓰기 경로를 Images로 바꾸고 기기 경로를 지운다. 둘을 함께 두지 않는다. 원본이 서버를 지나게 되므로 journey의 결정이 필요하다. 여러 크기나 다른 형식이 필요해지는 경우는 다르다. 그때는 R2의 JPEG를 읽는 쪽에서 변환한다.
+전환 조건: 두 플랫폼 가운데 하나에서 기기 압축이 서지 않는다(HEIC가 그대로 넘어오거나 큰 사진에서 죽는다). 그때 쓰기 경로를 Images로 바꾸고 기기 경로를 지운다. 둘을 함께 두지 않는다. 원본이 서버를 지나게 되므로 사용자의 결정이 필요하다. 여러 크기나 다른 형식이 필요해지는 경우는 다르다. 그때는 R2의 JPEG를 읽는 쪽에서 변환한다.
 
 확인하지 못한 것: iPhone에서 `accept`를 제한했을 때 HEIC가 JPEG로 오는지와 48 MP 사진이 죽지 않는지, Android Chrome에서 같은 경로가 도는지. 증분 5에서 두 기기로 확인한다.
 
 ### 4.9 제보
 
-이론. 또뚱이가 쓰다가 바로 말하고, journey가 바로 고친다. 그러려면 제보가 journey가 이미 일하는 곳(GitHub issue)에 도착해야 한다. GitHub token이 기기에 있으면 안 된다. oqa에 같은 port와 adapter가 있다(`oqa/packages/application/src/ports/github.ts`, `oqa/packages/adapters/src/github-http/`).
+이론. 사용자가 쓰다가 바로 말하고, 운영자가 바로 고친다. 그러려면 제보가 운영자가 이미 일하는 곳(GitHub issue)에 도착해야 한다. GitHub token이 기기에 있으면 안 된다. oqa에 같은 port와 adapter가 있다(`oqa/packages/application/src/ports/github.ts`, `oqa/packages/adapters/src/github-http/`).
 
 **전략.**
 
 - 제보는 서버 use case다. 기기는 `app/App`의 method를 부를 뿐이다.
 - 받는 것과 GitHub에 올리는 것을 나눈다. 받으면 D1에 쓰고 `pending`으로 답한다. 올리는 일은 Workflows가 끝낸다. GitHub가 죽어도 제보는 받는다.
-- GitHub 인증은 GitHub App이다(제안). GitHub 문서가 오래 가는 연동에는 App을 쓰라고 한다 `[확인: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens]`. issue가 journey 본인이 아니라 bot 이름으로 올라와 구분된다. installation token은 1시간짜리다. 버린 옵션은 6장.
+- GitHub 인증은 GitHub App이다(제안). GitHub 문서가 오래 가는 연동에는 App을 쓰라고 한다 `[확인: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens]`. issue가 운영자 본인이 아니라 bot 이름으로 올라와 구분된다. installation token은 1시간짜리다. 버린 옵션은 6장.
 - 자동 첨부에 기록 내용을 넣지 않는다.
 
 **세부.**
@@ -756,9 +756,9 @@ sequenceDiagram
 - **재시도.** Workflow step이 백오프로 다시 한다. 끝내 실패하면 그 제보는 실패로 남고 Cron이 하루 뒤 다시 시작한다.
 - **label과 본문.** label은 `from-app`과 `kind:idea` 또는 `kind:bug`다. 본문은 코드의 template 하나에서 만든다: 글, 화면, 앱·기기, 최근 failure code, marker.
 - **스크린샷.** 사진과 같은 길을 지난다(4.8): 기기에서 다시 인코딩하고, 서버는 EXIF가 있으면 `PHOTO_INVALID`로 거절한다. 제보와 한 요청(`POST /v1/feedback-reports`의 multipart)으로 올라간다. R2에 두고, issue 본문에는 서명한 기한 있는 link(Worker가 내보냄)를 넣는다. GitHub에 파일을 쓰는 권한을 App에 주지 않는다. App의 권한은 저장소 하나의 Issues 쓰기뿐이다.
-- **저장소.** 제보에는 또뚱이의 글이 들어가므로 issue 저장소는 private이어야 한다.
-- **상태 보기.** 또뚱이는 "내가 보낸 제안"에서 보냄, 전달됨, 반영됨을 본다(제안). 반영됨은 issue가 닫혔는지를 목록을 열 때 읽어서 안다. webhook은 두지 않는다. journey의 답글을 보일지는 9장 결정 11.
-- **한도.** 또뚱이에게 보이는 한도는 없다. 앞 판의 하루 20건은 없앴다. 서버 안전장치만 둔다: 한 사람이 하루에 100건을 넘기면 `FEEDBACK_COUNT_TOO_LARGE`(429, `Retry-After` 없음, retryable 아님)로 거절하고 outbox는 "반영하지 못한 기록"으로 옮긴다. 하루는 그 사람 프로필 시간대의 달력 하루이고 자정에 바뀐다(승인된 brief `.canon/changes/feedback-report/brief.md`. 시간대는 [0005](adr/0005-time-and-metrics.md)의 프로필 시간대). 그 하루는 서버가 `Clock`의 시각을 프로필 시간대의 날짜로 바꿔 정하고, 기기가 보낸 "오늘"을 쓰지 않는다. `FEEDBACK_UNAVAILABLE`(503)은 일시 장애에만 쓴다. code의 이름을 그렇게 고른 이유는 [0013](adr/0013-feedback-to-github.md) 결정 13에 있다.
+- **저장소.** 제보에는 사용자의 글이 들어가므로 issue 저장소는 private이어야 한다.
+- **상태 보기.** 사용자는 "내가 보낸 제안"에서 보냄, 전달됨, 반영됨을 본다(제안). 반영됨은 issue가 닫혔는지를 목록을 열 때 읽어서 안다. webhook은 두지 않는다. 운영자의 답글을 보일지는 9장 결정 11.
+- **한도.** 사용자에게 보이는 한도는 없다. 앞 판의 하루 20건은 없앴다. 서버 안전장치만 둔다: 한 사람이 하루에 100건을 넘기면 `FEEDBACK_COUNT_TOO_LARGE`(429, `Retry-After` 없음, retryable 아님)로 거절하고 outbox는 "반영하지 못한 기록"으로 옮긴다. 하루는 그 사람 프로필 시간대의 달력 하루이고 자정에 바뀐다(승인된 brief `.canon/changes/feedback-report/brief.md`. 시간대는 [0005](adr/0005-time-and-metrics.md)의 프로필 시간대). 그 하루는 서버가 `Clock`의 시각을 프로필 시간대의 날짜로 바꿔 정하고, 기기가 보낸 "오늘"을 쓰지 않는다. `FEEDBACK_UNAVAILABLE`(503)은 일시 장애에만 쓴다. code의 이름을 그렇게 고른 이유는 [0013](adr/0013-feedback-to-github.md) 결정 13에 있다.
 
 ### 4.10 백업과 내보내기
 
@@ -786,7 +786,7 @@ sequenceDiagram
 - 미리보기와 결과는 개수로 말한다(승인된 brief `.canon/changes/backup-restore/brief.md`). 종류별로 더해질 개수와 날짜 범위, 같은 id라서 건너뛰는 `이미 있는 기록`의 수, `들어오지 않는 기록`의 이유별 수가 들어간다. 일정 제목과 일기 글은 싣지 않는다.
 - 충돌하는 기록은 건너뛴다(`docs/design/decisions.md`의 "복원 충돌" 결정). 지금 기록과 충돌해 적용할 수 없는 event와 꺼진 plugin의 event는 `들어오지 않는 기록`으로 센다. 덮어쓰기와 합치기는 없다. 가져오기는 지금의 기록을 지우지 않고 더하기만 하며, 실시간 병합은 비목표다(2.4). 충돌 여부는 plugin의 `restore`가 정한다. event를 지금 상태에 얹었을 때 4.4의 불변식이 깨지면 그 event를 건너뛰고 이유의 code로 센다(제안).
 - 번들의 `owner`가 가져오는 사람과 다르면 미리보기에 그 사실이 실리고 화면이 확인을 받은 뒤에만 적용한다. 적용하지 않은 미리보기는 7일 뒤 지운다. 한 사람의 가져오기는 한 번에 하나만 진행한다.
-- 프로토타입의 백업 JSON을 읽는 가져오기는 증분 8에 넣지 않는다. 또뚱이의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(같은 문서의 "프로토타입 기록 이관" 결정).
+- 프로토타입의 백업 JSON을 읽는 가져오기는 증분 8에 넣지 않는다. 사용자의 프로토타입에 옮길 기록이 있다고 확인되면 한 번 쓰는 가져오기를 별도 change로 만든다(같은 문서의 "프로토타입 기록 이관" 결정).
 
 ### 4.11 프런트엔드
 
@@ -803,10 +803,10 @@ sequenceDiagram
 
 표 데이터는 [4.11 프런트엔드 상태 주인](architecture-tables.gen.md#fe-state-r01)(6행)에 있다.
 
-- jotai는 journey 레포에 실제 쓰임이 없다(팀 관례 조사 7절. 비공개 자료). 그래서 역할을 좁게 잡았다: 화면이 닫히면 사라지는 값만. 증분 5 뒤에 쓰는 곳이 셋보다 적으면 뺀다.
+- jotai는 팀 저장소에 실제 쓰임이 없다(팀 관례 조사 7절. 비공개 자료). 그래서 역할을 좁게 잡았다: 화면이 닫히면 사라지는 값만. 증분 5 뒤에 쓰는 곳이 셋보다 적으면 뺀다.
 - route는 파일 기반이다(`@tanstack/router-plugin`). search는 contract의 Schema로 검증하고, decode되지 않는 값은 버린다(oqa의 `web-urls.ts`).
 - 움직임은 `motion/react`를 `shared/ui/motion`의 이름 있는 primitive로만 쓴다: 스티커 붙기, 화살표 그리기, sheet spring. `useReducedMotion`을 따른다. 움직임은 상태를 갖지 않고 입력을 막지 않는다.
-- 문구는 메시지 카탈로그에만 있다. 카탈로그는 `apps/web/messages/ko/<group>.json`이고 한국어 하나다. 키는 평평한 snake_case다(`day_add`). Paraglide JS가 이것을 메시지 함수로 컴파일하고, 화면은 `shared/i18n`의 `m`으로 읽는다(`m.day_add()`). 승상이 문구를 나중에 바꾸기 쉽게 i18n 도구로 관리하라고 해서 정했다([0011](adr/0011-frontend-state.md) 결정 8, `docs/design/system/copy.md`). 컴파일한 폴더(`apps/web/src/shared/i18n/paraglide/`)는 생성물이라 커밋하지 않고, 컴파일러가 삼키는 오류는 `bun run i18n:check`가 막는다. UI는 스스로를 설명하지 않는다: 라벨만 두고, 문장은 상태나 실패에만 쓴다. 내부 상태 이름을 화면에 내지 않는다.
+- 문구는 메시지 카탈로그에만 있다. 카탈로그는 `apps/web/messages/ko/<group>.json`이고 한국어 하나다. 키는 평평한 snake_case다(`day_add`). Paraglide JS가 이것을 메시지 함수로 컴파일하고, 화면은 `shared/i18n`의 `m`으로 읽는다(`m.day_add()`). 사용자의 요청: 문구를 나중에 바꾸기 쉽게 i18n 도구로 관리한다([0011](adr/0011-frontend-state.md) 결정 8, `docs/design/system/copy.md`). 컴파일한 폴더(`apps/web/src/shared/i18n/paraglide/`)는 생성물이라 커밋하지 않고, 컴파일러가 삼키는 오류는 `bun run i18n:check`가 막는다. UI는 스스로를 설명하지 않는다: 라벨만 두고, 문장은 상태나 실패에만 쓴다. 내부 상태 이름을 화면에 내지 않는다.
 - 아직 보내지 않은 일정 쓰기는 읽은 결과 위에 덧그린다(`entities/plan-item/model/overlay.ts`). 덧그린 모습은 서버가 같은 쓰기로 만드는 모습과 같아야 한다. `apps/web/test/schedule-v3-rules.test.ts`가 쓰기를 mock 서버(도메인의 규칙 그대로)와 덧그림 양쪽에 하고 두 결과를 한 칸씩 견준다. 날짜 없는 할 일은 어느 날의 읽기에도, 어느 일정의 묶음에도 없으므로, 체크·딸리기·떼기·날짜에 놓기 쓰기는 누른 줄의 모습(`seen`)을 함께 들고 있고 덧그림만 그것을 읽는다(서버로는 가지 않는다). 딸린 할 일은 부모의 열쇠(사슬의 처음 일정, 반복은 `<반복>/<날>`)로 묻고 읽기 key에 서버가 쓰기에 돌려주는 범위 `schedule:children:<열쇠>`를 단다(`entities/plan-item/model/children.ts`). 날짜 없는 할 일을 체크해 오늘에 남긴 일은 하루 보기의 줄이지만 그날의 계획 숫자에는 들어가지 않고 보너스로만 센다.
 - 첫 달(`docs/design/decisions.md`의 "첫 달의 동작" 결정, 승인된 brief `.canon/changes/onboarding-empty/brief.md`): 샘플 기록을 만들지 않는다. 새 계정에 서버가 넣는 것은 감정 목록 14종뿐이다(4.4). 처음 연 캘린더의 격자 아래에 `오늘 일정 추가`와 `기록 가져오기`를 라벨로만 두고 설명 문장은 쓰지 않는다. `기록 가져오기`가 가져오기(4.10)를 열기 때문에 이 화면은 증분 8에서 나온다(8장). "처음"은 일정, 루틴, 일기, 사진, 스티커가 하나도 없는 계정이라는 사실이다. 저장하는 상태가 아니고 onboarding을 마쳤다는 flag도 두지 않는다. 웹은 이미 있는 list operation을 `limit=1`로 읽어 판정한다(제안. 새 operation을 만들지 않는다).
 
@@ -832,7 +832,7 @@ sequenceDiagram
 
 ### 4.13 검사 장치
 
-이론. journey가 든 실패 사례는 hexagonal을 파일 배치로만 하고 파일이 수천 줄이 된 것, oxfmt를 설정하지 않은 것이다(Main이 전달). 규칙은 검사가 있어야 규칙이고, 검사는 첫 커밋부터 켜야 끝에 기계적 분할이 몰리지 않는다.
+이론. 피해야 할 실패 사례는 둘이다. hexagonal을 파일 배치로만 하고 파일이 수천 줄이 된 것, oxfmt를 설정하지 않은 것이다. 규칙은 검사가 있어야 규칙이고, 검사는 첫 커밋부터 켜야 끝에 기계적 분할이 몰리지 않는다.
 
 전략. oqa의 검사 장치를 그대로 가져온다(지정). `bun run check` 한 명령이고 CI가 같은 명령을 돈다.
 
@@ -840,9 +840,9 @@ sequenceDiagram
 
 표 데이터는 [4.13 층별 검사 장치](architecture-tables.gen.md#check-tool-r01)(9행)에 있다.
 
-- dependency-cruiser는 18.8부터 TypeScript 7.1의 native compiler를 읽는다. journey의 말("deps-cruiser 최신은 ts 7.1 beta 까지 지원해")대로다(비공개 자료 `05-platform-and-sync` 7.2가 release note에서 확인). 그래서 TypeScript를 7.1.0-beta로 맞추고, oqa가 쓰던 우회(TypeScript 5.9를 depcruise에만 준다)는 가져오지 않는다. 분석한 파일이 0개면 실패로 보는 검사는 둔다.
+- dependency-cruiser는 18.8부터 TypeScript 7.1의 native compiler를 읽는다. 비공개 자료 `05-platform-and-sync` 7.2가 release note에서 확인했다. 그래서 TypeScript를 7.1.0-beta로 맞추고, oqa가 쓰던 우회(TypeScript 5.9를 depcruise에만 준다)는 가져오지 않는다. 분석한 파일이 0개면 실패로 보는 검사는 둔다.
 - 팀의 `pack-effect-ts`는 쓰지 않는다. 로컬에서는 사설 registry에서 설치되지만 GitHub-hosted runner는 그 registry에 닿지 못해서, 같은 규칙을 `.dependency-cruiser.cjs`와 `tools/arch-check`가 가진다. 둘을 함께 두지 않는다(9장 결정 5의 답).
-- test는 또뚱이가 알아챌 동작(canon scenario), 프로토타입에서 실제로 겪은 결함(`docs/reverse-spec/prototype-analysis.md` §6), port의 conformance suite에 쓴다. test 이름에 canon scenario id를 넣는다(`oqa/docs/agents/testing.md`).
+- test는 사용자가 알아챌 동작(canon scenario), 프로토타입에서 실제로 겪은 결함(`docs/reverse-spec/prototype-analysis.md` §6), port의 conformance suite에 쓴다. test 이름에 canon scenario id를 넣는다(`oqa/docs/agents/testing.md`).
 - test는 `vp test`로 돈다(vite-plus가 pin한 vitest 5.1.1과 `@effect/vitest` 4.1.5. 제안). 팀 관례 조사(비공개 자료)에서 본 레포의 다수는 `bun test`인데 그 이유가 `bun:sqlite` adapter였다. 나봄로그에는 그 adapter가 없다.
 - SQL adapter의 conformance suite는 workerd의 D1에서 돈다. test가 miniflare로 D1을 띄우고 같은 schema와 migration을 적용한다. production의 D1과 같은지는 같은 suite를 원격에 돌려서 본다(8장 증분 0). `@cloudflare/vitest-pool-workers`는 쓰지 않는다. 0.23.0의 peer가 `vitest ^4.1.0`이라 vitest 5와 맞지 않는다. use case의 test는 port의 fake(`<Port>Memory`)로 돈다.
 - 버전은 루트 `package.json`의 `catalog` 한 곳에 고정한다. 2026-11-25의 npm 기준이다(비공개 자료 `05-platform-and-sync` 7.1). 전체 표는 [0001](adr/0001-layers-and-lint.md)에 있다.
@@ -854,7 +854,7 @@ sequenceDiagram
 
 ### 4.14 계산과 Rust
 
-이론. journey의 말은 "computational, mathematical한 부분은 rust로"다(1장의 원문. 지정). journey의 도구에서 Rust는 이미 그 자리에 있다. atip은 Rust crate(`atip`, `atip-check`, `atip-probe`)와 TypeScript 지침이 함께 있고(`atip/Cargo.toml`, `atip/crates/`, `atip/approaches/{rust,typescript}.md`), canon과 forca가 Rust다. 나봄로그에서 물을 것은 계산이 무거운 부분이 있는가다.
+이론. 사용자의 요청: 계산과 수학이 무거운 부분은 Rust로 한다(1장. 지정). 팀의 도구에서 Rust는 이미 그 자리에 있다. atip은 Rust crate(`atip`, `atip-check`, `atip-probe`)와 TypeScript 지침이 함께 있고(`atip/Cargo.toml`, `atip/crates/`, `atip/approaches/{rust,typescript}.md`), canon과 forca가 Rust다. 나봄로그에서 물을 것은 계산이 무거운 부분이 있는가다.
 
 전략. 지금은 없다고 판단한다(제안). v1의 계산은 `packages/domain`의 TypeScript 순수 함수다. 재지 않고 Rust를 들이지 않는다.
 
@@ -935,20 +935,20 @@ sequenceDiagram
 
 ## 8. 적용 순서
 
-증분마다 쓸 수 있는 것을 내고 시스템을 동작하는 상태로 둔다. 확인은 두 기기에서 한다: Android(Chrome)에 PWA로 설치한 또뚱이의 상태, iOS(Safari)에 설치한 journey의 상태.
+증분마다 쓸 수 있는 것을 내고 시스템을 동작하는 상태로 둔다. 확인은 두 기기에서 한다: Android(Chrome)에 PWA로 설치한 상태, iOS(Safari)에 PWA로 설치한 상태.
 
 표 데이터는 [8. 적용 증분 순서](architecture-tables.gen.md#increment-r01)(10행)에 있다.
 
-- 제보를 두 번째에 둔 이유: 또뚱이가 쓰기 시작하는 날부터 말할 길이 있어야 한다.
+- 제보를 두 번째에 둔 이유: 사용자가 쓰기 시작하는 날부터 말할 길이 있어야 한다.
 - 되돌리기: 증분마다 Worker 버전을 되돌린다. event 종류를 더한 증분을 되돌리면 옛 코드가 모르는 event가 journal에 남는다. projection은 모르는 종류에서 실패하므로, 그런 되돌리기는 하지 않고 앞으로 고친다.
 
 ## 9. 위험과 열린 결정
 
-### 9.1 journey가 정할 것
+### 9.1 사용자가 정할 것
 
-가정이 맨 위다(3, 그리고 1에 남은 해석 둘). 1과 2는 journey의 원문으로 지정이 됐다. 12, 13, 14, 18은 `docs/design/decisions.md`에서 결정됐다. journey가 세부 질문을 UX·서비스 디자인 관점에서 정하라고 위임한 결정이다(그 문서의 머리말). 번호는 문서의 다른 곳이 가리키는 이름이라 바꾸지 않았다. 19–22는 2026-11-25의 갱신에서 생겼다. 내 추천은 "제안"이다.
+가정이 맨 위다(3, 그리고 1에 남은 해석 둘). 1과 2는 사용자의 요청으로 지정이 됐다. 12, 13, 14, 18은 `docs/design/decisions.md`에서 결정됐다. 세부 질문을 UX·서비스 디자인 관점에서 정하도록 위임받은 결정이다(그 문서의 머리말). 번호는 문서의 다른 곳이 가리키는 이름이라 바꾸지 않았다. 19–22는 2026-11-25의 갱신에서 생겼다. 내 추천은 "제안"이다.
 
-표 데이터는 [9.1 journey가 정할 결정](architecture-tables.gen.md#open-dec-r01)(22행)에 있다.
+표 데이터는 [9.1 사용자가 정할 결정](architecture-tables.gen.md#open-dec-r01)(22행)에 있다.
 
 ### 9.2 위험
 

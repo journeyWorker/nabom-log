@@ -9,9 +9,9 @@ useApp();
 
 const today = todayOf();
 const dayPage = (date = today) => `/day/${date}`;
-/** 똥구리 beside an acorn: the picture of it waving, which nothing else in the app shows. */
+/** The red panda beside an acorn: the picture of it waving, which nothing else in the app shows. */
 const visit = () =>
-  document.querySelector<HTMLImageElement>(`img[src="${characters.ttongguri.wave}"]`);
+  document.querySelector<HTMLImageElement>(`img[src="${characters.redPanda.wave}"]`);
 const MOMENT = 1600;
 
 /** The routine rows have their answer and the plans of the day are there. */
@@ -21,8 +21,8 @@ const ready = async () => {
   await screen.findByRole("button", { name: m.day_row_open({ title: "방 정리" }) });
 };
 
-describe("routine.more.10: ttongguri beside the acorn of an early plan", () => {
-  test("routine.more.10: the moment a plan of a day to come is done early ttongguri comes beside its acorn", async () => {
+describe("routine.more.10: the red panda beside the acorn of an early plan", () => {
+  test("routine.more.10: the moment a plan of a day to come is done early the red panda comes beside its acorn", async () => {
     const tomorrow = addDays(today, 1);
     const { user } = await openApp(dayPage(tomorrow));
     const row = await screen.findByRole("button", {
@@ -35,7 +35,7 @@ describe("routine.more.10: ttongguri beside the acorn of an early plan", () => {
   });
 });
 
-describe("routine.more.11: what brings no ttongguri", () => {
+describe("routine.more.11: what brings no red panda", () => {
   test("routine.more.11: sticking a routine sticker, doing a plan on its day and postponing one show none, and the acorn the day already had on opening neither", async () => {
     const { user } = await openApp(dayPage());
     await ready();
@@ -65,7 +65,7 @@ describe("routine.more.11: what brings no ttongguri", () => {
   });
 });
 
-describe("routine.more.12: ttongguri with motion reduced", () => {
+describe("routine.more.12: the red panda with motion reduced", () => {
   test("routine.more.12: with the device set to reduce motion the picture comes and goes without the wave", async () => {
     device.reduceMotion(true);
     const tomorrow = addDays(today, 1);

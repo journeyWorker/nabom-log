@@ -48,7 +48,7 @@ export function PlanRow({
 }: PlanRowProps) {
   const reduce = useReducedMotion();
   const detailButton = useRef<HTMLButtonElement>(null);
-  /* done before its day: its acorn is stuck on today, and 똥구리 waves once at that moment (a row that comes already done does not) */
+  /* done before its day: its acorn is stuck on today, and the red panda waves once at that moment (a row that comes already done does not) */
   const moment = useBonusMoment(entry.early && entry.state === "done" ? [entry.key] : [], true);
   const canDefer = !bonus && entry.state === "open";
 

@@ -113,11 +113,11 @@ describe("app.todo.13: the 이벤트 group holds the days that are coming: event
     const words = list(
       COMING([
         plan("itm_dentist", "치과", "appointment"),
-        plan("itm_birth", "똥구리 생일", "anniversary"),
+        plan("itm_birth", "동생 생일", "anniversary"),
         plan("itm_meet", "중요한 회의", "important"),
       ]),
     );
-    expect(words).toContain("똥구리 생일");
+    expect(words).toContain("동생 생일");
     expect(words).toContain("중요한 회의");
     expect(words).not.toContain("치과");
   });

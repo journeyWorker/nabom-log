@@ -27,7 +27,7 @@ const PEN_BADGE =
  * first lines; the date is the head's and the card does not say it again. The face, the line, the diary and the photos
  * are each pressed to go to their step and change them (`go`),
  * and each says so with a pen (a badge on the corner of the face and of the photos, the end of the line and the diary);
- * a card that was just made says so in Ttottungi's one line.
+ * a card that was just made says so in the squirrel's one line.
  */
 export function CardStep({
   emotion,
@@ -54,7 +54,7 @@ export function CardStep({
       {fresh && (
         <div className="flex w-full items-center gap-2">
           <ImageFade
-            src={characters.ttottungi.sit}
+            src={characters.squirrel.sit}
             /* the file's own size holds its place, so the words beside it do not move when it comes */
             width={250}
             height={256}

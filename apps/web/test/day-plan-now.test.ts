@@ -22,9 +22,9 @@ test("schedule.day-scroll.11: the plan going on is 지금, else the first to beg
       { title: "제주 여행", state: "open", when: { kind: "span", to: "2026-12-24" } } as Entry,
       plan("저녁", "19:00", "21:00"),
       plan("은행 상담", "15:30", "16:30"),
-      plan("독서 모임", "13:30", "15:00", reading),
+      plan("정기 모임", "13:30", "15:00", reading),
     ]);
-  expect(planNow(day("open"), at("14:20"))).toEqual({ kind: "now", title: "독서 모임" });
+  expect(planNow(day("open"), at("14:20"))).toEqual({ kind: "now", title: "정기 모임" });
   expect(planNow(day("done"), at("14:20"))).toEqual({ kind: "next", title: "은행 상담" });
   /* a plan whose time is over and is still open is neither */
   expect(planNow(day("open"), at("17:00"))).toEqual({ kind: "next", title: "저녁" });

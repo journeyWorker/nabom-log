@@ -27,20 +27,20 @@ Source: `docs/design/direction.md` §7.2, `docs/design/characters/README.md`. �
 
 | 파일 | 내용 |
 |---|---|
-| `ttottungi-{sit,wave,acorn,sticker,sleep,jump}.webp` | 또뚱이 6포즈(앉기, 손 흔들기, 도토리 안기, 스티커 붙이기, 잠자기, 기뻐 뛰기) |
-| `ttongguri-{…}.webp` | 똥구리 같은 6포즈 |
-| `emotion-1`~`18.webp` | 또뚱이 표정 18종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함, 즐거움, 화남, 우울함, 생각많음, 무념무상, 불안함(9~14는 D109), 기분좋음, 그럭저럭괜찮음(15~16은 D129), 무기력, 답답함(17~18은 D140) |
+| `squirrel-{sit,wave,acorn,sticker,sleep,jump}.webp` | 다람쥐 6포즈(앉기, 손 흔들기, 도토리 안기, 스티커 붙이기, 잠자기, 기뻐 뛰기) |
+| `red-panda-{…}.webp` | 레서판다 같은 6포즈 |
+| `emotion-1`~`18.webp` | 다람쥐 표정 18종, 256×256 원. 순서: 뿌듯함, 행복해, 평온함, 여유로움, 열정가득, 설렘, 피곤함, 속상함, 즐거움, 화남, 우울함, 생각많음, 무념무상, 불안함(9~14는 D109), 기분좋음, 그럭저럭괜찮음(15~16은 D129), 무기력, 답답함(17~18은 D140) |
 | `emotion-cell-1`~`18.webp` | 달력 칸(20px)과 28px에 쓰는 표정. 머리만 파스텔 원 위에 96px로 다시 만들었다(소품이 원 밖으로 나가지 않는다) |
 | `acorn-1`~`5.webp` | 도토리 스티커 5종 |
-| `bonus-early.webp`, `bonus-more.webp`, `bonus-ttongguri.webp` | 보너스 스티커 3종(글자를 지운 판) |
+| `bonus-early.webp`, `bonus-more.webp`, `bonus-red-panda.webp` | 보너스 스티커 3종(글자를 지운 판) |
 
-쓰는 곳: 로그인 화면(또뚱이), 언젠가 빈 화면(똥구리), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 이름은 사용자가 바꿀 수 있어서 그림에 새기지 않는다.
+쓰는 곳: 로그인 화면(다람쥐), 언젠가 빈 화면(레서판다), PWA 아이콘. 화면당 온몸 캐릭터는 하나다. 감정 이름은 사용자가 바꿀 수 있어서 그림에 새기지 않는다.
 
 ## PWA 아이콘
 
 파일은 `apps/web/public/icons/`에 둔다.
 
-`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`(캐릭터를 80% 원 안에), `apple-touch-icon-180.png`(꽉 찬 배경). 모두 크림 `#FAF8F5` 위에 또뚱이가 앉은 모습이다. 규격은 ADR 0008 결정 16을 따른다.
+`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`(캐릭터를 80% 원 안에), `apple-touch-icon-180.png`(꽉 찬 배경). 모두 크림 `#FAF8F5` 위에 다람쥐가 앉은 모습이다. 규격은 ADR 0008 결정 16을 따른다.
 
 ## 글꼴
 

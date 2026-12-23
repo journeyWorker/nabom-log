@@ -43,7 +43,7 @@ export function DateLine({
   readonly holiday: string | undefined;
   /** What was done of the day; `undefined` while it is not read or there is nothing to count. */
   readonly summary: DaySummary | undefined;
-  /** What today is at (`지금 독서 모임`), after what was done of the day; none on another day. */
+  /** What today is at (`지금 정기 모임`), after what was done of the day; none on another day. */
   readonly plan?: PlanNow | undefined;
   /** The door to the look back: its place is 44px tall at the right end. */
   readonly face: ReactNode;

@@ -23,7 +23,7 @@ const lastMonth = shiftMonth(thisMonth, -1);
 const olderMonth = shiftMonth(thisMonth, -2);
 const pair = { name: m.growth_month_page_pair() };
 const folder = { name: m.growth_month_page_open() };
-const { sit, jump } = characters.ttongguri;
+const { sit, jump } = characters.redPanda;
 type User = Opened["user"];
 
 beforeEach(() => {
@@ -81,7 +81,7 @@ test("insight.banner.12: the album offers a page for last month but not this mon
   await waitFor(() => expect(screen.queryByRole("button", folder)).toBeNull());
 });
 
-test("insight.banner.13: on first opening Ttongguri sits, jumps once, and sits again", async () => {
+test("insight.banner.13: on first opening the red panda sits, jumps once, and sits again", async () => {
   const { user } = await openApp(`/album?m=${lastMonth}`);
   const pictures = await openPage(user, lastMonth);
   expect(shows(pictures, sit)).toBe(true);
@@ -90,7 +90,7 @@ test("insight.banner.13: on first opening Ttongguri sits, jumps once, and sits a
   await staysSeated(pictures);
 });
 
-test("insight.banner.14: with reduced motion the page opens and Ttongguri stays seated", async () => {
+test("insight.banner.14: with reduced motion the page opens and the red panda stays seated", async () => {
   device.reduceMotion(true);
   const { user } = await openApp(`/album?m=${lastMonth}`);
   await staysSeated(await openPage(user, lastMonth));

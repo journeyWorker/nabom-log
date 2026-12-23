@@ -19,7 +19,7 @@ describe("app.logout.07: the name of a person's store", () => {
       "usr_a b",
       "../nabom",
       "nabom",
-      "또뚱이",
+      "사용자",
       "A",
       "a",
     ];

@@ -1,6 +1,6 @@
 # 새 칸이 생기는 움직임 (visual-v3)
 
-Source: 결정 D40(`docs/design/decisions.md`), 승상의 말 "toss 앱이나 다른 앱들도 보면... 없던 인풋이 생기긴하는데 자연스럽게 되잖아"(2026-11-27), 토스 기술 블로그 [거꾸로 입력하는 가입 화면](https://toss.tech/article/toss-signup-process)과 [인터랙션, 꼭 넣어야 해요?](https://toss.tech/article/interaction), 전환 규칙 `docs/design/service-v2/02-flows.md`(F2, F3, F12), 모션 token `docs/design/ds-v2/tokens.md` 9절. 작성일 2026-11-27. 코드는 고치지 않았고 기기에서 확인한 것은 없다.
+Source: 결정 D40(`docs/design/decisions.md`), 사용자의 요청(2026-11-27): 토스 앱처럼 없던 입력 칸이 자연스럽게 생긴다, 토스 기술 블로그 [거꾸로 입력하는 가입 화면](https://toss.tech/article/toss-signup-process)과 [인터랙션, 꼭 넣어야 해요?](https://toss.tech/article/interaction), 전환 규칙 `docs/design/service-v2/02-flows.md`(F2, F3, F12), 모션 token `docs/design/ds-v2/tokens.md` 9절. 작성일 2026-11-27. 코드는 고치지 않았고 기기에서 확인한 것은 없다.
 
 이 문서는 사용자가 누르거나 적어서 화면에 새 칸이 생길 때 무엇이 얼마 동안 어떻게 움직이는지 정한다. 읽고 나면 일 보기의 한 줄 추가, 일정 화면의 시작·끝 줄, 시트 안의 펼침, 저녁 회고의 감정에서 한 줄로 넘어가기를 같은 값으로 구현할 수 있다.
 
@@ -117,4 +117,4 @@ Source: 결정 D40(`docs/design/decisions.md`), 승상의 말 "toss 앱이나 �
 | iPhone Safari PWA에서 Enter 뒤에 키보드가 유지되는지 | 기기에서 돌려 보지 않았다 | 구현 1단계의 기기 확인 |
 | Android Chrome에서 한글 조합 중 Enter의 동작 | 같음 | 같음 |
 | 60Hz 기기에서 높이 움직임과 스크롤 상쇄가 한 프레임 어긋나 칸이 떨리는지 | 시연은 headless Chromium에서 정지 장면으로만 봤다 | 같음. 떨리면 스크롤 상쇄를 높이와 같은 `requestAnimationFrame` 안에서 한다 |
-| 200ms가 손에 맞는지 | 값은 token과 레퍼런스에서 골랐고 손으로 써 보지 않았다 | 승상이 `motion.html`을 폰에서 열어 본다 |
+| 200ms가 손에 맞는지 | 값은 token과 레퍼런스에서 골랐고 손으로 써 보지 않았다 | 사용자이 `motion.html`을 폰에서 열어 본다 |

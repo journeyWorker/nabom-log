@@ -46,7 +46,7 @@ describe("schedule.repeat-web.01: a plan becomes the first of a repeat before th
   test("schedule.repeat-web.01: an open plan at a time, with its note and place, is gone and its words are the days of the repeat, the same as the server makes them", () => {
     const { shown, server, serverOccurrences } = both(
       [
-        plan("p1", "독서 모임", {
+        plan("p1", "정기 모임", {
           when: { kind: "timed", start: "19:30", end: "21:30" },
           memo: "합정 책방",
           place: { text: "합정 책방" },
@@ -63,7 +63,7 @@ describe("schedule.repeat-web.01: a plan becomes the first of a repeat before th
     expect(days.length).toBeGreaterThan(0);
     expect(days[0]).toMatchObject({
       originalDate: later,
-      title: "독서 모임",
+      title: "정기 모임",
       when: { kind: "timed", start: "19:30", end: "21:30" },
       memo: "합정 책방",
       place: { text: "합정 책방" },

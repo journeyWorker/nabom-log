@@ -39,7 +39,7 @@ export const emotionTint = (emotion: EmotionState): string => {
   return index < 0 ? "var(--card)" : `var(--emotion-${index + 1})`;
 };
 /**
- * An emotion as a circle: Ttottungi's face when it is one of the sixteen and still wears it, the emoji the person gave
+ * An emotion as a circle: the squirrel's face when it is one of the sixteen and still wears it, the emoji the person gave
  * it otherwise (a change of the emoji of one of the sixteen makes it an emoji). A hidden or deleted emotion is drawn as any other:
  * a day keeps the face it was given. `decorative` leaves the name to what is beside the face.
  */

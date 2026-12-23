@@ -1,10 +1,10 @@
 # 0004. journal과 projection
 
-상태: 제안(2026-11-25에 고침). 근거: 원칙은 지정("뭐든 기록으로 남겨", 비공개 자료 `00-synthesis` 5절의 답), 방법은 제안.
+상태: 제안(2026-11-25에 고침). 근거: 원칙은 지정(사용자의 요청: 모든 변경을 기록으로 남긴다. 비공개 자료 `00-synthesis` 5절), 방법은 제안.
 
 ## 맥락
 
-지켜야 하는 불변식은 "모든 변경은 기록으로 남는다. 상태 변경, 미룸, 미룸 취소, 수정, 삭제 모두 이전 기록을 덮어쓰지 않고 새 기록으로 쌓인다"이다(같은 문서 6절). 옮긴 일의 원래 자리 흔적도 항상 다시 그릴 수 있어야 한다.
+지켜야 하는 불변식은 하나다. 상태 변경, 미룸, 미룸 취소, 수정, 삭제는 모두 이전 기록을 덮어쓰지 않고 새 기록으로 쌓는다(같은 문서 6절). 옮긴 일의 원래 자리 흔적도 항상 다시 그릴 수 있어야 한다.
 
 같은 구조의 선례가 둘 있다.
 
@@ -38,9 +38,9 @@ BEGIN SELECT RAISE(ABORT, 'journal is append-only'); END;
 8. **모르는 `type`에서 실패한다.** projection은 켠 plugin의 event에서 모르는 `type`을 건너뛰지 않는다. 꺼진 plugin의 event(`type`의 첫 마디가 setup에 없는 것)는 접지 않고 그대로 둔다. 내보내기에는 담긴다([0002](0002-kernel-and-modules.md)).
 9. **선택 적용.** journal을 쓰는 것은 `schedule`, `routine`, `record`와 `data`의 가져오기다. 초대, 제보, 작업 상태, session은 평범한 표다.
 10. **바꾼 이유(제안).** 앞의 사실을 대신하는 event는 `cause`를 갖는다. `change`는 마음이나 계획이 바뀐 것, `correction`은 잘못 누른 것을 바로잡은 것이다. 둘 다 journal에 남는다. 화면의 흔적(화살표, "→ 11/26")은 `change`만 보인다. 방금 한 동작의 "되돌리기"가 `correction`을 만든다.
-11. **완전히 지우기.** 또뚱이가 요청할 때만 하는 별도 command다. event 행은 남고 payload를 비운다. `erasures(owner, seq, requested_by, at)` 행이 있는 event의 `payload` 열만 바꾸는 `UPDATE`가 trigger를 지난다. agent-memory의 tombstone과 같은 생각이다(`agent-memory/src/domain/journal.ts`의 머리 주석: 지워도 chain은 검증된다).
+11. **완전히 지우기.** 사용자가 요청할 때만 하는 별도 command다. event 행은 남고 payload를 비운다. `erasures(owner, seq, requested_by, at)` 행이 있는 event의 `payload` 열만 바꾸는 `UPDATE`가 trigger를 지난다. agent-memory의 tombstone과 같은 생각이다(`agent-memory/src/domain/journal.ts`의 머리 주석: 지워도 chain은 검증된다).
 12. **계정 삭제.** `PurgeAccount`는 그 사람의 journal 행을 실제로 지운다. payload만 비우면 event의 종류와 날짜가 남는데, 계정 삭제는 아무것도 남지 않아야 한다. `purges(owner, at)` 행이 있는 owner의 행에 대한 `DELETE`가 trigger를 지난다. 남는 것은 `purges`의 user id와 시각뿐이다([0012](0012-durable-execution.md), [0015](0015-observability-cost-privacy.md)).
-13. **반응은 commit된 사실에서 시작한다(event-driven).** journey가 말한 EDA의 뜻이다. 쓰는 쪽은 누가 읽는지 모른다. journal 표가 순서 있는 log이고 읽는 쪽이 자기 위치(`seq`)를 든다. 읽는 쪽은 다섯이다: 같은 batch의 projection, 다른 기기의 pull(`QUERY /v1/events/summarize`. [0008](0008-sync-outbox-pwa.md)), 내보내기와 주간 백업, 재생 비교와 `RebuildProjections`, 기기의 낙관적 화면. broker와 Queues는 없다. 제보나 내보내기 요청 같은 운영 사실은 journal event가 아니라 평범한 표의 행이고, 그 행이 Workflow의 원천이다([0012](0012-durable-execution.md)). 전달과 실패의 표는 `architecture.md` 4.3에 있다.
+13. **반응은 commit된 사실에서 시작한다(event-driven).** 요청의 EDA를 이렇게 읽었다. 쓰는 쪽은 누가 읽는지 모른다. journal 표가 순서 있는 log이고 읽는 쪽이 자기 위치(`seq`)를 든다. 읽는 쪽은 다섯이다: 같은 batch의 projection, 다른 기기의 pull(`QUERY /v1/events/summarize`. [0008](0008-sync-outbox-pwa.md)), 내보내기와 주간 백업, 재생 비교와 `RebuildProjections`, 기기의 낙관적 화면. broker와 Queues는 없다. 제보나 내보내기 요청 같은 운영 사실은 journal event가 아니라 평범한 표의 행이고, 그 행이 Workflow의 원천이다([0012](0012-durable-execution.md)). 전달과 실패의 표는 `architecture.md` 4.3에 있다.
 14. **event 목록은 plugin의 계약이다.** `type`, payload Schema, `schemaVersion`은 plugin의 `events` 기여다. plugin이 다른 plugin의 event를 구독하는 일은 v1에 없다. 필요해지면 plugin 계약에 `consumes` 칸을 더하고 받는 쪽이 처리한 event id를 자기 변경과 같은 batch에 적는다(`effectrum/docs/design/kernel.md`의 Event 계약).
 
 event 종류(초안).
@@ -75,7 +75,7 @@ schedule-status(흔적, 미룸 취소), cloud-sync(순번으로 "어디까지 �
 - 치르는 것: 지운 글도 journal에 남는다. 그래서 "완전히 지우기"가 따로 있다.
 - 일기의 지난 판이 쌓인다. 한 번 저장이 최대 수 KB다.
 
-## journey가 정할 것
+## 사용자가 정할 것
 
 - `cause`를 둘로 나눌 것인가.
 - 지운 글과 뗀 사진을 얼마나 남길 것인가(event는 영구, 사진 bytes는 30일을 제안한다).

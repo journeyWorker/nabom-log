@@ -1,5 +1,5 @@
 /**
- * The six emotions that came after the first eight (또뚱이 #79, `.canon/changes/emotion-more/brief.md`): every account
+ * The six emotions that came after the first eight (`.canon/changes/emotion-more/brief.md`): every account
  * has them, after everything it had before them, and they are changed like any other.
  */
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";

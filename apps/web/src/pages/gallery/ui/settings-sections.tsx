@@ -44,7 +44,7 @@ export function SettingsSections() {
     <>
       <Specimen
         name="Avatar (Avara ui-avatar): the first letter of the name"
-        cells={{ default: <Avatar name="Ttottungi" /> }}
+        cells={{ default: <Avatar name="Squirrel" /> }}
       />
       <Specimen
         name="Command (Avara command, in the page): type Ma, arrows, Enter"

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The two emotions of 또뚱이 #81 and the deleting of an emotion the person added (D129, D130): the two are Ttottungi's
+ * The two later emotions and the deleting of an emotion the person added (D129, D130): the two are the squirrel's
  * faces like the fourteen; a deleted one leaves 감정 관리 and the choice, after a question, and the days given it keep it.
  */
 import { expect } from "vite-plus/test";

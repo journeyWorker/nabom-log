@@ -33,7 +33,7 @@ useApp();
 daysOpenAsTimetable();
 
 const evening = { kind: "timed", start: "19:30", end: "21:30" } as const;
-const BOOK = "독서 모임";
+const BOOK = "정기 모임";
 
 const openPlan = async (title = BOOK) => {
   const { user } = await openApp(dayAt(past));
@@ -116,14 +116,14 @@ scenario(
     dayHolds(past, [plan(past, BOOK, { when: evening })]);
     const { user } = await openPlan();
     const line = await screen.findByRole("textbox", { name: m.plan_todos_add_plan() });
-    await user.type(line, "시집 챙기기{Enter}");
+    await user.type(line, "서류 챙기기{Enter}");
     await waitFor(() => expect((line as HTMLInputElement).value).toBe(""));
     await user.type(line, "간식 사기{Enter}");
     expect(
       await within(todos()).findByText(m.plan_todos_count({ done: 0, total: 2 })),
     ).toBeTruthy();
     await user.click(
-      screen.getByRole("button", { name: m.plan_todo_open({ title: "시집 챙기기" }) }),
+      screen.getByRole("button", { name: m.plan_todo_open({ title: "서류 챙기기" }) }),
     );
     expect(
       await within(todos()).findByText(m.plan_todos_count({ done: 1, total: 2 })),

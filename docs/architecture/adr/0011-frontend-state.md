@@ -4,13 +4,13 @@
 
 ## 맥락
 
-journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있는 것이 그중 넷이다(TanStack Router, TanStack Query, zustand, jotai). 경계를 정하지 않으면 같은 값이 두 곳에 산다.
+사용자가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있는 것이 그중 넷이다(TanStack Router, TanStack Query, zustand, jotai). 경계를 정하지 않으면 같은 값이 두 곳에 산다.
 
 내부 선례.
 
 - oqa와 kino: FSD(app, pages, widgets, features, entities, shared)와 steiger. `ui/`는 그리기만 한다(`oqa/docs/agents/architecture-frontend.md`, `kino/docs/agents/architecture-frontend.md`).
 - sprix: 상태마다 주인을 하나 정했다. zustand는 기기의 보기 설정에만 쓰고 한 폴더에 가뒀다(`pixel-forge/docs/research/effect-way/state-ownership.md`, `pixel-forge/vite.config.ts`의 import 제한).
-- jotai: journey 레포에 실제 쓰임이 없다(팀 관례 조사 7절. 비공개 자료).
+- jotai: 팀 저장소에 실제 쓰임이 없다(팀 관례 조사 7절. 비공개 자료).
 - vivid-ui: 팀 디자인 시스템. [4.75.0 역할 목록](https://github.com/KantoRegion/vivid-ui/blob/v4.75.0/src/styles/roles.ts)과 [테마 CSS](https://github.com/KantoRegion/vivid-ui/tree/v4.75.0/src/styles/themes)를 참고한다.
 
 ## 결정
@@ -32,7 +32,7 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 5. **route는 파일 기반이다.** search는 contract의 Schema로 검증한다. decode되지 않는 값은 버린다.
 6. **화면은 `shared/ui`의 상호작용 부품을 조합한다.** 팀 vivid 표준의 design 칸에서 나봄로그는 해당 없음(제외)이다(D142). 테마와 컴포넌트는 D24·D38·D92를 유지하고, 앱에서 vivid의 컴포넌트나 CSS를 import하지 않는다. 공개 npm의 `@journeykit/vivid-ui`는 CLI용 개발 의존성으로만 설치한다. 공개 CI에서는 D141대로 frozen 설치와 CLI 실행을 확인한다. `vivid lint`는 [디자인 리뷰](../../agents/review.md#디자인-리뷰-화면)에서 수동으로 실행하고 CI 통과 조건으로 두지 않는다. 페이지의 네이티브 상호작용 요소와 `onClick` 직접 사용은 `interaction-via-shared-ui`로 검사한다.
 7. **움직임은 `shared/ui/motion`의 이름 있는 primitive로만 쓴다.** 스티커 붙기, 화살표 그리기, sheet spring. `motion/react`를 다른 곳에서 import하지 않는다. `useReducedMotion`을 따른다. 움직임은 상태를 갖지 않고 입력을 막지 않는다.
-8. **문구는 `apps/web/messages/ko/`의 JSON에만 있고 Paraglide JS가 컴파일한 메시지 함수로 읽는다.** 승상이 문구를 나중에 바꾸기 쉽게 i18n 도구로 관리하라고 했다("그.. text 문구들 나중에 바꾸기 쉽게 paraglide js 인가 그 i18n 툴 써서 관리하자", 2026-11-27). 이 ADR의 앞 판은 Paraglide를 정했고, 구현이 한때 자체 `t()`로 바꿨다가 이 결정으로 되돌렸다.
+8. **문구는 `apps/web/messages/ko/`의 JSON에만 있고 Paraglide JS가 컴파일한 메시지 함수로 읽는다.** 사용자의 요청(2026-11-27): 문구를 나중에 바꾸기 쉽게 Paraglide JS 같은 i18n 도구로 관리한다. 이 ADR의 앞 판은 Paraglide를 정했고, 구현이 한때 자체 `t()`로 바꿨다가 이 결정으로 되돌렸다.
    - 카탈로그는 `apps/web/messages/ko/<group>.json`이고 한국어 하나다. 키는 평평한 snake_case이고 파일 이름으로 시작한다(`day.json`의 `day_add`). 매개변수는 `{name}`이다. 파일 목록은 `apps/web/project.inlang/settings.json`에 있고, 컴파일 옵션은 `project.inlang/paraglide.config.ts`에 있다.
    - 읽는 곳은 `apps/web/src/shared/i18n`이 내보내는 `m`이다(`m.day_add()`, `m.day_row_done({ title })`). 없는 키나 빠진 매개변수는 compile되지 않는다. 값에 따라 고르는 문구(분류, 실패 이유)는 값에서 메시지 함수로 가는 Record로 쓴다. 키를 문자열로 만들어 읽지 않는다. 그렇게 읽으면 번들에서 안 쓰는 문구가 빠지지 않고 검사도 못 한다.
    - 컴파일한 `apps/web/src/shared/i18n/paraglide/`는 생성물이라 커밋하지 않는다(`.gitignore`). 개발 서버와 `vp build`는 Vite 플러그인이, `bun install`의 `prepare`와 `bun run i18n:check`와 테스트의 시작이 같은 컴파일러를 돌려 만든다. `gen:check`는 API와 CLI 문서만 대조하므로 이 폴더와 상관없다. 커밋하지 않는 이유는 소스(JSON)와 어긋난 생성물이 남지 않게 하고, 한 줄 고친 문구가 생성물 수백 줄의 diff를 만들지 않게 하려는 것이다. lint와 fmt는 이 폴더를 뺀다. 플러그인과 CLI가 같은 폴더에 같은 바이트를 쓰도록 `isServer`와 `isDevelopment`를 `paraglide.config.ts`에 적어 둔다. 적지 않으면 플러그인이 `import.meta.env?.SSR`를 쓴 runtime을 같은 폴더에 덮어써서, 앱을 `vp build`하는 테스트와 동시에 도는 실제 Chrome 테스트의 `bun build`(classic script라 `import.meta`를 못 쓴다)가 가끔 깨졌다. `tools/test/i18n-check.test.ts`가 이를 지킨다.
@@ -52,15 +52,15 @@ journey가 프런트 도구를 다섯 개 지정했다. 상태를 담을 수 있
 
 | 옵션 | 지금 | 이유와 근거 | 다시 볼 조건 |
 |---|---|---|---|
-| 사내 배포판 `@vivid/ui`와 기본 테마 도입 | 안 씀 | 공개 npm 패키지를 CLI로만 쓴다. 기본 테마로 바꾸면 또뚱이 화면이 달라진다 | — |
+| 사내 배포판 `@vivid/ui`와 기본 테마 도입 | 안 씀 | 공개 npm 패키지를 CLI로만 쓴다. 기본 테마로 바꾸면 사용자의 화면이 달라진다 | — |
 | shadcn(Radix)의 component를 모양까지 가져옴 | 안 씀 | 웹 대시보드처럼 보인다(같은 결정). component를 우리 소스로 두는 방식만 같다 | — |
 | zustand 하나로 초안까지 | 안 씀 | 전역 store에 화면의 순간 값이 쌓인다. sprix가 그것을 막으려고 폴더에 가뒀다 | — |
-| jotai 하나로 설정까지 | 안 씀 | sprix의 선례가 zustand다. journey가 둘 다 지정했다 | — |
+| jotai 하나로 설정까지 | 안 씀 | sprix의 선례가 zustand다. 사용자가 둘 다 지정했다 | — |
 | XState actor(sprix) | 안 씀 | 편집기처럼 긴 수명주기를 가진 화면이 없다 `[INFERENCE]` | 여러 단계의 흐름이 생긴다 |
-| `@effect/atom-react` | 안 씀 | journey가 지정한 것은 jotai다 | — |
+| `@effect/atom-react` | 안 씀 | 사용자가 지정한 것은 jotai다 | — |
 | 서버 상태를 zustand에 복사 | 안 씀 | Query의 캐시와 어긋난다 | — |
 | CSS-in-JS | 안 씀 | 내부 선례가 Tailwind 4다(oqa, kino) | — |
-| 자체 `t()`와 JSON 정적 import(결정 8의 중간 판) | 안 씀 | 승상이 문구를 i18n 도구로 관리하라고 했다. 이 판은 문구를 JSON으로 두고 타입만 받았고, 컴파일·검사·번역 도구의 길이 없었다 | — |
+| 자체 `t()`와 JSON 정적 import(결정 8의 중간 판) | 안 씀 | 사용자의 요청: 문구를 i18n 도구로 관리한다. 이 판은 문구를 JSON으로 두고 타입만 받았고, 컴파일·검사·번역 도구의 길이 없었다 | — |
 
 ## 결과
 

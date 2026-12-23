@@ -49,16 +49,16 @@ describe("what the app tells PostHog", () => {
     const telemetry = createTelemetry(() => load);
     telemetry.start();
     telemetry.track(Event.AppOpened, { is_installed: true });
-    telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
-    telemetry.identify("usr_1", { name: "또뚱이", is_operator: false });
+    telemetry.identify("usr_1", { name: "사용자 A", is_operator: false });
+    telemetry.identify("usr_1", { name: "사용자 A", is_operator: false });
     telemetry.pageview("/_app/calendar");
     await settle();
     expect(calls).toEqual([]);
     release();
     await settle();
-    telemetry.identify("usr_1", { name: "또뚱이", email: "a@example.com", is_operator: false });
+    telemetry.identify("usr_1", { name: "사용자 A", email: "a@example.com", is_operator: false });
     telemetry.reset();
-    telemetry.identify("usr_2", { name: "승상", is_operator: true });
+    telemetry.identify("usr_2", { name: "사용자 B", is_operator: true });
     await settle();
     expect(calls.map(([call, ...rest]) => [call, rest[0]])).toEqual([
       ["capture", "App Opened"],

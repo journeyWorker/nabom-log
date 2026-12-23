@@ -1,5 +1,5 @@
 /**
- * The two emotions of 또뚱이 #81 and the deleting of an emotion a person added (`.canon/changes/emotion-more-2/brief.md`,
+ * The two later emotions and the deleting of an emotion a person added (`.canon/changes/emotion-more-2/brief.md`,
  * D129, D130): every account has the two after everything it had before them; an emotion the person added leaves the
  * list for good and the days given it keep it, and the server keeps that so.
  */

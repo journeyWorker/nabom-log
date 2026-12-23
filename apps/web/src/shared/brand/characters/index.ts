@@ -1,16 +1,16 @@
 /* Cut-out stickers, 256px tall (@2x), white die-cut edge, transparent background. */
-import ttottungiAcorn from "./ttottungi-acorn.webp";
-import ttottungiJump from "./ttottungi-jump.webp";
-import ttottungiSit from "./ttottungi-sit.webp";
-import ttottungiSleep from "./ttottungi-sleep.webp";
-import ttottungiSticker from "./ttottungi-sticker.webp";
-import ttottungiWave from "./ttottungi-wave.webp";
-import ttongguriAcorn from "./ttongguri-acorn.webp";
-import ttongguriJump from "./ttongguri-jump.webp";
-import ttongguriSit from "./ttongguri-sit.webp";
-import ttongguriSleep from "./ttongguri-sleep.webp";
-import ttongguriSticker from "./ttongguri-sticker.webp";
-import ttongguriWave from "./ttongguri-wave.webp";
+import squirrelAcorn from "./squirrel-acorn.webp";
+import squirrelJump from "./squirrel-jump.webp";
+import squirrelSit from "./squirrel-sit.webp";
+import squirrelSleep from "./squirrel-sleep.webp";
+import squirrelSticker from "./squirrel-sticker.webp";
+import squirrelWave from "./squirrel-wave.webp";
+import redPandaAcorn from "./red-panda-acorn.webp";
+import redPandaJump from "./red-panda-jump.webp";
+import redPandaSit from "./red-panda-sit.webp";
+import redPandaSleep from "./red-panda-sleep.webp";
+import redPandaSticker from "./red-panda-sticker.webp";
+import redPandaWave from "./red-panda-wave.webp";
 import emotion1 from "./emotion-1.webp";
 import emotion2 from "./emotion-2.webp";
 import emotion3 from "./emotion-3.webp";
@@ -36,7 +36,7 @@ import acorn4 from "./acorn-4.webp";
 import acorn5 from "./acorn-5.webp";
 import bonusEarly from "./bonus-early.webp";
 import bonusMore from "./bonus-more.webp";
-import bonusTtongguri from "./bonus-ttongguri.webp";
+import bonusRedPanda from "./bonus-red-panda.webp";
 import cell1 from "./emotion-cell-1.webp";
 import cell2 from "./emotion-cell-2.webp";
 import cell3 from "./emotion-cell-3.webp";
@@ -57,30 +57,30 @@ import cell17 from "./emotion-cell-17.webp";
 import cell18 from "./emotion-cell-18.webp";
 
 export const characters = {
-  ttottungi: {
-    sit: ttottungiSit,
-    wave: ttottungiWave,
-    acorn: ttottungiAcorn,
-    sticker: ttottungiSticker,
-    sleep: ttottungiSleep,
-    jump: ttottungiJump,
+  squirrel: {
+    sit: squirrelSit,
+    wave: squirrelWave,
+    acorn: squirrelAcorn,
+    sticker: squirrelSticker,
+    sleep: squirrelSleep,
+    jump: squirrelJump,
   },
-  ttongguri: {
-    sit: ttongguriSit,
-    wave: ttongguriWave,
-    acorn: ttongguriAcorn,
-    sticker: ttongguriSticker,
-    sleep: ttongguriSleep,
-    jump: ttongguriJump,
+  redPanda: {
+    sit: redPandaSit,
+    wave: redPandaWave,
+    acorn: redPandaAcorn,
+    sticker: redPandaSticker,
+    sleep: redPandaSleep,
+    jump: redPandaJump,
   },
   /** Bonus stickers with the lettering removed; the UI writes the words beside them. */
-  bonus: { early: bonusEarly, more: bonusMore, ttongguri: bonusTtongguri },
+  bonus: { early: bonusEarly, more: bonusMore, redPanda: bonusRedPanda },
   /** Five acorn stickers: plain, face, two acorns, sprout, golden. */
   acorns: [acorn1, acorn2, acorn3, acorn4, acorn5],
 } as const;
 
 /**
- * Ttottungi's faces on a pastel circle (256x256, transparent corners), in the original order of the default emotions.
+ * The squirrel's faces on a pastel circle (256x256, transparent corners), in the original order of the default emotions.
  */
 export const emotionFaces = [
   emotion1,

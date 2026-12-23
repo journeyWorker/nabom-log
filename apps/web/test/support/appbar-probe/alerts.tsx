@@ -37,7 +37,7 @@ export function AlertsScreen() {
         <Alert
           tone="brand"
           compact
-          media={<ImageFade src={characters.ttottungi.wave} alt="" className="h-10 w-auto" />}
+          media={<ImageFade src={characters.squirrel.wave} alt="" className="h-10 w-auto" />}
           action={
             <>
               <Button variant="outline" size="touch">

@@ -111,6 +111,16 @@ export const readBroughtBack = (read: object, head: number): void => {
 export const readOrder = (read: object): number => held.get(read) ?? 0;
 
 /**
+ * Whether `read` (a query of the reads' cache) holds an answer older than a write of photos, days or emotions the
+ * server has applied: what it shows of the album may be out of date. One brought back from the device that is behind
+ * the journal the page has heard of is, whatever it lacks.
+ */
+export const readOutdated: (read: object) => boolean = () => false;
+
+/** `readOutdated` of the read with the key `read`, told again as writes are applied and reads land. */
+export const useReadOutdated: (read: QueryKey) => boolean = () => false;
+
+/**
  * How far the person's journal had reached when the read `read` holds was asked: it has every write up to there. The
  * order of the reads of the device's windows, whatever their clocks say; 0 for a read with nothing known of it.
  */

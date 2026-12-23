@@ -50,6 +50,7 @@ import {
   type FlushStop,
   type PhotoFill,
   type PhotoIntakeResult,
+  type PhotoReplace,
   type PhotoRetry,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -75,13 +76,15 @@ interface Sync {
   ) => Promise<boolean>;
   /**
    * Starts the provider reads in this event. Storage and reduction belong to the signed-in account. The first files take
-   * the places of `fill`, the others go after the day's photos.
+   * the places of `fill`, the others go after the day's photos. `replace`: the first file takes that photo's place, and
+   * the old photo is erased in the same step that keeps the new one.
    */
   readonly pickPhotos: (
     day: LocalDate,
     files: ReadonlyArray<File | PhotoRetry>,
     shown: (result: PhotoIntakeResult) => boolean,
     fill?: ReadonlyArray<PhotoFill>,
+    replace?: PhotoReplace,
   ) => void;
   /** The person erases a picked photo's place. The person is told when the device could not. */
   readonly erasePhoto: (id: string) => Promise<void>;

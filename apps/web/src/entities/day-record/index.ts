@@ -20,5 +20,15 @@ export { LineField } from "./ui/line-field.tsx";
 export { DayPhotoAdd } from "./ui/photo-diary/day-photo-add.tsx";
 export { PhotoDiary } from "./ui/photo-diary/photo-diary.tsx";
 export { PhotoViewer } from "./ui/photo-diary/photo-viewer.tsx";
+export { PhotoSheet, type PhotoSheetProps } from "./ui/photo-status/photo-sheet.tsx";
+export {
+  PhotoStatusCell,
+  type PhotoStatusCellProps,
+} from "./ui/photo-status/photo-status-cell.tsx";
+export {
+  PhotoStatusMark,
+  type PhotoStatusMarkProps,
+} from "./ui/photo-status/photo-status-mark.tsx";
+export { useLargeText } from "./ui/photo-status/use-large-text.ts";
 export { emotionErrors } from "./model/emotion-validate.ts";
 export { REVIEW_OPENER } from "./model/review-opener.ts";

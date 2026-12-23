@@ -4,6 +4,7 @@ import {
   holdsOriginal,
   type PhotoFill,
   type PhotoIntakeFailure as Failed,
+  type PhotoReplace,
   type PhotoRetry,
   type PhotoSlotFailure,
   type PhotoSlotRow,
@@ -40,7 +41,11 @@ export interface AddPhotos {
   readonly retryPlace: (
     place: PhotoSlotRow,
   ) => { readonly run: () => void; readonly waits: boolean } | undefined;
-  readonly pick: (files: ReadonlyArray<File>) => void;
+  /**
+   * The files of the chooser, read in this event. `replace`: `다른 사진 고르기`, the first of them takes that photo's
+   * place.
+   */
+  readonly pick: (files: ReadonlyArray<File>, replace?: PhotoReplace) => void;
   /** The chooser's button was pressed: a press of the person's own fills no place. */
   readonly choose: () => void;
   readonly pickerRef: RefObject<HTMLButtonElement | null>;

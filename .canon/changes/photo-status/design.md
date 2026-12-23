@@ -36,7 +36,7 @@ brief: `.canon/changes/photo-status/brief.md`. 코드 위치는 하루 화면의
 | `dismissUploadFailed`, `useUploadFailed`, `dismissed` 상태 | `photo-progress.ts`, `outbox/index.ts` | `useUploadsFailing`만 남긴다 | 갑 |
 | 거절된 `photos.attach`를 `반영하지 못한 기록` 수에 넣는 셈 | `device-status.tsx` | 사진 실패 수. 목록 화면과 설정의 메뉴 수는 그대로 | 갑 |
 | 사진 줄의 `다시 보내기`, `이 기록 치우기`, 붉은 이유 문장 | `record-row.tsx`(사진 붙이기 줄만) | 줄 누름과 시트 | 병 |
-| 문구 `record_photo_upload_failed` | `messages/ko/record.json` | 상태 칸과 시트의 새 문구 | 계약 |
+| 문구 `record_photo_upload_failed` | `messages/ko/record.json` | 상태 칸과 시트의 새 문구 | 을(마지막으로 쓰는 곳을 지울 때) |
 
 남기는 것: `shared/outbox/photo-intake.ts`의 `PhotoIntakeFailure` 타입(없어지는 것은 같은 이름의 화면 부품), 문구 `record_photo_reduce_failed`(크게 보기를 연 동안의 알림), `record_photo_why_*`(시트의 이유), `RefusalLines` 부품(루틴과 하루가 쓴다).
 
@@ -50,7 +50,9 @@ brief: `.canon/changes/photo-status/brief.md`. 코드 위치는 하루 화면의
 | --- | --- | --- |
 | `useDayPhotoStatus(date)` | 사진 자리 목록과 자리마다 상태와 원인, 상태 칸이 말할 하나(순위와 수) | 다섯 자리의 상태 칸, 사진 위 표시, 시트 |
 | `usePhotoFailures()` | 모든 날의 못 올린 사진(날짜, id, 순서, 원인) | 앱 바 |
-| `usePhotoActions()` | 다시 해보기(그날 전부, 한 장), 다시 보내기, 바꾸기(다른 사진 고르기), 지우기, 떼기, 되돌리기 | 상태 칸, 시트, 크게 보기 |
+| `usePhotoActions()` | 다시 해보기(그날 전부, 한 장), 다시 보내기, 지우기, 떼기(`되돌리기`를 돌려준다) | 상태 칸, 시트, 크게 보기 |
+
+`다른 사진 고르기`는 파일을 고르는 이벤트에서 읽어야 해서 `useAddPhotos(date).pick(files, replace)`와 `useSync().pickPhotos`의 바꾸기 대상(`PhotoReplace`)으로 간다. `shared/sync`가 `shared/outbox`를 import하므로 거꾸로 import하면 순환이다. `usePhotoActions`가 보내기를 부르는 길은 `SyncProvider`가 넣어 준다(갑). 크게 보기의 열림과 닫힘은 `photoViewerOpened()`, 낡음 판정은 `settling.ts`의 `readOutdated(read)`와 `useReadOutdated(queryKey)`다.
 
 순위와 수는 순수 함수로 두고 단위 시험을 붙인다. `useDayPhotos`는 바꾸지 않는다. 거절된 사진을 거기 섞으면 사진첩과 달력의 장수까지 바뀐다.
 
@@ -71,15 +73,15 @@ brief: `.canon/changes/photo-status/brief.md`. 코드 위치는 하루 화면의
 
 ### 다섯 자리가 쓰는 같은 부품
 
-`entities/day-record/ui/photo-status/`에 셋을 둔다. 다섯 자리는 이 셋만 쓰고 상태의 말이나 시트를 따로 만들지 않는다.
+`entities/day-record/ui/photo-status/`에 부품 셋과 큰 글자의 판단 `useLargeText()`를 두고 `entities/day-record/index.ts`로 내보낸다. 다섯 자리는 이 셋만 쓰고 상태의 말이나 시트를 따로 만들지 않는다.
 
 | 부품 | 받는 것 | 자리마다 다른 것 |
 | --- | --- | --- |
-| `PhotoStatusCell` | `date`, `place`(`row`, `title`, `card`, `top`), `onOpenSheet` | 폭, 큰 글자의 모양, 카드의 흰 알약과 `!` 그림, 낭독 이름의 날짜 |
-| `PhotoStatusMark` | 자리 하나의 상태, 크기 | 44px 사진, 격자 칸, 56px 기록 줄 |
-| `PhotoSheet` | `date`, 열 사진 id | 없음. 지우기 확인도 이 안에서 연다 |
+| `PhotoStatusCell` | `date`, `place`(`row`, `title`, `card`, `top`), `quiet`(자리만 지킴), `onOpenSheet(id)`, `onRetry(id)`(초점 옮기기) | 폭, 큰 글자의 모양, 카드의 흰 알약과 `!` 그림, 낭독 이름의 날짜 |
+| `PhotoStatusMark` | 자리 하나의 상태, 크기(`thumb`, `tile`, `line`) | 44px 사진, 격자 칸, 56px 기록 줄 |
+| `PhotoSheet` | `date`, `openId`, `onOpenId`(`다음 사진`과 닫기), `onReplaced(옛 id, 새 id)`, `onErase(id)`(지우기 전에 알림) | 없음. 지우기 확인도 이 안에서 연다 |
 
-- 600px 이상의 작은 창은 `shared/ui`에 새 부품(Radix popover)을 두고 `PhotoSheet`가 고른다.
+- 600px 이상의 작은 창은 새 부품이 없다. `shared/ui`의 `BottomSheet`가 600px부터 누른 것 곁의 작은 창이 되므로 `PhotoSheet`는 그것을 쓴다.
 - 큰 글자(18px 넘음)의 판단은 훅 하나로 화면을 열 때 한 번만 한다.
 - 좁은 알약의 옆 여백은 16px 글자 기준으로 8px, `다시 해보기`는 12px이다.
 - 카드의 누를 곳: `! 1장 ›` 62×44, `다시 해보기` 72×44, `! 1장은 못 올렸어요 ›` 135×44. 말만 있을 때는 `pointer-events`를 끈다.
@@ -153,7 +155,7 @@ brief: `.canon/changes/photo-status/brief.md`. 코드 위치는 하루 화면의
 | --- | --- | --- | --- |
 | 1 | 계약(한 사람) | `shared/outbox/photo-status.ts`의 타입과 훅 서명, `entities/day-record/ui/photo-status/`의 props 서명, `shared/lib/photo-place.ts`의 서명, `use-add-photos.ts`의 `AddPhotos`와 `sync.tsx`의 `useSync().pickPhotos`(바꾸기 대상) 서명, `shared/outbox/settling.ts`의 낡음 판정 서명, `entities/day-record/index.ts`, `shared/outbox/index.ts`의 내보내기, `messages/ko/record.json`, `messages/ko/sync.json` | 전부 |
 | 2 | 갑: 상태 계산과 앱 바 | `shared/outbox/`의 `db`, `photo-status`, `photo-progress`, `photo-slots`, `photo-intake`, `outbox`, `hooks`, `index`, `records`, `rejected`, `rejections`, `settling`, 새 `photo-batches`, 새 `photo-erase`, `shared/sync/sync.tsx`, `entities/day-record/model/use-add-photos.ts`, `use-record-actions.ts`, `shared/lib/photo-place.ts`, `widgets/app-shell/ui/device-status.tsx`, `shared/ui/status-slot.tsx`, `pages/calendar/ui/calendar-page.tsx` | F1의 계산, F4, F7 |
-| 2 | 을: 같은 부품, 하루, 돌아보기 | `entities/day-record/ui/photo-status/*`, `ui/photo-diary/`의 `day-photo-add`, `photo-failure`(삭제), `photo-diary`, `photo-grid`, `photo-viewer`, `tile-focus`, 새 `shared/ui/popover.tsx`, `pages/calendar/ui/day-page.tsx`, `day/day-over.tsx`, `day/day-photo-row.tsx`, `pages/calendar/model/use-day-scroll.ts`, `pages/review/ui/review-page.tsx` | F1의 화면, F2, F3, F6의 하루와 돌아보기, F8 |
+| 2 | 을: 같은 부품, 하루, 돌아보기 | `entities/day-record/ui/photo-status/*`, `ui/photo-diary/`의 `day-photo-add`, `photo-failure`(삭제), `photo-diary`, `photo-grid`, `photo-viewer`, `tile-focus`, `pages/calendar/ui/day-page.tsx`, `day/day-over.tsx`, `day/day-photo-row.tsx`, `pages/calendar/model/use-day-scroll.ts`, `pages/review/ui/review-page.tsx` | F1의 화면, F2, F3, F6의 하루와 돌아보기, F8 |
 | 2 | 병: 사진첩과 기록 | `pages/album/ui/`의 `album-page`, `album-photo-add`, `moment-card`, `moments-section`, `month-page`, `month-page-door`, 새 `pages/album/model/use-held-photos.ts`, `entities/insight/model/use-moments.ts`, `use-month-insight.ts`, `queries.ts`, 새 `reread-album.ts`, `entities/insight/index.ts`, `widgets/app-shell/ui/app-shell.tsx`, `shared/ui/memories-stack.tsx`, `pages/rejected/model/use-records.ts`, `pages/rejected/ui/rejected-page.tsx`, `record-row.tsx` | F5, F6의 카드와 윗줄 |
 | 3 | 합침(한 사람) | `docs/design/decisions/decisions.json`과 생성 표, `docs/design/system/`의 `components.md`, `copy.md`, `motion.md`, `.canon/specs`의 시나리오, `shared/ui/index.ts` | 문서와 확인 |
 

@@ -1,6 +1,8 @@
 {
   "sync_pending": "아직 올리지 못한 기록 {count}개",
   "sync_rejected": "반영하지 못한 기록 {count}개",
+  "sync_photo_failed": "사진 {count}장을 못 올렸어요",
+  "sync_photo_show": "보기",
   "sync_offline": "연결이 없어요",
   "sync_offline_moment": "연결이 없어요. 마지막으로 본 모습이에요",
   "sync_last_seen": "연결이 없어 마지막으로 본 모습이에요",

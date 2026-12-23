@@ -17,8 +17,10 @@ export {
   readLanded,
   readHead,
   readOrder,
+  readOutdated,
   releaseApplied,
   useReadOrder,
+  useReadOutdated,
   useSettlingRows,
   type AppliedRow,
   type AppliedWrite,
@@ -86,6 +88,21 @@ export {
   useUploadFailed,
   useUploadsFailing,
 } from "./photo-progress.ts";
+export {
+  photoViewerOpened,
+  useDayPhotoStatus,
+  usePhotoActions,
+  usePhotoFailures,
+  type DayPhotoStatus,
+  type PhotoActions,
+  type PhotoCause,
+  type PhotoFailureAt,
+  type PhotoPlace,
+  type PhotoReplace,
+  type PhotoReplaced,
+  type PhotoStatus,
+  type PhotoSummary,
+} from "./photo-status.ts";
 export type { OutboxRow, PhotoMeta, PhotoSlotFailure, PhotoSlotRow, RejectedRow } from "./db.ts";
 export { closeDeviceStore, openDeviceStore, openStoreOf, StoreClosed, StoreSilent } from "./db.ts";
 export { moveLegacyStore } from "./legacy-store.ts";

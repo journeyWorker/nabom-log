@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "the circle of a routine with no weekday > routine.anyday.12: a day that has not come shows it dim and a press does nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/routine-anyday-dom.test.tsx",
+      "test_symbol": "routine.anyday.12"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:66efd20ab73210a12b4431f94e5f5b2fee26a4b70fd7cd175246a0b2920d6de4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 146,
+  "scenario_id": "routine.anyday.12",
+  "schema": 3,
+  "staging_id": "80db6dce",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

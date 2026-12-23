@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.logout.12: a store another window deleted > app.logout.12: the add says nothing of a full device, and the window asks who is signed in, so the login that ended is heard now",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/store-silent-dom.test.tsx",
+      "test_symbol": "app.logout.12"
+    },
+    {
+      "case": "app.logout.12: another window of the device is told > app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/windows-three-browser.test.ts",
+      "test_symbol": "app.logout.12"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:81368fb2a00a9ec63c5e9202d4c0bc1e80d056f6d5c900f0019237d5eaefece8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 136,
+  "scenario_id": "app.logout.12",
+  "schema": 3,
+  "staging_id": "61529ed0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

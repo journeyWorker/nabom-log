@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.photo.09: a failed photo leaves its peers attached and only it is sent again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-pick-dom.test.tsx",
+      "test_symbol": "app.photo.09: a failed photo leaves its peers attached and only it is sent again"
+    },
+    {
+      "case": "app.photo.09: a photo that failed says on its tile that it did not go up while the one beside it is still going up",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.photo.09: a photo that failed says on its tile that it did not go up while the one beside it is still going up"
+    },
+    {
+      "case": "app.photo.09: a photo the server refuses stops turning while the one beside it is still going up",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.photo.09: a photo the server refuses stops turning while the one beside it is still going up"
+    },
+    {
+      "case": "app.photo.09: 다시 해보기 pressed while the photo beside it goes up sends the failed one again as soon as that one is done",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.photo.09: 다시 해보기 pressed while the photo beside it goes up sends the failed one again as soon as that one is done"
+    },
+    {
+      "case": "app.photo.09: a photo behind a write the server cannot take says it did not go up, and a closed one stays closed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.photo.09: a photo behind a write the server cannot take says it did not go up, and a closed one stays closed"
+    },
+    {
+      "case": "app.photo.09: a photo whose files went up and whose attach did not says so, and does not go on turning",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.photo.09: a photo whose files went up and whose attach did not says so, and does not go on turning"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:cc901985159cf2d6aa928f66562d6fddee9e10902634021c59700e11e7568c82",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 79,
+  "scenario_id": "app.photo.09",
+  "schema": 3,
+  "staging_id": "539555a7",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

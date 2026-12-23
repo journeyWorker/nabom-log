@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다 > schedule.list-order.62: 쓰기를 한 창이 남긴 날보다 다른 기기의 쓰기 뒤에 다른 창이 다시 읽은 날이 기기에 남아 연결 없이 연 앱에 두 쓰기가 모두 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/saved-reads-head-dom.test.tsx",
+      "test_symbol": "schedule.list-order.62"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:5b9c4eab809e2633f79e18e4934894bded205fe724040ba89771a5c6211ae194",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 370,
+  "scenario_id": "schedule.list-order.62",
+  "schema": 3,
+  "staging_id": "45df3885",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

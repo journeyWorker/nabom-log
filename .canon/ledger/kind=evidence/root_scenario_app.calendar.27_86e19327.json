@@ -1,0 +1,94 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.calendar.27: the routine dots that fit the tile > app.calendar.27: all of them when they fit, and when they do not the room of +N개 is kept",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-dots.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots that fit the tile > app.calendar.27: what is drawn and what is +N are every dot between them, never more than the line is wide",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-dots.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 360×740 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.27"
+    },
+    {
+      "case": "app.calendar.27: the routine dots stay inside the tile > app.calendar.27: at 390×844 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:69fd83ea3417900bc82c24fb8f428c66bcdd8c186e9369c6f7d6160313fc584c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 313,
+  "scenario_id": "app.calendar.27",
+  "schema": 3,
+  "staging_id": "eaee3485",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.calendar.19: a day before the start is a new start, not an end > app.calendar.19: the end is left empty and the same day again keeps the start",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.19"
+    },
+    {
+      "case": "app.calendar.19: 시작보다 앞의 날을 누르면 새 시작이 되고 끝은 비워지며 min 앞의 날은 눌리지 않는다 > app.calendar.19: 시작보다 앞의 날을 누르면 새 시작이 되고 끝은 비워지며 min 앞의 날은 눌리지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-range-dom.test.tsx",
+      "test_symbol": "app.calendar.19"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:223200f02229fce37a22748bc64474de15de684a649521170e945eaeb78196f2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 306,
+  "scenario_id": "app.calendar.19",
+  "schema": 3,
+  "staging_id": "73b00300",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

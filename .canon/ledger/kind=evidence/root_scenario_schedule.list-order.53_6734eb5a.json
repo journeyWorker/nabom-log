@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.53: Esc while a row is carried by the mouse (C-3) > schedule.list-order.53: a row of 언젠가 carried by the mouse over the hours and Esc pressed goes back to its place, and let go there nothing is put",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/place-drop-browser.test.ts",
+      "test_symbol": "schedule.list-order.53"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:c7c9f99aaa3ba896271e4a2c456fbc0b3bf1d4790f4e60d9a1a4a30336fe566b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 363,
+  "scenario_id": "schedule.list-order.53",
+  "schema": 3,
+  "staging_id": "30ee74ee",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.back.27: 앞 항목이 없는 층 항목에서 열린 앱도 움직인다 > app.back.27: 기록에 앞 항목이 없는 층의 항목에서 앱이 열리면 물러서지 못하는 걸음을 기다리지 않고 그 항목에서 층을 지우며 앱의 이동이 그대로 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/layer-history-dom.test.tsx",
+      "test_symbol": "app.back.27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:0c1d6f830c631380d1deb8ee5e92ead02905bc29691e05c8556d24e9362473c4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 192,
+  "scenario_id": "app.back.27",
+  "schema": 3,
+  "staging_id": "0ab6dd5d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

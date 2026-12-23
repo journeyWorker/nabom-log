@@ -1,0 +1,238 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: month: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: day: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: a plan's detail: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: someday: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: a someday plan: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: growth: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: album: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: routines: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: a new routine: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: a routine: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: rests: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: moods: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: settings: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: access keys: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: a new access key: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: export: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: import: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: invites: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: rejected: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: feedback: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: feedback sent: at most one button a person can press is filled with the green",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: the door of a signed-out device has one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    },
+    {
+      "case": "app.design.06: one filled green button at most on a screen > app.design.06: the question is not empty: the screens that have a main act have it, as the one filled button",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/design-screens-dom.test.tsx",
+      "test_symbol": "app.design.06"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:6867843f5ab7692f88c29a384d2ba3eea84afeef493202e4de6fe2bb1bcd409a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 669,
+  "scenario_id": "app.design.06",
+  "schema": 3,
+  "staging_id": "16800611",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

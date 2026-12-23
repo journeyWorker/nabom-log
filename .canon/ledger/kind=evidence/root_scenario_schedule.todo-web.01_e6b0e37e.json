@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: it stays the same item on the list with no day, and the screen and the server draw the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.todo-web.01"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: on today's page, where the to-do was never read, nothing is drawn: it has no day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.todo-web.01"
+    },
+    {
+      "case": "schedule.todo-web.01: a to-do with no day, checked, is done where it is before the server has it (D69) > schedule.todo-web.01: what hangs on the to-do stays hanging where it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.todo-web.01"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:951f6ae49961a1237124bc64d0ef181707256d36070cb580889e325dbd499721",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 30,
+  "scenario_id": "schedule.todo-web.01",
+  "schema": 3,
+  "staging_id": "26ea2f36",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

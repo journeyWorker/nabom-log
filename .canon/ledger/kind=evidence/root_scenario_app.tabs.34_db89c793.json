@@ -1,0 +1,103 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a window made lower at the same width while a field has the focus and no keyboard is up (a call's pop-up, a split screen) is no keyboard once the field lets go of the focus, with nothing else taking it and the window saying nothing more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: from one field to another with the keyboard up, the keyboard stays up and nothing that steps aside for it is told to come back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a field let go while the keyboard is up does not make an upright phone a short window while the keyboard goes, nor on the way down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: on a call that left the window 30px lower, the field let go, then written in again and its keyboard put away with back (the field keeps the focus): the keyboard is down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: the keyboard put away with back while the field keeps the focus is down, though what is seen of the window is told a fraction of a pixel under its height",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "app.tabs.34: the keyboard goes with the focus > app.tabs.34: a split screen that left a window under 480px tall and wider than tall while a field had the focus is a short window once the field lets go and the window stands",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/keyboard-up-dom.test.tsx",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/tabbar-keyboard-browser.test.ts",
+      "test_symbol": "app.tabs.34"
+    },
+    {
+      "case": "the tab bar after a field lets go of the focus > app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/tabbar-keyboard-browser.test.ts",
+      "test_symbol": "app.tabs.34"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:75a38107826823a0d2a6061bc47ba8c48f1ae48084eaf352ed2cac373cde3218",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 331,
+  "scenario_id": "app.tabs.34",
+  "schema": 3,
+  "staging_id": "db6a71e6",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다 > schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/day-view-browser.test.ts",
+      "test_symbol": "schedule.day-list.08"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:e87919c52c2d1d7cf2402fc1aa4df0d2dbd1805beecea3dd199f23202ea5a109",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 64,
+  "scenario_id": "schedule.day-list.08",
+  "schema": 3,
+  "staging_id": "a2c61fc0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.calendar.12: the months are one strip, one under the other > app.calendar.12: a hundred years each way, and this month is where it says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.12"
+    },
+    {
+      "case": "app.calendar.12: the months are one strip, one under the other > app.calendar.12: every month is as high as its weeks, and the next begins where it ends with no gap between",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.12"
+    },
+    {
+      "case": "app.calendar.12: the months are one strip, one under the other > app.calendar.12: the month at an offset is the last that begins at or before it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.12"
+    },
+    {
+      "case": "app.calendar.12: what the head names > app.calendar.12: the month with most of the window is the one the head names",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.12"
+    },
+    {
+      "case": "app.calendar.12: what the head names > app.calendar.12: a day's row is where its week is, under the month's name",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-model.test.ts",
+      "test_symbol": "app.calendar.12"
+    },
+    {
+      "case": "app.calendar.12: the months are one scroll > app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/calendar-layout-browser.test.ts",
+      "test_symbol": "app.calendar.12"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:a19960bd8387a5349d5b2eaab920c330693abed57de0edd654f108a33c845086",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 299,
+  "scenario_id": "app.calendar.12",
+  "schema": 3,
+  "staging_id": "77eda290",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

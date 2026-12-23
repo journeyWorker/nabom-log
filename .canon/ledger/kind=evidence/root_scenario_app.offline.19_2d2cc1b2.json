@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: is given up at the limit, and the row is not made when the other window lets go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/enqueue-wait-dom.test.tsx",
+      "test_symbol": "app.offline.19"
+    },
+    {
+      "case": "app.offline.19: a write that waits behind another window's transaction > app.offline.19: a store that answers in time keeps the row, with or without a limit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/enqueue-wait-dom.test.tsx",
+      "test_symbol": "app.offline.19"
+    },
+    {
+      "case": "app.offline.19: a store that does not answer > app.offline.19: the add ends with the reason and what to do, the page and the draft stay, and a store that answers later keeps no row",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/store-silent-dom.test.tsx",
+      "test_symbol": "app.offline.19"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:0220b6d9bfd84864c3ff50690617a17a345825a719d3b29f93b6fbb51364b628",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 345,
+  "scenario_id": "app.offline.19",
+  "schema": 3,
+  "staging_id": "cb201067",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

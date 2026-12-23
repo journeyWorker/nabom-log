@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.40: 기기 시계가 한 시간 뒤로 간 동안 오후 2시에 놓은 할 일을 되돌리면 언젠가로 돌아간 그대로 보이고 읽기를 거듭하지 않는다 > schedule.list-order.40: 기기 시계가 한 시간 뒤로 간 동안 오후 2시에 놓은 할 일을 되돌리면 언젠가로 돌아간 그대로 보이고 읽기를 거듭하지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/settling-clock-dom.test.tsx",
+      "test_symbol": "schedule.list-order.40"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:b86184a9efe9d2d5246b309129f17c2779ce8a6df71f463e300ea30eb57b0a5c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 350,
+  "scenario_id": "schedule.list-order.40",
+  "schema": 3,
+  "staging_id": "70b8d175",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

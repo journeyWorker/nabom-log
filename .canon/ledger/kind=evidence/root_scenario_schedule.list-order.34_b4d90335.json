@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.34: the third row of the folded card of the days that are coming > schedule.list-order.34: at 412px the third row of the folded card has 아래로, and Enter on it trades it with the fourth, which comes into the card with the focus on its 아래로, the reader told 4th of all, and nothing below the card moved",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/upcoming-card-order-browser.test.ts",
+      "test_symbol": "schedule.list-order.34"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:1fa4662099bd143a05f73408b2cd1612d12e693dcd6cf03dc9750d0b42e07d1c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 344,
+  "scenario_id": "schedule.list-order.34",
+  "schema": 3,
+  "staging_id": "5c68ed8f",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

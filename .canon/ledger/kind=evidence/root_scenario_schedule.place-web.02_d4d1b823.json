@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.place-web.02: a repeat has a place and each of its days has it > schedule.place-web.02: the days the overlay makes from a repeat written on the device carry its place and its mark",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-detail-rules.test.ts",
+      "test_symbol": "schedule.place-web.02"
+    },
+    {
+      "case": "schedule.place-web.02: a repeat has a place and each of its days has it > schedule.place-web.02: a postponed plan, and a postponed day of a repeat, keep their place and their mark",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-detail-rules.test.ts",
+      "test_symbol": "schedule.place-web.02"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:6b23e4592cd2d91a8f30059c25fee2b433be815ebf95e5f7d6de398c930ce733",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 11,
+  "scenario_id": "schedule.place-web.02",
+  "schema": 3,
+  "staging_id": "9665cccc",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan added with a time and a note is drawn with both, and a time that is all day keeps none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.03"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a change of the time, the note and the day is applied in place, with no trace and no new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.03"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a plan over several days put on another day keeps its length, and takes its time off when it is all day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.03"
+    },
+    {
+      "case": "schedule.time-web.03: what a plan shows is what the writes waiting on the device say > schedule.time-web.03: a postponement carries the time, the note and the length to the new plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.03"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:86330009dc55807619f28b178ba6512c7de7fc901ce7270956bb0711a342ef85",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 180,
+  "scenario_id": "schedule.time-web.03",
+  "schema": 3,
+  "staging_id": "d1635f0e",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

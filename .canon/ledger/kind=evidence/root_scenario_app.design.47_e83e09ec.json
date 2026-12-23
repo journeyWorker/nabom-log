@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.47: 일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고, 제목이 없으면 옅고 눌리지 않으며 그 위 한 줄이 빠진 것을 말한다 > app.design.47: 일정 적기의 시간 없이 이 날에는 아래 막대의 주 단추이고, 제목이 없으면 옅고 눌리지 않으며 그 위 한 줄이 빠진 것을 말한다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/plan-and-day-interactions-dom.test.tsx",
+      "test_symbol": "app.design.47"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:6a636c8b3c219d788ec408e028bce6caa5e339ef7f8c5f6f8ae1a54cb76a0d88",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 710,
+  "scenario_id": "app.design.47",
+  "schema": 3,
+  "staging_id": "248b0bae",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

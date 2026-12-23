@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "emotion-more-2 F6: a copy that does not know of the deleting > record.emotions.37: an app of contract 12 is told to update, and one of 13 reads the list with its deleted emotions",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/api/test/emotion-more-2.test.ts",
+      "test_symbol": "record.emotions.37"
+    },
+    {
+      "case": "emotion-more-2 F6: the reads a device kept before contract 13 > record.emotions.37: the device's copy of its reads is of contract 13, and a copy of 12 is dropped and read again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/emotion-more-2-cache.test.ts",
+      "test_symbol": "record.emotions.37"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:db1a011daa38cacac553fcc0201af09ccf7fcc54f12c586c6a59cebde210ce31",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 204,
+  "scenario_id": "record.emotions.37",
+  "schema": 3,
+  "staging_id": "9dbcdb4a",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

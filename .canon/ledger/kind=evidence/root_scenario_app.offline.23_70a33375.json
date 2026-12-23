@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.offline.23: the window that is not sending > app.offline.23: looks again every 2 seconds, sends nothing for 30 seconds, then takes the lock from a sender that never finishes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/send-steal-dom.test.tsx",
+      "test_symbol": "app.offline.23"
+    },
+    {
+      "case": "app.offline.23: the window that is not sending > app.offline.23: a sender that lets go in time is not stolen from: the next look sends",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/send-steal-dom.test.tsx",
+      "test_symbol": "app.offline.23"
+    },
+    {
+      "case": "app.offline.23: a server that cannot be reached > app.offline.23: is tried again after 1s, 2s, 4s and so on, and never more than 30s apart",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/send-steal-dom.test.tsx",
+      "test_symbol": "app.offline.23"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:f5aa5bd0abd1ba13e5fe0bff75039a828704284976d5696fe52f3de494b96e3b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 349,
+  "scenario_id": "app.offline.23",
+  "schema": 3,
+  "staging_id": "f6ee4600",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

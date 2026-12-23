@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.child-web.05: the to-dos of a plan are asked for by its key and tagged with the range the server names them by > schedule.child-web.05: the key is the first plan of the chain, or the day of a repeat, and the tag is schedule:children:<key>",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.child-web.05"
+    },
+    {
+      "case": "schedule.child-web.05: the to-dos of a plan are asked for by its key and tagged with the range the server names them by > schedule.child-web.05: the server's answer to a write that touches them names the same range",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.child-web.05"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:184ea5b5604ae9b5550bf7fe02f64014e447825fbd4b006a320e2bde47306b3e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 32,
+  "scenario_id": "schedule.child-web.05",
+  "schema": 3,
+  "staging_id": "04cec84b",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

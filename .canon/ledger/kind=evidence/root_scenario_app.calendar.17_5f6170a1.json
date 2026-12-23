@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다 > app.calendar.17: 고르는 달력의 칸에도 그날 적은 일정이 달력 탭처럼 보인다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/day-calendar-dom.test.tsx",
+      "test_symbol": "app.calendar.17"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:5eb5b9e4f99daf918ef24a83cb81d588da953da630bbd9355c3aea0ef63b98b8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 304,
+  "scenario_id": "app.calendar.17",
+  "schema": 3,
+  "staging_id": "cfd35d8c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

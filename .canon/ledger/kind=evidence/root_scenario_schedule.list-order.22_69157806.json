@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.22: at 1440px a row of 언젠가 over the day's list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither > schedule.list-order.22: at 1440px a row of 언젠가 over the day's list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/list-order-browser.test.ts",
+      "test_symbol": "schedule.list-order.22"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:e3e976c74924d0b98eabb7ff5dc493d69b2555898c4379ac4f1c0ba9e2f589d4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 332,
+  "scenario_id": "schedule.list-order.22",
+  "schema": 3,
+  "staging_id": "f85ee1db",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

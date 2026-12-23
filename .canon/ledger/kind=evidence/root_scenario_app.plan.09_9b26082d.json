@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.plan.09: 길게 누른 손가락이 그대로 움직이면 블록이 골라지고 몸통이 끌려 15분 단위로 통째로 옮겨 간다 > app.plan.09: 길게 누른 손가락이 그대로 움직이면 블록이 골라지고 몸통이 끌려 15분 단위로 통째로 옮겨 간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/block-touch-drag-dom.test.tsx",
+      "test_symbol": "app.plan.09"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:c246c7e6fbfb4132451bea945a1ff63f651d2604e2f789e402da2574549146a6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 80,
+  "scenario_id": "app.plan.09",
+  "schema": 3,
+  "staging_id": "56a4faea",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

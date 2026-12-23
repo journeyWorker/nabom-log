@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on the next day of the week strip opens that day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/keyboard-tap-browser.test.ts",
+      "test_symbol": "app.tabs.35"
+    },
+    {
+      "case": "a press while the keyboard is up > app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on 돌아보기 opens the look back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/keyboard-tap-browser.test.ts",
+      "test_symbol": "app.tabs.35"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:1846f31956ae764daf42ab221897a24ae8c20fbe3fac6b2d2329ddfb23db4c69",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 332,
+  "scenario_id": "app.tabs.35",
+  "schema": 3,
+  "staging_id": "07b42f84",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

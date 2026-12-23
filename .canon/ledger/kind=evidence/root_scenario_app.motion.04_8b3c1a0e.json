@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes > app.motion.04: it stands at the lit tab from the first frame, and at the form that replaces the other",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/motion-pill-browser.test.ts",
+      "test_symbol": "app.motion.04"
+    },
+    {
+      "case": "app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes > app.motion.04: the gear takes the pill away without a move, and gives it back at the lit tab",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/motion-pill-browser.test.ts",
+      "test_symbol": "app.motion.04"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:851a48f16f376bb39566ef79aa8dfbd5a600e70f700f8883fc6b80d76651e586",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 41,
+  "scenario_id": "app.motion.04",
+  "schema": 3,
+  "staging_id": "00b1ab8c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

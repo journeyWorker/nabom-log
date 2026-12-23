@@ -1,0 +1,184 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a plan's detail is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a someday plan is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a routine is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a rest is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a new access key is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: export is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: import is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: a report is a page with no tab bar, and its body leaves 24px under the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the settings is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the emotions is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the routines is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the access keys is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the sent reports is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the invites is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the rejected records is a view: it is in the frame with the tab bar under it and is no page over it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    },
+    {
+      "case": "app.design.24: C-410: a form that is written is over the tabs; a list or a view has the tab bar > app.design.24: the form of one emotion is a page over the tabs, and its way back and 취소 return to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.24"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:8072f82ff0ae80e97d7e7e4a260f42b351adf7618d46bba515fb020aaa4f9a70",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 687,
+  "scenario_id": "app.design.24",
+  "schema": 3,
+  "staging_id": "688ff1da",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

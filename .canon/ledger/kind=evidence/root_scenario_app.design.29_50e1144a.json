@@ -1,0 +1,112 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the shell, the growth tab, the day's page and a page shell with no connection and records waiting have a slot in each head and no band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: the day's page, in the day tab, has its own slot that says what the shell's says",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: no band is left: nothing says a status in the flow of a screen > app.design.29: a page shell has a slot in its own head, once, over the shell's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head over its first frame, with the tab bar: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the calendar's head in another month: the large name, 오늘, the step and the menu: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: an entered screen: none, no connection, waiting records, a refused record and none again are the same places to the pixel",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 360px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the month's head of another year is whole at 390px in a face wider than the one it was drawn with: two lines at the space, never cut",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    },
+    {
+      "case": "app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are > app.design.29: the check can fail: a band in the flow under the head moves the first line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.29"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:57b10a6f187b689954724b707ff18701b0190db1a508bff1dfb98d1bcdacbea9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 692,
+  "scenario_id": "app.design.29",
+  "schema": 3,
+  "staging_id": "e90bc486",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

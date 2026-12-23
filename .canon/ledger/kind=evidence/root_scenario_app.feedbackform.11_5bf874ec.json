@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: the 101st report stays on the form with its kind and words and the limit above the send, is kept as a record that was not taken with its words, and nothing sends it again by itself",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/feedbackform-limit-dom.test.tsx",
+      "test_symbol": "app.feedbackform.11"
+    },
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: with the limit's sentence up the send is off and the sentence is its reason, whatever is changed in the form, and it is on again when the device's day is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/feedbackform-limit-dom.test.tsx",
+      "test_symbol": "app.feedbackform.11"
+    },
+    {
+      "case": "app.feedbackform.11: the day's reports are over > app.feedbackform.11: the page opened again the same day still has the send off, with the sentence",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/feedbackform-limit-dom.test.tsx",
+      "test_symbol": "app.feedbackform.11"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:3e1911b46ecab996a738a83b6913b53de33d09f694d3d3e2048de3616f71d43a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 208,
+  "scenario_id": "app.feedbackform.11",
+  "schema": 3,
+  "staging_id": "66f1fb52",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

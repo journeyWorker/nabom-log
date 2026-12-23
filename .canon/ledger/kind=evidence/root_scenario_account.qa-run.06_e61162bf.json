@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "the test sign-in of the dev Worker > account.qa-run.06 — a rejected Better Auth sign-in returns only its public error code",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/api/test/qa-login.test.ts",
+      "test_symbol": "account.qa-run.06"
+    },
+    {
+      "case": "account.qa-run.06 — reports the upstream authentication rejection without returning its details",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/qa-auth.test.ts",
+      "test_symbol": "account.qa-run.06 — reports the upstream authentication rejection without returning its details"
+    },
+    {
+      "case": "account.qa-run.06 — one refused write keeps that persona unready and fails the run",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/qa-seed.test.ts",
+      "test_symbol": "account.qa-run.06 — one refused write keeps that persona unready and fails the run"
+    },
+    {
+      "case": "account.qa-run.06 — reports the server's registration error code",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/qa-seed.test.ts",
+      "test_symbol": "account.qa-run.06 — reports the server's registration error code"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:26d581112d9e1cd5d6c7218b01e061809fd7f2c5fe21b4685994d937b1d2a1a7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 34,
+  "scenario_id": "account.qa-run.06",
+  "schema": 3,
+  "staging_id": "75df3927",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

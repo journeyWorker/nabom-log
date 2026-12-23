@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut > app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/day-layout-browser.test.ts",
+      "test_symbol": "app.day.27"
+    },
+    {
+      "case": "app.day.27: a band after a fade still keeps the hour in place > app.day.27: the band after a fade keeps its hour when the date changes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/day-layout-browser.test.ts",
+      "test_symbol": "app.day.27"
+    },
+    {
+      "case": "app.day.27: a band after a fade still keeps the hour in place > app.day.27: the band after a fade keeps its hour when the view changes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "b928350a653a42d1e176d14402309400bc751c55b79fd698a607cdf340507427",
+      "test_file": "apps/web/test/day-layout-browser.test.ts",
+      "test_symbol": "app.day.27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:e93bb6f350afc517f824fac0be7a39b9c8912c6aea1201c73d082c3c717f49a0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 397,
+  "scenario_id": "app.day.27",
+  "schema": 3,
+  "staging_id": "ae0f818e",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

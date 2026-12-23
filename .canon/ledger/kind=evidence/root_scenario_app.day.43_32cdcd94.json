@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.day.43: 그날의 일정을 읽지 못할 때는 달에서 읽어 둔 그날의 일정을 쓴다 > app.day.43: 그날의 일정을 읽지 못할 때는 달에서 읽어 둔 그날의 일정을 쓴다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/children-batch-dom.test.tsx",
+      "test_symbol": "app.day.43"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:fd0aaae886519a2d62cb1f87e1a6980829c088f1f58d3fdc3bc3d6807dbb1e9e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 413,
+  "scenario_id": "app.day.43",
+  "schema": 3,
+  "staging_id": "606461ff",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

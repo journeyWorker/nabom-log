@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.43: 840px 달력처럼 48px보다 좁은(안쪽 44px 아래) 칸에서는 감정 얼굴이 날짜 숫자 아래 줄로 내려간다 > app.design.43: 840px 달력처럼 48px보다 좁은(안쪽 44px 아래) 칸에서는 감정 얼굴이 날짜 숫자 아래 줄로 내려간다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/plan-and-day-interactions-dom.test.tsx",
+      "test_symbol": "app.design.43"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:c2997d9dacb5bce118ee3474894d64662500825ba84c293545fcd57325c18635",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 706,
+  "scenario_id": "app.design.43",
+  "schema": 3,
+  "staging_id": "c3c9c942",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

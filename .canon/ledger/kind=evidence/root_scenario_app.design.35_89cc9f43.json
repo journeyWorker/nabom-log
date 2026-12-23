@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a new routine: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.35"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a new access key: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.35"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a page opened on nothing typed has the label alone: no line is held above the field",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.35"
+    },
+    {
+      "case": "app.design.35: C-421: what the form says of the first field's words is in the label's line > app.design.35: a plan: the title is the tile's own words with no label above it, and the restored-draft words and 되돌리기 stand under the tile",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.35"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:41154cdb3f314d15d48acb29db86b688b6a75b1cf9dde951db4c02aca8045039",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 698,
+  "scenario_id": "app.design.35",
+  "schema": 3,
+  "staging_id": "5bc40087",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

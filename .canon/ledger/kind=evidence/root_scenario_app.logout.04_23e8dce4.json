@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.04"
+    },
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.04"
+    },
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.04"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:a4212b77131fe6cd6e499ab63adcab8f6cec71cde7182e7b8e995b9f97b0abf3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 128,
+  "scenario_id": "app.logout.04",
+  "schema": 3,
+  "staging_id": "a4031df5",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

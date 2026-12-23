@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a29f7d-f659-723c-8a39-43a8bd069535"
+  },
+  "at": "2026-12-23T04:50:02.563029Z",
+  "attachments": [
+    {
+      "case": "app.design.59: the Radix imports of an item are radix-ui's > app.design.59: a namespace import and a named one become one radix-ui line, and the named part is used through its namespace",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/ui-add.test.ts",
+      "test_symbol": "app.design.59"
+    },
+    {
+      "case": "app.design.59: the Radix imports of an item are radix-ui's > app.design.59: a file with no Radix import is left as it is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/ui-add.test.ts",
+      "test_symbol": "app.design.59"
+    },
+    {
+      "case": "app.design.59: the Radix imports of an item are radix-ui's > app.design.59: the @radix-ui/react-<name> package shadcn adds for an item leaves the web's package.json, and nothing else does",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "c8cc15233c2a52c0f8e96ded8201af4625950208928c43e70a6d5e3798fcf80c",
+      "test_file": "tools/test/ui-add.test.ts",
+      "test_symbol": "app.design.59"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "0321b594029ba1166f241674ea09512db4cedf85",
+  "digest": "sha256:39f0015ff312135623336a39e5533e0a30f73f3324df77bc0a3a3a65ad22a0dc",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51241317530"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "1b111ee969782680daad2670c5c3cfbad6b25c2f",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 722,
+  "scenario_id": "app.design.59",
+  "schema": 3,
+  "staging_id": "83b673f5",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

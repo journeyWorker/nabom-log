@@ -3,7 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
 import { deviceStore, type OutboxRow, type PhotoMeta, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
-import { mergeDetached, photoIdOf } from "./photo-line.ts";
+import { lineIdOf, mergeDetached, photoIdOf } from "./photo-line.ts";
 import { photoBlob } from "./photos.ts";
 import { useSettlingRows } from "./settling.ts";
 import { useHidden } from "./visibility.ts";
@@ -192,9 +192,9 @@ const readLists = (owner: string) => {
 
 /**
  * How many records this person would lose with the store. Count each photo once whether it still has original bytes
- * or is ready to attach. A detach for the server alone counts too: its photo was erased or replaced here and the server
- * may still have it, so without the row it is back at the next sign-in. It is the only row its photo has left (what puts
- * it takes the others, and `되돌리기` takes it). Drafts are not records.
+ * or is ready to attach. A detach for the server alone counts too: its photo was taken off here and the server may still
+ * have it, so without the row it is back at the next sign-in. Not one whose photo is put on the line again behind it (a
+ * build before this one left such a pair): that attach is the photo's one record. Drafts are not records.
  */
 export const countLeftOnDevice = async (owner: string): Promise<number> => {
   const store = deviceStore(owner);
@@ -211,7 +211,10 @@ export const countLeftOnDevice = async (owner: string): Promise<number> => {
       ]),
   );
   const line = mergeDetached(pending);
-  const forServer = line.filter((row) => row.ignoreMissing === true).length;
+  const putAgain = new Set(line.map(photoIdOf));
+  const forServer = line.filter(
+    (row) => row.ignoreMissing === true && !putAgain.has(lineIdOf(row)),
+  ).length;
   return recordsOf(line) + forServer + rejected + originals;
 };
 

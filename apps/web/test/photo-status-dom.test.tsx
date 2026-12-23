@@ -189,14 +189,70 @@ test("record.photo-status.13: a photo that goes up while its sheet is open keeps
   await says(m.record_photo_status_sent({ count: 1 }));
   expect(onServer()).toEqual(["a"]);
   expect(open.isConnected).toBe(true);
-  // the sheet says it went up, and no longer that it did not
-  expect(open.textContent).toContain(m.record_photo_status_sent({ count: 1 }));
-  expect(open.textContent).not.toContain(m.record_photo_sheet_title());
+  // the sheet is named by what it says now: that it went up, and no longer that it did not
+  expect(screen.getByRole("dialog", { name: m.record_photo_sheet_sent() })).toBe(open);
   await user.click(within(open).getByRole("button", { name: m.record_photo_erase() }));
   // by any name: its title is no longer the one `sheetGone` looks for
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), PICK_WAIT);
   expect(screen.queryByRole("alertdialog")).toBeNull();
   expect(onServer()).toEqual(["a"]);
+}, 30_000);
+
+test("record.photo-status.13: 지우기 confirmed for a photo that went up while the question stood takes nothing, and the sheet behind it says it went up", async () => {
+  serverIs({ empty: true });
+  const user = await openDay();
+  const server = uploads();
+  server.down = new Set(["a"]);
+  pickOnLine("a");
+  await inCell(m.record_photo_status_name({ count: 1 }));
+  await user.click(
+    within(line()).getByRole("button", { name: m.record_photo_name_failed({ n: 1 }) }),
+  );
+  await user.click(within(await sheet()).getByRole("button", { name: m.record_photo_erase() }));
+  const question = await screen.findByRole("alertdialog");
+  server.down.clear();
+  goOffline();
+  goOnline();
+  await says(m.record_photo_status_sent({ count: 1 }));
+  await user.click(within(question).getByRole("button", { name: m.record_photo_erase() }));
+  await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull(), PICK_WAIT);
+  const again = await screen.findByRole(
+    "dialog",
+    { name: m.record_photo_sheet_sent() },
+    { timeout: 5000 },
+  );
+  expect(again).toBeTruthy();
+  expect(onServer()).toEqual(["a"]);
+}, 30_000);
+
+test("record.photo-status.08: the line to the next failure keeps its place under an open sheet when the other one goes up, and takes no press", async () => {
+  serverIs({ empty: true });
+  const user = await openDay();
+  const server = uploads();
+  server.down = new Set(["a", "b"]);
+  pickOnLine("a", "b");
+  await inCell(m.record_photo_status_name({ count: 2 }));
+  await user.click(
+    within(line()).getByRole("button", { name: m.record_photo_name_failed({ n: 1 }) }),
+  );
+  const open = await sheet();
+  expect(open.textContent).toContain(m.record_photo_sheet_position({ n: 1, total: 2 }));
+  const next = within(open).getByText(m.record_photo_next()).closest("button") as HTMLButtonElement;
+  expect(next.disabled).toBe(false);
+  server.down.delete("b");
+  goOffline();
+  goOnline();
+  await waitFor(() => expect(onServer()).toEqual(["b"]), PICK_WAIT);
+  await waitFor(
+    () => expect(open.textContent).toContain(m.record_photo_sheet_position({ n: 1, total: 1 })),
+    PICK_WAIT,
+  );
+  expect(next.isConnected).toBe(true);
+  expect(next.disabled).toBe(true);
+  expect(next.classList.contains("invisible")).toBe(true);
+  expect(
+    within(open).getByRole("button", { name: m.record_photo_retry() }).hasAttribute("disabled"),
+  ).toBe(false);
 }, 30_000);
 
 test("record.photo-status.08 record.photo-status.12 record.photo-status.21 record.photo-status.37: the cell opens the first failure, 다음 사진 and 첫 사진 go round them, an erase the device cannot keep leaves the photo, and the look back says the same", async () => {

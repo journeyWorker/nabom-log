@@ -69,6 +69,7 @@
   "record_photo_name_sending": "{n}번째 사진, 올리는 중",
   "record_photo_name_failed": "{n}번째 사진, 못 올렸어요",
   "record_photo_sheet_title": "사진을 못 올렸어요",
+  "record_photo_sheet_sent": "1장 올렸어요",
   "record_photo_sheet_place": "{date} · {n}번째 사진",
   "record_photo_sheet_position": "못 올린 사진 {n}/{total}",
   "record_photo_first": "첫 사진",

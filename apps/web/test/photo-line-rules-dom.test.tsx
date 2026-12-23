@@ -88,7 +88,7 @@ describe("record.photo-status.38: 지우기 of a photo whose attach was never se
 });
 
 describe("record.photo-status.11: 지우기 of a photo whose attach was sent and not answered", () => {
-  test("record.photo-status.11: the photo the server had taken goes off its day, and nothing is counted, listed or refused", async () => {
+  test("record.photo-status.11: the photo the server had taken goes off its day, nothing is listed or refused, and the sign-out alone counts the detach", async () => {
     const { store, outbox, line, flush, refused } = await start();
     const id = await onLine(store, 1);
     loseAnswersOfAttach();
@@ -99,8 +99,10 @@ describe("record.photo-status.11: 지우기 of a photo whose attach was sent and
     const waiting = await store.outbox.toArray();
     expect(waiting.map((row) => row.operation)).toEqual(["photos.detach"]);
     expect(outbox.recordsOf(waiting)).toBe(0);
-    expect(await outbox.countLeftOnDevice(OWNER)).toBe(0);
+    // signing out would take the detach with the store, and the photo would be on its day again
+    expect(await outbox.countLeftOnDevice(OWNER)).toBe(1);
     expect(await flush()).toBe("idle");
+    expect(await outbox.countLeftOnDevice(OWNER)).toBe(0);
     expect(onServer()).toEqual([]);
     expect(refused).toEqual([]);
     expect(await photoRows(store)).toEqual(NOTHING);
@@ -318,15 +320,15 @@ describe("record.photo-status.39: what a build before this one left of photos ta
     input: { id, today },
   });
 
-  test("record.photo-status.39: the pair is one detach the server hears once, a photo put back after it goes up, and neither is a record", async () => {
+  test("record.photo-status.39: the pair is one detach the server hears once, a photo put back after it goes up, and the sign-out counts each photo once", async () => {
     const { store, outbox, flush, refused } = await start();
     const off = await onLine(store, 1, {});
     await store.outbox.add(detachRow(off));
     const back = await onLine(store, 2, {});
     await store.outbox.add(detachRow(back));
     await store.outbox.add(attachRow(back, 2));
-    // the photo put back is the one record there is
-    expect(await outbox.countLeftOnDevice(OWNER)).toBe(1);
+    // the one taken off, whose detach the server has still to hear, and the one put back, whose detach is not counted beside it
+    expect(await outbox.countLeftOnDevice(OWNER)).toBe(2);
     expect(await flush()).toBe("idle");
     expect(commands()).toEqual([`detach ${off}`, `detach ${back}`, `attach ${back}`]);
     expect(onServer()).toEqual([back]);

@@ -1,3 +1,4 @@
+import { byPlace } from "@nabom/domain";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -62,9 +63,6 @@ interface Shown {
   readonly why: PhotoCause;
   readonly retryable: boolean;
   readonly reason: string | undefined;
-  /** Which of the day's failures it is, from 1, and how many there are. */
-  readonly at: number;
-  readonly of: number;
 }
 
 /** What of the sheet's two layers is still on the screen: each gives the focus back as it goes. */
@@ -162,8 +160,6 @@ export function PhotoSheet({
           why: status.why,
           retryable: status.retryable,
           reason: status.reason,
-          at: failures.indexOf(tile) + 1,
-          of: failures.length,
         }
       : undefined;
   const [held, setHeld] = useState(now);
@@ -175,6 +171,10 @@ export function PhotoSheet({
     tile !== undefined &&
     (status?.kind === "sent" || (status === undefined && tile.photo?.waiting !== true));
   if (openId === undefined && asking) setAsking(false);
+  /* whether this opening has the line to the other failures: settled as it opens, so none comes or goes by itself */
+  const [lined, setLined] = useState<boolean>();
+  if (openId === undefined && lined !== undefined) setLined(undefined);
+  if (lined === undefined && now !== undefined) setLined(failures.length > 1);
   const open = openId !== undefined && shown !== undefined && !asking;
 
   /* what a later answer (the pick kept, the sheet gone) is told to: the screen as it is then */
@@ -250,6 +250,12 @@ export function PhotoSheet({
           ? "retry"
           : undefined;
     const main = again === undefined;
+    /* where the last line goes: the next failure after this one on the day, else the first */
+    const after = failures.find((each) => byPlace(each, shown) > 0);
+    const to = after ?? failures[0];
+    const goes = to !== undefined && to.id !== shown.id;
+    /* from 0; none for one that is a failure no more, and then it has no number to say */
+    const here = failures.findIndex((each) => each.id === shown.id);
     return (
       <div className="flex flex-col gap-5">
         <Gone drawn={there} run={gone} />
@@ -269,8 +275,14 @@ export function PhotoSheet({
             </span>
           </Fade>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <DrawerTitle className="text-title font-bold break-keep">
-              {up ? m.record_photo_status_sent({ count: 1 }) : m.record_photo_sheet_title()}
+            {/* both titles stand in one place, so it is as tall whichever is said; the other is neither seen nor read */}
+            <DrawerTitle className="grid text-title font-bold break-keep">
+              <span aria-hidden={up} className={cx("col-start-1 row-start-1", up && "invisible")}>
+                {m.record_photo_sheet_title()}
+              </span>
+              <span aria-hidden={!up} className={cx("col-start-1 row-start-1", !up && "invisible")}>
+                {m.record_photo_sheet_sent()}
+              </span>
             </DrawerTitle>
             <Fade face={shown.id}>
               <div className="flex flex-col gap-1">
@@ -335,22 +347,21 @@ export function PhotoSheet({
           </Button>
         </div>
         {/* the sheet stands on its foot and its height goes with the reason: this is its last line, so a second press lands on it again */}
-        {shown.of > 1 && (
+        {/* with nowhere left to go it keeps its place, unseen and unpressed */}
+        {lined === true && (
           <Pressable
-            disabled={busy}
-            onClick={() =>
-              onOpenId(
-                (failures[failures.findIndex((each) => each.id === shown.id) + 1] ?? failures[0])
-                  ?.id,
-              )
-            }
-            className="tabular -my-2 flex min-h-target items-center justify-between border-t border-border text-label active:bg-accent"
+            disabled={busy || !goes}
+            onClick={() => onOpenId(to?.id)}
+            className={cx(
+              "tabular -my-2 flex min-h-target items-center justify-between border-t border-border text-label active:bg-accent disabled:pointer-events-none disabled:opacity-50",
+              !goes && "invisible",
+            )}
           >
-            <span className="text-muted-foreground">
-              {m.record_photo_sheet_position({ n: shown.at, total: shown.of })}
+            <span className={cx("text-muted-foreground", here < 0 && "invisible")}>
+              {m.record_photo_sheet_position({ n: here + 1, total: failures.length })}
             </span>
             <span className="flex items-center gap-0.5 font-bold">
-              {shown.at === shown.of ? m.record_photo_first() : m.record_photo_next()}
+              {after === undefined ? m.record_photo_first() : m.record_photo_next()}
               <IconChevronRight size={16} />
             </span>
           </Pressable>
@@ -379,7 +390,12 @@ export function PhotoSheet({
             label: m.record_photo_erase(),
             pending: erasing,
             onClick: () => {
-              if (shown !== undefined) erase(shown);
+              if (shown === undefined) return;
+              if (!stale) return erase(shown);
+              /* it went up, or was taken off elsewhere, while the question stood: nothing is erased. Under one that went
+                 up the sheet is there again and says so; with no photo left both go */
+              setAsking(false);
+              if (!up) onOpenId(undefined);
             },
           },
         ]}

@@ -23,12 +23,15 @@ import {
 } from "./photo-reads.ts";
 import { placesToFill, replaceInTurn } from "./photo-replace.ts";
 import {
+  drawKept,
   drawPlace,
   forgetPlaces,
+  givePlace,
   heldPlaces,
   keepPlaces,
   markPlace,
   orderOfPlace,
+  placeForOriginal,
   unfailed,
 } from "./photo-slots.ts";
 import type { PhotoReplace } from "./photo-status.ts";
@@ -178,34 +181,37 @@ async function stageAgain(
 }
 
 /**
- * Says on the place that the photo could not be made small. The original stays beside a place only when a second try
- * may help and there is a place to ask for it from; a photo kept without one is held by this page, as before.
+ * Says on the place that the photo could not be made small, and keeps the original beside it when a second try may help.
+ * An original whose place the device had not taken gets it here, in the same transaction, so none is let go or left with
+ * nothing to say it. False when the original was done with meanwhile.
  */
 async function failReduction(
-  store: NabomDb,
-  owner: string,
+  { store, owner, within }: Stage,
   row: PhotoIntakeRow,
   why: PhotoSlotFailure,
-  within: number,
-): Promise<void> {
+): Promise<boolean> {
   const { id } = row;
-  const original = await keepWithin(
+  const original = why === "other";
+  const marked = await keepWithin(
     owner,
     within,
     (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
     async () => {
+      if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
       const slot = await store.photoSlots.get(id);
-      const stays = why === "other" && slot !== undefined;
-      if (!stays) await store.photoIntake.delete(id);
-      if (slot !== undefined) await store.photoSlots.put({ ...slot, failed: why, original: stays });
-      return stays;
+      const failed = { ...(slot ?? placeForOriginal(store, row)), failed: why, original };
+      if (!original) await store.photoIntake.delete(id);
+      await store.photoSlots.put(failed);
+      return { failed, given: slot === undefined };
     },
   );
-  if (why === "other" && !original) {
-    const places = heldPlaces(store);
-    places.set(id, { ...places.get(id), original: row.file });
+  if (marked === undefined) {
+    forgetPlaces(store, owner, [id]);
+    return false;
   }
-  drawPlace(store, owner, id, (slot) => ({ ...slot, failed: why, original }));
+  if (marked.given) drawKept(store, owner, [marked.failed]);
+  else drawPlace(store, owner, id, (slot) => ({ ...slot, failed: why, original }));
+  return true;
 }
 
 /** When a reduction succeeds, commit the new files and the attach together before forgetting the original. */
@@ -225,14 +231,8 @@ async function finish(
     } catch (error) {
       if (!current(stage)) return "gone";
       reportPhotoFailure(error, file);
-      await failReduction(
-        store,
-        owner,
-        row,
-        error instanceof PhotoUnreadable ? error.why : "other",
-        within,
-      );
-      return "failed";
+      const why = error instanceof PhotoUnreadable ? error.why : "other";
+      return (await failReduction(stage, row, why)) ? "failed" : "gone";
     }
     if (!current(stage)) return "gone";
     const input = await enqueueReducedPhoto(
@@ -370,44 +370,13 @@ async function judgePlaces(stage: Stage, held: string[]): Promise<void> {
   }
 }
 
-/** When a photo was picked, by its id (a UUIDv7 says it in its first 48 bits). */
-const pickedAt = (id: string): number =>
-  Number.parseInt(
-    id
-      .slice(id.indexOf("_") + 1)
-      .replaceAll("-", "")
-      .slice(0, 12),
-    16,
-  ) || Date.now();
-
-/**
- * An original kept without a place (by a build before there were any, or on a device that would not take it) gets one
- * before it is made small: its day shows the photo, and says so when it does not get on.
- */
-const givePlace = (
-  { store, owner, within }: Stage,
-  id: string,
-): Promise<PhotoSlotRow | undefined> =>
-  keepWithin(
-    owner,
-    within,
-    (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
-    async () => {
-      const row = await store.photoIntake.get(id);
-      if (row === undefined) return undefined;
-      const slot = { id, day: row.input.day, order: pickedAt(id), original: true };
-      await store.photoSlots.add(slot);
-      return slot;
-    },
-  );
-
 /** Makes the kept originals small: one with no failure; a failed one waits for the person. */
 async function resume(
   stage: Stage,
   held: string[],
   onLine: PhotoIntakeHooks["onLine"],
 ): Promise<void> {
-  const { store } = stage;
+  const { store, owner, within } = stage;
   const [originals, slots] = await Promise.all([
     store.photoIntake.toCollection().primaryKeys(),
     store.photoSlots.toArray(),
@@ -426,9 +395,8 @@ async function resume(
     for (const id of left) {
       if (!current(stage)) return;
       const how = await unheld(held, id, async () => {
-        // failure-policy: a device that does not take the place still has the original, which is made small without one
         const slot =
-          (await store.photoSlots.get(id)) ?? (await givePlace(stage, id).catch(() => undefined));
+          (await store.photoSlots.get(id)) ?? (await givePlace(store, owner, id, within));
         return slot?.failed === undefined ? finish(stage, id, onLine) : "gone";
       });
       endMaking(day.get(id) ?? "", id, how ?? "gone");

@@ -15,6 +15,7 @@ import {
   openStoreOf,
   type NabomDb,
   type PhotoFileBytes,
+  type PhotoIntakeRow,
   type PhotoSlotFailure,
   type PhotoSlotRow,
 } from "./db.ts";
@@ -47,7 +48,7 @@ const giveOrders = (count: number, known: ReadonlyArray<number>): number => {
 export interface HeldPlace {
   /** None for a photo kept without a place. */
   order?: number | undefined;
-  /** The original the store would not take, or that has no row of its own: a second try makes the photo from it. */
+  /** The original the store would not take: a second try makes the photo from it. */
   original?: PhotoFileBytes | undefined;
   /** The store took the place's row: one that is gone from it since was taken off by someone. */
   written?: boolean | undefined;
@@ -160,6 +161,65 @@ export const drawKept = (
   } else setPaged(store, (before) => [...others(before), ...rows]);
 };
 
+/** Places the store would not take are drawn, and held by this page alone. */
+const drawUnkept = (store: NabomDb, rows: ReadonlyArray<PhotoSlotRow>): void => {
+  for (const row of rows) heldPlaces(store).set(row.id, { order: row.order, written: false });
+  const mine = new Set(rows.map((row) => row.id));
+  setPaged(store, (before) => [...before.filter((row) => !mine.has(row.id)), ...rows]);
+};
+
+/** When a photo was picked, by its id (a UUIDv7 says it in its first 48 bits). */
+const pickedAt = (id: string): number =>
+  Number.parseInt(
+    id
+      .slice(id.indexOf("_") + 1)
+      .replaceAll("-", "")
+      .slice(0, 12),
+    16,
+  ) || Date.now();
+
+/** The place of an original that has none on the device: where this page draws it, else by when it was picked. */
+export const placeForOriginal = (store: NabomDb, { id, input }: PhotoIntakeRow): PhotoSlotRow => ({
+  id,
+  day: input.day,
+  order: heldPlaces(store).get(id)?.order ?? pickedAt(id),
+  original: true,
+});
+
+/**
+ * An original kept without a place (by a build before there were any, or on a device that would not take it) gets one
+ * before it is made small: its day shows the photo, and says so when it does not get on. A store that does not take the
+ * place leaves it to this page. Nothing when the original is gone.
+ */
+export const givePlace = async (
+  store: NabomDb,
+  owner: string,
+  id: string,
+  within: number,
+): Promise<PhotoSlotRow | undefined> => {
+  const original = await store.photoIntake.get(id);
+  if (original === undefined) return undefined;
+  const slot = placeForOriginal(store, original);
+  try {
+    return await keepWithin(
+      owner,
+      within,
+      (keep) => store.transaction("rw", store.photoIntake, store.photoSlots, keep),
+      async () => {
+        if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
+        await store.photoSlots.add(slot);
+        return slot;
+      },
+    );
+  } catch (error) {
+    // failure-policy: the original is made small all the same, and the next open gives it a place again
+    if (openStoreOf(owner) !== store) return undefined;
+    reportDeviceWriteFailure("photos.slot", error);
+    drawUnkept(store, [slot]);
+    return slot;
+  }
+};
+
 /** How a pick's places stand to others. */
 export interface PlacesAt {
   /** The pick they are of (`PhotoSlotRow.batch`). */
@@ -229,10 +289,7 @@ export const keepPlaces = async (
     // failure-policy: the pick goes on as it did before there were places; only a restart forgets where they were
     if (openStoreOf(owner) !== store) return;
     reportDeviceWriteFailure("photos.slot", error);
-    const made = rows(next(known));
-    for (const row of made) places.set(row.id, { order: row.order, written: false });
-    const mine = new Set(ids);
-    setPaged(store, (before) => [...before.filter((row) => !mine.has(row.id)), ...made]);
+    drawUnkept(store, rows(next(known)));
   }
 };
 

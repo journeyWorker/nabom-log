@@ -130,7 +130,7 @@ export function DayPage({
   const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
   if (settled && drawnDay !== date) setDrawnDay(date);
   const drawn = drawnDay === date;
-  const { turning, goTo } = useDayTurn(date, today);
+  const { turning, ...turn } = useDayTurn(date, today);
   const visible = drawn && !turning;
   const slide = useSlideLength(lines, date, drawn && result.status === "success");
   const view = usePrefs((prefs) => prefs.dayView);
@@ -260,7 +260,7 @@ export function DayPage({
           <DayHead
             date={date}
             today={today}
-            onGo={goTo}
+            {...turn}
             arrangement={arrangement}
             datePassed={scroll.datePassed}
             scrolled={scroll.scrolled}
@@ -288,7 +288,7 @@ export function DayPage({
           fades={fuller && !unreachable}
           week={
             embedded ? undefined : (
-              <DayWeek date={date} onGo={goTo} arrangement={arrangement} {...placing.days} />
+              <DayWeek date={date} {...turn} arrangement={arrangement} {...placing.days} />
             )
           }
           over={
@@ -355,7 +355,7 @@ export function DayPage({
             reaches={arrangement !== "asIs"}
             fades={fuller && !unreachable}
             room={scroll.room}
-            onGo={goTo}
+            onGo={turn.onGo}
           />
         </DayBoxes>
       </div>

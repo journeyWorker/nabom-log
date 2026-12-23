@@ -63,13 +63,18 @@ const around = (x: number, y: number, on: Element): ReadonlySet<Element> => {
 /** Puts the rule on the window, before anything of a screen hears a press. Returns the way to take it off. */
 export function installSecondPressGuard(): () => void {
   let last: Press | undefined;
-  /* the press that is down, or whose click is still to come, is refused */
+  /* a refused press's click may still come. It can come after the next press has gone down (a finger let go and the
+     next one down in the same millisecond), so it is that press being let go that gives up on it, not its going down */
   let refused = false;
+  /* the press that is down is the refused one */
+  let refusedDown = false;
 
   const down = (event: PointerEvent): void => {
     /* a second finger is no press of its own */
     if (!event.isPrimary) return;
-    refused = false;
+    refusedDown = false;
+    /* a mouse's click follows its press at once: nothing of an earlier press is waited for */
+    if (event.pointerType === "mouse") refused = false;
     const { target, clientX: x, clientY: y, timeStamp: at } = event;
     if (event.pointerType === "mouse" || !(target instanceof Element)) {
       last = undefined;
@@ -87,6 +92,7 @@ export function installSecondPressGuard(): () => void {
         last.on.closest("[inert]") !== null)
     ) {
       refused = true;
+      refusedDown = true;
       last.at = at;
       /* nothing begins a hold, a drag or a dismissal with it */
       event.stopPropagation();
@@ -95,7 +101,10 @@ export function installSecondPressGuard(): () => void {
     last = { x, y, at, on, there: around(x, y, on), entry: window.history.state };
   };
   const up = (event: PointerEvent): void => {
-    if (!event.isPrimary || last === undefined) return;
+    if (!event.isPrimary) return;
+    /* another press is let go: a refused one's click has come by now, or never will */
+    if (!refusedDown) refused = false;
+    if (last === undefined) return;
     /* a finger let go away from where it went down swiped or dragged: what comes after it is its own press */
     if (Math.hypot(event.clientX - last.x, event.clientY - last.y) > SPOT_PX) last = undefined;
     else last.at = event.timeStamp;
@@ -103,7 +112,7 @@ export function installSecondPressGuard(): () => void {
   /* the finger went on to scroll: it was no press, and no click follows */
   const cancel = (event: PointerEvent): void => {
     if (!event.isPrimary) return;
-    refused = false;
+    if (refusedDown) refused = false;
     last = undefined;
   };
   /* a field under a refused press does not take the focus (the keyboard would come up) */

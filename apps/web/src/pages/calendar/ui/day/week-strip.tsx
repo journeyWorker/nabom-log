@@ -14,7 +14,7 @@ import {
 } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
-import { stepWeek, turnOfDrag, weekOf } from "../../model/week.ts";
+import { turnOfDrag, weekOf } from "../../model/week.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** One day of the strip: 8px inside the edge above and below, so the chosen day's 2px ink line runs clear of the weekday and of the face. */
@@ -78,12 +78,15 @@ export function WeekStrip({
   date,
   over,
   onPick,
+  onStep,
   onPlace,
 }: {
   readonly date: LocalDate;
   /** The day a carried row is over. */
   readonly over?: LocalDate | undefined;
   readonly onPick: (date: LocalDate) => void;
+  /** A drag across the strip turns a week before (`-1`) or after (`1`). */
+  readonly onStep: (by: -1 | 1) => void;
   /** A to-do is in hand: a press on a day puts it there with no time. */
   readonly onPlace?: ((date: LocalDate) => void) | undefined;
 }) {
@@ -98,7 +101,7 @@ export function WeekStrip({
   const laterMoods = useMonthDays(monthOf(last)).days;
   const today = todayOf();
   const start = useRef<{ readonly id: number; readonly x: number; readonly y: number }>(undefined);
-  const pickAfterSwipe = useEffectEvent((by: -1 | 1) => onPick(stepWeek(date, by)));
+  const turnAfterSwipe = useEffectEvent((by: -1 | 1) => onStep(by));
   useEffect(() => {
     if (reduce) return undefined;
     /* Motion settles the strip; the release itself chooses the date, even when frames are late. */
@@ -108,7 +111,7 @@ export function WeekStrip({
       start.current = undefined;
       if (event.type !== "pointerup") return;
       const by = turnOfDrag({ x: event.clientX - from.x, y: event.clientY - from.y });
-      if (by !== 0) pickAfterSwipe(by);
+      if (by !== 0) turnAfterSwipe(by);
     };
     window.addEventListener("pointerup", release, true);
     window.addEventListener("pointercancel", release, true);

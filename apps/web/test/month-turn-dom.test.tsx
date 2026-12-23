@@ -6,6 +6,7 @@
  * each change of the DOM.
  */
 import type { PlanItemState } from "@nabom/domain";
+import { act } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { formatMonthHead, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
@@ -207,3 +208,19 @@ describe("the calendar draws a month the device does not have", () => {
     expect(ofNext, shown.join("\n")).not.toContain(`${nextGrid}|read|0`);
   });
 });
+
+test.each(["/calendar", "/growth", "/album"])(
+  "app.review.35: ‹ pressed again before the month it asked for is drawn goes on a month (%s)",
+  async (path) => {
+    await openApp(path);
+    const previous = await screen.findByRole("button", { name: m.common_prev_month() });
+    // both in one act: the second comes before the first move is drawn
+    act(() => {
+      previous.click();
+      previous.click();
+    });
+    await waitFor(() => {
+      expect(new URLSearchParams(window.location.search).get("m")).toBe(shiftMonth(thisMonth, -2));
+    });
+  },
+);

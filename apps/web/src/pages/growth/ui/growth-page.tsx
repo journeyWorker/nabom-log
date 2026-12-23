@@ -7,6 +7,7 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
+import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { SettingsLink } from "~/widgets/app-shell/index.ts";
 import { useGrowth } from "../model/use-growth.ts";
@@ -16,6 +17,7 @@ import { MonthCards } from "./month-cards.tsx";
 export function GrowthPage() {
   const search = useSearch({ from: "/_app/growth" });
   const navigate = useNavigate();
+  const askedMonth = useAskedMonth();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
   const { cards, moments } = useGrowth(month);
@@ -40,7 +42,7 @@ export function GrowthPage() {
           <div className="flex shrink-0 items-center gap-1">
             <MonthSteps
               away={month !== thisMonth}
-              onStep={(by) => goMonth(shiftMonth(month, by))}
+              onStep={(by) => goMonth(shiftMonth(askedMonth(), by))}
               onToday={() => goMonth(thisMonth)}
             />
             <SettingsLink />

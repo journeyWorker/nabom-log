@@ -11,6 +11,7 @@ import {
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { openDayAnew } from "~/shared/lib/day-place.ts";
+import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
@@ -40,6 +41,7 @@ export function CalendarPage() {
   const navigate = useNavigate();
   const actions = useScheduleActions();
   const remember = useRememberOpener();
+  const askedMonth = useAskedMonth();
   useRestoreOpener();
   /* the day of the chosen date stands beside the calendar from 840px (expanded): in 600 to 839px the calendar has the whole width, since half of it is a week of 40px tiles (D59) */
   const beside = useWindowClass().size === "expanded";
@@ -72,7 +74,7 @@ export function CalendarPage() {
       if (next !== month) goMonth(next, true);
     }, 200);
   };
-  const step = (by: number) => goMonth(shiftMonth(month, by));
+  const step = (by: number) => goMonth(shiftMonth(askedMonth(), by));
   /* the day is a screen of the day tab: the cell that opened it is named first, so the focus is back on it when the person is */
   const openDay = (date: LocalDate) => {
     remember(`day:${date}`);

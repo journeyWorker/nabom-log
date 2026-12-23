@@ -24,6 +24,7 @@ export function DayHead({
   date,
   today,
   onGo,
+  onStep,
   arrangement,
   datePassed,
   scrolled,
@@ -32,6 +33,8 @@ export function DayHead({
   readonly date: LocalDate;
   readonly today: LocalDate;
   readonly onGo: (target: LocalDate) => void;
+  /** A week before (`-1`) or after (`1`). */
+  readonly onStep: (by: -1 | 1) => void;
   readonly arrangement: DayArrangement;
   /** The date line has gone by. */
   readonly datePassed: boolean;
@@ -46,6 +49,7 @@ export function DayHead({
         date={date}
         today={today}
         onGo={onGo}
+        onStep={onStep}
         passed={phone && datePassed}
         scrolled={phone ? scrolled : undefined}
         onTop={onTop}
@@ -61,12 +65,14 @@ export function DayHead({
 export function DayWeek({
   date,
   onGo,
+  onStep,
   arrangement,
   over,
   onPlace,
 }: {
   readonly date: LocalDate;
   readonly onGo: (target: LocalDate) => void;
+  readonly onStep: (by: -1 | 1) => void;
   readonly arrangement: DayArrangement;
   /** The day a carried row is over. */
   readonly over?: LocalDate | undefined;
@@ -76,7 +82,7 @@ export function DayWeek({
   return (
     <Collapse show={!useFoldsForTyping(arrangement)} duration="base">
       {arrangement === "asIs" && <InstallGuide className="shrink-0 px-margin pt-2" />}
-      <WeekStrip date={date} onPick={onGo} over={over} onPlace={onPlace} />
+      <WeekStrip date={date} onPick={onGo} onStep={onStep} over={over} onPlace={onPlace} />
     </Collapse>
   );
 }

@@ -2,12 +2,7 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { IconArrowUp } from "~/shared/ui/art/index.ts";
 import { AppBar, MonthSteps } from "~/shared/ui/index.ts";
-import {
-  formatPassedTitle,
-  formatWeekTitle,
-  passedTitleLabel,
-  stepWeek,
-} from "../../model/week.ts";
+import { formatPassedTitle, formatWeekTitle, passedTitleLabel } from "../../model/week.ts";
 
 /**
  * The head of the day tab: the week's name, and the one well pill of the steps to the week before and after with `오늘` when
@@ -18,6 +13,7 @@ export function WeekHead({
   date,
   today,
   onGo,
+  onStep,
   passed = false,
   scrolled,
   onTop,
@@ -25,6 +21,7 @@ export function WeekHead({
   readonly date: LocalDate;
   readonly today: LocalDate;
   readonly onGo: (target: LocalDate) => void;
+  readonly onStep: (by: -1 | 1) => void;
   readonly passed?: boolean;
   /** The day is under the head; left out where the head stands over nothing that scrolls. */
   readonly scrolled?: boolean | undefined;
@@ -55,12 +52,7 @@ export function WeekHead({
       className={cx("@container/bar", passed && "[&_h1]:-ml-1 [&_h1_button]:max-w-full")}
       {...(passed ? { onTitle: onTop, titleOpens: false, titleLabel: passedTitleLabel(date) } : {})}
       actions={
-        <MonthSteps
-          unit="week"
-          away={date !== today}
-          onStep={(by) => onGo(stepWeek(date, by))}
-          onToday={() => onGo(today)}
-        />
+        <MonthSteps unit="week" away={date !== today} onStep={onStep} onToday={() => onGo(today)} />
       }
     />
   );

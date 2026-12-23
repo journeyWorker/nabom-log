@@ -140,6 +140,20 @@ test("app.review.29: `다음 주` pressed again and again goes on a week at ever
   const at = machineNow();
   for (const press of [0, 1, 2]) await tap(tab, spot, at + press * GAP);
   await untilTrue(tab, `location.pathname === "/day/2027-01-13"`);
+  await settled(tab);
+  // three presses in one task, so none of the moves is drawn before the next press: each counts from the one before
+  await tab.evaluate(
+    `(() => { const next = ${NEXT_WEEK}; next.click(); next.click(); next.click(); })()`,
+  );
+  await untilTrue(tab, `location.pathname === "/day/2027-02-03"`);
+  await settled(tab);
+  // and the day still drawn, pressed before the next week is, is gone back to and shown
+  await tab.evaluate(
+    `(() => { const drawn = document.querySelector('[role=group][aria-label="${m.day_week_strip()}"] button[aria-current=date]'); ${NEXT_WEEK}.click(); drawn.click(); })()`,
+  );
+  await settled(tab);
+  expect(await path(tab)).toBe("/day/2027-02-03");
+  await untilTrue(tab, `document.querySelector("[data-slot=day-scroll][aria-busy=true]") === null`);
 }, 120_000);
 
 test("app.review.30: a circle pressed twice in a row is checked and unchecked", async () => {

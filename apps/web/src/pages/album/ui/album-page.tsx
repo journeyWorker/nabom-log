@@ -7,6 +7,7 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
+import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { AlbumPhotoAdd } from "./album-photo-add.tsx";
 import { MomentsSection } from "./moments-section.tsx";
@@ -19,6 +20,7 @@ import { MonthPageDoor } from "./month-page-door.tsx";
 export function AlbumPage() {
   const search = useSearch({ from: "/_app/album" });
   const navigate = useNavigate();
+  const askedMonth = useAskedMonth();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
   const moments = useMoments(month);
@@ -32,7 +34,7 @@ export function AlbumPage() {
         actions={
           <MonthSteps
             away={month !== thisMonth}
-            onStep={(by) => goMonth(shiftMonth(month, by))}
+            onStep={(by) => goMonth(shiftMonth(askedMonth(), by))}
             onToday={() => goMonth(thisMonth)}
           />
         }

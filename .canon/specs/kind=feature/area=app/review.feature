@@ -307,8 +307,8 @@ Feature: app review
   @app.review.29
   Scenario: 주 넘기기를 빠르게 여러 번 누르면 누른 만큼 넘어간다
     Given 돌아보기를 닫고 하루 화면에 있다
-    When `다음 주`를 손가락으로 0.12초 간격으로 세 번 누른다
-    Then 누를 때마다 한 주씩 넘어가 세 주 뒤가 열린다
+    When `다음 주`를 손가락으로 0.12초 간격으로 세 번 누르고, 이어 앞 주가 그려지기 전에 세 번 더 누른다
+    Then 누를 때마다 한 주씩 넘어가 여섯 주 뒤가 열린다
 
   # canon: {"schema":1,"at":"2026-12-23T04:25:02Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
   @subject:app
@@ -364,3 +364,14 @@ Feature: app review
     Given 감정 관리에서 감정 하나의 고치기를 열었다
     When 머리의 ← 를 손가락으로 0.12초 간격으로 두 번 눌러 둘째 누름이 감정 관리의 ← 자리에 닿는다
     Then 방문 기록을 새로 쓰지 않은 채 감정 관리에 머문다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:02:00Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F1
+  @app.review.35
+  Scenario: 달 넘기기를 빠르게 여러 번 누르면 누른 만큼 넘어간다
+    Given 캘린더, 성장, 사진첩 가운데 한 화면이 이번 달을 보이고 있다
+    When 옮긴 달이 그려지기 전에 ‹ 를 두 번 누른다
+    Then 두 달 전이 열린다

@@ -349,9 +349,9 @@ const pressedFaceCrossfades = async (asked: "never" | "before" | "while"): Promi
   expect(unanswered.frames.at(-1)?.[0]?.[0]).not.toBe(unanswered.before);
 };
 
-describe("the big face of the emotion step, with motion as usual", () => {
+describe("app.review.24: with motion as usual the face before stays until the new one is drawn", () => {
   test(
-    "at 390×844 another emotion fades in as the previous face fades out, the tile never empty",
+    "app.review.24: at 390×844 another emotion fades in as the previous face fades out, the tile never empty",
     () => pressedFaceCrossfades("never"),
     120_000,
   );
@@ -448,15 +448,17 @@ describe("the big face of the emotion step: what the face before waits for", () 
     expect(faces[0]?.[1]).toBeGreaterThan(0.99);
   }, 120_000);
 
-  test("with the emotion that stood gone from the list, the next face is not held back", async () => {
+  test("with the emotion that stood gone from the list, the next is not held back and is waited behind in turn", async () => {
     const tab = await openMoodStep("never");
     const today = await todayIn(tab);
     const seen = await tab.evaluate<{
       gone: string;
       faces: ReadonlyArray<readonly [string, number]>;
+      waited: TileFrame;
+      after: TileFrame;
     }>(
       `(async () => {
-      const { read, until, press, others, radios, hold } = window.tile;
+      const { read, until, press, others, radios, hold, asked, answer } = window.tile;
       const place = others()[0];
       press(place);
       await until(() => read().length === 1 && read()[0][1] > 0.99 && radios()[place].dataset.state === "checked");
@@ -474,12 +476,46 @@ describe("the big face of the emotion step: what the face before waits for", () 
       /* the face's own box: its picture is not answered for, so what is asked is that nothing holds it unseen */
       const boxes = () => [...document.querySelector("[data-slot=mood-tile] .grid").children];
       await until(() => boxes().length === 1 && Number(getComputedStyle(boxes()[0]).opacity) > 0.99);
-      return { gone, faces: boxes().map((face) => [face.querySelector("img").getAttribute("src"), Number(getComputedStyle(face).opacity)]) };
+      const faces = boxes().map((face) => [face.querySelector("img").getAttribute("src"), Number(getComputedStyle(face).opacity)]);
+      /* the face that took its place stands for the next one as any other does */
+      answer();
+      await until(() => read()[0][1] > 0.99);
+      press(others()[0]);
+      await until(() => asked() > 0);
+      const from = performance.now();
+      await until(() => performance.now() - from > 400);
+      const waited = read();
+      answer();
+      await until(() => read().length === 1 && read()[0][1] > 0.99);
+      return { gone, faces, waited, after: read() };
     })()`,
     );
     expect(seen.faces).toHaveLength(1);
     expect(seen.faces[0]?.[0]).not.toBe(seen.gone);
     expect(seen.faces[0]?.[1]).toBeGreaterThan(0.99);
+    const stood = seen.faces[0]?.[0];
+    expect(seen.waited.map(([src]) => src)).toContain(stood);
+    expect(seen.waited.find(([src]) => src === stood)?.[1]).toBeGreaterThan(0.99);
+    expect(seen.after.map(([src]) => src)).not.toContain(stood);
+  }, 120_000);
+
+  test("a picture that cannot be opened takes the place at once", async () => {
+    const tab = await openMoodStep("never");
+    const seen = await tab.evaluate<{ faces: TileFrame; waits: number }>(`(async () => {
+      const { read, until, press, others, hold, waits } = window.tile;
+      /* no \`decode\` answers and the deadline is not passed: only the failure can move the face before */
+      hold(true);
+      /* the next face's picture is sent to an address that has none, as its element is added */
+      new MutationObserver((records) => {
+        for (const { addedNodes } of records)
+          for (const node of addedNodes) node.querySelector?.("img")?.setAttribute("src", "/no-such-picture.webp");
+      }).observe(document.querySelector("[data-slot=mood-tile] .grid"), { childList: true });
+      press(others()[0]);
+      await until(() => read().length === 1 && read()[0][0] === "/no-such-picture.webp");
+      return { faces: read(), waits: waits() };
+    })()`);
+    expect(seen.faces.map(([src]) => src)).toEqual(["/no-such-picture.webp"]);
+    expect(seen.waits).toBe(0);
   }, 120_000);
 });
 

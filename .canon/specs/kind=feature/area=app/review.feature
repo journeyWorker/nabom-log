@@ -232,3 +232,14 @@ Feature: app review
     Given 사진 & 일기에서 고른 사진을 줄이는 중 오류가 났다
     When 다시 해보기를 누른다
     Then 같은 사진을 다시 줄여 사진 칸에 붙일 수 있다
+
+  # canon: {"schema":1,"at":"2026-12-22T23:48:35Z","actor":{"agent_id":"FaceFade","role":"implementer","session_id":"mood-face-fade"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.24
+  Scenario: 보통 화면에서 다른 감정을 고르면 새 얼굴이 그려질 때까지 앞 얼굴이 남는다
+    Given 움직임 줄이기를 켜지 않은 돌아보기의 감정 단계에 큰 얼굴이 서 있다
+    When 다른 감정을 골랐는데 새 얼굴의 그림이 늦게 준비된다
+    Then 새 얼굴이 그려질 때까지 앞 얼굴이 그대로 있고 칸이 비지 않는다

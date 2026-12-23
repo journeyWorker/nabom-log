@@ -146,6 +146,8 @@ describe("record.photo-status.22 .41: a card while the album is on screen", () =
     await waitFor(() => expect(screen.queryByRole("button", { name: cardName })).toBeNull(), {
       timeout: 5000,
     });
+    // the change of account is over before the app closes: one still going would write that account down over the next test
+    await untilReadsHaveLanded();
   });
 });
 
@@ -319,6 +321,8 @@ describe("D150: a visit while a photo is on its way", () => {
     const blobs = () => [...document.querySelectorAll("img[src^='blob:']")];
     expect(blobs().filter((each) => each.closest("[data-fade-leaving]") === null)).toEqual([]);
     await waitFor(() => expect(blobs()).toEqual([]), { timeout: 5000 });
+    // as above: the change of account ends in this test
+    await untilReadsHaveLanded();
   });
 });
 

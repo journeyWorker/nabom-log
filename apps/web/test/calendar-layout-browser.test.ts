@@ -393,7 +393,7 @@ describe("app.calendar.29: ‹ › and 오늘 move the calendar", () => {
     > =>
       tab.evaluate(`["이전 달", "다음 달"].map((label) => {
         const box = document.querySelector("[data-slot=app-bar] button[aria-label='" + label + "']").getBoundingClientRect();
-        return { label, x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        return { label, x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) };
       })`);
     const stood = await steps();
     const spot = stood[0];

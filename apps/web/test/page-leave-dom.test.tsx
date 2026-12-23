@@ -175,16 +175,16 @@ describe("a page leaves: the way back is taken only from the screen it began to 
     await settle();
     const exitEnds = await holdExit();
     act(() => close.click());
-    // the body of the column, which starts out
+    // the body of the column, which steps a tenth of the way out
     const body = () => column().querySelector("header")?.nextElementSibling as HTMLElement;
-    await waitFor(() => expect(body().style.transform).toContain("100%"));
+    await waitFor(() => expect(body().style.transform).toBe("translateX(10%)"));
     // the other row's `날짜에 놓기`: its place takes this one's, as the list opens it
     await act(() => router.navigate({ ...placeAddress([second.id]), replace: true }));
     expect(exitEnds()).toEqual([]);
     expect(window.location.pathname).toBe("/someday/place");
     expect(decodeURIComponent(window.location.search)).toContain(second.id);
-    // the body that had started out is in the column again
-    await waitFor(() => expect(body().style.transform).not.toContain("100%"));
+    // the body that had stepped out is at its place again
+    await waitFor(() => expect(body().style.transform).toMatch(/^(none|translateX\(0%\))$/));
   });
 
   test("a plan saved goes back to the day it was opened from", async () => {

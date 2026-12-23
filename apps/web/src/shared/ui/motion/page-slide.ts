@@ -3,6 +3,8 @@ import { useEffect, useEffectEvent } from "react";
 import { DURATIONS, EASES } from "./tokens.ts";
 
 const HELD = "data-page-held";
+/** How far a leaving body steps: a tenth of its own width, not of the window's (from 600px it is a dialog's). */
+const ASIDE = "10%";
 
 /**
  * Runs `start` with the fades of the page move that draws this page: now, or as the router lets go of them (`holdFades`
@@ -37,8 +39,6 @@ export function usePageSlide(
 ) {
   const end = inline ? "100%" : "100vw";
   const rest = inline ? "0%" : "0vw";
-  /* in the unit of the other two, so a way back taken mid-entrance goes on from where the body is */
-  const aside = inline ? "10%" : "10vw";
   const x = useMotionValue(reduce ? rest : end);
   const opacity = useMotionValue(reduce ? 0 : 1);
   const leave = useEffectEvent(onLeft);
@@ -59,7 +59,7 @@ export function usePageSlide(
       },
     };
     if (reduce || leaving) {
-      const movement = reduce ? animate(opacity, 1, timing) : animate(x, aside, timing);
+      const movement = reduce ? animate(opacity, 1, timing) : animate(x, ASIDE, timing);
       return () => movement.stop();
     }
     // out of the window until then: gone by under the held fades, it would not be seen to come in
@@ -71,6 +71,6 @@ export function usePageSlide(
       callOff();
       entrance?.stop();
     };
-  }, [aside, leaving, opacity, reduce, rest, x]);
+  }, [leaving, opacity, reduce, rest, x]);
   return { x, opacity };
 }

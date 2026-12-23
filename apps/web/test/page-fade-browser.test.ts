@@ -44,7 +44,8 @@ const NOTES_FRAMES = `(() => {
   window.__at = () => {};
   const start = Document.prototype.startViewTransition;
   Document.prototype.startViewTransition = function (asked) {
-    const move = (window.__move = { frames: [], over: false });
+    /* and where the body of a page stood as the move was asked for, before the screen's old picture is taken */
+    const move = (window.__move = { frames: [], over: false, left: ${SLIDE} });
     const { frames } = move;
     const page = document.getElementById("root");
     const frame = () => {
@@ -153,6 +154,28 @@ describe("the fades of a page start with the new screen's first picture", () => 
     );
     expect(coming.length, said).toBeGreaterThan(0);
     await untilTrue(tab, `${SLIDE} === 0`);
+  }, 120_000);
+});
+
+describe("a page that leaves is drawn until the screen before it is", () => {
+  test("the way back is taken with the body a tenth of its width aside, not gone from under the head", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const body = `document.querySelector("[data-scroll-restoration-id=page] [data-form-scope]")`;
+    const tab = await lab.openWhen(
+      "/someday/write/schedule",
+      390,
+      844,
+      `${SLIDE} === 0`,
+      NOTES_FRAMES,
+    );
+    const width = await tab.evaluate<number>(`${body}.offsetWidth`);
+    await tab.evaluate(
+      `document.querySelector("[data-scroll-restoration-id=page] [data-slot=app-bar] button[aria-label='뒤로']").click()`,
+    );
+    await standsWhole(tab, "/someday");
+    const left = await tab.evaluate<number>("window.__move.left");
+    expect(left).toBeGreaterThan(0);
+    expect(left).toBeLessThanOrEqual(width / 10 + 0.5);
   }, 120_000);
 });
 

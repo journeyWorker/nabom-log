@@ -76,3 +76,58 @@ describe("app.calendar.42: a month of another year is named as large as this yea
         expect(head.overName).toEqual([]);
       }, 120_000);
 });
+
+/**
+ * This month's head, edges as px in from the head's right end, but the name's, from its left. `over`: what overlaps the
+ * one before it in the row. `pressed`: a press at the end of the name's words is the name's.
+ */
+const ROW = `(() => {
+  const bar = document.querySelector("main [data-slot=app-bar]");
+  const head = bar.getBoundingClientRect();
+  const words = bar.querySelector("h1 span").getBoundingClientRect();
+  const box = (selector) => bar.querySelector(selector).getBoundingClientRect();
+  const from = (each) => [Math.round(head.right - each.left), Math.round(head.right - each.right)];
+  const status = box("[data-slot=status-slot] button");
+  const upcoming = box("button[aria-label^='다가오는 날']");
+  const row = [words, status, upcoming, box("[data-slot=month-steps]")];
+  return {
+    name: Math.round(words.left - head.left),
+    status: [Math.round(status.width), Math.round(upcoming.left - status.right)],
+    upcoming: from(upcoming)[1],
+    steps: from(box("[data-slot=month-steps]")),
+    prev: from(box("button[aria-label='이전 달']")),
+    next: from(box("button[aria-label='다음 달']")),
+    buttons: bar.querySelectorAll("button").length,
+    over: row.slice(1).flatMap((each, at) => (each.left < row[at].right - 0.5 ? [at + 1] : [])),
+    pressed: document.elementFromPoint(words.right - 1, words.top + words.height / 2)?.closest("h1") != null,
+  };
+})()`;
+
+/* #144: with no `오늘`, this month's head is as it was before `오늘` moved left of `‹ ›`: no place is held for it */
+describe("this month's head holds no place for `오늘`, and its name is whole beside a status", () => {
+  for (const width of [360, 384] as const)
+    test(`at ${width}px with no connection, the name, the status, \`다가오는 날\` and the steps stand where they stand without \`오늘\``, async () => {
+      if (lab === undefined) throw new Error("the lab did not start");
+      const page = await lab.openCalendar(width, 740);
+      await page.offline(true);
+      await untilTrue(
+        page,
+        `document.querySelector("main [data-slot=status-slot] button") !== null`,
+      );
+      await untilTrue(page, "document.fonts.status === 'loaded'");
+      expect(await page.evaluate(ROW)).toEqual({
+        name: 20,
+        status: [44, 0],
+        upcoming: 102,
+        steps: [102, 8],
+        prev: [100, 56],
+        next: [54, 10],
+        // the name, the status, \`다가오는 날\`, \`‹\`, \`›\`
+        buttons: 5,
+        over: [],
+        pressed: true,
+      });
+      await page.offline(false);
+      await page.close();
+    }, 120_000);
+});

@@ -1,24 +1,12 @@
 /**
  * Calendar dates as `YYYY-MM-DD` (a `LocalDate`: no time zone) and months as `YYYY-MM`. Those strings are the values
- * the screen, the store and the contract pass around; the arithmetic on them is date-fns. A `LocalDate` is a whole
- * day number, so it is calculated in UTC (no daylight saving, no host zone); only "today" needs a real zone.
+ * the screen, the store and the contract pass around. A `LocalDate` is a whole day number, so it is calculated on the
+ * UTC day line with a plain `Date`'s UTC fields (no daylight saving, no host zone, no zone's rules to ask `Intl` for,
+ * which a `TZDate` does at every step); only a moment ("today", the next day's start) needs a real zone.
  * This is the one file that imports date-fns.
  */
 import { TZDate, tz } from "@date-fns/tz";
-import {
-  addDays as addCalendarDays,
-  addMonths,
-  eachDayOfInterval,
-  endOfMonth,
-  endOfWeek,
-  format,
-  getDay,
-  getDaysInMonth,
-  isSameMonth,
-  isValid,
-  parseISO,
-  startOfWeek,
-} from "date-fns";
+import { format } from "date-fns";
 import { m } from "../i18n/index.ts";
 import { dayStartHour } from "./day/start.ts";
 
@@ -30,29 +18,44 @@ export const PROFILE_ZONE = "Asia/Seoul";
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
 const DATE_PATTERN = "yyyy-MM-dd";
-const MONTH_PATTERN = "yyyy-MM";
-const UTC = "UTC";
 const HOUR_MS = 3_600_000;
-/** The week the calendar draws starts on Sunday. */
-const WEEK = { weekStartsOn: 0 } as const;
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-/** Midnight of the day, on the UTC day line. */
-const dayOf = (date: LocalDate): TZDate => {
+/** Midnight of the day on the UTC day line. A month or a day past its end rolls over; what is not a date is invalid. */
+const dayOf = (date: LocalDate): Date => {
   const match = DATE.exec(date);
-  return new TZDate(Number(match?.[1]), Number(match?.[2]) - 1, Number(match?.[3]), UTC);
+  const day = new Date(0);
+  day.setUTCFullYear(Number(match?.[1]), Number(match?.[2]) - 1, Number(match?.[3]));
+  return day;
 };
 
-const monthStartOf = (month: YearMonth): TZDate => dayOf(`${month}-01`);
+const monthStartOf = (month: YearMonth): Date => dayOf(`${month}-01`);
 
-const dateString = (day: Date): LocalDate => format(day, DATE_PATTERN);
+/** Day 0 of the month after is the last day of this one. */
+const monthEndOf = (month: YearMonth): Date => {
+  const day = monthStartOf(month);
+  day.setUTCMonth(day.getUTCMonth() + 1, 0);
+  return day;
+};
 
-export const isLocalDate = (value: string): boolean =>
-  DATE.test(value) && isValid(parseISO(value, { in: tz(UTC) }));
+/** The day of a `Date` on the UTC day line; what is not a date throws. */
+const dateString = (day: Date): LocalDate => {
+  const year = day.getUTCFullYear();
+  if (Number.isNaN(year)) throw new RangeError("Invalid time value");
+  return `${String(year).padStart(4, "0")}-${pad(day.getUTCMonth() + 1)}-${pad(day.getUTCDate())}`;
+};
 
-export const isYearMonth = (value: string): boolean =>
-  MONTH.test(value) && isValid(parseISO(`${value}-01`, { in: tz(UTC) }));
+export const isYearMonth = (value: string): boolean => {
+  const month = Number(MONTH.exec(value)?.[2]);
+  return month >= 1 && month <= 12;
+};
+
+export const isLocalDate = (value: string): boolean => {
+  if (!DATE.test(value) || !isYearMonth(monthOf(value))) return false;
+  const { day } = partsOf(value);
+  return day >= 1 && day <= daysInMonth(monthOf(value));
+};
 
 export const partsOf = (
   date: LocalDate,
@@ -67,19 +70,24 @@ export const makeDate = (year: number, month: number, day: number): LocalDate =>
   `${year}-${pad(month)}-${pad(day)}`;
 
 /** 0 is Sunday. */
-export const weekdayOf = (date: LocalDate): number => getDay(dayOf(date));
+export const weekdayOf = (date: LocalDate): number => dayOf(date).getUTCDay();
 
-export const addDays = (date: LocalDate, days: number): LocalDate =>
-  dateString(addCalendarDays(dayOf(date), days));
+export const addDays = (date: LocalDate, days: number): LocalDate => {
+  const day = dayOf(date);
+  day.setUTCDate(day.getUTCDate() + days);
+  return dateString(day);
+};
 
-export const daysInMonth = (month: YearMonth): number => getDaysInMonth(monthStartOf(month));
+export const daysInMonth = (month: YearMonth): number => monthEndOf(month).getUTCDate();
 
-export const shiftMonth = (month: YearMonth, by: number): YearMonth =>
-  format(addMonths(monthStartOf(month), by), MONTH_PATTERN);
+export const shiftMonth = (month: YearMonth, by: number): YearMonth => {
+  const day = monthStartOf(month);
+  day.setUTCMonth(day.getUTCMonth() + by);
+  return dateString(day).slice(0, -3);
+};
 
 export const firstDayOf = (month: YearMonth): LocalDate => `${month}-01`;
-export const lastDayOf = (month: YearMonth): LocalDate =>
-  dateString(endOfMonth(monthStartOf(month)));
+export const lastDayOf = (month: YearMonth): LocalDate => dateString(monthEndOf(month));
 
 /**
  * Today's date in the profile's zone, as the person's day has it: the hours before the hour the day begins at belong to
@@ -101,21 +109,27 @@ export const msUntilNextDay = (now: Date = new Date(), zone: string = PROFILE_ZO
 /** The zone this device keeps its clock in (a name like `Asia/Seoul`), for a report; the calendar uses the profile's. */
 export const deviceZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-/** Weeks of a month, Sunday first; a day outside the month is `undefined`. */
+/** Weeks of a month, Sunday first; a day outside the month is `undefined`. What is not a month has no weeks. */
 export const monthGrid = (
   month: YearMonth,
 ): ReadonlyArray<ReadonlyArray<LocalDate | undefined>> => {
   const first = monthStartOf(month);
-  const cells = eachDayOfInterval({
-    start: startOfWeek(first, WEEK),
-    end: endOfWeek(endOfMonth(first), WEEK),
-  }).map((day) => (isSameMonth(day, first) ? dateString(day) : undefined));
-  return Array.from({ length: cells.length / 7 }, (_, week) => cells.slice(week * 7, week * 7 + 7));
+  const blank = first.getUTCDay();
+  const days = daysInMonth(month);
+  return Array.from({ length: Math.ceil((blank + days) / 7) }, (_, week) =>
+    Array.from({ length: 7 }, (_, weekday) => {
+      const day = week * 7 + weekday - blank + 1;
+      return day >= 1 && day <= days ? `${monthOf(dateString(first))}-${pad(day)}` : undefined;
+    }),
+  );
 };
 
 /** The first day of the week (Sunday) that holds the date. */
-export const weekStartOf = (date: LocalDate): LocalDate =>
-  dateString(startOfWeek(dayOf(date), WEEK));
+export const weekStartOf = (date: LocalDate): LocalDate => {
+  const day = dayOf(date);
+  day.setUTCDate(day.getUTCDate() - day.getUTCDay());
+  return dateString(day);
+};
 
 const SHORT = [
   m.common_weekday_short_0,

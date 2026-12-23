@@ -2,7 +2,8 @@
  * What photos the album shows during a visit (decisions D40): the first answer that may be drawn is kept until the
  * visit ends, so nothing that lands or goes up meanwhile changes a card's size, adds a card or moves what is under it.
  * A visit ends with the screen, with another month, when 이 달의 한 장 is closed, or when another account signs in:
- * what was held is one person's.
+ * what was held is one person's. The photos the device has of its own are laid over this on the cards
+ * (`use-device-cards.ts`).
  */
 import { onlineManager } from "@tanstack/react-query";
 import { useEffect, useState } from "react";

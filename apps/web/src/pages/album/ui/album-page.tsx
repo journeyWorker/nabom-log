@@ -12,6 +12,7 @@ import {
 } from "~/shared/lib/dates.ts";
 import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
+import { useDeviceCards } from "../model/use-device-cards.ts";
 import { useHeldMoments } from "../model/use-held-photos.ts";
 import { AlbumPhotoAdd, useAlbumSheet, type Cards } from "./album-photo-add.tsx";
 import { MomentsSection, shownMonths } from "./moments-section.tsx";
@@ -30,7 +31,8 @@ export function AlbumPage() {
   const askedMonth = useAskedMonth();
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
-  const moments = useHeldMoments(month);
+  const held = useHeldMoments(month);
+  const { moments, ofDevice, emptied } = useDeviceCards(month, held);
   const goMonth = (target: YearMonth) => void navigate({ to: "/album", search: { m: target } });
 
   const client = useQueryClient();
@@ -76,11 +78,13 @@ export function AlbumPage() {
       />
       <div data-arrive className="flex flex-col gap-4">
         <AlbumPhotoAdd cards={cards} claimed={claimed} onClaim={onClaim} onOpenSheet={sheet.show} />
-        <MonthPageDoor month={month} moments={moments} />
+        <MonthPageDoor month={month} moments={held} />
         <MomentsSection
           key={month}
           month={month}
           moments={moments}
+          ofDevice={ofDevice}
+          emptied={emptied}
           before={before}
           onMore={() => setMore({ month, before: before + 1 })}
           claimed={claimed}

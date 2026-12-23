@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:28:40.741170Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:98622d5a2256c516770bd2389ad3e134552f453e4eb051f2c308319dd8922307",
+  "disposition": "fixed",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "resolution_code_tree": "85e2a07e6d81c77ae7ade5486f4661ef4716229b",
+  "resolution_sha": "37e1e1d37ad9d403bf76b16e90a0a072180daee6",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] F6 `쥐고 놓는 것` 표 첫 줄: 사진첩뿐 아니라 `이 달의 한 장`을 엶에도, 그리고 표 위에서 폴더·`이 달의 한 장` 사진 카드까지 넣은 '사진 구성'에 이 기기의 올리는 중·못 올린 사진을 얹는다고 적었다. D150의 '이 달의 한 장과 그 폴더는 서버의 답만 그린다'와 코드(MonthPageDoor는 held)에 반대다. 고치기: 첫 줄의 얹는 대상을 '사진첩의 카드'로 한정하고 폴더와 `이 달의 한 장`은 서버의 답만이라고 적는다.",
+  "worktree_dirty": false
+}

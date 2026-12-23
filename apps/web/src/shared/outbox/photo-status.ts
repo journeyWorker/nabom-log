@@ -74,6 +74,13 @@ export interface DayPhotoStatus {
   readonly summary: PhotoSummary | undefined;
 }
 
+/** A photo of any day that has something to say. */
+export interface DevicePhoto extends PhotoPlace {
+  readonly date: LocalDate;
+  /** Its attach has been sent: the server may have it, answered or not. */
+  readonly reached: boolean;
+}
+
 /** A photo that did not get on, of any day. */
 export interface PhotoFailureAt {
   readonly date: LocalDate;
@@ -257,18 +264,25 @@ export const summaryOf = (
   return !facts.online && detached ? { kind: "unsent" } : undefined;
 };
 
-/** Every day's photos that did not get on, by day and then by their order on it. */
-export const failuresOf = (facts: PhotoFacts): ReadonlyArray<PhotoFailureAt> => {
+/** Every day's photos that have something to say, by day and then by their order on it. */
+export const devicePhotosOf = (facts: PhotoFacts): ReadonlyArray<DevicePhoto> => {
   const days = new Set<LocalDate>(facts.slots.map((slot) => slot.day));
   for (const row of [...facts.rows, ...facts.refused]) {
     const day = photoIdOf(row) === undefined ? undefined : placeOfAttach(row)?.day;
     if (day !== undefined) days.add(day);
   }
+  const reached = new Set(
+    facts.rows.flatMap((row) => (row.unsent === true ? [] : (photoIdOf(row) ?? []))),
+  );
   return [...days]
     .toSorted()
     .flatMap((date) =>
-      placesOfDay(facts, date).flatMap(({ id, order, status }) =>
-        status.kind === "failed" ? [{ date, id, order, why: status.why }] : [],
-      ),
+      placesOfDay(facts, date).map((place) => ({ ...place, date, reached: reached.has(place.id) })),
     );
 };
+
+/** Every day's photos that did not get on. */
+export const failuresOf = (facts: PhotoFacts): ReadonlyArray<PhotoFailureAt> =>
+  devicePhotosOf(facts).flatMap(({ date, id, order, status }) =>
+    status.kind === "failed" ? [{ date, id, order, why: status.why }] : [],
+  );

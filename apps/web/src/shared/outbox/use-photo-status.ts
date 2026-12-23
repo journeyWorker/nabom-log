@@ -23,11 +23,13 @@ import { onUploads, progressOf, uploadFailureOf } from "./photo-progress.ts";
 import { holdsOriginal, photoSlotRows, placesOf, usePhotoSlots, usePlaces } from "./photo-slots.ts";
 import { useSettlingRows } from "./settling.ts";
 import {
+  devicePhotosOf,
   failuresOf,
   placesOfDay,
   statusOfPhoto,
   summaryOf,
   type DayPhotoStatus,
+  type DevicePhoto,
   type PhotoActions,
   type PhotoFacts,
   type PhotoFailureAt,
@@ -155,6 +157,35 @@ export const watchCounted = (owner: string): (() => void) => {
   return () => {
     for (const stop of stops) stop();
   };
+};
+
+/**
+ * Every day's photos that are being made or sent, wait for the connection or did not get on. `ready`: the device has
+ * said which places it holds.
+ */
+export const useDevicePhotos = (): {
+  readonly ready: boolean;
+  readonly photos: ReadonlyArray<DevicePhoto>;
+} => {
+  const owner = useViewer().data?.id;
+  const known = usePhotoRows();
+  const { ready, rows: slots } = usePhotoSlots(owner);
+  const failing = useSyncExternalStore(
+    onUploads,
+    () => known.rows.map((row) => uploadFailureOf(photoIdOf(row) ?? "")?.kind ?? "").join(),
+    () => "",
+  );
+  const work = useSyncExternalStore(
+    onWork,
+    () => known.rows.map((row) => workOf(placeOfAttach(row)?.day ?? "")?.taken.size ?? 0).join(),
+    () => "",
+  );
+  const photos = useMemo(
+    () => devicePhotosOf({ ...known, slots }).filter((each) => each.status.kind !== "sent"),
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `failing` and `work` are what the facts read of this window
+    [known, slots, failing, work],
+  );
+  return { ready, photos };
 };
 
 /** Every day's photos that did not get on: what the app bar counts. */

@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { MomentCard as Moment } from "@nabom/domain";
 import {
   DayPhotoAdd,
@@ -8,12 +8,36 @@ import {
   PhotoThumb,
   useLargeText,
 } from "~/entities/day-record/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
 import { openDayAnew } from "~/shared/lib/day-place.ts";
-import { useDayPhotoStatus } from "~/shared/outbox/index.ts";
+import { useDayPhotoStatus, usePendingPhotos } from "~/shared/outbox/index.ts";
 import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
+
+/**
+ * A photo the visit found on the device, or one chosen in its place: drawn from the device's file, which stays drawn
+ * after the photo has gone up, so it is not read again from the server during the visit. One being made small has no file
+ * yet, and is read when it has. The list of the device's files is told a moment after a photo has gone, so a picture that
+ * comes onto the card then finds no file and is the server's (`sent`).
+ */
+function DevicePicture({ id, onDevice }: { readonly id: string; readonly onDevice: boolean }) {
+  const filed = usePendingPhotos(useViewer().data?.id).some((photo) => photo.id === id);
+  const [had, setHad] = useState(filed);
+  if (filed && !had) setHad(true);
+  return (
+    <PhotoThumb
+      key={had ? "file" : "none"}
+      photoId={id}
+      size="fill"
+      /* one that went up before its file was ever seen here is the server's */
+      waiting={had || onDevice}
+      sent={!onDevice}
+      className="h-full"
+    />
+  );
+}
 
 /**
  * A day with a photo or a diary, one brick of the album's wall (a `Card` on the tile face): the day's photos as a pile
@@ -26,16 +50,22 @@ import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
  */
 export function MomentCard({
   card,
+  ofDevice,
+  emptied,
   quiet,
   onView,
   onOpenSheet,
   onPick,
 }: {
   readonly card: Moment;
+  /** The photos drawn from the device's files. */
+  readonly ofDevice: ReadonlySet<string>;
+  /** Its pile has no photo left: the room stays for the visit. */
+  readonly emptied: boolean;
   /** The head line speaks of this day: the card says nothing. */
   readonly quiet: boolean;
-  /** The pile was pressed: the day's photos open large. */
-  readonly onView: () => void;
+  /** The pile was pressed: the day's photos open large, `photos` the ones of the card that can. */
+  readonly onView: (photos: Moment["photos"]) => void;
   /** The cell was pressed: the sheet of `id`, which gives the focus back to what `add` finds. */
   readonly onOpenSheet: (
     day: LocalDate,
@@ -49,7 +79,8 @@ export function MomentCard({
   const large = useLargeText();
   const lines = card.diaryLines ?? (card.line === undefined ? [] : [card.line]);
   const date = formatShortWeekday(card.day);
-  const { summary } = useDayPhotoStatus(card.day);
+  const { summary, places } = useDayPhotoStatus(card.day);
+  const statusOf = (id: string) => places.find((place) => place.id === id)?.status.kind;
   const said = quiet ? undefined : summary;
   /* words with no button stand in from the card's edge */
   const plain = said !== undefined && said.kind !== "retry" && said.kind !== "failed";
@@ -64,19 +95,45 @@ export function MomentCard({
       onRetry={() => addButton()?.focus({ preventScroll: true })}
     />
   );
+  /* one that is being made or did not get on has no large view: the pile opens what can, else the failure, else
+     nothing, and then it is a picture that takes no press */
+  const openable = card.photos.filter((id) => {
+    const status = statusOf(id);
+    return status !== "failed" && status !== "reducing";
+  });
+  const failed = card.photos.find((id) => statusOf(id) === "failed");
+  const view =
+    openable.length > 0
+      ? () => onView(openable)
+      : failed === undefined
+        ? undefined
+        : () => onOpenSheet(card.day, failed, addButton);
+  const pile = card.photos.length > 0 || emptied;
   return (
     <Card variant="flat" data-slot="moment-card" data-day={card.day} className="gap-1 p-2">
-      {card.photos.length > 0 && (
+      {pile && (
         <div className="relative">
           <MemoriesStack
-            label={m.growth_moments_photos({ date })}
-            onOpen={onView}
+            label={emptied ? undefined : m.growth_moments_photos({ date })}
+            onOpen={view}
             more={card.morePhotos}
             moreHidden={said !== undefined}
             className="w-full px-3 pt-3"
-            pictures={card.photos.map((photo) => (
-              <PhotoThumb key={photo} photoId={photo} size="fill" className="h-full" />
-            ))}
+            pictures={
+              emptied
+                ? [<span key="none" className="block size-full bg-muted" />]
+                : card.photos.map((photo) =>
+                    ofDevice.has(photo) ? (
+                      <DevicePicture
+                        key={photo}
+                        id={photo}
+                        onDevice={statusOf(photo) !== undefined && statusOf(photo) !== "sent"}
+                      />
+                    ) : (
+                      <PhotoThumb key={photo} photoId={photo} size="fill" className="h-full" />
+                    ),
+                  )
+            }
           />
           <div
             data-slot="card-photo-status"
@@ -108,7 +165,7 @@ export function MomentCard({
             </span>
           ))}
         </Pressable>
-        {card.photos.length === 0 && (
+        {!pile && (
           <div
             data-slot="card-photo-status"
             className={cx(

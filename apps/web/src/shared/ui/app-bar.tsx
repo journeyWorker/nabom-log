@@ -74,6 +74,7 @@ export function AppBar({
   backIcon = "arrow",
   onBack,
   actions,
+  below,
   onTitle,
   titleOpens = true,
   scrolled,
@@ -90,6 +91,12 @@ export function AppBar({
   readonly backIcon?: "arrow" | "close";
   readonly onBack?: () => void;
   readonly actions?: ReactNode;
+  /**
+   * Controls that stand at the right end after `actions`, and take a line of their own under them where the head is under
+   * 480px wide: a screen gives them here when the person's text is large (over 18px) and one line cannot hold them all.
+   * They have that line whether or not they would fit, so `‹ ›` do not move as `오늘` comes and goes.
+   */
+  readonly below?: ReactNode;
   /** The name is a button (it opens the choice of the month; it takes the day back to its top): the one press on the name. */
   readonly onTitle?: () => void;
   /** The press on the name opens a choice; `false`: it goes somewhere on the screen, and `titleLabel` says where. */
@@ -109,11 +116,18 @@ export function AppBar({
       data-scrolled={(scrolled ?? around) ? "" : undefined}
       className={cx(
         "pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none",
+        below !== undefined && "@container/bar",
         className,
       )}
     >
       {/* 8px at both ends where a control stands at the edge (the way back, the month's well, the gear): the same inset on every screen */}
-      <div className={cx("flex min-h-appbar items-center gap-1 pr-2", back ? "pl-2" : "pl-margin")}>
+      <div
+        className={cx(
+          "flex min-h-appbar items-center gap-1 pr-2",
+          back ? "pl-2" : "pl-margin",
+          below !== undefined && "@max-[480px]/bar:flex-wrap @max-[480px]/bar:gap-y-0",
+        )}
+      >
         {back && (
           <IconButton variant="ghost" label={backLabel} onClick={onBack}>
             {backIcon === "close" ? <IconClose size={24} /> : <IconArrowLeft size={24} />}
@@ -144,7 +158,15 @@ export function AppBar({
         </h1>
         <StatusBubble />
         <StatusSlot />
-        {actions}
+        {below === undefined ? (
+          actions
+        ) : (
+          <div className="flex shrink-0 items-center @max-[480px]/bar:contents">
+            <div className="@max-[480px]/bar:ml-auto">{actions}</div>
+            <span aria-hidden className="hidden w-full @max-[480px]/bar:block" />
+            <div className="@max-[480px]/bar:ml-auto">{below}</div>
+          </div>
+        )}
       </div>
     </header>
   );

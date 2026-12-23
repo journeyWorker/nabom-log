@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "PhotoFollowReview",
+    "role": "reviewer",
+    "session_id": "01a2a328-472d-72f3-99f5-3a2895219be7"
+  },
+  "at": "2026-12-23T14:09:48.200043Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:2149005be2624a3d27eb1d47788b4be96662420e0d897266e34adb6f5695d4ed",
+  "disposition": "open",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 2,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F6: '올리는 중에 들어온 방문에도 첫 프레임부터'와 표 셋째 줄(사진이 셋 이상인 날에 붙였으면 새로 읽을 때까지 읽는 모양)이 부딪친다. 여러 장 중 일부가 이미 붙었고 뒤에서 읽기가 안 끝난 때는 첫 프레임에 카드가 없다. 고치기: 첫 프레임 문장에 그 예외를 적는다.",
+  "worktree_dirty": false
+}

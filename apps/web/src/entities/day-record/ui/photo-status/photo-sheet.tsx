@@ -22,7 +22,7 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { useDayPhotos } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
-import { dayTiles } from "./day-tiles.ts";
+import { dayTiles, type DayTile } from "./day-tiles.ts";
 
 export interface PhotoSheetProps {
   readonly date: LocalDate;
@@ -182,6 +182,13 @@ export function PhotoSheet({
   useLayoutEffect(() => {
     latest.current = { openId, onOpenId, onReplaced, onActed };
   });
+  /* the line to the next goes out from under the focus when there is nowhere left to go: the sheet's first button has it */
+  const toNext = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const line = toNext.current;
+    if (line?.disabled === true && document.activeElement === line)
+      line.parentElement?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+  });
   const after = useRef<(() => void) | undefined>(undefined);
   const there = useRef<Drawn>({ sheets: 0, question: false });
   /* what was pressed to open it, for the one case the sheet cannot give the focus back itself: after `취소` of `지우기` */
@@ -256,24 +263,42 @@ export function PhotoSheet({
     const goes = to !== undefined && to.id !== shown.id;
     /* from 0; none for one that is a failure no more, and then it has no number to say */
     const here = failures.findIndex((each) => each.id === shown.id);
+    /* every failure's picture is drawn as the sheet opens and one is seen: the next is there at once */
+    const pictured: ReadonlyArray<Pick<DayTile, "id" | "photo">> = failures.some(
+      (each) => each.id === shown.id,
+    )
+      ? failures
+      : [
+          ...failures,
+          tiles.find((each) => each.id === shown.id) ?? { id: shown.id, photo: undefined },
+        ];
     return (
       <div className="flex flex-col gap-5">
         <Gone drawn={there} run={gone} />
         <div className="flex items-start gap-4">
-          <Fade face={shown.id} className="size-22 shrink-0">
-            <span className="relative flex size-22 items-center justify-center overflow-hidden rounded-chip bg-muted text-muted-foreground">
-              <IconPhoto size={28} />
-              {/* a photo the device has no file of (never read, never made small) leaves the mark of a picture */}
-              <span className="absolute inset-0">
-                <PhotoThumb
-                  photoId={shown.id}
-                  size="fill"
-                  waiting={tile?.photo === undefined || tile.photo.waiting === true}
-                  className="rounded-none bg-transparent"
-                />
+          <span className="relative block size-22 shrink-0 overflow-hidden rounded-chip bg-muted text-muted-foreground">
+            {pictured.map((each) => (
+              <span
+                key={each.id}
+                aria-hidden={each.id !== shown.id}
+                className={cx(
+                  "absolute inset-0 flex items-center justify-center bg-muted transition-opacity duration-fast motion-reduce:transition-none",
+                  each.id !== shown.id && "opacity-0",
+                )}
+              >
+                {/* a photo the device has no file of (never read, never made small) leaves the mark of a picture */}
+                <IconPhoto size={28} />
+                <span className="absolute inset-0">
+                  <PhotoThumb
+                    photoId={each.id}
+                    size="fill"
+                    waiting={each.photo === undefined || each.photo.waiting === true}
+                    className="rounded-none bg-transparent"
+                  />
+                </span>
               </span>
-            </span>
-          </Fade>
+            ))}
+          </span>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             {/* both titles stand in one place, so it is as tall whichever is said; the other is neither seen nor read */}
             <DrawerTitle className="grid text-title font-bold break-keep">
@@ -350,6 +375,7 @@ export function PhotoSheet({
         {/* with nowhere left to go it keeps its place, unseen and unpressed */}
         {lined === true && (
           <Pressable
+            ref={toNext}
             disabled={busy || !goes}
             onClick={() => onOpenId(to?.id)}
             className={cx(

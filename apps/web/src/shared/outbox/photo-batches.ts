@@ -55,6 +55,8 @@ const NO_WORK: DayWork = {
 type Timer = ReturnType<typeof setTimeout>;
 
 const works = new Map<LocalDate, DayWork>();
+/* the photos the person took off or chose another for, in this window or another */
+const off = new Set<string>();
 const timers = new Map<string, Timer>();
 const listeners = new Set<() => void>();
 const missListeners = new Set<(count: number) => void>();
@@ -62,6 +64,9 @@ const missListeners = new Set<(count: number) => void>();
 let viewers = 0;
 
 export const workOf = (day: LocalDate): DayWork | undefined => works.get(day);
+
+/** The person took `id` off: told apart from one the device has no more because it went up. One put back is on the device again. */
+export const wasTakenOff = (id: string): boolean => off.has(id);
 
 export const onWork = (listener: () => void): (() => void) => {
   listeners.add(listener);
@@ -246,6 +251,7 @@ export const failedOnWay = (id: string): void => {
 
 /** The person took the photo off, or another stands in its place: it is counted no more. */
 export const takenOffWay = (id: string): void => {
+  off.add(id);
   for (const [on, work] of works) {
     // one that did not get on is counted with those it went with until they are over
     const missed = work.line.has(id) && !work.going.has(id) && !work.sent.has(id);
@@ -300,6 +306,7 @@ export const photoViewerOpened = (): (() => void) => {
 /** Another person's, or nobody's: nothing of what the photos came to is left. */
 export const forgetWork = (): void => {
   for (const name of timers.keys()) stop(name);
+  off.clear();
   if (works.size === 0) return;
   works.clear();
   for (const listener of listeners) listener();

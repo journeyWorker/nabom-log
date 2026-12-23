@@ -509,3 +509,47 @@ Feature: record photo-status
     When 시트에서 `다른 사진 고르기`로 바꾼다
     Then 그 줄이 제자리에서 새 사진의 상태를 말하고 줄이는 동안에는 `줄이는 중`이다
     And 초점이 그 줄에 남는다
+
+  # canon: {"schema":1,"at":"2026-12-23T14:36:27Z","actor":{"agent_id":"PhotoJudgeFix","session_id":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:photo-status.F6
+  @record.photo-status.45
+  Scenario: 사진첩의 첫 프레임부터 기기의 사진이 그날의 카드에 있다
+    Given 사진을 골라 올리는 중이거나 못 올린 사진이 있다
+    When 사진첩에 들어온다
+    Then 첫 프레임에 그날의 카드에 그 사진이 있고 카드가 없던 날이면 카드도 서 있다
+
+  # canon: {"schema":1,"at":"2026-12-23T14:39:03Z","actor":{"agent_id":"PhotoJudgeFix","session_id":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-status.F6
+  @record.photo-status.46
+  Scenario: 머무는 동안 카드는 없어지지 않고 더한 사진은 그날 사진이 끝난 뒤 얹힌다
+    Given 사진첩에서 더미가 있는 카드에 사진을 더한다
+    When 그날 사진이 다 올라가거나 실패한다
+    Then 같은 카드의 더미와 장수에 그 사진이 들고 카드는 없어지지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T14:43:00Z","actor":{"agent_id":"PhotoJudgeFix","session_id":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:photo-status.F6
+  @record.photo-status.47
+  Scenario: 셋을 넘는 사진과 지운 사진은 지어 세지 않고 자리는 남는다
+    Given 서버의 사진이 셋인 날이나 카드의 사진을 다 지운 날이다
+    When 답을 못 받은 사진이 있거나 마지막 사진을 지운다
+    Then 그 사진을 `+N장`에 한 번 더 세지 않고 다 지운 자리는 빈 칸으로 남는다
+
+  # canon: {"schema":1,"at":"2026-12-23T14:44:10Z","actor":{"agent_id":"PhotoJudgeFix","session_id":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:photo-status.F6
+  @record.photo-status.48
+  Scenario: 올리는 중에 다른 계정이 들어오면 앞 계정의 카드와 사진이 보이지 않는다
+    Given 두 계정이 쓰는 기기의 사진첩에서 한 계정의 사진이 올라가는 중이다
+    When 다른 계정이 들어온다
+    Then 앞 계정의 카드와 사진이 나가는 화면 말고는 보이지 않고 늦게 온 앞 계정의 쓰기가 새 계정의 카드에 얹히지 않는다

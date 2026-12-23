@@ -4,6 +4,7 @@ export { Alert, ErrorState, type AlertTone } from "./alert.tsx";
 export { Avatar } from "./avatar.tsx";
 export { Badge } from "./badge.tsx";
 export { Button } from "./waiting-button.tsx";
+export { UpcomingButton } from "./upcoming-button.tsx";
 export { Card, CardContent, CardFooter } from "./card.tsx";
 export { Checkbox } from "./checkbox.tsx";
 export { Command, CommandGroup, CommandItem } from "./command.tsx";

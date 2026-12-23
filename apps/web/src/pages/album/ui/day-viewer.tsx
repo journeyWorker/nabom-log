@@ -1,6 +1,8 @@
 import type { MomentCard } from "@nabom/domain";
 import { useLayoutEffect, useState } from "react";
 import { PhotoViewer, useDayPhotos, type DayPhoto } from "~/entities/day-record/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
+import { usePendingPhotos } from "~/shared/outbox/index.ts";
 
 /**
  * The photos of a day of the album large, from its pile. More can be added without leaving the viewer. The
@@ -18,6 +20,8 @@ export function DayViewer({
   readonly onOpenId: (id: string | undefined) => void;
 }) {
   const read = useDayPhotos(card.day);
+  /* what the device still holds the file of: until the day is read, only that is drawn from there */
+  const filed = new Set(usePendingPhotos(useViewer().data?.id).map((photo) => photo.id));
   /* the pile's press mounts this: the layer is drawn closed first, so it comes in (one drawn already open is just there) */
   const [drawn, setDrawn] = useState(false);
   useLayoutEffect(() => setDrawn(true), []);
@@ -25,7 +29,12 @@ export function DayViewer({
   const answered = read.status === "success";
   const photos: ReadonlyArray<DayPhoto> = answered
     ? read.photos
-    : card.photos.map((id, order) => ({ id, day: card.day, order }));
+    : card.photos.map((id, order) => ({
+        id,
+        day: card.day,
+        order,
+        ...(filed.has(id) ? { waiting: true } : {}),
+      }));
   return (
     <PhotoViewer
       date={card.day}

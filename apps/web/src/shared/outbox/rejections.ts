@@ -123,6 +123,10 @@ const reasonKey = (code: string, row: Pick<RejectedRow, "operation" | "reason" |
   }
   // the key of a write is made from the device's clock: the server cannot read it when that clock is far ahead
   if (code === "INPUT_INVALID" && row.field === "Idempotency-Key") return m.rejected_clock;
+  // a photo has no date, title or memo of its own to look at: a day that has not come by the server's clock is the
+  // device's clock, and anything else is the photo that is not taken
+  if (code === "INPUT_INVALID" && row.operation === "photos.attach")
+    return row.field === "/day" ? m.rejected_clock : m.record_rejected_photo_invalid;
   return REASONS[code] ?? m.errors_conflict;
 };
 

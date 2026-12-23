@@ -99,10 +99,11 @@ function Today({ onToday }: { readonly onToday: () => void }) {
 export function MonthStepsFrame() {
   return (
     <div aria-hidden className={WELL}>
-      <span className="flex size-target items-center justify-center">
+      {/* as large as the buttons to come, which grow with the text (`size-11`): the head is as tall from the start */}
+      <span className="flex size-11 items-center justify-center">
         <IconChevronLeft size={24} />
       </span>
-      <span className="flex size-target items-center justify-center">
+      <span className="flex size-11 items-center justify-center">
         <IconChevronRight size={24} />
       </span>
     </div>

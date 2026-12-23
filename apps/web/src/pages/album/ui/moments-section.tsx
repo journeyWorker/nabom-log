@@ -32,6 +32,10 @@ export const shownMonths = (
 interface SectionProps {
   readonly month: YearMonth;
   readonly moments: MomentsResult;
+  /** The photos drawn from the device's files (`useDeviceCards`). */
+  readonly ofDevice: ReadonlySet<string>;
+  /** The days whose pile has no photo left. */
+  readonly emptied: ReadonlySet<LocalDate>;
   /** How many months before the head's the person has asked for. */
   readonly before: number;
   readonly onMore: () => void;
@@ -63,6 +67,8 @@ export function MomentsSection(props: SectionProps) {
 function MomentsContent({
   month,
   moments,
+  ofDevice,
+  emptied,
   before,
   onMore,
   claimed,
@@ -126,7 +132,9 @@ function MomentsContent({
                 <MomentCard
                   card={card}
                   quiet={card.day === claimed}
-                  onView={() => setViewing({ card, openId: card.photos[0] })}
+                  ofDevice={ofDevice}
+                  emptied={emptied.has(card.day)}
+                  onView={(photos) => setViewing({ card: { ...card, photos }, openId: photos[0] })}
                   onOpenSheet={onOpenSheet}
                   onPick={onPick}
                 />

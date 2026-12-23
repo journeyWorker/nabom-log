@@ -241,6 +241,7 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 | `ConfirmDialog` | Avara `modal`(confirmation)을 Radix `AlertDialog` 위에 올린 것: 경고 표시, 제목, 한 줄, 버튼. 동작이 하나면 `취소` 옆에, 여럿이면 세로로 쌓고 동작마다 한 줄 설명을 붙인다. 150ms로 0.96에서 커지고 100ms에 나간다(`tw-animate-css`) | `이 날만 삭제`/`전체 삭제`처럼 동작 버튼이 여러 개이고 각각 설명이 필요하다 |
 | `Toasts`/`showToast` | Avara `sonner`의 모듈 저장소와 `bg-pen` 면 | shadcn의 `toast`는 카드를 겹쳐 쌓는 모양이다. 우리는 탭 막대 바로 위에 한 줄씩 뜨고 시트가 열리면 시트 위로 옮겨 간다 |
 | `StatusSlot`·`StatusProvider`·`useStaleMark`(`status-slot.tsx`) | 머리줄의 상태 자리. 앱 틀(`DeviceStatus`)이 기기의 상태를 한 번 제공하고 모든 머리줄이 같은 것을 보인다. 화면은 "마지막으로 본 모습"을 `useStaleMark`로 알린다 | 상태 띠가 화면 아래에 떠서 아래 줄을 가렸고, 머리줄 아래로 옮기자 본문이 밀려 누르려던 줄이 바뀌었다(C-408을 뒤집는다). 어느 쪽도 아닌 고정 자리 |
+| `UpcomingButton`(`upcoming-button.tsx`) | 캘린더 머리의 `다가오는 날`: 글자와 거리의 자리. 첫 프레임은 안 보이게 그려 자리만 둔다 | 큰 글자에서 이 단추가 줄을 하나 쓰면 첫 프레임의 머리와 높이가 달라진다 |
 | `Burst`(`motion/burst.tsx`) | 꿀색·초록 조각이 한 점에서 터져 300ms에 사라지는 순간 부품([motion.md](motion.md)). 조각은 스티커 밖 12px까지(`reach` 26) 퍼지고 `z-10`·`overflow-visible`이라 갇히지 않는다 | 스티커가 붙는 순간(조각 3개)과 뒤의 완료 장면(조각 12개)이 쓴다 |
 | `MotionRows`(`motion/row.tsx`) | `MotionRow`들의 목록. 줄 하나가 나가면 접히고, 목록 전체가 다른 줄로 바뀌면 옛 줄 없이 바로 바뀐다 | 읽어 온 목록의 id가 기기의 것과 다르면 옛 줄 전부가 접히며 새 줄과 한 화면에 있었다(루틴 관리에서 두 벌로 보였다) |
 | `form-lock.ts`(`shared/lib`) | 기다리는 버튼의 양식에서 다른 칸과 버튼을 잠근다(`inert`, 읽기 전용, `aria-disabled`, 50%) | 기다리는 동안 버튼만 옅고 글이 더 쳐지던 칸을 막는다 |

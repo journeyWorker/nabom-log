@@ -34,6 +34,11 @@ vi.mock("~/widgets/day-calendar/ui/month-view.tsx", () => ({
   },
 }));
 
+// the text size is asked of the browser's style, which a server render does not have: the person's text is the usual one
+vi.mock("~/entities/day-record/ui/photo-status/use-large-text.ts", () => ({
+  useLargeText: () => false,
+}));
+
 const page = (search: Record<string, string>): string => {
   seen.search = search;
   vi.stubGlobal("window", {

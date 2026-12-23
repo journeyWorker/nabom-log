@@ -18,7 +18,8 @@ interface Unread {
 
 /**
  * A photo of the person: the small picture (`GET /v1/photos/{id}/thumbnail`, which only its owner's session opens)
- * or the big one. `waiting` is a photo that has not gone up: its file is what the device still holds, and it is drawn from there. A
+ * or the big one. `waiting` is a photo that has not gone up: its file is what the device still holds, and it is drawn from there
+ * (one `sent` since, whose file the device let go of before it was read, is drawn from the server). A
  * picture that cannot be opened is a tile of the paper's own tone, so a row of photos keeps its shape, with a mark and,
  * where the tile has the room, the words of why: no connection (the photo is on the server and shows when the
  * connection is back) or it could not be opened. Each time the connection comes back the picture is asked for again, as
@@ -33,6 +34,7 @@ export function PhotoThumb({
   size,
   variant = "thumbnail",
   waiting = false,
+  sent = false,
   alt,
   className,
 }: {
@@ -40,6 +42,8 @@ export function PhotoThumb({
   readonly size: FaceSize | "fill" | "natural";
   readonly variant?: "thumbnail" | "image";
   readonly waiting?: boolean;
+  /** The server has a `waiting` photo now. */
+  readonly sent?: boolean;
   /** What the picture is for a reader; none leaves it to what is beside it. */
   readonly alt?: string;
   readonly className?: string | undefined;
@@ -54,18 +58,23 @@ export function PhotoThumb({
   /* the small picture of a waiting photo, under its big one while that is read (`natural`) */
   const small = usePendingPhotoUrl(viewer, photoId, "thumbnail", waiting && size === "natural");
   const returns = useConnectionReturns();
-  const src = waiting ? local : photoFileUrl(photoId, variant);
+  const fromDevice = waiting && !(sent && local === null);
+  const src = fromDevice ? (local ?? undefined) : photoFileUrl(photoId, variant);
   const [unread, setUnread] = useState<Unread | undefined>(undefined);
   const box =
     size === "natural" ? "size-full" : size === "fill" ? "aspect-square w-full" : FACE_BOX[size];
-  const pending = src === undefined && waiting;
+  const pending = src === undefined && fromDevice;
   const failed =
     unread !== undefined && unread.src === src && unread.returns === returns ? unread : undefined;
   const unavailable = src === undefined || failed !== undefined;
   const offline = failed?.offline === true;
   const words = offline ? m.record_photo_offline() : m.record_photo_load_failed();
   const under =
-    size !== "natural" ? undefined : waiting ? small : photoFileUrl(photoId, "thumbnail");
+    size !== "natural"
+      ? undefined
+      : fromDevice
+        ? (small ?? undefined)
+        : photoFileUrl(photoId, "thumbnail");
   return (
     <span
       data-slot={size === "natural" ? "photo-large" : undefined}

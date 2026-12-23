@@ -261,6 +261,12 @@ describe("the photos", () => {
     expect(refusalsAt(rows, "photos", DAY)[0]).not.toContain("PHOTO_INVALID");
     // the refused write has left the outbox: the day has no such photo
     expect(photosAfter({ photos: [] }, [])).toEqual([]);
+    // a photo refused as input has no date, title or memo to look at: its own words
+    const input = refused("photos.attach", { id: PHOTO, day: DAY }, "INPUT_INVALID");
+    expect(reasonOf(input)).toBe(m.record_rejected_photo_invalid());
+    // a day that has not come by the server's clock is the device's clock, not the photo
+    const early = { ...input, field: "/day" };
+    expect(reasonOf(early)).toBe(m.rejected_clock());
   });
 
   test("record.photo.10: when the login has ended the file does not open and the app is told once", async () => {

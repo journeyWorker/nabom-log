@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "PhotoFollowReview",
+    "role": "reviewer",
+    "session_id": "01a2a328-472d-72f3-99f5-3a2895219be7"
+  },
+  "at": "2026-12-23T14:09:57.065081Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:778ac54465e15b2476f56748a1d3cbf3258ce5dda2587a9132ec16a87f70c12b",
+  "disposition": "open",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 3,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F6: 카드 3칸의 규칙이 빠졌다. 셋 이상인 날은 못 올린 사진이 안 그려질 수 있고(D150), 보냈지만 답을 못 받은 사진은 얹지도 세지도 않아 장수가 하나 적을 수 있다(compose-cards first). '못 올린 사진을 그날의 카드에 그리고'만 읽으면 결함으로 판정된다. 고치기: 두 규칙을 적는다.",
+  "worktree_dirty": false
+}

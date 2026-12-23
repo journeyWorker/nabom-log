@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:33:53.815768Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:62558f79f96275758837e248b9cb85bdb5934fcdd3002dd5f8705bcebd78fc68",
+  "disposition": "fixed",
+  "introduced_by": "2f03c12e47b90f79fa70a336a6849fb58887d5a0",
+  "kind": "finding",
+  "resolution_code_tree": "85e2a07e6d81c77ae7ade5486f4661ef4716229b",
+  "resolution_sha": "37e1e1d37ad9d403bf76b16e90a0a072180daee6",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 3,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F6: 카드 3칸의 규칙이 빠졌다. 셋 이상인 날은 못 올린 사진이 안 그려질 수 있고(D150), 보냈지만 답을 못 받은 사진은 얹지도 세지도 않아 장수가 하나 적을 수 있다(compose-cards first). '못 올린 사진을 그날의 카드에 그리고'만 읽으면 결함으로 판정된다. 고치기: 두 규칙을 적는다.",
+  "worktree_dirty": false
+}

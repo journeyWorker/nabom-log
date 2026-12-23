@@ -9,7 +9,9 @@ import {
   MonthTiles,
   WeekdayRow,
   MonthTitle,
+  UpcomingButton,
 } from "~/shared/ui/index.ts";
+import { useLargeText } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatMonthTitle, monthOf, partsOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
@@ -155,6 +157,7 @@ export function AppFrame({
   const { year, month: monthNumber } = partsOf(`${month}-01`);
   /* the same reading of the window as the calendar's (`CalendarPage`): the day stands beside it from 840px */
   const beside = useWindowClass().size === "expanded";
+  const large = useLargeText();
   return (
     <PendingFrame fills drawsBody>
       <Columns wide side={beside ? <div aria-hidden className="flex-1" /> : undefined}>
@@ -162,7 +165,13 @@ export function AppFrame({
           <AppBar
             title={<MonthTitle month={month} />}
             titleLabel={formatMonthTitle(month)}
-            actions={<MonthStepsFrame />}
+            {...(large
+              ? /* large letters: the screen's way to what is coming may take a line, so its room is here too */
+                {
+                  actions: <UpcomingButton month={month} className="invisible" />,
+                  below: <MonthStepsFrame />,
+                }
+              : { actions: <MonthStepsFrame /> })}
           />
           {/* the calendar's first frame: the same weekday row and tiles as the calendar (the tile is the height that puts five weeks in the window, 96px at the least; the head is 56px and its 1px rule), so what is read comes into places that are there. The first week stands right under the weekday row, as the calendar's does: the month's name is the head's (C-22) */}
           <WeekdayRow />

@@ -15,6 +15,7 @@ import {
   type AppliedRow,
 } from "~/shared/outbox/index.ts";
 import { momentsQuery, monthQuery, PAGE_BLOCKS, type Include } from "./queries.ts";
+import { withCard } from "./with-card.ts";
 
 const ALBUM: Readonly<Record<string, true>> = { photos: true, days: true, emotions: true };
 const collectionOf = (row: AppliedRow): string => row.operation.split(".")[0] ?? "";
@@ -85,8 +86,9 @@ interface Cards {
 }
 
 /**
- * The months with `writes` laid over their cards, when all they change is the words and the face of cards that stay.
- * None when they change more (a photo, a card that comes or goes): that has to be read.
+ * The months with `writes` laid over their cards, when they change the words and the face of cards that stay, or put
+ * photos on a day with fewer than three: the server has those, so they are on the card at once. None when they change
+ * more (a photo taken off, one put on a day of three or more, a card of words that comes or goes): that has to be read.
  */
 export const cardsWith = <Month extends Cards>(
   months: ReadonlyArray<Month>,
@@ -97,6 +99,18 @@ export const cardsWith = <Month extends Cards>(
   let laid = months;
   for (const row of writes) {
     if (collectionOf(row) === "emotions") continue;
+    if (row.operation === "photos.attach") {
+      const { id, day } = inputOf(row);
+      if (day === undefined) return undefined;
+      const card = laid.flatMap((each) => each.cards).find((each) => each.day === day);
+      if (card?.photos.includes(id) === true) continue;
+      // a card of three counts the rest without naming them: whether this one is among them already cannot be told
+      if (card !== undefined && card.photos.length >= 3) return undefined;
+      const put = (to: MomentCard): MomentCard => ({ ...to, photos: [...to.photos, id] });
+      // a month made for the card is made as `Month`: it has the two things a month of cards has
+      laid = withCard(laid, day, put, upTo, hasMore) as typeof laid;
+      continue;
+    }
     if (collectionOf(row) !== "days") return undefined;
     const { id: day, text = "" } = inputOf(row);
     const month = monthOf(day);

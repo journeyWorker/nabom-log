@@ -1,3 +1,4 @@
+import { useLargeText } from "~/entities/day-record/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { IconArrowUp } from "~/shared/ui/art/index.ts";
@@ -27,6 +28,10 @@ export function WeekHead({
   readonly scrolled?: boolean | undefined;
   readonly onTop: () => void;
 }) {
+  const large = useLargeText();
+  const steps = (
+    <MonthSteps unit="week" away={date !== today} onStep={onStep} onToday={() => onGo(today)} />
+  );
   return (
     <AppBar
       title={
@@ -51,9 +56,8 @@ export function WeekHead({
       /* the pressed name has 4px at its left for its face: its words stay where the week's name began */
       className={cx("@container/bar", passed && "[&_h1]:-ml-1 [&_h1_button]:max-w-full")}
       {...(passed ? { onTitle: onTop, titleOpens: false, titleLabel: passedTitleLabel(date) } : {})}
-      actions={
-        <MonthSteps unit="week" away={date !== today} onStep={onStep} onToday={() => onGo(today)} />
-      }
+      /* large letters: the week's name has the line and the steps the one under it */
+      {...(large ? { below: steps } : { actions: steps })}
     />
   );
 }

@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "PhotoFollowReview",
+    "role": "reviewer",
+    "session_id": "01a2a328-472d-72f3-99f5-3a2895219be7"
+  },
+  "at": "2026-12-23T14:11:30.436405Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "photo-status",
+  "code_tree": "a51204a5162d460c8a9ad704fabdd6516594ee91",
+  "digest": "sha256:8da6febc65717150357ad188e2a564f0f3d2413db2fd8353d0b97a18e8d9f29f",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MAHKR9YPDYRE03Q6PH7XZTDA",
+  "reviewed_sha": "7a0f372e7b051d71da6c12b0d55737cfd3a1a76a",
+  "reviewer": "PhotoFollowReview",
+  "round": 4,
+  "schema": 3,
+  "seq": 6,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] F3 표 `그 밖의 거절` 줄은 사진 거절 문구를 셋만 적었다. 못 찾음과 너무 큼 문구가 빠졌는데 인수 기준은 '글자 그대로'를 요구한다. 고치기: 두 문구를 더한다.",
+  "worktree_dirty": false
+}

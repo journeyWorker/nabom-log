@@ -239,6 +239,7 @@ test("record.photo-status.08: the line to the next failure keeps its place under
   expect(open.textContent).toContain(m.record_photo_sheet_position({ n: 1, total: 2 }));
   const next = within(open).getByText(m.record_photo_next()).closest("button") as HTMLButtonElement;
   expect(next.disabled).toBe(false);
+  next.focus();
   server.down.delete("b");
   goOffline();
   goOnline();
@@ -250,6 +251,10 @@ test("record.photo-status.08: the line to the next failure keeps its place under
   expect(next.isConnected).toBe(true);
   expect(next.disabled).toBe(true);
   expect(next.classList.contains("invisible")).toBe(true);
+  // the focus stays in the sheet, on its first button
+  expect(document.activeElement).toBe(
+    within(open).getByRole("button", { name: m.record_photo_retry() }),
+  );
   expect(
     within(open).getByRole("button", { name: m.record_photo_retry() }).hasAttribute("disabled"),
   ).toBe(false);

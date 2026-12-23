@@ -18,9 +18,12 @@ import { StickerLine } from "./sticker-line.tsx";
 /** How many photos the card's pile shows (the rest are a count, and all of them are in the diary's step). */
 const STACK = 3;
 
-/** The pen on the corner of the face and of the photos: they are pressed to change, as the lines with a pen at their end are. */
+/**
+ * The pen on the corner of the face and of the photos: they are pressed to change, as the lines with a pen at their end
+ * are. The face's stands past the round of its button and takes the press itself, as a part of it.
+ */
 const PEN_BADGE =
-  "pointer-events-none absolute flex size-6 items-center justify-center rounded-full bg-card text-muted-foreground shadow-raised";
+  "absolute flex size-6 items-center justify-center rounded-full bg-card text-muted-foreground shadow-raised";
 
 /**
  * The day's one card: the face, the line, the stickers of the day and the photos on one tile, and the diary's
@@ -129,7 +132,7 @@ export function CardStep({
                 />
               ))}
             />
-            <span aria-hidden className={`${PEN_BADGE} top-0 right-0`}>
+            <span aria-hidden className={`${PEN_BADGE} pointer-events-none top-0 right-0`}>
               <IconPen size={14} />
             </span>
           </div>

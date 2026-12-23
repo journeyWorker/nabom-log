@@ -251,6 +251,13 @@ describe("the look back closes in one page transition", () => {
   }, 120_000);
 });
 
+test("the pen on the face of the card opens the emotion, as the face does", async () => {
+  const tab = await openAt("/day", `${DOOR} !== null`);
+  await openReview(tab);
+  await press(tab, `document.querySelector("[data-slot=day-card] button > :last-child")`);
+  await headSays(tab, m.record_step_name_mood());
+}, 120_000);
+
 describe("app.review.23: a close ends at the screen the look back was opened from", () => {
   /** Growth, the calendar, the day, then the look back at its emotion: two screens before the day it closes to. */
   const twoScreensBefore = async (): Promise<Tab> => {

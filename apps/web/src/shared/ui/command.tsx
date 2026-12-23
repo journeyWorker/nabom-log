@@ -172,7 +172,7 @@ export function CommandItem({
       disabled={disabled}
       onPointerMove={() => active !== id && setActive(id)}
       onClick={onSelect}
-      className="data-active:bg-accent"
+      className="select-none data-active:bg-accent"
     />
   );
 }

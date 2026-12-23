@@ -209,7 +209,7 @@ export function TimeColumn<Value extends string>({
         else if (watching.current === 0) watch();
       }}
       style={{ height: SEEN * LINE, paddingBlock: ((SEEN - 1) / 2) * LINE }}
-      className="relative w-20 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-control outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
+      className="relative w-20 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-control outline-none select-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option, index) => (
         <div

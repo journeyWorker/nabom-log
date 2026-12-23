@@ -229,7 +229,7 @@
     "@inlang/plugin-message-format": "^4.6.2",
     "@journeykit/atip": "^0.1.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@monotide/canon": "0.61.1",
+    "@monotide/canon": "0.62.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/query-async-storage-persister": "^5.108.4",
     "@tanstack/react-query": "^5.108.4",
@@ -549,7 +549,7 @@
 
     "@cloudflare/workerd-windows-64": ["@cloudflare/workerd-windows-64@1.20261217.1", "", { "os": "win32", "cpu": "x64" }, "sha512-743Lrj03iVREPzW/pR6Ogj5DFvs3CjM+SQtz/IiU6J3u9CyW00W5WfChXUB+0dFnybK+cT+T3c9L2s/rISUh6w=="],
 
-    "@cloudflare/workers-types": ["@cloudflare/workers-types@5.20261125.1", "", {}, "sha512-FBFIY/srJZZtZjxyH56AerZ0ZDbhr6Ifa5O707q0f7YzHmzqd+2zD3vG6d8cAcSDL/heJvsP7eEAsYRLFd7jpw=="],
+    "@cloudflare/workers-types": ["@cloudflare/workers-types@5.20261217.1", "", {}, "sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg=="],
 
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
@@ -707,15 +707,15 @@
 
     "@modelcontextprotocol/server": ["@modelcontextprotocol/server@2.4.0", "", { "dependencies": { "@modelcontextprotocol/core": "2.4.0", "zod": "^4.2.0" } }, "sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q=="],
 
-    "@monotide/canon": ["@monotide/canon@0.61.1", "", { "optionalDependencies": { "@monotide/canon-core-darwin-arm64": "0.61.1", "@monotide/canon-core-linux-arm64": "0.61.1", "@monotide/canon-core-linux-x64": "0.61.1", "@monotide/canon-core-win32-x64": "0.61.1" }, "bin": { "canon": "bin.js" } }, "sha512-THmwLqzBZhzU4oi8Qx7lsV+uqzwr38xNO9/5KzlcppJm5smZbfHJW1se5yLRblPMxlN1o/B/XGfs6ULDRiFipw=="],
+    "@monotide/canon": ["@monotide/canon@0.62.0", "", { "optionalDependencies": { "@monotide/canon-core-darwin-arm64": "0.62.0", "@monotide/canon-core-linux-arm64": "0.62.0", "@monotide/canon-core-linux-x64": "0.62.0", "@monotide/canon-core-win32-x64": "0.62.0" }, "bin": { "canon": "bin.js" } }, "sha512-BiUQjowPWDfvj66da6wO8Kl0Xc8E/Fwm6RQxemkylwX3h/fSKWKyqQCjwJT/93nt+ZP7NyH9Ol/fEUF8iUAqmg=="],
 
-    "@monotide/canon-core-darwin-arm64": ["@monotide/canon-core-darwin-arm64@0.61.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-Hn54Tf6n/lXS+4zfiSoQb/P1uMdmPAqJB5s7vH4+n99a23VV4x48IYTZ8y35d5kGAa7foGIo2TqiG9qwJD/cTQ=="],
+    "@monotide/canon-core-darwin-arm64": ["@monotide/canon-core-darwin-arm64@0.62.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-ugyJxsOok/tJEBqCuESKwBtzrk0SIs+IFyS9m1r5skjkxQ9VdOz717pvZCu/EVcgmmxN8LiGbLQsA3PqETjuog=="],
 
-    "@monotide/canon-core-linux-arm64": ["@monotide/canon-core-linux-arm64@0.61.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-tI228J+W2v5+yLXb1dFAjfSArpi+GmzVpYcQE0IyPE6FAGWPUbDo054jelA4mmDpilOYb++pRztGlbrhJjg6bw=="],
+    "@monotide/canon-core-linux-arm64": ["@monotide/canon-core-linux-arm64@0.62.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-DutdhLUsGXurkDDAQ1XiF4ouCcUYzEjRq/scy6LJMpnasGCgb1uNgiKSPbEOt+2m50koC1HIel4GYavFJFC3uw=="],
 
-    "@monotide/canon-core-linux-x64": ["@monotide/canon-core-linux-x64@0.61.1", "", { "os": "linux", "cpu": "x64" }, "sha512-P5dpV7lts0PeYmcKjqvIfYyNzacgcKpnaN4Pnvo6vBwqqH+EbDjaMjoIsNzosaOj4tZy/b3Q9oYMgg/+9pawew=="],
+    "@monotide/canon-core-linux-x64": ["@monotide/canon-core-linux-x64@0.62.0", "", { "os": "linux", "cpu": "x64" }, "sha512-SqY+OMq4qmDSNED71+GaXBuFccozaI/+jQxkYrvebwTj9nRrfdNz1hKefojMns5aFwzHNNeVW8pXlZpXlgydRQ=="],
 
-    "@monotide/canon-core-win32-x64": ["@monotide/canon-core-win32-x64@0.61.1", "", { "os": "win32", "cpu": "x64" }, "sha512-X4Eg9wF4ypzYvMZ2gHkk3M/MbDSi7fwRw5qzEL8a7STPx1VF5JN4mp1aqneAn4htK6g0tKB12VO9Of3ubDhu+Q=="],
+    "@monotide/canon-core-win32-x64": ["@monotide/canon-core-win32-x64@0.62.0", "", { "os": "win32", "cpu": "x64" }, "sha512-TH20E5xMWoVCYnLl75KMF90zi8Fg84C6rdQiSFthlZRM6pax2hP9BqIPNBXlncW2TA4B1x5p2s+K2ewucqPTYg=="],
 
     "@msw/url": ["@msw/url@0.1.3", "", {}, "sha512-IvN0kCVRFtr12gBS3Nk8PRqjWjE/80ydze2DNQ0Z74ZjnMDWibVoaYFqGv9vR2LoiUfcVgEVaBWLFyp15M5YJg=="],
 
@@ -2660,8 +2660,6 @@
     "log-symbols/is-unicode-supported": ["is-unicode-supported@1.3.0", "", {}, "sha512-43r2mRvz+8JRIKnWJ+3j8JtjRKZ6GmjzfaE/qiBJnikNnYv/6bagRJ1kUhNk8R5EX/GkobD+r+sfxCPJsiKBLQ=="],
 
     "micromatch/picomatch": ["picomatch@2.3.2", "", {}, "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA=="],
-
-    "miniflare/@cloudflare/workers-types": ["@cloudflare/workers-types@5.20261217.1", "", {}, "sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg=="],
 
     "miniflare/zod": ["zod@4.6.6", "", {}, "sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA=="],
 

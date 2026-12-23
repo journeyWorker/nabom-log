@@ -126,7 +126,7 @@
     "workbox-build": "^7.4.1",
     "rollup-plugin-license": "^3.8.0",
     "@journeykit/atip": "^0.1.1",
-    "@monotide/canon": "0.61.1",
+    "@monotide/canon": "0.62.0",
     "@vivid/ui": "npm:@journeykit/vivid-ui@^4.75.0",
     "@types/node": "^26.6.10",
     "@vitejs/plugin-react": "^6.3.0",

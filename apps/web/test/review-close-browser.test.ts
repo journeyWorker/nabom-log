@@ -48,8 +48,10 @@ interface Transition {
 
 /**
  * From before the app's own scripts: notes every transition the page starts in `window.__transitions`, each screen that is
- * drawn in `window.__screens` and each entry a traversal lands on in `window.__landed`. A transition's update waits for
- * `window.__drawing` when a test holds it (`HOLD_DRAWING`).
+ * drawn in `window.__screens` and each entry a traversal lands on in `window.__landed`, with how many transitions had
+ * started by the last landing (`window.__before`): the window's listeners are called in the order they were added, so this
+ * one hears a landing before the router does. A transition's update waits for `window.__drawing` when a test holds it
+ * (`HOLD_DRAWING`).
  */
 const NOTES_TRANSITIONS = `(() => {
   window.__transitions = [];
@@ -60,7 +62,10 @@ const NOTES_TRANSITIONS = `(() => {
     const now = screen();
     if (window.__screens.at(-1) !== now) window.__screens.push(now);
   }).observe(document, { childList: true, subtree: true });
-  addEventListener("popstate", () => window.__landed.push(location.pathname), true);
+  addEventListener("popstate", () => {
+    window.__landed.push(location.pathname);
+    window.__before = window.__transitions.length;
+  });
   const start = Document.prototype.startViewTransition;
   Document.prototype.startViewTransition = function (asked) {
     const noted = {};
@@ -84,6 +89,13 @@ const NOTES_TRANSITIONS = `(() => {
     );
     return made;
   };
+})()`;
+
+/** The next screen waits to be drawn from here until `window.__draw()`: what is drawn stays. */
+const HOLD_DRAWING = `(() => {
+  const { promise, resolve } = Promise.withResolvers();
+  window.__drawing = promise;
+  window.__draw = resolve;
 })()`;
 
 const CLOSED: Transition = { from: "review", to: "day", ready: true, leaving: 150, entering: 200 };
@@ -201,31 +213,41 @@ describe("the look back closes in one page transition", () => {
 
   /*
    * A look back opened again has its reads already: its steps' entries are added in the very commit that draws it, and the
-   * move that opened it is overtaken before its end. A close in that while went to the day with no transition, and the
-   * opening itself was two transitions, the second over an empty paper.
+   * move that opened it is overtaken before its end. The router's own last finished move is the day's until the move to
+   * the last of those entries has ended, and a close in that while went to the day with no transition. Here nothing more
+   * is drawn once the look back is: asked by the router's last move, that one would be a second transition, which waits,
+   * so the close always comes before its end.
    */
-  test("opened again and closed as soon as it is drawn", async () => {
+  test("opened again and closed before the move that opened it has ended", async () => {
     const tab = await openAt("/day", `${DOOR} !== null`);
     await openReview(tab);
     await transitionsOf(tab, () => press(tab, FOOT_CLOSE));
-    const seen = await transitionsOf(tab, () =>
-      tab.evaluate(`(() => {
+    const seen = await transitionsOf(tab, async () => {
+      const added = await tab.evaluate<boolean>(`(() => {
         const { promise, resolve } = Promise.withResolvers();
+        let added;
         const drawn = new MutationObserver(() => {
+          if (added === undefined && document.querySelector("${PAGE}") !== null) {
+            added = history.state.review !== undefined;
+            ${HOLD_DRAWING};
+          }
           const close = ${FOOT_CLOSE};
-          if (close === undefined || history.state.review === undefined) return;
+          if (added === undefined || close === undefined) return;
           drawn.disconnect();
+          addEventListener("popstate", () => resolve(added), { once: true });
           close.click();
-          resolve();
         });
         drawn.observe(document.body, { childList: true, subtree: true });
         ${DOOR}.click();
         return promise;
-      })()`),
-    );
-    // the one that opened it, which the close may have come over before it was ready, and the one that closed it
-    expect(seen.map(({ from, to }) => `${from} → ${to}`)).toEqual(["day → review", "review → day"]);
-    expect(seen[1]).toEqual(CLOSED);
+      })()`);
+      expect(added, "the entries came with the look back itself").toBe(true);
+      await tab.evaluate("window.__draw()");
+    });
+    // what started once the close had landed is the close's own
+    const before = await tab.evaluate<number>("window.__before");
+    expect(seen.slice(before)).toEqual([CLOSED]);
+    expect(before, "the look back was opened in one transition").toBe(1);
   }, 120_000);
 });
 
@@ -263,12 +285,6 @@ describe("app.review.23: a close ends at the screen the look back was opened fro
       for (const delta of held) history.go(delta);
     };
   })()`;
-  /** The next screen waits to be drawn from here until `window.__draw()`: the look back is still what is seen. */
-  const HOLD_DRAWING = `(() => {
-    const { promise, resolve } = Promise.withResolvers();
-    window.__drawing = promise;
-    window.__draw = resolve;
-  })()`;
   const PRESS_CLOSE = `${headButton(m.common_close())}.click()`;
 
   /** `close` ends at the day the look back was opened from, drawn once and by one transition, with no other screen drawn on the way. */
@@ -285,6 +301,13 @@ describe("app.review.23: a close ends at the screen the look back was opened fro
       "review",
       "day",
     ]);
+    // the look back is gone, and what it refused with it: the next back is the person's own, and the calendar is drawn.
+    // Not the address alone, which a refused back changes for a moment too
+    await tab.back();
+    await untilTrue(
+      tab,
+      `location.pathname === "/calendar" && document.querySelector("${PAGE}") === null && ${DOOR} === null`,
+    );
   };
 
   test("app.review.23: Esc pressed twice", async () => {
@@ -352,7 +375,8 @@ describe("app.review.23: a close ends at the screen the look back was opened fro
       input.files = picked.files;
       input.dispatchEvent(new Event("change", { bubbles: true }));
     })()`);
-    await untilTrue(tab, `${photo} !== null`);
+    // the first photo loads what makes it small: as long as the lab gives a first screen
+    await untilTrue(tab, `${photo} !== null`, 90_000);
     const step = await tab.evaluate<number>("history.state.__TSR_index");
     // pressed by its own click: the step may still be sliding in under the mouse
     await tab.evaluate(`${photo}.click()`);
@@ -373,5 +397,5 @@ describe("app.review.23: a close ends at the screen the look back was opened fro
     // the photos are the fourth step
     expect(await tab.evaluate<number>("history.state.__TSR_index")).toBe(step - 4);
     expect((await tab.evaluate<ReadonlyArray<string>>("window.__landed")).at(-1)).toBe("/day");
-  }, 120_000);
+  }, 180_000);
 });

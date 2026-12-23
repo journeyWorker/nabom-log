@@ -10,15 +10,12 @@ import { useRecords, type RecordView } from "../model/use-records.ts";
 import { PhotoRecordRow, RecordRow } from "./record-row.tsx";
 import { MotionRows } from "~/shared/ui/motion/index.ts";
 
-/** The line `key` of the list, by its press when it has one, or else the page's name. */
-const focusLine = (key: string | undefined): void => {
-  const line = document.querySelector<HTMLElement>(`[data-line="${key}"]`);
-  const to =
-    line?.querySelector<HTMLElement>("[data-press]") ??
-    line ??
-    document.querySelector<HTMLElement>("main h1");
-  to?.focus({ preventScroll: true });
-};
+/** The line `key` of the list, or else the page's name: the line itself, whose press comes and goes with its state. */
+const focusLine = (key: string | undefined): void =>
+  (
+    document.querySelector<HTMLElement>(`[data-line="${key}"]`) ??
+    document.querySelector<HTMLElement>("main h1")
+  )?.focus({ preventScroll: true });
 
 /**
  * The records the person wrote that are not on the server: the ones still waiting to go, in the order they go (nothing

@@ -58,17 +58,22 @@ export function useTileFocus(
       document.removeEventListener("keydown", letGo, true);
     };
   }, []);
+  /* once the erased tile has gone. A question that still stands over the screen keeps the focus in itself, so the tile
+   * stays held until the focus is where it goes: the sheet asks again when it has gone (`stay`). */
+  const settle = (tiles: Element, at: Extract<Held, { readonly erased: string }>): void => {
+    if (tileOf(tiles, at.erased) !== null) return;
+    const next = at.beside.find((each) => each.isConnected && !each.hasAttribute("inert"));
+    if (next !== undefined) give(next);
+    else add?.()?.focus({ preventScroll: true });
+    const active = document.activeElement;
+    if (next !== undefined ? next.contains(active) : active === add?.()) held.current = undefined;
+  };
   useLayoutEffect(() => {
     const at = held.current;
     const tiles = list.current;
     if (at === undefined || tiles === null) return;
-    if ("erased" in at) {
-      if (tileOf(tiles, at.erased) !== null) return;
-      held.current = undefined;
-      const next = at.beside.find((each) => each.isConnected && !each.hasAttribute("inert"));
-      if (next !== undefined) give(next);
-      else add?.()?.focus({ preventScroll: true });
-    } else if ("comes" in at) {
+    if ("erased" in at) settle(tiles, at);
+    else if ("comes" in at) {
       const tile = found(tiles, at.comes);
       if (tile === null) return;
       held.current = undefined;
@@ -85,8 +90,11 @@ export function useTileFocus(
     /** Gives the focus to this tile and keeps it there. */
     stay: (tile: Tile): void => {
       // erased meanwhile: it has its own place to go to
-      if (held.current !== undefined && "erased" in held.current && held.current.erased === tile.id)
+      const at = held.current;
+      if (at !== undefined && "erased" in at && at.erased === tile.id) {
+        if (list.current !== null) settle(list.current, at);
         return;
+      }
       held.current = { stays: tile };
       if (list.current === null) add?.()?.focus({ preventScroll: true });
       else give(tileOf(list.current, tile.id));

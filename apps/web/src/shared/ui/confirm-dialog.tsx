@@ -29,6 +29,8 @@ export interface ConfirmDialogProps {
    * entry added with no press would be skipped by Chrome's back.
    */
   readonly entry?: boolean;
+  /** The closed question has left the screen and given the focus back: a caller that moves the focus on does it now. */
+  readonly onClosed?: (() => void) | undefined;
 }
 
 /** Comes in from 0.96 in 150ms, leaves to 0.98 in 100ms. Reduced motion keeps only the fade. */
@@ -54,6 +56,7 @@ export function ConfirmDialog({
   actions,
   cancelLabel,
   entry = true,
+  onClosed,
 }: ConfirmDialogProps) {
   const panel = useRef<HTMLDivElement>(null);
   const giveBack = useFocusReturn(open);
@@ -76,7 +79,10 @@ export function ConfirmDialog({
             event.preventDefault();
             panel.current?.focus();
           }}
-          onCloseAutoFocus={giveBack}
+          onCloseAutoFocus={(event) => {
+            giveBack(event);
+            if (onClosed !== undefined) window.setTimeout(onClosed);
+          }}
           {...(detail === undefined ? { "aria-describedby": undefined } : {})}
           className={`fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-2*var(--space-margin))] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-surface border border-border bg-popover p-6 text-center text-popover-foreground shadow-xl outline-none data-[state=open]:zoom-in-96 data-[state=closed]:zoom-out-98 ${MOVE}`}
         >

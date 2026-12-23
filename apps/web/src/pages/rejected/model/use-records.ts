@@ -282,7 +282,10 @@ export const useRecords = () => {
         part
           .filter((view) => view.photo?.id !== to)
           .map((view) =>
-            view.photo?.id === from ? { ...view, photo: { ...view.photo, id: to } } : view,
+            view.photo?.id === from
+              ? // the refusal was the old picture's
+                { ...view, rejectedId: undefined, photo: { ...view.photo, id: to } }
+              : view,
           );
       if (held.current !== undefined)
         held.current = {

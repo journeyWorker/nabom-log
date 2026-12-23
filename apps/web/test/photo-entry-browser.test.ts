@@ -67,6 +67,22 @@ const open = (path: string) =>
 const viewDay = async (tab: Tab, day: LocalDate) =>
   press(tab, card, `${formatShortWeekday(day)} 사진 보기`);
 
+/** A card the visit did not begin with is drawn at the next one (decisions D40): away to the calendar and back. */
+const visitAgain = async (tab: Tab, leave: () => Promise<void> = async () => undefined) => {
+  // the app has taken the server's answer: the cell of a day with no card says so
+  await untilTrue(
+    tab,
+    `Array.from(document.querySelectorAll("[data-slot=photo-status] [role=status]")).some((cell) => cell.textContent === "1장 올렸어요")`,
+    UI_TIMEOUT_MS,
+  );
+  await leave();
+  for (const path of ["/calendar", "/album"]) {
+    const link = `document.querySelector('nav:not([inert]) a[href="${path}"]')`;
+    await untilTrue(tab, `${link} !== null`, UI_TIMEOUT_MS);
+    await tab.evaluate(`${link}.click()`);
+  }
+};
+
 const seePhoto = async (tab: Tab, from: number, count: number) => {
   // Upload completion precedes the read that adds the new photo to the open viewer.
   if (count > 1)
@@ -112,6 +128,7 @@ test(
     await untilTrue(tab, `${cell} !== null && !${cell}.disabled`);
     await tab.evaluate(`${cell}.click()`);
     await upload(tab, "main");
+    await visitAgain(tab);
     await viewDay(tab, day);
     await seePhoto(tab, 1, 1);
   },
@@ -150,7 +167,7 @@ test(
     await press(tab, "main", "이 달의 한 장");
     const monthPage = "[role=dialog]";
     await upload(tab, monthPage);
-    await press(tab, monthPage, "닫기");
+    await visitAgain(tab, () => press(tab, monthPage, "닫기"));
     await viewDay(tab, day);
     await seePhoto(tab, 1, 1);
   },
@@ -174,6 +191,7 @@ test(
     await tab.evaluate(`${cell}.click()`);
     await press(tab, "[role=dialog]", "닫기");
     await upload(tab, "main");
+    await visitAgain(tab);
     await viewDay(tab, selected);
     await seePhoto(tab, 1, 1);
   },

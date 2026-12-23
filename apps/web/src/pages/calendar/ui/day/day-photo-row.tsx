@@ -35,8 +35,8 @@ import { useDayPhotoStatus, usePhotoActions } from "~/shared/outbox/index.ts";
 import { Pressable, showToast } from "~/shared/ui/index.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
-/** Narrower than a row's usual fade: at 360px two pictures are whole and the fade lies on what is past them. */
-const FADE_PX = 16;
+/** Narrower than a row's usual fade: at 360px, 8px off the status cell, two pictures are whole and the fade lies past them. */
+const FADE_PX = 8;
 
 /** One picture of the row: a press opens it large, or its failure; a place still being made has nothing to open. */
 function Picture({

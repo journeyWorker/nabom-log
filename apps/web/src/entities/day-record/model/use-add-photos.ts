@@ -44,10 +44,13 @@ export const useAddPhotos = (
     () => new Set(standing.map((place) => place.id).filter((id) => picked?.has(id) !== true)),
     [standing, picked],
   );
+  /* of the pick alone: the day's own count has what is made again after a restart in it too */
+  const total = picked?.size ?? 0;
+  const reducing = [...(work?.making ?? [])].filter((id) => picked?.has(id)).length;
   return {
-    reducing: [...(work?.making ?? [])].filter((id) => picked?.has(id)).length,
-    done: work?.done ?? 0,
-    total: work?.total ?? 0,
+    reducing,
+    done: total - reducing,
+    total,
     earlier,
     pick: (files, replace) => {
       if (files.length > 0) pickPhotos(date, files, replace);

@@ -146,6 +146,8 @@ test("record.photo-status.06 record.photo-status.07 record.photo-status.25 recor
   const many = m.record_photo_status_name({ count: 2 });
   await inCell(many);
   await waitFor(() => expect(onServer()).toEqual(["c"]), PICK_WAIT);
+  // the third has gone up here too: until then it is one of the photos still going
+  await within(line()).findByRole("button", { name: m.record_photo_open({ n: 3 }) }, PICK_WAIT);
 
   // it fails again: the same two, and the button takes a press again
   let release = hold(server);
@@ -183,7 +185,8 @@ test("record.photo-status.13: a photo that goes up while its sheet is open keeps
   server.down.clear();
   goOffline();
   goOnline();
-  await waitFor(() => expect(onServer()).toEqual(["a"]), PICK_WAIT);
+  await says(m.record_photo_status_sent({ count: 1 }));
+  expect(onServer()).toEqual(["a"]);
   expect(open.isConnected).toBe(true);
   await user.click(within(open).getByRole("button", { name: m.routine_offplan_erase() }));
   await sheetGone();

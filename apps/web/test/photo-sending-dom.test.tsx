@@ -81,29 +81,28 @@ test("app.design.82: a photo being sent says the percent it has, one waiting its
       />
     </QueryClientProvider>
   );
-  const ring = (percent: number) =>
-    screen.getByRole("progressbar", {
-      name: m.record_photo_percent({ percent }),
-      hidden: true,
-    });
+  // the mark is for the eye: a reader is told by the photo's own name
+  const ring = () =>
+    screen.getByRole("progressbar", { hidden: true }).getAttribute("aria-valuenow");
   const drawn = render(
     grid({ kind: "sending", progress: 0.4 }, { kind: "sending", progress: undefined }),
   );
-  expect(ring(40).getAttribute("aria-valuenow")).toBe("40");
+  expect(ring()).toBe("40");
+  expect(screen.getByRole("button", { name: m.record_photo_name_sending({ n: 1 }) })).toBeTruthy();
   expect(screen.getAllByText(m.record_photo_percent({ percent: 40 }))).toHaveLength(1);
   expect(screen.getAllByText(m.record_photo_uploading())).toHaveLength(1);
   drawn.rerender(
     grid({ kind: "sending", progress: 0.75 }, { kind: "failed", why: "send", retryable: true }),
   );
-  expect(ring(75).getAttribute("aria-valuenow")).toBe("75");
+  expect(ring()).toBe("75");
   expect(screen.getByText(m.record_photo_not_up())).toBeTruthy();
   // the failed one is pressed for its sheet, and is named for what it is
   expect(screen.getByRole("button", { name: m.record_photo_name_failed({ n: 2 }) })).toBeTruthy();
 });
 
-/** What the tile of each photo that has not gone up says now, in their order. */
+/** What the tile of each photo that has not gone up says now, in their order (the day's row under the look back has its own marks). */
 const tileWords = (): ReadonlyArray<string | null> =>
-  [...document.querySelectorAll("[data-slot=photo-mark] [data-fade-active]")].map(
+  [...diary().querySelectorAll("[data-slot=photo-mark] [data-fade-active]")].map(
     (face) => face.textContent,
   );
 

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import "./support/dom-env.ts";
 import { act, fireEvent, render } from "@testing-library/react";
+import { useState } from "react";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { Card } from "~/pages/growth/ui/card.tsx";
 import { MomentsSection } from "~/pages/album/ui/moments-section.tsx";
@@ -487,12 +488,25 @@ scenario(
         refetch: () => undefined,
         stale: undefined,
       }) as never;
-    const first = render(<MomentsSection month="2026-10" moments={moments(["2026-10"])} />);
+    /* the page holds how many earlier months were asked for */
+    const Section = ({ months }: { readonly months: ReadonlyArray<string> }) => {
+      const [before, setBefore] = useState(0);
+      return (
+        <MomentsSection
+          month="2026-10"
+          moments={moments(months)}
+          before={before}
+          onMore={() => setBefore(before + 1)}
+          claimed={undefined}
+          onOpenSheet={() => undefined}
+          onPick={() => undefined}
+        />
+      );
+    };
+    const first = render(<Section months={["2026-10"]} />);
     expect(first.container.querySelector("h3")).toBeNull();
     first.unmount();
-    const second = render(
-      <MomentsSection month="2026-10" moments={moments(["2026-10", "2026-09"])} />,
-    );
+    const second = render(<Section months={["2026-10", "2026-09"]} />);
     fireEvent.click(second.getByRole("button", { name: m.growth_moments_more() }));
     expect([...second.container.querySelectorAll("h3")].map((each) => each.textContent)).toEqual([
       m.growth_moments_month_heading({ year: 2026, month: 10 }),

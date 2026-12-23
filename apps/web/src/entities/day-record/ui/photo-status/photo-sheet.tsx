@@ -179,9 +179,9 @@ export function PhotoSheet({
       setAsking(false);
       if (!kept) return;
       opener.current = null;
+      /* the sheet had gone for the question already: the screen is told when the question has gone too */
+      after.current = () => latest.current.onActed({ id, order });
       latest.current.onOpenId(undefined);
-      /* the sheet had gone for the question already */
-      window.setTimeout(() => latest.current.onActed({ id, order }));
     });
   };
 
@@ -306,6 +306,7 @@ export function PhotoSheet({
         title={m.record_photo_erase_title()}
         detail={`${m.record_photo_erase_detail()} ${m.record_photo_erase_original()}`}
         cancelLabel={m.common_cancel()}
+        onClosed={() => gone.current()}
         actions={[
           {
             label: m.routine_offplan_erase(),

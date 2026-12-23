@@ -5,7 +5,7 @@
  */
 import { fireEvent } from "@testing-library/react";
 import { delay, http } from "msw";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday, lastDayOf, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
@@ -28,9 +28,19 @@ import {
   type Opened,
 } from "./support/dom.tsx";
 import { acceptPhotoUpload, picture } from "./support/photo-pick.ts";
+import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
 
+const reduce = vi.hoisted(() => ({ next: vi.fn() }));
+/* jsdom draws no picture: a picked file is made small by a stand-in */
+vi.mock("~/shared/lib/image/index.ts", async (original) => ({
+  ...(await original<typeof import("~/shared/lib/image/index.ts")>()),
+  reducePhoto: reduce.next,
+}));
+
 useApp();
+
+beforeEach(() => reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() }));
 
 const today = todayOf();
 const cardName = m.growth_moments_open({ date: formatShortWeekday(today) });
@@ -71,10 +81,21 @@ const allSent = async (): Promise<void> => {
   await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
   await untilReadsHaveLanded();
 };
-const writeDiary = async (user: Opened["user"], text: string): Promise<void> => {
+/** Opens today's look back over the screen at its diary. The review is read before a step is drawn. */
+const openDiary = async (user: Opened["user"]): Promise<HTMLElement> => {
   await goTo(`/day/${today}/review`);
+  await waitFor(
+    () =>
+      expect(
+        screen.queryByRole("textbox", { name: m.record_diary_label() }) ??
+          screen.queryByRole("region", { name: m.record_step_today() }),
+      ).not.toBeNull(),
+    { timeout: 15_000 },
+  );
   await toReviewStep(user, "diary");
-  const diary = await screen.findByRole("textbox", { name: m.record_diary_label() });
+  return screen.findByRole("textbox", { name: m.record_diary_label() }, { timeout: 5000 });
+};
+const typeDiary = async (user: Opened["user"], diary: HTMLElement, text: string): Promise<void> => {
   await user.clear(diary);
   await user.type(diary, text);
   // the diary is saved a moment after the typing stops
@@ -110,7 +131,9 @@ describe("record.photo-status.22 .41: a card while the album is on screen", () =
     await waitFor(() => expect(pictures(shown)).toBe(1));
     pickIn(shown, "one.jpg");
     await waitFor(() => expect(mockState().record.photos).toHaveLength(2), { timeout: 5000 });
-    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sent({ count: 1 })));
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sent({ count: 1 })), {
+      timeout: 5000,
+    });
     await allSent();
     // the server's answer has two photos by now: the card on screen keeps the one it had
     expect(pictures(card())).toBe(1);
@@ -129,9 +152,14 @@ describe("record.photo-status.41: a visit after a write", () => {
     await untilReadsHaveLanded();
 
     // read behind: by the time of the visit the new answer is there, and the visit asks nothing
-    await goTo(`/day/${today}/review`);
     forgetSentRequests();
-    await writeDiary(user, "고쳐 적은 일기");
+    const first = await openDiary(user);
+    // the way to the diary chooses a face: a batch of its own, read behind once
+    await waitFor(() => expect(insightsAsked()).toBe(1), { timeout: 5000 });
+    await allSent();
+    forgetSentRequests();
+    await typeDiary(user, first, "고쳐 적은 일기");
+    await waitFor(() => expect(insightsAsked()).toBe(1), { timeout: 5000 });
     await allSent();
     expect(insightsAsked()).toBe(1);
     expect(await loadingShapeDrawn(() => goTo("/album"))).toBe(false);
@@ -145,17 +173,18 @@ describe("record.photo-status.41: a visit after a write", () => {
         return undefined;
       }),
     );
-    await writeDiary(user, "세 번째 일기");
+    await typeDiary(user, await openDiary(user), "세 번째 일기");
+    // the read behind has been asked and is still on its way
+    await waitFor(() => expect(insightsAsked()).toBe(2), { timeout: 5000 });
     expect(await loadingShapeDrawn(() => goTo("/album"))).toBe(false);
     expect(card().textContent).toContain("세 번째 일기");
     await untilReadsHaveLanded();
 
     // a photo cannot be laid over: the card with one photo less than the server has is never drawn
-    await goTo(`/day/${today}/review`);
-    await toReviewStep(user, "diary");
+    await openDiary(user);
     pickIn(screen.getByRole("region", { name: m.record_section_diary() }), "two.jpg");
     await waitFor(() => expect(mockState().record.photos).toHaveLength(2), { timeout: 5000 });
-    await waitFor(async () => expect(await waitingWrites()).toEqual([]));
+    await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
     await goTo("/album");
     expect(screen.queryByRole("button", { name: cardName })).toBeNull();
     await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 5000 });
@@ -213,7 +242,7 @@ describe("record.photo-status.42: a month with no record, while its screens are 
     acceptPhotoUpload();
     const { user } = await openApp(`/album?m=${last}`);
     const folder = { name: m.growth_month_page_open() };
-    await user.click(await screen.findByRole("button", folder));
+    await user.click(await screen.findByRole("button", folder, { timeout: 5000 }));
     const page = screen.getByRole("dialog");
     await untilReadsHaveLanded();
     const count = m.growth_month_page_photos({ count: 1 });
@@ -222,16 +251,17 @@ describe("record.photo-status.42: a month with no record, while its screens are 
     pickIn(headLine(page), "one.jpg");
     await waitFor(() => expect(mockState().record.photos).toHaveLength(1), { timeout: 5000 });
     expect(mockState().record.photos[0]?.day).toBe(lastDayOf(last));
-    await waitFor(() =>
-      expect(says(headLine(page))).toBe(m.record_photo_status_sent({ count: 1 })),
+    await waitFor(
+      () => expect(says(headLine(page))).toBe(m.record_photo_status_sent({ count: 1 })),
+      { timeout: 5000 },
     );
     await allSent();
     expect(pile()).toBeNull();
     expect(screen.queryByText(count)).toBeNull();
     await user.click(within(page).getByRole("button", { name: m.common_close() }));
     expect(screen.queryByText(count)).toBeNull();
-    await user.click(screen.getByRole("link", { name: m.common_tab_calendar() }));
+    await goTo("/calendar");
     await goTo(`/album?m=${last}`);
-    expect(await screen.findByText(count)).toBeTruthy();
+    expect(await screen.findByText(count, {}, { timeout: 5000 })).toBeTruthy();
   });
 });

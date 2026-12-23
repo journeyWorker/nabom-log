@@ -14,8 +14,9 @@ export const SLOW_MS = 10_000;
 export interface DayWork {
   /** The photos being read and made small now. */
   readonly making: ReadonlySet<string>;
-  /** Of the photos made small since none was: the ones picked in this window (the others are what a closed app left). */
+  /** The photos of the last pick of this window, and of the picks before it that were not all made small as it began. */
   readonly picked: ReadonlySet<string>;
+  /** Of all the photos made small since none was, what a closed app left too: how many are done, and how many there are. */
   readonly done: number;
   readonly total: number;
   /** The first of them was picked more than `SLOW_MS` ago. */
@@ -165,11 +166,13 @@ export const beginMaking = (day: LocalDate, ids: ReadonlyArray<string>, picked: 
   change(day, (now) => {
     const work =
       now.making.size > 0 ? now : { ...now, picked: NONE, done: 0, total: 0, slow: false };
+    // a pick begins anew once the ones before it are made, though what a closed app left may be under way still
+    const going = [...work.picked].some((id) => work.making.has(id)) ? work.picked : NONE;
     return joined(
       {
         ...work,
         making: plus(work.making, ...ids),
-        picked: picked ? plus(work.picked, ...ids) : work.picked,
+        picked: picked ? plus(going, ...ids) : work.picked,
         total: work.total + ids.filter((id) => !work.making.has(id)).length,
       },
       ids,

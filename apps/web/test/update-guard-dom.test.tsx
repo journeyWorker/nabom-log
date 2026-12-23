@@ -25,6 +25,7 @@ import {
   waitFor,
   waitingWrites,
 } from "./support/dom.tsx";
+import { cellSays, diary, tiles } from "./support/photo-order.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
 import { aNewBuildIsReady, theBrowserHasANewBuild } from "./support/new-build.ts";
@@ -129,16 +130,22 @@ test("app.photo.03: photos that failed on one day are not made again on another 
   reduce.next.mockRejectedValueOnce(new PhotoUnreadable("cannot open", "format"));
   const user = await onDiary();
   fireEvent.change(chooser(), { target: { files: [picture("a.jpg")] } });
-  await screen.findByRole("alert");
+  await cellSays(1);
+  expect(tiles()).toEqual(["failed"]);
 
   // the same app, on another day's look back (not opened again)
   await goTo(`/day/${yesterday}/review`);
   await toReviewStep(user, "diary");
   await screen.findByRole("button", { name: m.record_photo_add() });
-  // the failure was a failure of that day: it is not on this one, and there is nothing to try again
-  expect(screen.queryByRole("alert")).toBeNull();
-  expect(screen.queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
   await settle(100);
+  // the app bar goes on counting it, as it does the failures of every day
+  expect(screen.getByRole("alert").textContent).toBe(m.sync_photo_failed({ count: 1 }));
+  // it is a failure of that day: this one has no place for it, says nothing of it, and has nothing to try again
+  expect(tiles()).toEqual([]);
+  expect(
+    within(diary()).queryByRole("button", { name: m.record_photo_status_name({ count: 1 }) }),
+  ).toBeNull();
+  expect(screen.queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
   expect(reduce.next).toHaveBeenCalledTimes(1);
   expect(JSON.stringify(await waitingWrites())).not.toContain("photos.attach");
 });

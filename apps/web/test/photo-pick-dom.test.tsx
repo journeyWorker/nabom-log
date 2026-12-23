@@ -31,7 +31,7 @@ import {
   waitingWrites,
   within,
 } from "./support/dom.tsx";
-import { cellSays, openSheet, retryAll } from "./support/photo-order.ts";
+import { cellSays, diary, openSheet, retryAll } from "./support/photo-order.ts";
 import { rowsInTable } from "./support/device-store.ts";
 import {
   acceptPhotoUpload,
@@ -70,8 +70,10 @@ test("app.photo.03 record.photo-status.40: when the device cannot keep a photo, 
   const open = await sheet();
   expect(open.textContent).toContain(m.record_photo_why_storage());
   deviceReadsAgain();
+  acceptPhotoUpload();
   fireEvent.click(within(open).getByRole("button", { name: m.record_photo_retry() }));
   await sheetGone();
+  await waitFor(() => expect(mockState().record.photos).toHaveLength(1), { timeout: 8000 });
   expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
 });
 
@@ -175,7 +177,7 @@ test("app.photo.01 app.photo.03: the picker accepts a camera image outside the o
   serverTakesTime(1500);
   // chosen as a person does: a file the input does not accept is not taken, and nothing is made small
   await user.upload(chooser(), new File(["camera"], "camera.webp", { type: "image/webp" }));
-  expect(await screen.findByText(m.record_photo_reducing())).toBeTruthy();
+  expect(await within(diary()).findByText(m.record_photo_reducing())).toBeTruthy();
 
   reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
   expect(await screen.findAllByText(new RegExp(m.record_photo_uploading()))).not.toHaveLength(0);
@@ -286,7 +288,10 @@ test("app.photo.10: reopening the app restores waiting photos only for the accou
   goOnline();
   const { openStoreOf } = await import("~/shared/outbox/index.ts");
   await waitFor(() => expect(openStoreOf("usr_other")).toBeDefined());
-  expect(await waitingWrites()).toHaveLength(2);
+  // the photos alone: what the other account did on its own look back is its own to send
+  const photosWaiting = async () =>
+    (await waitingWrites()).filter((row) => row.operation === "photos.attach");
+  expect(await photosWaiting()).toHaveLength(2);
   expect(mockState().record.uploads).toEqual([]);
 
   goOffline();

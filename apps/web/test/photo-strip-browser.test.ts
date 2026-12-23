@@ -85,7 +85,8 @@ const whenSaid = async (tab: Tab, scope: string, below: string, words: string): 
   return tab.evaluate<Place>(`(() => {
     const cell = ${cell};
     const box = cell.getBoundingClientRect();
-    const drawn = [...cell.querySelectorAll('[data-fade-active] *')];
+    // the faces of the cell's own fade: the look back's step is a fade around the whole cell
+    const drawn = [...cell.querySelectorAll(':scope [data-fade-active] *')];
     return {
       under: document.querySelector('${below}').getBoundingClientRect().top,
       cell: box.height,

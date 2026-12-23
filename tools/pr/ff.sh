@@ -75,10 +75,17 @@ if [ "$check_passed" = true ] && [ "$atip_passed" = true ] && [ "$failed" = fals
   git fetch -q public
   git push -q public "$sha":refs/heads/main && echo FF-PUSHED || exit 1
   # main's push starts no run on this repository (its CI history has no push event), so a PR whose release-only jobs
-  # (e2e, web-dawn) were skipping lands with them never run: they run on main now, by hand, as the nightly would.
+  # (e2e, web-dawn) were skipping lands with them never run. A manual run is a run of every job, and main is now this
+  # very commit: one that already ended in success on it (the branch's) is that run, and its address is printed. With
+  # none, or when the list cannot be read, they run on main now, by hand, as the nightly would.
   # `main-failed` skips on every PR (it only reports a run on main) and says nothing about what ran.
   if [ "$dispatch" = true ]; then
-    gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
+    full=$(gh run list -R "$repo" --workflow CI --commit "$sha" --event workflow_dispatch --status success --limit 1 --json url --jq '.[0].url // empty') || full=
+    if [ -n "$full" ]; then
+      echo "MAIN-CI-ALREADY-PASSED: $full"
+    else
+      gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
+    fi
   fi
 else
   echo NOT-MERGED

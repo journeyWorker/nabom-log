@@ -26,11 +26,20 @@ interface Pr {
   /** A PR from a fork of the repository: `--head` names its branch too, as GitHub has no owner in it there. */
   readonly fork?: boolean;
 }
+/** A run of the workflow, as far as `gh run list` is asked about it. */
+interface Run {
+  readonly headSha: string;
+  readonly event: string;
+  readonly conclusion: string;
+  readonly url: string;
+}
 interface World {
   readonly prs: Array<Pr>;
   /** The check names and buckets of a commit. */
   readonly checks: Record<string, ReadonlyArray<readonly [string, string]>>;
   readonly checkDelay?: number;
+  /** The workflow's runs; `gh run list` fails when the world names none. */
+  readonly runs?: ReadonlyArray<Run>;
 }
 
 /**
@@ -57,6 +66,16 @@ const byBranch = (head) => {
 };
 const pick = (arg) => (/^[0-9]+$/.test(arg) ? world.prs.find((pr) => pr.number === Number(arg)) : byBranch(arg));
 const [group, verb] = args;
+if (group === "workflow") process.exit(0);
+if (group === "run") {
+  if (world.runs === undefined) { console.error("HTTP 502"); process.exit(1); }
+  const asked = world.runs.filter(
+    (run) => run.headSha === flag("--commit") && run.event === flag("--event") && run.conclusion === flag("--status"),
+  );
+  const rows = asked.slice(0, Number(flag("--limit")));
+  process.stdout.write(spawnSync("jq", ["-r", flag("--jq")], { input: JSON.stringify(rows), encoding: "utf8" }).stdout);
+  process.exit(0);
+}
 if (group !== "pr") process.exit(2);
 if (verb === "view") process.exit(pick(positional) === undefined ? 1 : 0);
 if (verb === "list") {
@@ -349,4 +368,38 @@ test("land.sh opens a new PR when the branch's only PR is merged, and main waits
   );
   expect(said).toContain("NOT-MERGED");
   expect(gh.main()).toBeUndefined();
+});
+/** A PR whose release-only jobs skipped, and the runs of the workflow that GitHub already has. */
+const SKIPPED_E2E = (runs?: World["runs"]): World => ({
+  prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }],
+  checks: { [LANDED]: [...PASSED, ["e2e", "skipping"]] },
+  ...(runs === undefined ? {} : { runs }),
+});
+const run = (over: Partial<Run>): Run => ({
+  headSha: LANDED,
+  event: "workflow_dispatch",
+  conclusion: "success",
+  url: "https://github.com/journeyWorker/nabom-log/actions/runs/7",
+  ...over,
+});
+const DISPATCH = "gh workflow run CI -R journeyWorker/nabom-log --ref main";
+
+test("ff.sh starts no run on main when a manual run of the pushed commit passed, and prints that run", () => {
+  const gh = stubbed(SKIPPED_E2E([run({})]), LANDED);
+  const said = gh.run("ff.sh", "emotions", LANDED);
+  expect(said).toContain("MAIN-CI-ALREADY-PASSED: " + run({}).url);
+  expect(gh.calls()).not.toContain("gh workflow run");
+  expect(gh.main()).toBe(LANDED);
+});
+
+test.each([
+  ["no run yet", []],
+  ["a failed manual run", [run({ conclusion: "failure" })]],
+  ["a manual run of another commit", [run({ headSha: OLD })]],
+  ["only the pull request's run", [run({ event: "pull_request" })]],
+  ["a list that cannot be read", undefined],
+] as const)("ff.sh starts the run on main with %s", (_reason, runs) => {
+  const gh = stubbed(SKIPPED_E2E(runs), LANDED);
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("MAIN-CI-DISPATCHED");
+  expect(gh.calls()).toContain(DISPATCH);
 });

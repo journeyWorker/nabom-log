@@ -103,6 +103,6 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 `canon gate check`가 evidence가 stale이거나 없다고 할 때 기록한다. 그 커밋이 public main에 있고 CI 전체 실행(밤, 수동)이 성공했으면, 시험을 다시 돌리지 않고 그 커밋을 checkout해 `bun run evidence:refresh --from-run <run id> --actor <이름> --session <세션> --role implementer`를 쓴다. 그 실행의 `unit-junit`, `e2e-junit` artifact(30일)를 받아 그 커밋의 증거로 남기고 `--ref`에 실행 주소를 적는다.
 
 - 거절: 실행이 성공으로 끝나지 않음, 실행의 head가 `HEAD`와 다름, `HEAD`가 public main에 없음, junit에 실패가 있거나 artifact가 없음, 추적 파일에 커밋되지 않은 변경이 있음.
-- pull request 실행(release PR 포함)은 base와 합친 tree를 시험하므로 받지 않는다. main에서 밤에 돈 실행이나 수동 실행의 id를 쓴다.
+- pull request 실행(release PR 포함)은 base와 합친 tree를 시험하므로 받지 않는다. 그 커밋에서 돈 수동 실행(main에 넣기 전 가지에서 돈 것 포함, `ff.sh`가 `MAIN-CI-ALREADY-PASSED`로 출력한다)이나 main에서 밤에 돈 실행의 id를 쓴다.
 - CI는 `tools/test/real-tree.test.ts`를 빼므로 `app.checks.01`, `app.seeded.01`은 이 길로 기록되지 않고 전의 증거가 남는다. 둘이 stale이면 sandbox에서 그 파일을 돌려 그 junit을 기록한다: `bun run test tools/test/real-tree.test.ts --reporter=junit --outputFile=test-results/real-tree-junit.xml` 다음 `bun run canon evidence add-all --report junit:test-results/real-tree-junit.xml --actor <이름> --session <세션> --role implementer`.
 - `--from-run` 없는 `bun run evidence:refresh`는 전체 시험을 그 자리에서 돌려 `HEAD`에 기록한다.

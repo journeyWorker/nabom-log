@@ -26,10 +26,13 @@ on:
 permissions:
   contents: read
 
-# A pull request's newer push replaces its running check; the nightly and a manual run are queued, never cancelled.
+# A newer push of a pull request, and a newer manual run of a branch other than main, cancel the one before: its commit is
+# no longer the branch's head, which is all that `tools/pr/ff.sh` puts on main. A running manual run of main and the
+# nightly are never cancelled: each is the full run of a commit on main, which `evidence:refresh --from-run` records, and
+# landings that follow each other would leave none of them finished.
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
 
 jobs:
   check:
@@ -77,6 +80,10 @@ jobs:
       # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes.
       # A run of every test also writes junit, which `evidence:refresh --from-run` records (the reporters named here are
       # the ones vitest takes on a runner by itself, so the log reads the same).
+      # The related tests take a worker for each of the runner's 4 threads (vitest leaves one of them to its own process,
+      # which has next to nothing to do once the files are transformed). Not more than the threads: the screen tests work
+      # rather than wait, and a starved one misses its `findBy`. A run of every test keeps vitest's own number: beside the
+      # screens it has the tests that start compilers and local servers of their own.
       - name: Test
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -87,7 +94,7 @@ jobs:
             bun run test --exclude tools/test/real-tree.test.ts \
               --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/unit-junit.xml
           else
-            bun run test --exclude tools/test/real-tree.test.ts --changed "origin/$BASE_REF" --passWithNoTests
+            bun run test --exclude tools/test/real-tree.test.ts --changed "origin/$BASE_REF" --passWithNoTests --maxWorkers=100%
           fi
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
@@ -116,7 +123,9 @@ jobs:
           esac
           if [ -z "${run:-}" ]; then
             if git rev-parse --verify --quiet "$base^{commit}" > /dev/null; then
-              if git diff --name-only "$base" HEAD | grep -Eq "$tooling"; then run=true; else run=false; fi
+              # not a pipe into `grep -q`: it ends at the first match, and under pipefail the writer's SIGPIPE reads as no match
+              changed=$(git diff --name-only "$base" HEAD)
+              if grep -Eq "$tooling" <<<"$changed"; then run=true; else run=false; fi
             else
               run=true
             fi
@@ -189,9 +198,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-  # A run on main (the nightly, or the one tools/pr/ff.sh starts after a PR whose release-only jobs were skipped) has no
-  # PR to show its failure on, and two nightlies failed unseen (runs 46911946846 and 47188628152). Its failure opens one
-  # issue, or comments on the one still open, so it is in the issue list that is read between releases.
+  # A run on main (the nightly, or the one tools/pr/ff.sh starts after a PR whose release-only jobs were skipped and whose
+  # commit no manual run had passed) has no PR to show its failure on, and two nightlies failed unseen (runs 46911946846
+  # and 47188628152). Its failure opens one issue, or comments on the one still open, so it is in the issue list that is
+  # read between releases.
   main-failed:
     needs: [check, atip, web-dawn, e2e]
     if: failure() && github.event_name != 'pull_request'

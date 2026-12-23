@@ -5,7 +5,8 @@
  * last, and what the head counts are records. Real time on purpose: the typing rests for `SAVE_AFTER_MS` between the bursts,
  * the one delay the screen itself waits for; no fake clock reaches the app's own timers across the device's store.
  */
-import { expect } from "vite-plus/test";
+import { expect, onTestFinished, vi } from "vite-plus/test";
+import { SAVE_AFTER_MS } from "~/entities/day-record/model/use-autosave.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
@@ -147,10 +148,17 @@ scenario(
     await toReviewStep(user, "line");
     cutConnection();
     await user.click(await screen.findByRole("textbox", { name: m.record_line_label() }));
-    // in one go: typed key by key, a slow machine rests longer than the 1.5s after which it is written anyway
+    // the typing never comes to rest here, however slow the machine: what writes the line is the focus leaving it
+    const realTimeout = window.setTimeout.bind(window);
+    vi.spyOn(window, "setTimeout").mockImplementation(((run: TimerHandler, ms?: number) =>
+      ms === SAVE_AFTER_MS ? 0 : realTimeout(run, ms)) as typeof window.setTimeout);
+    onTestFinished(() => void vi.restoreAllMocks());
+    // the emotion chosen on the way here may still wait beside it
+    const ofLine = async () =>
+      (await waitingWrites()).filter((row) => row.operation === "days.line").map(textOf);
     await user.paste("바로 적기");
-    expect(await waitingWrites()).toHaveLength(0);
+    expect(await ofLine()).toEqual([]);
     await user.tab();
-    await waitFor(async () => expect(await waitingWrites()).toHaveLength(1), { timeout: 1200 });
+    await waitFor(async () => expect(await ofLine()).toEqual(["바로 적기"]));
   },
 );

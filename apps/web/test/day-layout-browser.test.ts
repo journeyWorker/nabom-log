@@ -156,11 +156,19 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
             before,
           )
           .finally(release);
-        await tab.evaluate(
-          change === "date"
-            ? `document.querySelector('[role=group][aria-label="이번 주"] [aria-current=date]').nextElementSibling.click()`
-            : `[...document.querySelectorAll('[role=radio]')].find((radio) => radio.textContent === ${JSON.stringify(m.day_view_timetable())}).click()`,
-        );
+        if (change === "date") {
+          /* past the head, at the day's end: a head that is seen stays as another day is opened, and the band is folded under it (`schedule.day-scroll.32`) */
+          await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 100000`);
+          await untilTrue(tab, `document.querySelector("[data-slot=passed-line]") !== null`);
+          await tab.evaluate(`document.querySelector("[data-slot=next-day]").click()`);
+          await untilTrue(
+            tab,
+            `document.querySelector("main h2").textContent.startsWith("12월 1일") && document.querySelector("[data-slot=day-scroll]").getAttribute("aria-busy") === "false"`,
+          );
+        } else
+          await tab.evaluate(
+            `[...document.querySelectorAll('[role=radio]')].find((radio) => radio.textContent === ${JSON.stringify(m.day_view_timetable())}).click()`,
+          );
         const band = `document.querySelector('${active} [data-slot=untimed-band]')`;
         await untilTrue(
           tab,

@@ -26,14 +26,15 @@ type Box = readonly [number, number, number, number];
 
 /**
  * The name under the big face before another emotion is pressed, and the same words as they leave: where they are drawn
- * and how high one line is.
+ * and how high one line is. `write` keeps an emotion of the person's own, whose name is more than a line of its room
+ * holds: its letters are set apart until it is, as how wide a name is drawn differs by the fonts of the machine.
  */
 const nameLeaving = async (
   width: number,
   from: string,
   to: string,
   write?: (today: string) => string,
-): Promise<{ before: Box; leaving: Box; line: number }> => {
+): Promise<{ before: Box; leaving: Box; line: number; room: number }> => {
   const tab = await openMoodStep(theLab(), "never", write);
   await tab.viewport(width, 844);
   return tab.evaluate(`(async () => {
@@ -49,7 +50,14 @@ const nameLeaving = async (
     press(place(${JSON.stringify(from)}));
     await until(() => name.textContent === ${JSON.stringify(from)});
     await frames(3);
-    const before = box(name.querySelector("[data-fade-active]"));
+    const line = parseFloat(getComputedStyle(name).lineHeight);
+    const room = name.clientWidth;
+    const standing = () => box(name.querySelector("[data-fade-active]"));
+    const fills = () => standing()[3] > line * 1.5 || standing()[2] > room;
+    for (let apart = 1; ${String(write !== undefined)} && !fills() && apart <= 20; apart += 1)
+      name.style.letterSpacing = apart + "px";
+    await frames(3);
+    const before = standing();
     /* the name's fades run at a hundredth of their speed: the leaving words are there however late a frame comes */
     const animate = Element.prototype.animate;
     Element.prototype.animate = function (...args) {
@@ -61,7 +69,7 @@ const nameLeaving = async (
     const gone = () => name.querySelector("[aria-hidden=true]");
     await until(() => gone() !== null);
     await frames(2);
-    return { before, leaving: box(gone()), line: parseFloat(getComputedStyle(name).lineHeight) };
+    return { before, leaving: box(gone()), line, room };
   })()`);
 };
 
@@ -168,8 +176,57 @@ describe("app.review.26: the name that leaves stays where it was", () => {
 
   test("app.review.26: at 280 wide a word too long to break at fades where it stood", async () => {
     const long = "아주아주긴감정임";
-    const { before, leaving } = await nameLeaving(280, long, "불안함", own(long));
+    const { before, leaving, line, room } = await nameLeaving(280, long, "불안함", own(long));
+    expect(before[3] > line * 1.5 || before[2] > room, "the word is more than its room").toBe(true);
     expectSameBox(leaving, before);
+  }, 120_000);
+
+  test("app.review.26: pressed on before a name has gone, each leaves from where it stood, and one pressed back to stands there", async () => {
+    const tab = await openMoodStep(theLab(), "never");
+    const seen = await tab.evaluate<ReadonlyArray<readonly [string, Box, Box]>>(`(async () => {
+      const { until, press, radios, frames } = window.tile;
+      const place = (name) => radios().findIndex((radio) => radio.getAttribute("aria-label").includes(name));
+      const name = document.querySelector(${JSON.stringify(`section[aria-label="${m.record_step_mood()}"] p`)});
+      /* the name's piece that says \`text\`, standing or leaving */
+      const piece = (text) => [...name.firstElementChild.children].find((each) => each.textContent === text);
+      const box = (text) => {
+        const range = document.createRange();
+        range.selectNodeContents(piece(text));
+        const { left, top, width, height } = range.getBoundingClientRect();
+        return [left, top, width, height];
+      };
+      /* where each name was drawn while it was the one standing */
+      const stood = {};
+      const pressed = async (text) => {
+        press(place(text));
+        await until(() => piece(text)?.hasAttribute("data-fade-active"));
+        await frames(3);
+        stood[text] ??= box(text);
+      };
+      await pressed("열정가득");
+      /* every piece stays while the test runs: the name's fades run at a thousandth of their speed */
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (...args) {
+        const animation = animate.apply(this, args);
+        if (name.contains(this)) animation.playbackRate = 0.001;
+        return animation;
+      };
+      const seen = [];
+      const look = (when, text) => seen.push([when + ": " + text, stood[text], box(text)]);
+      await pressed("불안함");
+      look("one leaving", "열정가득");
+      await pressed("설렘");
+      look("two leaving", "열정가득");
+      look("two leaving", "불안함");
+      await pressed("열정가득");
+      look("pressed back", "열정가득");
+      look("pressed back", "불안함");
+      look("pressed back", "설렘");
+      return seen;
+    })()`);
+    expect(seen).toHaveLength(6);
+    for (const [when, stood, now] of seen)
+      for (const [at, value] of now.entries()) expect(value, when).toBeCloseTo(stood[at] ?? 0, 0);
   }, 120_000);
 });
 

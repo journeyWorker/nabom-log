@@ -14,19 +14,20 @@ interface Place {
 /**
  * A leaving inline layer stays where it was and as large. `inset-0` alone gives it the size of its slot, which is by
  * then the size of what comes: a longer word was folded into a shorter one's width (감정 이름 `열정가득` → `불안함`),
- * and a layer with nothing coming was folded to nothing. Read before the commit that changes the slot, as motion's
- * `popLayout` does, but against the screen, so that a centred slot that narrows does not carry it along. The layer is
- * `flow-root` while it stands too: a child's margin (`동네 고르기`'s `-my-2.5`) went through a block layer that stood
- * and not through the positioned one that left, which drew the child 10px higher as it left.
+ * and a layer with nothing coming was folded to nothing. Read before every commit while it leaves, as the slot can
+ * change again before it has gone (a third name pressed), and against the screen, so that a centred slot that narrows
+ * does not carry it along. The layer is `flow-root` while it stands too: a child's margin (`동네 고르기`'s `-my-2.5`)
+ * went through a block layer that stood and not through the positioned one that left, which drew the child 10px higher
+ * as it left.
  */
 class KeepPlace extends Component<{
   readonly present: boolean;
   readonly layer: { readonly current: HTMLElement | null };
   readonly children: ReactNode;
 }> {
-  override getSnapshotBeforeUpdate(was: KeepPlace["props"]): Place | null {
+  override getSnapshotBeforeUpdate(): Place | null {
     const layer = this.props.layer.current;
-    if (!was.present || this.props.present || layer === null) return null;
+    if (this.props.present || layer === null) return null;
     const { width, height } = getComputedStyle(layer);
     const { left, top } = layer.getBoundingClientRect();
     return { width, height, left, top };
@@ -39,7 +40,8 @@ class KeepPlace extends Component<{
     if (this.props.present && !was.present)
       Object.assign(layer.style, { width: "", height: "", left: "", top: "" });
     if (place === null) return;
-    Object.assign(layer.style, { width: place.width, height: place.height });
+    // where the slot puts it now, with no offset of its own, is what the offset is counted from
+    Object.assign(layer.style, { width: place.width, height: place.height, left: "", top: "" });
     const now = layer.getBoundingClientRect();
     Object.assign(layer.style, {
       left: `${place.left - now.left}px`,

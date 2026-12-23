@@ -374,27 +374,49 @@ test("record.photo.27: a photo kept without a place, said not to have got on, is
   expect(notices()).toBe(1);
 });
 
+/** The store takes the next judging and never answers it; says whether it has taken it. */
+const silentJudging = async (): Promise<() => boolean> => {
+  const store = await openStoreOfApp();
+  if (store === undefined) throw new Error("the store is not open");
+  const real = store.transaction.bind(store);
+  let hung = false;
+  // the judging is the one transaction over four tables
+  const spy = vi.spyOn(store, "transaction").mockImplementation(((...asked: unknown[]) => {
+    if (!hung && Array.isArray(asked[1]) && asked[1].length === 4) {
+      hung = true;
+      return new Promise(() => undefined);
+    }
+    return (real as (...each: unknown[]) => unknown)(...asked);
+  }) as typeof store.transaction);
+  onTestFinished(() => spy.mockRestore());
+  return () => hung;
+};
+
 test("record.photo.26: a judging the store never answers does not stop the next one", async () => {
   installLocks();
   try {
     await startDiary();
-    const store = await openStoreOfApp();
-    if (store === undefined) throw new Error("the store is not open");
-    const real = store.transaction.bind(store);
-    let hung = false;
-    // the judging is the one transaction over four tables: the store takes the first and says nothing
-    const spy = vi.spyOn(store, "transaction").mockImplementation(((...asked: unknown[]) => {
-      if (!hung && Array.isArray(asked[1]) && asked[1].length === 4) {
-        hung = true;
-        return new Promise(() => undefined);
-      }
-      return (real as (...each: unknown[]) => unknown)(...asked);
-    }) as typeof store.transaction);
-    onTestFinished(() => spy.mockRestore());
+    const hung = await silentJudging();
     await addPlace(FIRST);
-    await waitFor(() => expect(hung).toBe(true), PICK_WAIT);
+    await waitFor(() => expect(hung()).toBe(true), PICK_WAIT);
     comeToFront();
     await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.27: an original is made small by the look whose judging the store did not answer", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    takeUploads();
+    const hung = await silentJudging();
+    await keepOriginal(FIRST, "x");
+    // the place turning up is looked at once, and nothing looks again
+    await addPlace(FIRST, { original: true });
+    await waitFor(() => expect(onServer()).toEqual(["x"]), PICK_WAIT);
+    expect(hung()).toBe(true);
   } finally {
     removeLocks();
   }

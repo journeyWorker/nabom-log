@@ -7,6 +7,7 @@ import {
 } from "../lib/image/index.ts";
 import { reportDeviceWriteFailure, reportPhotoFailure } from "../telemetry/index.ts";
 import {
+  StoreClosed,
   openStoreOf,
   type NabomDb,
   type PhotoFileBytes,
@@ -542,7 +543,13 @@ export async function resumePhotoIntake(
   const stage: Stage = { store, owner, within, signal, held };
   // judged before the reducer's turn: while another window makes photos small, a lost place must not go on turning
   await drain(stage, undefined, outcome, async () => {
-    await judgeInTurn(stage, outcome);
+    try {
+      await judgeInTurn(stage, outcome);
+    } catch (error) {
+      if (error instanceof StoreClosed || !current(store, owner, signal)) throw error;
+      // failure-policy: a silent store's places wait for the next look; the originals are still made small now
+      reportDeviceWriteFailure("photos.attach", error);
+    }
     placesJudged();
     whenLetGo(held.splice(0), signal, again);
   });

@@ -222,6 +222,10 @@ function Line({
   );
 }
 
+/** What is drawn of the line: every part, or (`brief`) what was done alone. */
+const drawnOf = (parts: ReadonlyArray<Part>, brief: boolean): ReadonlyArray<Part> =>
+  brief ? parts.filter((part) => part.key === "done") : parts;
+
 /**
  * "계획한 일 4개 중 3개 해냄 · 미룸 1 · 보너스 스티커 1": the parts that are 0 are left out, and with no plan "계획한 일 N개 중 M개 해냄" is too.
  * A day ahead says "계획한 일 4개": nothing is done on a day that has not come, and a 0 there reads as a judgement (C-7 of
@@ -230,19 +234,25 @@ function Line({
  * clear in 200ms and one that goes thins out in 150ms, and the rest of the line is carried over the same length. What the
  * person did not do (the first values, a read that came late, another device's, a write the server did not take and the
  * screen gives back, another day) is drawn at once, as is everything with reduced motion.
+ * With something after it on its line (`brief`) only what was done is drawn, so that is never cut; a reader is still told
+ * the whole sentence.
  */
 export function DaySummaryLine({
   summary,
   ahead,
+  brief = false,
 }: {
   readonly summary: DaySummary;
   /** The day has not come. */
   readonly ahead: boolean;
+  /** Something stands after it on its line. */
+  readonly brief?: boolean;
 }) {
   const reduce = useReducedMotion();
   const lefts = useRef(new Map<string, number>()).current;
   const [seen, setSeen] = useState({
     summary,
+    brief,
     /* a line that does not move is drawn again whole, so nothing of an earlier roll is left on it */
     epoch: 0,
     used: lastPersonMove(),
@@ -256,6 +266,7 @@ export function DaySummaryLine({
     [],
   );
   if (
+    seen.brief !== brief ||
     seen.summary.total !== summary.total ||
     seen.summary.done !== summary.done ||
     seen.summary.postponed !== summary.postponed ||
@@ -263,10 +274,11 @@ export function DaySummaryLine({
   ) {
     const took = takePersonMove(seen.used);
     const moves = took.moves && !reduce;
-    const before = partsOf(seen.summary, ahead);
-    const after = partsOf(summary, ahead);
+    const before = drawnOf(partsOf(seen.summary, ahead), seen.brief);
+    const after = drawnOf(partsOf(summary, ahead), brief);
     setSeen({
       summary,
+      brief,
       epoch: moves ? seen.epoch : seen.epoch + 1,
       used: took.used,
       shift: after.length < before.length ? DURATIONS.fast : DURATIONS.base,
@@ -289,12 +301,12 @@ export function DaySummaryLine({
         : [],
     });
   }
-  const parts = partsOf(summary, ahead);
-  const sentence = parts.map(sayPart).join(" · ");
+  const all = partsOf(summary, ahead);
+  const sentence = all.map(sayPart).join(" · ");
   return (
     <Line
       key={seen.epoch}
-      parts={parts}
+      parts={drawnOf(all, brief)}
       shift={seen.shift}
       sentence={sentence}
       appear={seen.appear}

@@ -291,27 +291,26 @@ scenario(
 
 scenario(
   "app.day.10",
-  "folding and unfolding the window keeps the day's elements, what was typed and where the axis was",
+  "folding and unfolding the window keeps the day's elements and what was typed (that the hour that is seen stays is a real browser's to say: schedule.day-scroll.19)",
   async () => {
     dayHolds(past);
     const { user } = await openApp(dayAt(past));
     const day = await theDayAsDrawn(past);
-    const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
     const line = within(day).getByRole("textbox", { name: m.day_add() }) as HTMLInputElement;
     await user.type(line, "접어도 남는 글");
-    fireEvent.scroll(scroller, { target: { scrollTop: 240 } });
     const hour = hourButton(day, `${m.time_pm()} 3시`);
     device.viewport(802, 740);
     await settle(100);
     expect(day.isConnected).toBe(true);
-    expect(day.querySelector("[data-slot=day-scroll]")).toBe(scroller);
+    /* another box of the day scrolls, around the same rows and hours */
+    expect(day.querySelector("[data-slot=day-scroll]")?.contains(hour)).toBe(true);
     expect(hourButton(day, `${m.time_pm()} 3시`)).toBe(hour);
-    expect(scroller.scrollTop).toBe(240);
     device.viewport(390, 844);
     await settle(100);
     expect(within(day).getByRole("textbox", { name: m.day_add() })).toBe(line);
     expect(line.value).toBe("접어도 남는 글");
-    expect(day.querySelector("[data-slot=day-scroll]")).toBe(scroller);
+    expect(hourButton(day, `${m.time_pm()} 3시`)).toBe(hour);
+    expect(day.querySelector("[data-slot=day-scroll]")?.contains(hour)).toBe(true);
   },
 );
 

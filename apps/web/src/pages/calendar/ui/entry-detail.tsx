@@ -15,6 +15,7 @@ import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { IconTrash } from "~/shared/ui/art/index.ts";
 import {
   Button,
@@ -233,13 +234,14 @@ function FixedEntry({
             <Button
               variant="outline"
               size="touch"
-              onClick={() =>
+              onClick={() => {
+                openDayAnew(endedOn);
                 void navigate({
                   to: "/day/$date",
                   params: { date: endedOn },
                   replace: true,
-                })
-              }
+                });
+              }}
             >
               {m.day_view_date({ date: formatShort(endedOn) })}
             </Button>

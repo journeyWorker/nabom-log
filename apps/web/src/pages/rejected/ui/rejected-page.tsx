@@ -2,6 +2,7 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { ConfirmDialog, Item, ErrorState, AppBar, Skeleton } from "~/shared/ui/index.ts";
 import { useRecords, type RecordView } from "../model/use-records.ts";
 import { RecordRow } from "./record-row.tsx";
@@ -77,8 +78,10 @@ export function RejectedPage() {
                           each.rejectedId !== undefined && records.resend(each.rejectedId),
                         onCopy: records.copy,
                         onDelete: (each) => setAsked({ view: each, open: true }),
-                        onOpenDay: (day) =>
-                          void navigate({ to: "/day/$date", params: { date: day } }),
+                        onOpenDay: (day) => {
+                          openDayAnew(day);
+                          void navigate({ to: "/day/$date", params: { date: day } });
+                        },
                       }}
                     />
                   ))}

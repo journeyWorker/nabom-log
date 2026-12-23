@@ -13,6 +13,7 @@ import {
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { eun } from "~/shared/lib/josa.ts";
 import { formatShort, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import {
   Button,
   ErrorState,
@@ -303,12 +304,13 @@ function RestForm() {
                       onClick={() => {
                         const day = problem.day;
                         /* the choices stay in this page's place in the history: the way back from the day finds them */
-                        if (day !== undefined)
-                          void router.navigate({
-                            to: "/day/$date",
-                            params: { date: day },
-                            ignoreBlocker: true,
-                          });
+                        if (day === undefined) return;
+                        openDayAnew(day);
+                        void router.navigate({
+                          to: "/day/$date",
+                          params: { date: day },
+                          ignoreBlocker: true,
+                        });
                       }}
                     >
                       {m.day_view_date({ date: formatShort(problem.day) })}

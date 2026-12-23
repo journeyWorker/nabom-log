@@ -5,6 +5,7 @@ import {
   makeDate,
   partsOf,
   weekdayOf,
+  weekdayShortLabel,
   weekStartOf,
   type LocalDate,
 } from "~/shared/lib/dates.ts";
@@ -29,14 +30,19 @@ export const weekNumberOf = (date: LocalDate): number => {
   return Math.ceil((day + weekdayOf(makeDate(year, month, 1))) / 7);
 };
 
+const nthOf = (date: LocalDate): string => (NTH[weekNumberOf(date) - 1] ?? NTH[5])();
+
 /** `11월 넷째 주`: named by the month and the week of the day that is open. */
-export const formatWeekTitle = (date: LocalDate): string => {
-  const { month } = partsOf(date);
-  return m.day_week_title({
-    month,
-    nth: (NTH[weekNumberOf(date) - 1] ?? NTH[5])(),
+export const formatWeekTitle = (date: LocalDate): string =>
+  m.day_week_title({ month: partsOf(date).month, nth: nthOf(date) });
+
+/** `넷째 주 · 22일 화`: the week and the day, once the date line has gone by under the head. */
+export const formatPassedTitle = (date: LocalDate): string =>
+  m.day_week_passed({
+    nth: nthOf(date),
+    day: partsOf(date).day,
+    weekday: weekdayShortLabel(weekdayOf(date)),
   });
-};
 
 /** The same day of the week, a week before or after. */
 export const stepWeek = (date: LocalDate, by: -1 | 1): LocalDate => addDays(date, by * 7);

@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 
 /** The week changes this same surface. Unseat the old rows on release instead of holding them for a document snapshot. */
 export function useDayTurn(date: LocalDate, today: LocalDate) {
@@ -10,6 +11,7 @@ export function useDayTurn(date: LocalDate, today: LocalDate) {
   const goTo = (target: LocalDate): void => {
     if (target === date) return;
     setLeaving(date);
+    openDayAnew(target);
     void navigate(
       target === today
         ? { to: "/day", replace: true, viewTransition: false }

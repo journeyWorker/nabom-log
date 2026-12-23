@@ -140,6 +140,7 @@ export function SidePlace({
   onGhost,
   onUntimed,
   onOverDay,
+  onCarry,
   onDrop,
 }: {
   readonly groups: ReadonlyArray<UnplacedGroup> | undefined;
@@ -158,6 +159,8 @@ export function SidePlace({
   readonly onUntimed: (over: boolean) => void;
   /** The carried row is over a day of the week strip: that day is outlined, and the row is put on it with no time. */
   readonly onOverDay: (day: string | undefined) => void;
+  /** A row is out of the column in the person's hand, wherever it is over; `false` once it is let go or back. */
+  readonly onCarry: (carrying: boolean) => void;
   readonly onDrop: (item: PlanItem, landing: Landing) => void;
 }) {
   const actions = useScheduleActions();
@@ -168,6 +171,7 @@ export function SidePlace({
   const outside = useCarryOut<PlanItem>({
     onFloat: (next) => {
       setFloating(next);
+      onCarry(next !== undefined);
       const landing = next === undefined ? undefined : landingAt(next.point);
       const span = landing?.kind === "time" ? landing.span : undefined;
       onUntimed(landing?.kind === "untimed");
@@ -177,6 +181,7 @@ export function SidePlace({
       onGhost(span);
     },
     onDrop: (item, point) => {
+      onCarry(false);
       const landing = landingAt(point);
       if (landing !== undefined) onDrop(item, landing);
     },

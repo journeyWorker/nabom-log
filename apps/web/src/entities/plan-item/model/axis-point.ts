@@ -28,6 +28,24 @@ export type Landing =
 export const dayScroller = (): HTMLElement | null =>
   document.querySelector<HTMLElement>("[data-slot=day-scroll]");
 
+/**
+ * Down to where the top of the scroll is covered (the window's y): by the line that stands over the hours once the band
+ * has gone by, or by the head held over them. What is under it is not seen, so nothing lands there and a drag is at the
+ * edge under it. The top of the scroll itself (`top`, when it is known already) when nothing covers it.
+ */
+export const coverEnd = (
+  scroller: HTMLElement,
+  top = scroller.getBoundingClientRect().top,
+): number => {
+  let end = top;
+  for (const cover of scroller.querySelectorAll("[data-day-cover]"))
+    end = Math.max(end, cover.getBoundingClientRect().bottom);
+  return end;
+};
+
+/** Where the day's own rows begin: its list, or the band and the hours. The head over them is no place of the day. */
+const ROWS = "[data-slot=day-list], [data-slot=untimed-band], [data-slot=time-axis]";
+
 export const landingAt = ({ x, y }: Point): Landing | undefined => {
   /* a day of the small month (the place column): dropped on it a row is on that day with no time */
   const cell = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-place-day]");
@@ -37,6 +55,8 @@ export const landingAt = ({ x, y }: Point): Landing | undefined => {
   if (scroller === null) return undefined;
   const box = scroller.getBoundingClientRect();
   if (x < box.left || x > box.right || y < box.top || y > box.bottom) return undefined;
+  const rows = scroller.querySelector(ROWS)?.getBoundingClientRect().top ?? box.top;
+  if (y < Math.max(coverEnd(scroller, box.top), rows)) return undefined;
   /* the day shown as its list has no hours: a row dropped on it is on the day with no time */
   const axis = document.querySelector<HTMLElement>("[data-slot=time-axis]");
   if (axis === null) return { kind: "untimed" };

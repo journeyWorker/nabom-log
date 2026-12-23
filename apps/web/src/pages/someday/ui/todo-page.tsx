@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CarriedRow, placeAddress } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { AppBar, Columns } from "~/shared/ui/index.ts";
 import type { Pane } from "../model/pane.ts";
@@ -96,13 +97,14 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
           held={held.ids}
           routines={routines}
           onOpenTodo={(id) => open({ to: "/someday/$id", params: { id } }, id)}
-          onOpenEvent={(id, date) =>
+          onOpenEvent={(id, date) => {
+            openDayAnew(date);
             void navigate(
               id === undefined
                 ? { to: "/day/$date", params: { date } }
                 : { to: "/day/$date/items/$id", params: { date, id } },
-            )
-          }
+            );
+          }}
           onWriteSchedule={() => open({ to: "/someday/write/schedule" }, WRITE_SCHEDULE_OPENER)}
           onWriteEvent={(title) => open({ to: "/someday/write/event", search: { title } })}
           onPlace={place}

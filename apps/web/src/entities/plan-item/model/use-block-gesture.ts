@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
+import { coverEnd } from "./axis-point.ts";
 import { edgeScroll } from "./edge-scroll.ts";
 import { HOUR_PX } from "./day-axis.ts";
 import { dragged, type DragMode, type Span } from "./time-steps.ts";
@@ -65,7 +66,10 @@ export function useBlockGesture(options: Options) {
       latest.current.onPreview(current);
     };
     const scrollUnder = (): void => {
-      if (scroller !== null) scrollEdge(scroller, lastY);
+      if (scroller !== null) {
+        const { top, bottom } = scroller.getBoundingClientRect();
+        scrollEdge(scroller, lastY, { top: coverEnd(scroller, top), bottom });
+      }
       apply();
       frame = window.requestAnimationFrame(scrollUnder);
     };

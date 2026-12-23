@@ -2,6 +2,7 @@ import { InstallGuide } from "~/features/install-guide/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
+import type { DayArrangement } from "../../model/use-day-arrangement.ts";
 import { WeekHead } from "./week-head.tsx";
 import { WeekStrip } from "./week-strip.tsx";
 
@@ -9,30 +10,72 @@ import { WeekStrip } from "./week-strip.tsx";
 const TOO_LOW_TO_TYPE = 480;
 
 /**
- * The head of the day tab: the week, named and stepped; the offer of the home screen on the app's first screen, closed
- * with one press; the week's seven days, pressed to open one or to put a to-do in hand on it. The keyboard was the
- * person's doing: in a low window the head folds away in 200ms for the line that is written, and comes back with it.
+ * The keyboard was the person's doing: in a low window the head and the week over the rows fold away in 200ms for the line
+ * that is written, and come back with it. On a phone they do not: the week scrolls with the day, and folding what is over
+ * the line would slide it.
  */
+const useFoldsForTyping = (arrangement: DayArrangement): boolean => {
+  const typing = useKeyboardUp();
+  return typing && arrangement !== "phone" && window.innerHeight < TOO_LOW_TO_TYPE;
+};
+
+/** The head of the day tab: the week, named and stepped. On a phone the day goes by under it, and it says which. */
 export function DayHead({
   date,
   today,
   onGo,
-  over,
-  onPlace,
+  arrangement,
+  datePassed,
+  scrolled,
+  onTop,
 }: {
   readonly date: LocalDate;
   readonly today: LocalDate;
   readonly onGo: (target: LocalDate) => void;
+  readonly arrangement: DayArrangement;
+  /** The date line has gone by. */
+  readonly datePassed: boolean;
+  /** Something of the day has gone under the head. */
+  readonly scrolled: boolean;
+  readonly onTop: () => void;
+}) {
+  const phone = arrangement === "phone";
+  return (
+    <Collapse show={!useFoldsForTyping(arrangement)} duration="base">
+      <WeekHead
+        date={date}
+        today={today}
+        onGo={onGo}
+        passed={phone && datePassed}
+        scrolled={phone ? scrolled : undefined}
+        onTop={onTop}
+      />
+    </Collapse>
+  );
+}
+
+/**
+ * The week's seven days, pressed to open one or to put a to-do in hand on it. Where the list alone scrolls (`asIs`) the
+ * offer of the home screen stands over them; elsewhere it is the day's last line (`DayPage`).
+ */
+export function DayWeek({
+  date,
+  onGo,
+  arrangement,
+  over,
+  onPlace,
+}: {
+  readonly date: LocalDate;
+  readonly onGo: (target: LocalDate) => void;
+  readonly arrangement: DayArrangement;
   /** The day a carried row is over. */
   readonly over?: LocalDate | undefined;
   /** A to-do is in hand: a press on a day puts it there with no time. */
   readonly onPlace?: ((date: LocalDate) => void) | undefined;
 }) {
-  const folded = useKeyboardUp() && window.innerHeight < TOO_LOW_TO_TYPE;
   return (
-    <Collapse show={!folded} duration="base">
-      <WeekHead date={date} today={today} onGo={onGo} />
-      <InstallGuide className="shrink-0 px-margin pt-2" />
+    <Collapse show={!useFoldsForTyping(arrangement)} duration="base">
+      {arrangement === "asIs" && <InstallGuide className="shrink-0 px-margin pt-2" />}
       <WeekStrip date={date} onPick={onGo} over={over} onPlace={onPlace} />
     </Collapse>
   );

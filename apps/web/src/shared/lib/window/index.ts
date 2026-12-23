@@ -7,3 +7,4 @@ export { useConnectionReturns, useOnline } from "./online.ts";
 export { useVisibleArea, type VisibleArea } from "./visible-area.ts";
 export { holdSelection } from "./hold-selection.ts";
 export { ESCAPE_RANK, useEscape, type EscapeRank } from "./escape-chain.ts";
+export { useScrollEdges } from "./scroll-edges.ts";

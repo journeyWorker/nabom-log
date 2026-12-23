@@ -23,6 +23,7 @@ export function DayList({
   onReorder,
   ending = false,
   onPlaceEnd,
+  place = false,
 }: {
   /** The day's rows in the order they were written. */
   readonly rows: ReadonlyArray<Entry>;
@@ -41,6 +42,8 @@ export function DayList({
   readonly ending?: boolean;
   /** A to-do is in hand: the outline at the end is a place to press. */
   readonly onPlaceEnd?: (() => void) | undefined;
+  /** A row's time says where the plan is too. */
+  readonly place?: boolean;
 }) {
   return (
     <div data-slot="day-list" className="px-margin pb-6">
@@ -58,6 +61,7 @@ export function DayList({
             entry={entry}
             bonus={bonus(entry)}
             withTime
+            place={place}
             onToggle={onToggle}
             onOpen={onOpen}
             onDefer={onDefer}

@@ -88,7 +88,7 @@ export function EndGhost({
   return (
     <>
       <div ref={end} aria-hidden />
-      <div ref={held} className="sticky bottom-2 z-10">
+      <div ref={held} className="sticky bottom-2 z-30">
         <Collapse show={show} duration="base">
           {onPlace === undefined ? (
             <div data-slot="drop-end" className={look}>

@@ -46,6 +46,8 @@ const pressOnce = async (find: string, name: string): Promise<{ moved: boolean; 
   await wait(100);
   await tab.viewport(411, 283);
   await wait(700);
+  /* the head of the day scrolls with the line that is written: the person goes back up to it, the keyboard still up */
+  await tab.evaluate(`document.querySelector("[data-slot=day-scroll]").scrollTop = 0`);
   await rest(tab);
   const at = await centre(tab, find, false);
   await tab.mouse("mousePressed", at.x, at.y);

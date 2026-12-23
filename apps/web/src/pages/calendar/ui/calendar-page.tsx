@@ -10,6 +10,7 @@ import {
   type YearMonth,
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
@@ -76,11 +77,13 @@ export function CalendarPage() {
   const openDay = (date: LocalDate) => {
     remember(`day:${date}`);
     setComing(false);
+    openDayAnew(date);
     void navigate({ to: "/day/$date", params: { date } });
   };
   /* from 840px the day is chosen for the column beside the calendar and the tab stays; under it (and in 600 to 839px) the day opens in the day tab */
   const pressDay = (date: LocalDate) => {
     if (!beside) return openDay(date);
+    if (date !== chosen) openDayAnew(date);
     void navigate({
       to: "/calendar",
       search: { ...(search.m === undefined ? {} : { m: search.m }), d: date },

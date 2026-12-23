@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Outside } from "~/shared/ui/index.ts";
-import { dayScroller, type Point } from "./axis-point.ts";
+import { coverEnd, dayScroller, type Point } from "./axis-point.ts";
 import { edgeScroll } from "./edge-scroll.ts";
 
 interface Options<Item> {
@@ -40,7 +40,8 @@ export function useCarryOut<Item>(options: Options<Item>): Outside<Item> {
         const over =
           x >= measured.left && x <= measured.right && y >= measured.top && y <= measured.bottom;
         /* the place it would land in moves with the scroll: the screen is told again */
-        if (scroll(scroller, over ? y : undefined, measured)) latest.current.onFloat(now);
+        const edges = { top: coverEnd(scroller, measured.top), bottom: measured.bottom };
+        if (scroll(scroller, over ? y : undefined, edges)) latest.current.onFloat(now);
       }
       frame.current = window.requestAnimationFrame(() => scrollUnder(scroll, measured));
     };

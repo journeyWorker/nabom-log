@@ -5,6 +5,7 @@ import { EmotionFace } from "~/entities/day-record/index.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { firstFailure } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { formatShort, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { EmptyStart, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
@@ -31,6 +32,10 @@ export function MonthCards({
   readonly moments: MomentsResult;
 }) {
   const navigate = useNavigate();
+  const openToday = (): void => {
+    openDayAnew(todayOf());
+    void navigate({ to: "/day" });
+  };
   const {
     insight,
     routines,
@@ -93,7 +98,7 @@ export function MonthCards({
           line={m.growth_empty()}
           start={
             month === monthOf(todayOf())
-              ? { label: m.calendar_add_today(), onClick: () => void navigate({ to: "/day" }) }
+              ? { label: m.calendar_add_today(), onClick: openToday }
               : {
                   label: m.growth_this_month(),
                   /* the button goes with the month it stood in: the focus is put on the name of the month it opened, where a reader goes on from (C-17 of the design review of 2026.12.02-7) */

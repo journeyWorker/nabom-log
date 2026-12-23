@@ -1,5 +1,7 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { todayOf } from "~/shared/lib/dates.ts";
+import { dayToTop, openDayAnew } from "~/shared/lib/day-place.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import {
   hidesBar,
@@ -72,7 +74,8 @@ export function useLitRoot(): Tab["root"] {
 /**
  * The tabs' behaviour: a tab remembers what it last showed and the scroll it was left at; pressing the tab that
  * stands goes back to its first screen (the calendar's this month, the day's today, the others' top), and does
- * nothing when it is there already.
+ * nothing when it is there already. The day scrolls in a box of its own, so it is told: today that is shown goes back to its
+ * top, and from any other day today is opened anew.
  */
 export function useTabs(): TabState {
   const router = useRouter();
@@ -95,6 +98,11 @@ export function useTabs(): TabState {
   }, [own, lit, shown, href]);
   const press = (tab: Tab): void => {
     if (lit === tab.id) {
+      if (tab.id === "day") {
+        const today = todayOf();
+        openDayAnew(today);
+        dayToTop(today);
+      }
       if (href !== tab.root) void router.navigate({ to: tab.root, replace: true });
       else if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
       memory.delete(tab.id);

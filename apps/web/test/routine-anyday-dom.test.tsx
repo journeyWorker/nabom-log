@@ -7,7 +7,7 @@
 import type { RoutineState } from "@nabom/domain";
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
-import { useScrollEdges } from "~/entities/routine/model/use-scroll-edges.ts";
+import { useScrollEdges } from "~/shared/lib/window/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf, weekdayOf, weekdayShortLabel } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";

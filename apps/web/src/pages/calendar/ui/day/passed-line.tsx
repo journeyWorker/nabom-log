@@ -17,7 +17,7 @@ const CIRCLE = 14;
 
 /**
  * What the band says once it has gone by over the top of the day's scroll: one line that stays there (`sticky`) with
- * what of it is still to do, named and counted (`남은 일 4개`), as it is in the band: the circle of each routine not yet stuck with its name, then the
+ * what of it is still to do, named and counted (`시간 안 정한 일 4개 남음`), as it is in the band: the circle of each routine not yet stuck with its name, then the
  * titles of the plans with no time not yet done, one after the other and cut at the end of the line. When nothing is
  * left it says how much was done instead (`루틴 2/2 · 시간 안 정한 일 1/1`, the counts of the date line, D9: a bonus
  * sticker is in neither). It is drawn as the button it is (the ink of the text, a surface, and the word `보기` at its
@@ -25,18 +25,35 @@ const CIRCLE = 14;
  * takes the scroll back to the band when it is pressed. It stands over the axis at its one height and takes no room of
  * its own, so the day does not move when it comes or goes, or when what it says changes.
  */
-export function PassedLine({
-  date,
-  routines,
-  rows,
-  onPress,
-}: {
+export function PassedLine(props: BandLineProps) {
+  return (
+    <div data-slot="passed-line" className="sticky top-0 z-30 h-0">
+      <div data-day-cover>
+        <BandLine {...props} />
+      </div>
+    </div>
+  );
+}
+
+/** The band folded to its line, the last of the head of the day. */
+export function FoldedLine(props: BandLineProps) {
+  return (
+    <div data-slot="band-line">
+      <BandLine {...props} />
+    </div>
+  );
+}
+
+interface BandLineProps {
   readonly date: LocalDate;
   readonly routines: RoutineDataResult;
   /** The day's plans with no time, but for the bonus stickers. */
   readonly rows: ReadonlyArray<Entry>;
   readonly onPress: () => void;
-}) {
+}
+
+/** The line itself: over the axis once the band has gone by, and under the head of the day while the band is folded to it. */
+function BandLine({ date, routines, rows, onPress }: BandLineProps) {
   const read = routines.status === "success";
   const routinesLeft = read
     ? stripLines(routines.data, date).filter(
@@ -66,29 +83,27 @@ export function PassedLine({
     ...plansLeft.map((entry) => ({ key: entry.key, part: entry.title })),
   ];
   return (
-    <div data-slot="passed-line" className="sticky top-0 z-30 h-0">
-      <Pressable
-        onClick={onPress}
-        style={{ height: PASSED_LINE_PX }}
-        className="tabular flex w-full items-center justify-between gap-3 rounded-none border-b border-border bg-tile px-margin text-left text-label font-medium text-foreground active:bg-tile-pressed"
-      >
-        <span className="min-w-0 truncate">
-          {left.length > 0
-            ? [
-                <Fragment key="name">{m.day_fold_left({ count: left.length })}</Fragment>,
-                ...left.map(({ key, part }) => (
-                  <Fragment key={key}>
-                    {" · "}
-                    {part}
-                  </Fragment>
-                )),
-              ]
-            : said.length > 0
-              ? said.join(" · ")
-              : m.day_fold_empty()}
-        </span>{" "}
-        <span className="shrink-0 font-bold">{m.day_fold_expand()}</span>
-      </Pressable>
-    </div>
+    <Pressable
+      onClick={onPress}
+      style={{ height: PASSED_LINE_PX }}
+      className="tabular flex w-full items-center justify-between gap-3 rounded-none border-b border-border bg-tile px-margin text-left text-label font-medium text-foreground active:bg-tile-pressed"
+    >
+      <span className="min-w-0 truncate">
+        {left.length > 0
+          ? [
+              <Fragment key="name">{m.day_fold_left({ count: left.length })}</Fragment>,
+              ...left.map(({ key, part }) => (
+                <Fragment key={key}>
+                  {" · "}
+                  {part}
+                </Fragment>
+              )),
+            ]
+          : said.length > 0
+            ? said.join(" · ")
+            : m.day_fold_empty()}
+      </span>{" "}
+      <span className="shrink-0 font-bold">{m.day_fold_expand()}</span>
+    </Pressable>
   );
 }

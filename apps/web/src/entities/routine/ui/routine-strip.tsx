@@ -9,7 +9,7 @@ import {
 } from "../model/derive.ts";
 import { useRoutineActions } from "../model/use-routine-actions.ts";
 import { useRoutineData } from "../model/use-routine-data.ts";
-import { useScrollEdges } from "../model/use-scroll-edges.ts";
+import { useScrollEdges } from "~/shared/lib/window/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";

@@ -75,6 +75,8 @@ export function AppBar({
   onBack,
   actions,
   onTitle,
+  titleOpens = true,
+  scrolled,
   className,
 }: {
   /** The name; words that must not be parted across lines may stand in an element of their own (`whitespace-nowrap`). */
@@ -88,19 +90,23 @@ export function AppBar({
   readonly backIcon?: "arrow" | "close";
   readonly onBack?: () => void;
   readonly actions?: ReactNode;
-  /** The name is a button that opens a choice (the month of the calendar): it is the one press on the name. */
+  /** The name is a button (it opens the choice of the month; it takes the day back to its top): the one press on the name. */
   readonly onTitle?: () => void;
+  /** The press on the name opens a choice; `false`: it goes somewhere on the screen. */
+  readonly titleOpens?: boolean;
+  /** Whether the content is under the bar, said by a screen whose scroll the bar stands over and not in; left out, the bar looks at what scrolls around it. */
+  readonly scrolled?: boolean | undefined;
   readonly className?: string;
 }) {
   const bar = useRef<HTMLElement>(null);
-  const scrolled = useScrolled(bar);
+  const around = useScrolled(bar);
   useScrollClearance(bar);
   const back = onBack !== undefined && backLabel !== undefined;
   return (
     <header
       ref={bar}
       data-slot="app-bar"
-      data-scrolled={scrolled ? "" : undefined}
+      data-scrolled={(scrolled ?? around) ? "" : undefined}
       className={cx(
         "pt-safe sticky top-0 z-10 shrink-0 rounded-none border-b border-transparent bg-background transition-colors duration-fast ease-out data-scrolled:border-border motion-reduce:transition-none",
         className,
@@ -128,7 +134,7 @@ export function AppBar({
           ) : (
             <Pressable
               onClick={onTitle}
-              aria-haspopup="dialog"
+              aria-haspopup={titleOpens ? "dialog" : undefined}
               className="rounded-chip px-1 text-left"
             >
               {title}

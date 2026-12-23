@@ -87,7 +87,7 @@ describe("app.day.27: the day is one scroll in which the band is as high as it i
 
     // the person scrolls past the band: the axis's hours are whole and the line over the axis says what is in the band
     await tab.evaluate(
-      "(() => { const scroller = document.querySelector('[data-slot=day-scroll]'); scroller.scrollTop = document.querySelector('[data-slot=untimed-band]').offsetTop + document.querySelector('[data-slot=untimed-band]').offsetHeight; scroller.dispatchEvent(new Event('scroll')); })()",
+      "(() => { const scroller = document.querySelector('[data-slot=day-scroll]'); scroller.scrollTop += Math.ceil(document.querySelector('[data-slot=untimed-band]').getBoundingClientRect().bottom - scroller.getBoundingClientRect().top); scroller.dispatchEvent(new Event('scroll')); })()",
     );
     await untilTrue(tab, "document.querySelector('[data-slot=passed-line]') !== null");
     const past = await tab.evaluate<Opening>(READ_OPENING);
@@ -97,7 +97,10 @@ describe("app.day.27: the day is one scroll in which the band is as high as it i
 
     // the line takes the scroll back to the band, whole
     await tab.evaluate("document.querySelector('[data-slot=passed-line] button').click()");
-    await untilTrue(tab, "document.querySelector('[data-slot=day-scroll]').scrollTop === 0");
+    await untilTrue(
+      tab,
+      "Math.abs(document.querySelector('[data-slot=untimed-band]').getBoundingClientRect().top - document.querySelector('[data-slot=day-scroll]').getBoundingClientRect().top) < 1",
+    );
     await untilTrue(tab, "document.querySelector('[data-slot=passed-line]') === null");
 
     // opening the rest gives room below (200ms) and every plan is whole where the scroll can bring it
@@ -146,7 +149,8 @@ describe("app.day.27: a band after a fade still keeps the hour in place", () => 
         const tab = await lab
           .openWhen(
             change === "date" ? "/day" : `/day/${tomorrow}`,
-            390,
+            /* the view pressed on a phone folds the band under the head (`schedule.day-scroll.08`); from 600 to 839px it is open over the hours */
+            change === "date" ? 390 : 690,
             844,
             `document.querySelector('${active} [data-slot=${change === "date" ? "untimed-band" : "day-list"}]') !== null`,
             before,

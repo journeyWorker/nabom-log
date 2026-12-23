@@ -95,6 +95,8 @@ function Floating({
     report();
     const observer = new ResizeObserver(report);
     observer.observe(element);
+    /* what comes under the day (a photo that did not go up) lifts the question with the day's foot */
+    if (element.offsetParent !== null) observer.observe(element.offsetParent);
     window.addEventListener("resize", report);
     return () => {
       observer.disconnect();
@@ -128,7 +130,7 @@ const COMING_BACK_MS = 600;
 
 /**
  * While the keyboard is up the day's window is as low as the keyboard leaves it, and the question steps aside for it
- * (`EveningAsk`): the room it kept under the rows goes (`cover`, 0) and the window of the day gets higher by the place it
+ * (`EveningCard`): the room it kept under the rows goes (`cover`, 0) and the window of the day gets higher by the place it
  * stood in (200ms, when it was above the rows). A day that was scrolled to its end is scrolled to the new end, which can
  * leave the field that has the focus (the writing line) half out of it: it is brought in where it is not whole, as far as
  * it takes, now and for as long as the window of the day changes size. When the keyboard goes the question and the
@@ -159,7 +161,7 @@ function useFieldInView(keyboard: boolean, cover: number): void {
 }
 
 /**
- * The room the day keeps under its rows for the question floating over its foot (`onCover` of `EveningAsk`): bottom padding
+ * The room the day keeps under its rows for the question floating over its foot (`onCover` of `EveningCard`): bottom padding
  * and `scroll-padding-bottom` as high as the question, so the day scrolls on past it and a row moved or a field focused
  * is scrolled clear of it. Only while it floats; the padding moves no row that is seen when it comes.
  */
@@ -176,15 +178,38 @@ export function useAskRoom(): readonly [
  * The evening question: an `Alert` of Ttottungi's (`brand`) with his waving picture, `오늘 하루 어땠어요?`, `돌아보기`
  * (it opens the look back, the same name as the door of the date line and of the scene of the day's last check) and `×`
  * (it is not asked again that day). It is Ttottungi's one word on the page. It is drawn one of two ways, and the way is
- * the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line, a place the page has from its
- * first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over the foot of the day,
- * in no place of the page's own (the emotion was read after the day was opened, and a line pushed in by a read would
- * move the day, D40), which fades in and out, moves nothing under it, and lifts the toasts onto its upper edge. While the
- * soft keyboard is up it is neither: the window the keyboard leaves is too low for the question and the writing line
- * both (the question over the line, or no room left for the list), and the keyboard was the person's doing (D40), so
- * it folds away in the way it came (200ms) and is there again when the keyboard goes.
+ * the day's from the moment it was opened (`useEveningAsk`): `inline` under the date line (`EveningLine`), a place the page
+ * has from its first frame, which gives the room back in 200ms when the person closes it (D40); or `float` over the foot of
+ * the day (`EveningCard`), in no place of the page's own (the emotion was read after the day was opened, and a line pushed
+ * in by a read would move the day, D40), which fades in and out, moves nothing under it, and lifts the toasts onto its
+ * upper edge. While the soft keyboard is up the window it leaves is too low for the question and the writing line both, and
+ * the keyboard was the person's doing (D40): the question folds away in the way it came (200ms) and is there again when the
+ * keyboard goes. The line that scrolls with the day (`stands`) has gone by with it and stays: folding what is over the line
+ * that is written would slide it.
  */
-export function EveningAsk({
+export function EveningLine({
+  state,
+  stands,
+  onWrite,
+  onSkip,
+}: {
+  readonly state: EveningState;
+  readonly stands: boolean;
+  readonly onWrite: () => void;
+  readonly onSkip: () => void;
+}) {
+  const keyboard = useKeyboardUp();
+  return (
+    <div data-arrive>
+      <Collapse show={state === "inline" && (stands || !keyboard)} duration="base">
+        <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
+      </Collapse>
+    </div>
+  );
+}
+
+/** The question floating over the foot of the day: outside what scrolls, over the foot of the box around it. */
+export function EveningCard({
   state,
   onWrite,
   onSkip,
@@ -199,9 +224,6 @@ export function EveningAsk({
   const keyboard = useKeyboardUp();
   return (
     <div data-arrive>
-      <Collapse show={state === "inline" && !keyboard} duration="base">
-        <Line floating={false} onWrite={onWrite} onSkip={onSkip} />
-      </Collapse>
       <AnimatePresence>
         {state === "float" && !keyboard && (
           <Floating key="float" onWrite={onWrite} onSkip={onSkip} onCover={onCover} />

@@ -238,14 +238,19 @@ scenario(
     const day = await theDayAsDrawn(past);
     await waitFor(() => expect(listRows(day)).toHaveLength(6));
     await user.click(viewChoice(day, m.day_view_timetable()));
-    // the hours of the day, the plan at a time a block of them, the plans with no time in the band over them
+    // the hours of the day, the plan at a time a block of them, the plans with no time folded to a line under the head, which opens their band
     await waitFor(() => expect(day.querySelector("[data-slot=time-axis]")).not.toBeNull());
     expect(
       blocks(day)
         .map((block) => block.textContent)
         .join(),
     ).toContain("치과");
+    const folded = day.querySelector("[data-slot=band-line] button") as HTMLElement;
+    expect(folded.textContent).toMatch(new RegExp(`${m.day_fold_expand()}$`));
+    expect(day.querySelector("[data-slot=untimed-band]")).toBeNull();
+    await user.click(folded);
     expect(day.querySelector("[data-slot=untimed-band]")).not.toBeNull();
+    expect(day.querySelector("[data-slot=band-line]")).toBeNull();
     expect(day.querySelector("[data-slot=day-list]:not([inert] *)")).toBeNull();
     expect(viewChoice(day, m.day_view_timetable()).getAttribute("aria-checked")).toBe("true");
     // another day is shown in the same view

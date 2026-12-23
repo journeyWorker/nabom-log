@@ -9,6 +9,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { ROWS_BOX } from "./support/day-scroll.ts";
 import { keep, LIST_READY, wait } from "./support/list-order.ts";
 import { clockShim } from "./support/test-clock.ts";
 
@@ -27,7 +28,7 @@ const NOW = Date.parse("2026-12-01T10:00:00+09:00");
  * slide carries it from its place (`translateY`, px), and where it is seen (its top on the screen, px).
  * Installed before the app, so the first frames are in it.
  */
-const RECORDER = `(() => { window.__follow = []; window.__from = performance.now(); const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); const follow = scroll?.querySelector("[data-slot=follow]"); if (follow != null && getComputedStyle(scroll).visibility === "visible") { const transform = getComputedStyle(follow).transform; window.__follow.push([Math.round(performance.now() - window.__from), transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42, follow.getBoundingClientRect().top]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
+const RECORDER = `(() => { window.__follow = []; window.__from = performance.now(); const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); const follow = scroll?.querySelector("[data-slot=follow]"); if (follow != null && getComputedStyle(${ROWS_BOX}).visibility === "visible") { const transform = getComputedStyle(follow).transform; window.__follow.push([Math.round(performance.now() - window.__from), transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42, follow.getBoundingClientRect().top]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
 
 type Frame = readonly [number, number, number];
 

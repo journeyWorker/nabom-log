@@ -22,6 +22,8 @@ export interface PlanRowProps {
   readonly onDefer: (entry: Entry) => void;
   /** The row says its time under its title (the day's list, where a plan at a time is a row too). */
   readonly withTime?: boolean;
+  /** The time's line says where the plan is too, cut at the end of the line. */
+  readonly place?: boolean;
 }
 
 const ARROW_DRAW_SECONDS = 0.42 + 0.15;
@@ -42,6 +44,7 @@ export function PlanRow({
   onOpen,
   onDefer,
   withTime = false,
+  place = false,
 }: PlanRowProps) {
   const reduce = useReducedMotion();
   const detailButton = useRef<HTMLButtonElement>(null);
@@ -129,7 +132,13 @@ export function PlanRow({
           onClick={open}
           className="min-w-0 flex-1 px-1"
           aria-describedby={clock === undefined ? undefined : clockId}
-          description={clock === undefined ? undefined : <span id={clockId}>{clock}</span>}
+          description={
+            clock === undefined ? undefined : (
+              <span id={clockId}>
+                {place && entry.place !== undefined ? `${clock} · ${entry.place.text}` : clock}
+              </span>
+            )
+          }
           title={
             <span className="flex min-w-0 items-center gap-2">
               <span title={entry.title} className="line-clamp-2 min-w-0 text-body">

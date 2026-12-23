@@ -29,6 +29,7 @@ export function useDayPlacing(
   const [held, setHeld] = useState<ReadonlyArray<PlanItem>>([]);
   const [ghost, setGhost] = useState<Span | undefined>(undefined);
   const [untimedOver, setUntimedOver] = useState(false);
+  const [carrying, setCarrying] = useState(false);
   /* the day of the week strip a carried row is over: outlined, as a day of the small month is */
   const [overDay, setOverDay] = useState<LocalDate | undefined>(undefined);
   /* a row let go on the day with no time is the last of it: the day follows it there once it is drawn (`followEnd`) */
@@ -58,6 +59,8 @@ export function useDayPlacing(
   return {
     held,
     setHeld,
+    /** Something is on its way to the day, in hand or carried: the band is open for it, folded it has no place for a row with no time. */
+    coming: carrying || held.length > 0,
     /** A carried row is over the day with no time: the end of the day's rows shows where it would stand. */
     untimedOver,
     /** A carried row is over the day, with a time or with none: the day's own rows take no hover (`data-receiving`), so no row looks like the place it goes. */
@@ -91,6 +94,7 @@ export function useDayPlacing(
       onGhost: setGhost,
       onUntimed: setUntimedOver,
       onOverDay: setOverDay,
+      onCarry: setCarrying,
       /** A row carried from the column was let go over the axis (a time), over the band above it (none), or over a day of the week strip (that day, none). */
       onDrop: (item: PlanItem, landing: Landing): void => {
         setHeld((now) => now.filter((each) => each.id !== item.id));

@@ -1,29 +1,25 @@
 import { useNavigate, type NavigateOptions } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { REVIEW_OPENER, useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
   firstSight,
-  LABEL_LEAD,
-  PASSED_LINE_PX,
   summarize,
-  lengthPx,
   toPx,
   useListOrder,
   useScheduleActions,
   type Entry,
 } from "~/entities/plan-item/index.ts";
 import { dayList, reorderPart } from "@nabom/domain";
-import { DayWeather, PickRegion, RainBands, WeatherLines } from "~/features/weather/index.ts";
-import { useViewer } from "~/shared/auth/index.ts";
-import { m } from "~/shared/i18n/index.ts";
+import { RainBands } from "~/features/weather/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { Columns, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
-import { Fade, Follow } from "~/shared/ui/motion/index.ts";
+import { Columns, useStaleMark } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { entryIdOf } from "../model/address.ts";
+import { planNow } from "../model/plan-now.ts";
+import { useDayArrangement } from "../model/use-day-arrangement.ts";
 import { useDayScroll } from "../model/use-day-scroll.ts";
 import { useDayLines } from "../model/use-day-lines.ts";
 import { useDayPlan } from "../model/use-day-plan.ts";
@@ -32,28 +28,25 @@ import { useEveningAsk } from "../model/use-evening-ask.ts";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { useMinutesNow } from "../model/use-now.ts";
 import { DeferSheet } from "./defer-sheet.tsx";
-import { EntryDetailPage } from "./entry-detail.tsx";
-import { DayAddLine } from "./day-add-line.tsx";
-import { DateLine } from "./day/date-line.tsx";
-import { DayHead } from "./day/day-head.tsx";
+import { DayBoxes } from "./day/day-boxes.tsx";
+import { DayFoot } from "./day/day-foot.tsx";
+import { DayHead, DayWeek } from "./day/day-head.tsx";
 import { DoneScene } from "./day/done-scene.tsx";
-import { DayPhotoRow } from "./day/day-photo-row.tsx";
 import { DayList } from "./day/day-list.tsx";
-import { EveningAsk, useAskRoom } from "./day/evening-ask.tsx";
-import { NextDay } from "./day/next-day.tsx";
-import { FaceSpot } from "./day/face-spot.tsx";
+import { DayOver } from "./day/day-over.tsx";
+import { DaySide } from "./day-side.tsx";
+import { DayTail, DayUnread } from "./day/day-tail.tsx";
+import { EveningCard, useAskRoom } from "./day/evening-ask.tsx";
 import { TimeAxis } from "./day/time-axis.tsx";
-import { PassedLine } from "./day/passed-line.tsx";
+import { FoldedLine, PassedLine } from "./day/passed-line.tsx";
 import { UntimedBand } from "./day/untimed-band.tsx";
 import { useOnline } from "~/widgets/app-shell/index.ts";
-import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
 import { RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
 import { useDayTurn } from "../model/use-day-turn.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
-import { SidePlace } from "./side-place.tsx";
 import { DAY_FRAME } from "./day-pending.tsx";
 
 /** What a list of the day is given while its plans or its order are not read: no row, so none is put there to be moved when the order comes. */
@@ -71,8 +64,10 @@ const NO_ROWS: ReadonlyArray<Entry> = [];
  * The tab opens at today; a day chosen on the calendar opens here too, so a day is the same screen from wherever it is
  * reached.
  *
- * It is the same elements at every width (`Columns`): from 600px the column at its right is the place of what is put on
- * the day next, and the scroll keeps where it was through a fold and an unfold.
+ * It is the same elements at every width (`Columns`, `DayBoxes`): from 600px the column at its right is the place of what
+ * is put on the day next, and what stands first stays through a fold and an unfold. Under 600px everything under the head
+ * is one scroll, from the week's days to the offer of the home screen, and the head names the day once the date has gone
+ * by; from 840px the week's days stand too; between them the list or the hours scroll alone (`useDayArrangement`).
  */
 export function DayPage({
   date,
@@ -89,11 +84,6 @@ export function DayPage({
   readonly onOpenEntry?: (entry: Entry) => void;
 }) {
   const online = useOnline();
-  const owner = useViewer().data?.id;
-  const reasons = useRefusalsAt(owner, "schedule", date);
-  /* the band's routines and its plans are written in the same place of the day: what is said of their writes waiting is said once, in the place the band holds for it */
-  const scheduleUnsent = useUnsentAt(owner, "schedule", date, online);
-  const routineUnsent = useUnsentAt(owner, "routine", date, online);
   const routines = useRoutineData(monthOf(date));
   const holiday = useHolidays(monthOf(date)).byDay.get(date);
   const { result, lastSeen, unreachable, refetch } = useDayPlan(date, online);
@@ -142,7 +132,18 @@ export function DayPage({
   const slide = useSlideLength(lines, date, drawn && result.status === "success");
   const view = usePrefs((prefs) => prefs.dayView);
   const setView = usePrefs((prefs) => prefs.setDayView);
-  const scroll = useDayScroll(date, view, dayRead && drawn, first, blocks.length === 0);
+  const arrangement = useDayArrangement(embedded);
+  /* what the one scroll brings (the plan of now, the pictures, the places, the fade at the foot): everywhere but on a day of its own from 600 to 839px */
+  const fuller = embedded || arrangement !== "asIs";
+  const scroll = useDayScroll({
+    date,
+    view,
+    ready: dayRead && drawn,
+    first,
+    atBand: blocks.length === 0,
+    arrangement,
+    beside: embedded,
+  });
   const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;
   const defer = (entry: Entry): void => setDeferKey(entry.key);
 
@@ -156,6 +157,11 @@ export function DayPage({
 
   const placing = useDayPlacing(date, lines, () => setAdded((count) => count + 1));
   const [askRoom, setAskRoom] = useAskRoom();
+  const { openBand } = scroll;
+  useLayoutEffect(() => {
+    if (placing.coming) openBand();
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once, as something is taken in hand
+  }, [placing.coming]);
   /* the page is a screen of its own: the opener is named first, so the focus is back on it when the day is */
   const open = (to: NavigateOptions, opener: string): void => {
     remember(opener);
@@ -184,35 +190,25 @@ export function DayPage({
     />
   );
   const foot = (
-    <Follow slides={slide.slides} turn={slide.turn}>
-      {result.status === "success" && (
-        <>
-          <DayAddLine
-            date={date}
-            rows={lines.length}
-            onAdded={() => setAdded((count) => count + 1)}
-          />
-          {/* the place of what is said of the writes waiting (the plans' and the routines') is held under the line: saying it moves nothing */}
-          <div className="flex h-5">
-            <UnsentMark show={scheduleUnsent || routineUnsent} />
-          </div>
-          <RefusalLines messages={reasons} />
-        </>
-      )}
-    </Follow>
+    <DayFoot
+      date={date}
+      online={online}
+      read={result.status === "success"}
+      rows={lines.length}
+      slide={slide}
+      onAdded={() => setAdded((count) => count + 1)}
+    />
   );
-  /* `시간표`: the band of what has no time over the axis, and the line that stands over the axis once the band is gone by */
+  /* `시간표`: the band of what has no time over the axis, and the line that stands over the axis once the band is gone by, or under the head while the band is folded to it */
+  const bandLine = {
+    date,
+    routines,
+    rows: bandRows.filter((entry) => !bonus.includes(entry)),
+    onPress: scroll.toBand,
+  };
   const timetable = (
     <>
-      {scroll.passed && (
-        <PassedLine
-          date={date}
-          routines={routines}
-          rows={bandRows.filter((entry) => !bonus.includes(entry))}
-          onPress={scroll.toBand}
-        />
-      )}
-      {!nothingRead && (
+      {!nothingRead && scroll.fold === undefined && (
         <UntimedBand
           ref={scroll.band}
           date={date}
@@ -238,33 +234,24 @@ export function DayPage({
         />
       )}
       {!unreachable && (
-        <>
-          <TimeAxis
-            date={date}
-            blocks={blocks}
-            now={isToday ? now : undefined}
-            empty={result.status === "success" && lines.length === 0}
-            {...placing.axis}
-            rain={<RainBands date={date} />}
-            onToggle={toggle}
-            onOpen={openEntry}
-            onCreate={({ title, start, end }) =>
-              actions.add({
-                title,
-                category: "appointment",
-                on: date,
-                when: { kind: "timed", start, end },
-              })
-            }
-          />
-          <NextDay date={date} onGo={goTo} />
-          {/* room under the last hour, so that every hour (the late ones too) can be scrolled to the top of the day, under the line over the axis */}
-          <div
-            aria-hidden
-            data-slot="axis-runway"
-            style={{ height: `calc(100% - ${PASSED_LINE_PX + LABEL_LEAD + lengthPx(60)}px)` }}
-          />
-        </>
+        <TimeAxis
+          date={date}
+          blocks={blocks}
+          now={isToday ? now : undefined}
+          empty={result.status === "success" && lines.length === 0}
+          {...placing.axis}
+          rain={<RainBands date={date} />}
+          onToggle={toggle}
+          onOpen={openEntry}
+          onCreate={({ title, start, end }) =>
+            actions.add({
+              title,
+              category: "appointment",
+              on: date,
+              when: { kind: "timed", start, end },
+            })
+          }
+        />
       )}
     </>
   );
@@ -276,39 +263,60 @@ export function DayPage({
       className={embedded ? "relative flex h-full min-h-0 flex-1 flex-col" : DAY_FRAME}
     >
       <div inert={scene.text !== undefined} className="relative flex min-h-0 flex-1 flex-col">
-        {!embedded && <DayHead date={date} today={today} onGo={goTo} {...placing.days} />}
-        <DateLine
-          date={date}
-          holiday={holiday}
-          summary={result.status === "success" && lines.length > 0 ? summary : undefined}
-          face={<FaceSpot date={date} aside={ask.state !== "off"} onPress={openReview} />}
-          weather={<DayWeather date={date} />}
-          pick={<PickRegion />}
-          view={view}
-          onView={setView}
-        />
-        {date <= today && <DayPhotoRow date={date} noticeHost={photoNotice} />}
-        <WeatherLines date={date} entries={rows} />
-        <EveningAsk state={ask.state} onWrite={openReview} onSkip={ask.skip} onCover={setAskRoom} />
-        <motion.div
-          ref={scroll.ref}
-          layoutScroll /* motion measures what moves into place in here inside this scroll (the rows, the line that adds) */
-          data-slot="day-scroll"
-          data-arrive
-          aria-busy={!visible}
-          onScroll={scroll.onScroll}
-          onPointerDown={scroll.gesture}
-          onTouchMove={scroll.gesture}
-          onWheel={scroll.gesture}
-          onKeyDown={scroll.gesture}
-          {...(askRoom === undefined ? {} : { style: askRoom })}
-          data-receiving={placing.receiving ? "" : undefined}
-          className={`relative min-h-0 flex-1 overflow-y-auto data-receiving:**:pointer-events-none overscroll-contain [overflow-anchor:none] ${visible ? "" : "invisible"}`}
+        {!embedded && (
+          <DayHead
+            date={date}
+            today={today}
+            onGo={goTo}
+            arrangement={arrangement}
+            datePassed={scroll.datePassed}
+            scrolled={scroll.scrolled}
+            onTop={scroll.toTop}
+          />
+        )}
+        <DayBoxes
+          arrangement={arrangement}
+          scroll={scroll}
+          name={`${view} ${date}`}
+          visible={visible}
+          blank={view === "timetable" && !scroll.headStands}
+          receiving={placing.receiving}
+          room={askRoom}
+          fades={fuller && !unreachable}
+          week={
+            embedded ? undefined : (
+              <DayWeek date={date} onGo={goTo} arrangement={arrangement} {...placing.days} />
+            )
+          }
+          over={
+            <DayOver
+              dateLine={scroll.dateLine}
+              date={date}
+              today={today}
+              fuller={fuller}
+              stands={arrangement === "phone"}
+              holiday={holiday}
+              summary={result.status === "success" && lines.length > 0 ? summary : undefined}
+              plan={fuller && isToday ? planNow(blocks, now) : undefined}
+              rows={rows}
+              asking={ask.state}
+              onSkip={ask.skip}
+              onReview={openReview}
+              noticeHost={photoNotice}
+              view={view}
+              onView={(next) => {
+                scroll.pressView(next);
+                setView(next);
+              }}
+            />
+          }
+          line={scroll.fold !== undefined && <FoldedLine {...bandLine} />}
         >
+          {view === "timetable" && scroll.passed && <PassedLine {...bandLine} />}
           <Fade
             face={turning ? false : `${date}:${unreachable ? "error" : view}`}
             ready={drawn}
-            className="[&>[inert]]:visible"
+            className="[&>[inert]]:visible [&>[inert]]:top-(--day-left)"
           >
             {view === "list"
               ? !nothingRead && (
@@ -323,26 +331,34 @@ export function DayPage({
                     onReorder={order.reorder}
                     ending={placing.end.show}
                     onPlaceEnd={placing.end.onPlace}
+                    place={fuller}
                   />
                 )
               : timetable}
             {unreachable && (
-              <div className="px-margin">
-                <ErrorState
-                  title={m.errors_load_title()}
-                  detail={m.errors_load_detail()}
-                  exit={{
-                    label: m.day_reload(),
-                    onClick: () => {
-                      refetch();
-                      if (routinesUnread) routines.refetch();
-                    },
-                  }}
-                />
-              </div>
+              <DayUnread
+                onReload={() => {
+                  refetch();
+                  if (routinesUnread) routines.refetch();
+                }}
+              />
             )}
           </Fade>
-        </motion.div>
+          <DayTail
+            date={date}
+            hours={view === "timetable" && !unreachable}
+            reaches={arrangement !== "asIs"}
+            fades={fuller && !unreachable}
+            room={scroll.room}
+            onGo={goTo}
+          />
+        </DayBoxes>
+        <EveningCard
+          state={ask.state}
+          onWrite={openReview}
+          onSkip={ask.skip}
+          onCover={setAskRoom}
+        />
       </div>
       {/* The notice takes room from the scroll viewport, not from its rows or from the evening prompt. */}
       <div ref={setPhotoNotice} inert={scene.text !== undefined} className="shrink-0" />
@@ -373,26 +389,7 @@ export function DayPage({
   return (
     <Columns
       sideOpen={selected !== undefined}
-      side={
-        selected === undefined ? (
-          <SidePlace
-            {...placing.side}
-            groups={unplaced.groups}
-            loose={unplaced.loose}
-            someday={unplaced.someday}
-            failed={unplaced.isError}
-            onRetry={unplaced.retry}
-          />
-        ) : (
-          <EntryDetailPage
-            key={selected}
-            date={date}
-            id={selected}
-            heldId={placing.side.heldId}
-            onHold={placing.side.onHold}
-          />
-        )
-      }
+      side={<DaySide date={date} selected={selected} unplaced={unplaced} placing={placing.side} />}
     >
       {body}
     </Columns>

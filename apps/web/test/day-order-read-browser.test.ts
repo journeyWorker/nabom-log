@@ -10,6 +10,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { ROWS_BOX } from "./support/day-scroll.ts";
 import { keep, LIST_READY, wait } from "./support/list-order.ts";
 import { clockShim } from "./support/test-clock.ts";
 
@@ -27,10 +28,10 @@ const NOW = Date.parse("2026-12-01T10:00:00+09:00");
 const SLOW_ORDERS = `(() => { const real = window.fetch.bind(window); window.fetch = async (input, init) => { const url = new URL(typeof input === "string" ? input : input instanceof Request ? input.url : String(input), location.href); if (url.pathname.endsWith("/v1/list-orders")) await new Promise((done) => setTimeout(done, 1500)); return real(input, init); }; })();`;
 
 /** Each change of what the day's list shows: the moment, and its rows' names in order, or `(hidden)` while it is not seen. */
-const RECORDER = `(() => { window.__rows = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const names = getComputedStyle(scroll).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name).join(" | ") : "(hidden)"; if (window.__rows.at(-1)?.[1] !== names) window.__rows.push([Math.round(performance.now()), names]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
+const RECORDER = `(() => { window.__rows = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const names = getComputedStyle(${ROWS_BOX}).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name).join(" | ") : "(hidden)"; if (window.__rows.at(-1)?.[1] !== names) window.__rows.push([Math.round(performance.now()), names]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
 
 /** Each change of where the day's rows stand: the moment, and each row's name with its top in the scroll's own pixels (a row sliding into its place is a change at every frame), or `(hidden)` while the day is not seen. */
-const PLACES = `(() => { window.__places = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const top = scroll.getBoundingClientRect().top - scroll.scrollTop; const seen = getComputedStyle(scroll).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name + "@" + Math.round(row.getBoundingClientRect().top - top)).join(" | ") : "(hidden)"; if (window.__places.at(-1)?.[1] !== seen) window.__places.push([Math.round(performance.now()), seen]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
+const PLACES = `(() => { window.__places = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); if (scroll != null) { const top = scroll.getBoundingClientRect().top - scroll.scrollTop; const seen = getComputedStyle(${ROWS_BOX}).visibility === "visible" ? [...document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]")].map((row) => row.dataset.name + "@" + Math.round(row.getBoundingClientRect().top - top)).join(" | ") : "(hidden)"; if (window.__places.at(-1)?.[1] !== seen) window.__places.push([Math.round(performance.now()), seen]); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();`;
 
 type Seen = readonly [number, string];
 

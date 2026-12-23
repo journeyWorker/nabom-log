@@ -72,13 +72,14 @@ scenario(
     const day = await theDayAsDrawn(today);
     await within(day).findByRole("button", { name: m.routine_row_open({ name: "책 읽기" }) });
     const scroller = day.querySelector("[data-slot=day-scroll]") as HTMLElement;
-    // the routines not stuck, each its circle and its name: no count and no word of the plans with no time
+    // the routines not stuck, each its circle and its name, and how many are left: no count of what is done of the plans with no time
     const folded = await within(scroller).findByRole("button", {
       name: new RegExp(`책 읽기.* ${m.day_fold_expand()}$`),
     });
     expect(folded.querySelector("[data-slot=routine-circle]")).not.toBeNull();
     expect(folded.textContent).not.toContain(m.day_fold_untimed({ done: 0, total: 0 }));
-    expect(folded.textContent).not.toContain("시간 안 정한 일");
+    const circles = folded.querySelectorAll("[data-slot=routine-circle]").length;
+    expect(folded.textContent?.startsWith(m.day_fold_left({ count: circles }))).toBe(true);
     await user.click(folded);
   },
 );

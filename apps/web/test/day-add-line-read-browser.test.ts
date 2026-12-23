@@ -5,6 +5,7 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
 import { openDayLab, todayIn, untilTrue, type DayLab } from "./support/day-lab.ts";
+import { ROWS_BOX } from "./support/day-scroll.ts";
 import { centre, LIST_READY, wait } from "./support/list-order.ts";
 import { holdPagesAt } from "./support/test-clock.ts";
 
@@ -50,7 +51,7 @@ describe("the writing line of a day opened with a late read", () => {
     await untilTrue(tab, LIST_READY, 60_000);
     await wait(500);
     await tab.evaluate(
-      `(() => { window.__slow = true; window.__line = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); const line = ${WRITE}; if (scroll !== null && line !== null && getComputedStyle(scroll).visibility === "visible") window.__line.push([Math.round(performance.now()), Math.round((line.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop) * 10) / 10, document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]").length]); requestAnimationFrame(tick); }; requestAnimationFrame(tick); window.__since = performance.now(); })()`,
+      `(() => { window.__slow = true; window.__line = []; const tick = () => { const scroll = document.querySelector("[data-slot=day-scroll]"); const line = ${WRITE}; if (scroll !== null && line !== null && getComputedStyle(${ROWS_BOX}).visibility === "visible") window.__line.push([Math.round(performance.now()), Math.round((line.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop) * 10) / 10, document.querySelectorAll("[data-slot=list-rows] > [data-slot=reorder-row]").length]); requestAnimationFrame(tick); }; requestAnimationFrame(tick); window.__since = performance.now(); })()`,
     );
     const day = await centre(tab, `document.querySelector("[data-place-day='${target}']")`);
     await tab.click(day.x, day.y);

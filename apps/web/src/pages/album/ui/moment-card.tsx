@@ -3,6 +3,7 @@ import type { MomentCard as Moment } from "@nabom/domain";
 import { DayPhotoAdd, EmotionFaceById, PhotoThumb } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatShortWeekday } from "~/shared/lib/dates.ts";
+import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { Card, MemoriesStack, Pressable } from "~/shared/ui/index.ts";
 
 /**
@@ -37,7 +38,10 @@ export function MomentCard({
       )}
       <Pressable
         aria-label={m.growth_moments_open({ date })}
-        onClick={() => void navigate({ to: "/day/$date", params: { date: card.day } })}
+        onClick={() => {
+          openDayAnew(card.day);
+          void navigate({ to: "/day/$date", params: { date: card.day } });
+        }}
         className="flex flex-col gap-1 rounded-control p-2 text-left transition-colors duration-instant ease-out hover:bg-accent active:bg-accent motion-reduce:transition-none"
       >
         <span className="flex min-h-7 items-center justify-between gap-2">

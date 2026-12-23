@@ -21,6 +21,8 @@ vi.mock("~/shared/outbox/index.ts", () => ({
   keepSessionDraft: vi.fn(),
   clearDraft: drafts.clear,
   loadDraft: drafts.load,
+  textOfWrite: () => undefined,
+  useSettlingRows: () => [],
 }));
 
 import { SAVE_AFTER_MS, useAutosavedText } from "~/entities/day-record/model/use-autosave.ts";

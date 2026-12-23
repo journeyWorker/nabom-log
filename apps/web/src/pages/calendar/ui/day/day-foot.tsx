@@ -47,7 +47,7 @@ export function DayFoot({
             <UnsentMark show={scheduleUnsent || routineUnsent} />
           </div>
           <RefusalLines messages={reasons} />
-          <DayMemo date={date} record={record} online={online} />
+          <DayMemo key={date} date={date} record={record} online={online} />
         </>
       )}
     </Follow>

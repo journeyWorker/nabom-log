@@ -1,5 +1,5 @@
 import { MEMO_MAX } from "@nabom/domain";
-import { useEffect, useRef, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import {
   FieldFoot,
   useAutosavedText,
@@ -13,6 +13,16 @@ import { textDraftKey } from "~/shared/outbox/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
 import { Button, ExternalLink, showToast, Textarea } from "~/shared/ui/index.ts";
 import { Collapse } from "~/shared/ui/motion/index.ts";
+
+/** The pen at the head of the memo's line. */
+const PEN = (
+  <span
+    aria-hidden
+    className="flex h-row w-target shrink-0 items-center justify-center text-muted-foreground"
+  >
+    <IconPen size={20} />
+  </span>
+);
 
 /** The text and its double, one over the other: the double is as tall as the text, so the field is too, in a browser with no `field-sizing`. */
 const LINES = "col-start-1 row-start-1 py-3 text-base wrap-anywhere whitespace-pre-wrap";
@@ -92,12 +102,7 @@ function MemoField({
         className="rounded-control focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-selected-outline"
       >
         <label className="flex min-h-row scroll-mb-tabbar cursor-text gap-1 pr-2">
-          <span
-            aria-hidden
-            className="flex h-row w-target shrink-0 items-center justify-center text-muted-foreground"
-          >
-            <IconPen size={20} />
-          </span>
+          {PEN}
           <span className="grid min-w-0 flex-1">
             <span aria-hidden className={`invisible ${LINES}`}>
               {/* a line that is only begun is as tall as one with words */}
@@ -143,8 +148,9 @@ function MemoField({
 
 /**
  * The memo's place under the day's rows. A day whose record is not read has no field: an empty one would say there is no
- * memo, and be written over the one there is. The line that says so is as tall as a memo of one line, and stands while the
- * record is asked for again; a day whose first read is still on its way is not seen yet.
+ * memo, and be written over the one there is. While the first read is on its way the list has the pen alone here, and once
+ * the read failed a line says so, which stands while the record is asked for again. Both are as tall as a memo of one line.
+ * One day's: give it a `key`.
  */
 export function DayMemo({
   date,
@@ -155,8 +161,17 @@ export function DayMemo({
   readonly record: DayRecordRead;
   readonly online: boolean;
 }) {
+  const [failed, setFailed] = useState(false);
+  const unread = record.status === "error" || (record.status === "pending" && !online);
+  if (unread && !failed) setFailed(true);
   if (record.status === "success")
-    return <MemoField key={date} date={date} held={record.record.memo} online={online} />;
+    return <MemoField date={date} held={record.record.memo} online={online} />;
+  if (!unread && !failed)
+    return (
+      <div data-slot="day-memo" className="pb-4">
+        {PEN}
+      </div>
+    );
   return (
     <div data-slot="day-memo" className="mb-4 flex min-h-row items-center justify-between gap-2">
       <p role="status" className="pl-12 text-label text-muted-foreground">

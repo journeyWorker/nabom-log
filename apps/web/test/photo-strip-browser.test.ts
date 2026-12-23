@@ -59,13 +59,13 @@ const diaryStep = async (tab: Tab): Promise<void> => {
   await tab.evaluate(
     `(() => { const press = document.querySelector("[data-slot=day-card] button[aria-label*='일기']") ?? document.querySelector("[data-slot=day-card] button[aria-label*='사진']"); press.click(); })()`,
   );
-  await untilTrue(tab, "document.querySelector('textarea') !== null");
+  await untilTrue(tab, "document.querySelector('section textarea') !== null");
   // the step has come to rest: the diary stands for ten frames
   await tab.evaluate(`(async () => {
     let last;
     for (let same = 0; same < 10; ) {
       await new Promise(requestAnimationFrame);
-      const now = JSON.stringify(document.querySelector('textarea').getBoundingClientRect());
+      const now = JSON.stringify(document.querySelector('section textarea').getBoundingClientRect());
       same = now === last ? same + 1 : 0;
       last = now;
     }

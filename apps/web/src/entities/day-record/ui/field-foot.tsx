@@ -10,7 +10,7 @@ import { useReducedMotion } from "~/shared/ui/motion/index.ts";
  * The line under a text field of a day, always there so what comes and goes in it moves nothing: at the left what is
  * true of the text (it was refused, it is not up yet while there is no connection), at the right `저장했어요` for two
  * seconds after a save and `100/100` while the text is as long as it may be. The text itself stays in the field
- * whatever is said here.
+ * whatever is said here. The two halves are one live region, which reads only what changed in it.
  */
 export function FieldFoot({
   kind,
@@ -30,9 +30,12 @@ export function FieldFoot({
   const { note, saved } = useFieldNote({ kind, date, text, typing, online });
   const reduce = useReducedMotion();
   return (
-    <div className="flex min-h-4 items-start justify-between gap-3 text-caption">
+    <div
+      role="status"
+      aria-atomic={false}
+      className="flex min-h-4 items-start justify-between gap-3 text-caption"
+    >
       <p
-        role="status"
         className={cx(
           "min-w-0",
           note?.tone === "refused" ? "text-destructive" : "text-muted-foreground",
@@ -40,7 +43,7 @@ export function FieldFoot({
       >
         {note?.message}
       </p>
-      <p role="status" className="tabular ml-auto flex shrink-0 gap-2 text-muted-foreground">
+      <p className="tabular ml-auto flex shrink-0 gap-2 text-muted-foreground">
         <AnimatePresence initial={false}>
           {saved && (
             <motion.span

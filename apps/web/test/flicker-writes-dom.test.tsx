@@ -187,7 +187,8 @@ describe("the diary typed in the look back", () => {
     const field = await screen.findByRole("textbox", { name: m.record_diary_label() });
     serverTakesTime(120);
     const typed = watchPlace(
-      () => document.querySelector("textarea"),
+      // in the look back: the day stands behind it, with the field of its memo
+      () => document.querySelector("section textarea"),
       (element) => (element as HTMLTextAreaElement).value,
     );
     const skeletons = watchPlace(skeletonsDrawn);

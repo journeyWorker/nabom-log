@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import { LABEL_LEAD, lengthPx, PASSED_LINE_PX } from "~/entities/plan-item/index.ts";
 import { InstallGuide } from "~/features/install-guide/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { ErrorState } from "~/shared/ui/index.ts";
 import { NextDay } from "./next-day.tsx";
@@ -17,6 +18,7 @@ export function DayTail({
   hours,
   reaches,
   fades,
+  known,
   room,
   onGo,
 }: {
@@ -25,6 +27,8 @@ export function DayTail({
   readonly hours: boolean;
   readonly reaches: boolean;
   readonly fades: boolean;
+  /** What the day ends with is read (its memo): until then the offer under it is not seen, as a memo that comes moves it (D40). */
+  readonly known: boolean;
   /** Room the scroll asks for by itself (`useDayScroll`). */
   readonly room: RefObject<HTMLDivElement | null>;
   readonly onGo: (day: LocalDate) => void;
@@ -41,7 +45,7 @@ export function DayTail({
         }
       >
         {hours && <NextDay date={date} onGo={onGo} />}
-        {reaches && <InstallGuide className="px-margin pb-6" />}
+        {reaches && <InstallGuide className={cx("px-margin pb-6", !known && "invisible")} />}
       </div>
       <div ref={room} aria-hidden data-slot="day-room" />
       {/* what is under the foot of the scroll fades for 24px, so a row that ends right at it does not read as the last; at the day's end it lies on 24px that are empty, and nothing is faded. It is under the place at the end of the rows (`EndGhost`, `z-30`) and takes no press */}

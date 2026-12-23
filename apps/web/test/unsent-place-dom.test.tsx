@@ -50,7 +50,7 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
     await user.type(await screen.findByRole("textbox", { name: m.record_line_label() }), "오늘");
     const said = [...scheduleSaid, ...(await screen.findAllByText(m.record_unsent()))];
     expect(said.length).toBeGreaterThanOrEqual(2);
-    expect(said.every((mark) => mark.getAttribute("role") === "status")).toBe(true);
+    expect(said.every((mark) => mark.closest("[role=status]") !== null)).toBe(true);
 
     // the writes go: the words go, the places stay
     restoreConnection();
@@ -96,7 +96,10 @@ describe("app.offline.25: where the sections say their writes have not gone", ()
     const band = day.querySelector<HTMLElement>("[data-slot=untimed-band]");
     if (band === null) throw new Error("no band");
     // the places the band has for it before anything is pressed: one, in a box of its own height
-    const places = within(band).getAllByRole("status");
+    // (the memo of the day, the last of the band, says what is true of its own text in its own place)
+    const places = within(band)
+      .getAllByRole("status")
+      .filter((place) => place.closest("[data-slot=day-memo]") === null);
     expect(places).toHaveLength(1);
     expect(places[0]?.parentElement?.className).toMatch(/\bh-5\b/);
     await user.click(

@@ -1,8 +1,9 @@
 /**
  * The line the Worker logs for every request it serves (Workers Logs, docs/agents/telemetry.md): what asked and what it got,
  * so "does it only fail for the installed app on an iPhone" is a query and not a guess. It holds no person: no address, no
- * email, no cookie, no user agent text, no query string. The app says which build it is in `X-Nabom-Client`
- * (`<build>;<contract>;<standalone|browser>`); the browser and the system are the kinds the user agent names.
+ * email, no cookie, no user agent text, no query string. A `401` also says its code and whether a session cookie came,
+ * never the cookie. The app says which build it is in `X-Nabom-Client` (`<build>;<contract>;<standalone|browser>`); the
+ * browser and the system are the kinds the user agent names.
  */
 import { CLIENT_HEADER, REQUEST_ID_HEADER, SESSION_HEADER } from "@nabom/contract";
 
@@ -88,6 +89,24 @@ export const requestLineOf = (request: Request, response: Response, durationMs: 
   };
 };
 
+/**
+ * What the line of a `401` adds, so a login that was lost is told apart from one that ended: the code of the answer, and
+ * whether the request came with a session cookie. Nothing of the cookie itself.
+ */
+const refusedLoginOf = async (request: Request, response: Response) => {
+  if (response.status !== 401) return {};
+  // failure-policy: an answer that is no JSON (not one of ours) leaves the code off the line; the answer goes out as it is
+  const body = await response
+    .clone()
+    .json<{ readonly error?: { readonly code?: string } }>()
+    .catch(() => undefined);
+  const code = body?.error?.code;
+  return {
+    session_cookie: (request.headers.get("cookie") ?? "").includes("session_token="),
+    ...(code === undefined ? {} : { failure_code: code }),
+  };
+};
+
 /** The Worker's `fetch` with its line logged after it: the answer is the app's own, whatever the log does. */
 export const logged = async (
   request: Request,
@@ -96,6 +115,10 @@ export const logged = async (
   // ambient-time: the wall time one request took is a log field, not a use case's clock
   const started = performance.now();
   const response = await serve(request);
-  console.log(requestLineOf(request, response, Math.round(performance.now() - started)));
+  const durationMs = Math.round(performance.now() - started);
+  console.log({
+    ...requestLineOf(request, response, durationMs),
+    ...(await refusedLoginOf(request, response)),
+  });
   return response;
 };

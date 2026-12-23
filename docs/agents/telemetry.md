@@ -47,6 +47,8 @@ Worker는 요청마다 한 줄을 남긴다. 개인정보는 없다: IP, 이메�
  "browser":"safari","os":"ios","request_id":"…","server_request_id":"req_…","session_id":"…"}
 ```
 
+`status`가 401인 줄에는 `failure_code`(`AUTH_REQUIRED`, `AUTH_EXPIRED`)와 `session_cookie`(요청에 세션 쿠키가 있었는지 `true`/`false`, 값은 남기지 않는다)가 더 붙는다. 쿠키 없이 온 401은 기기에서 로그인이 없어진 것이고, 쿠키를 갖고 온 401은 서버의 세션이 끝났거나 없는 것이다.
+
 `browser`는 `edge, opera, samsung, firefox, chrome, safari, other`, `os`는 `ios, android, windows, macos, chromeos, linux, other`이다. 헤더가 없는 요청(curl, CLI, MCP)은 `client_kind: "none"`이다.
 
 ## 자주 하는 조회

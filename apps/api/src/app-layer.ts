@@ -59,10 +59,11 @@ import {
 } from "@nabom/application";
 import { isOperator, mayJoin, normalizeEmail, operatorEmailsOf } from "@nabom/domain";
 import type { AnyPlugin, App, AppOperation, Setup } from "@nabom/kernel";
-import { Cause, Clock, Effect, Layer, Logger } from "effect";
+import { Cause, Clock, Context, Effect, Layer, Logger } from "effect";
 import { nabom } from "./app.ts";
 import { counted, makeBudget } from "./budget.ts";
 import { webHandlerOf as edgeHandler } from "./edge-http/index.ts";
+import { withLoginRenewal } from "./edge-http/login-renewal.ts";
 import { type ExceptionReport, exceptionLogger } from "./exception-report.ts";
 import { PromiseBridge } from "./edge-http/promise-bridge.ts";
 
@@ -138,7 +139,7 @@ function askedAuthenticator<A>(
   return true;
 }
 
-type Handler = (request: Request) => Promise<Response>;
+type Handler = (request: Request, context?: Context.Context<never>) => Promise<Response>;
 
 /**
  * The edge's handler asks for a context only when the routes require what the layer does not provide. The layer is
@@ -317,8 +318,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   if (!servesAuthenticator(services) || !askedAuthenticator(operations))
     throw new Error("unreachable");
   const api = edgeHandler(operations, services);
-  const served = api.handler;
-  if (!needsNothingMore(served)) throw new Error("unreachable");
+  if (!needsNothingMore(api.handler)) throw new Error("unreachable");
+  const served = withLoginRenewal(api.handler);
   return {
     auth,
     /** Takes away the uploads nobody put on a day within a day; how many it took. Run by the Worker's Cron Trigger. */

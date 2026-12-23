@@ -1,5 +1,8 @@
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
+import { logged } from "../src/request-log.ts";
+import { exported } from "./data-support.ts";
+import { cleanJpeg, photoId, upload } from "./record-support.ts";
 import { as, inviteId } from "./support.ts";
 
 let api: StartedApi;
@@ -116,7 +119,10 @@ beforeAll(async () => {
   boss = await signInAs(api.db, { id: "usr_boss", email: "boss@example.com" });
   google.current = await makeGoogle();
 });
-afterEach(() => undefined);
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 afterAll(async () => {
   globalThis.fetch = realFetch;
   await api.close();
@@ -175,5 +181,118 @@ describe("coming back from Google", () => {
     expect(unverified.back.headers.get("location")).toContain("error");
     expect(unverified.back.headers.get("location")).not.toContain("internal_server_error");
     expect(await userCount("unverified2@example.com")).toBe(0);
+  });
+});
+
+const HOUR = 60 * 60 * 1000;
+
+/** The session cookie a real Google sign-in gives a new person, and the line of the answer that set it. */
+const signedIn = async (name: string) => {
+  const email = `${name}@example.com`;
+  const invited = await invite(email);
+  expect(invited.status).toBe(200);
+  google.current?.as({ sub: `g-${name}`, email, verified: true });
+  const { back } = await signInWithGoogle();
+  const line =
+    back.headers.getSetCookie().find((each) => each.startsWith("better-auth.session_token=")) ?? "";
+  expect(line).toMatch(/; Max-Age=2592000;/);
+  return { invite: String(invited.body.data.id), line, cookie: line.split(";")[0] ?? "" };
+};
+
+/** The time the sign-in library reads (`Date`) moves on; a session is renewed by the first request an hour after the last renewal. */
+const later = (ms: number): void => {
+  vi.setSystemTime(Date.now() + ms);
+};
+
+/** A request of the browser holding this cookie: the status, and every `Set-Cookie` of the answer. */
+const ask = async (cookie: string | undefined, path: string, init: RequestInit = {}) => {
+  const headers = new Headers(init.headers);
+  if (cookie !== undefined) headers.set("cookie", cookie);
+  const response = await realFetch(`${api.url}${path}`, { ...init, headers });
+  await response.arrayBuffer();
+  return { status: response.status, cookies: response.headers.getSetCookie() };
+};
+
+describe("a login that goes on being used", () => {
+  test("account.login.15: a request more than an hour after sign-in answers with the session cookie for another thirty days", async () => {
+    const { line, cookie } = await signedIn("renewed");
+    later(HOUR / 2);
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 200, cookies: [] });
+    later(HOUR);
+    // the same value, path and flags as at sign-in, for thirty days from now
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 200, cookies: [line] });
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 200, cookies: [] });
+    later(2 * HOUR);
+    const together = await Promise.all([1, 2, 3, 4].map(() => ask(cookie, "/v1/whoami")));
+    expect(together.map((each) => each.status)).toEqual([200, 200, 200, 200]);
+    expect(new Set(together.flatMap((each) => each.cookies))).toEqual(new Set([line]));
+  });
+
+  test("account.login.16: a photo file, a bundle file and a failure carry the renewed cookie too", async () => {
+    const { invite: id, line, cookie } = await signedIn("files");
+    const who = await as(api, cookie).get("/v1/whoami");
+    const photo = photoId();
+    expect((await upload(api, cookie, photo, { image: cleanJpeg(10) })).status).toBe(200);
+    const bundle = await exported(api, { id: who.body.data.id, cookie });
+    const renewing = async (path: string, init?: RequestInit) => {
+      later(2 * HOUR);
+      return ask(cookie, path, init);
+    };
+    const answered = (status: number) => ({ status, cookies: [line] });
+    expect(await renewing(`/v1/photos/${photo}/thumbnail`)).toEqual(answered(200));
+    expect(await renewing(`/v1/exports/${bundle.id}/bundle`)).toEqual(answered(200));
+    expect(await renewing(`/v1/photos/${photoId()}/image`)).toEqual(answered(404));
+    expect(await renewing("/v1/days/not-a-day")).toEqual(answered(400));
+    expect(
+      await renewing("/v1/imports?id=x", {
+        method: "POST",
+        headers: { "content-type": "text/plain" },
+        body: "x",
+      }),
+    ).toEqual(answered(415));
+    // a person whose invite was cancelled is refused after the session was read, and renewed
+    expect((await as(api, boss).write("DELETE", `/v1/invites/${id}`)).status).toBe(200);
+    expect(await renewing("/v1/whoami")).toEqual(answered(403));
+  });
+
+  test("account.login.17: a device whose session the server alone had renewed gets the thirty-day cookie at the next renewal", async () => {
+    const { line, cookie } = await signedIn("kept");
+    later(29 * 24 * HOUR);
+    // what a request did before the cookie was passed on: the row lives longer, the device hears nothing
+    await api.auth.api.getSession({ headers: new Headers({ cookie }) });
+    later(HOUR / 2);
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 200, cookies: [] });
+    later(HOUR);
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 200, cookies: [line] });
+  });
+
+  test("account.login.18: a request whose login ended, or that has none, is given no cookie and has none cleared", async () => {
+    const { cookie } = await signedIn("ended");
+    later(2 * HOUR);
+    const out = await realFetch(`${api.url}/api/auth/sign-out`, {
+      method: "POST",
+      headers: { origin: ORIGIN, "content-type": "application/json", cookie },
+      body: "{}",
+    });
+    expect(out.status).toBe(200);
+    expect(await ask(cookie, "/v1/whoami")).toEqual({ status: 401, cookies: [] });
+    expect(await ask(undefined, "/v1/whoami")).toEqual({ status: 401, cookies: [] });
+  });
+
+  test("account.login.19: the log line of a 401 says its code and whether a session cookie came, never its value", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const gone = "better-auth.session_token=gone.signature";
+    for (const headers of [{ cookie: gone }, {}])
+      await logged(new Request(`${api.url}/v1/whoami`, { headers }), (request) =>
+        realFetch(request),
+      );
+    const lines = log.mock.calls
+      .map(([line]) => line as Record<string, unknown>)
+      .filter((line) => line["message"] === "request");
+    expect(lines).toMatchObject([
+      { status: 401, failure_code: "AUTH_EXPIRED", session_cookie: true },
+      { status: 401, failure_code: "AUTH_REQUIRED", session_cookie: false },
+    ]);
+    expect(JSON.stringify(lines)).not.toContain("gone.signature");
   });
 });

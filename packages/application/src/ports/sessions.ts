@@ -10,7 +10,10 @@ export interface SessionUser {
 }
 
 export interface SessionsShape {
-  /** The person a request's login names. No cookie is `AuthRequired`; a cookie whose session is gone is `AuthExpired`. */
+  /**
+   * The person a request's login names. No cookie is `AuthRequired`; a cookie whose session is gone is `AuthExpired`. A
+   * login this read made last longer is told to `LoginRenewalSink`.
+   */
   readonly resolve: (
     headers: Headers,
   ) => Effect.Effect<SessionUser, AuthRequired | AuthExpired | StoreFailed>;

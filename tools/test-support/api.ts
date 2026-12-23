@@ -239,7 +239,8 @@ export const startApi = async (
       void (intercepted === undefined ? web.handler(request) : Promise.resolve(intercepted)).then(
         async (response) => {
           if (options.detachBackground !== true) await idle();
-          outgoing.writeHead(response.status, Object.fromEntries(response.headers));
+          // the pairs, not an object: an answer with two `Set-Cookie`s keeps both, as the Worker sends them
+          outgoing.writeHead(response.status, [...response.headers].flat());
           outgoing.end(Buffer.from(await response.arrayBuffer()));
         },
       );

@@ -154,3 +154,58 @@ Feature: account login
     Given 초대에 없는 이메일과 초대됐지만 인증 안 된 이메일의 Google 계정이 있다
     When 각각 Google에서 돌아오는 콜백으로 들어온다
     Then 둘 다 오류 이유와 함께 돌려보내지고 서버 오류가 아니며 사람이 만들어지지 않는다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:39:53Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:happy
+  @flow:google-login.F3
+  @account.login.15
+  Scenario: 로그인하고 한 시간이 지난 뒤의 요청은 세션 쿠키를 다시 30일로 내준다
+    Given Google로 로그인한 사람이 세션 쿠키를 갖고 있다
+    When 한 시간이 안 돼 요청하고, 한 시간이 지나 요청한다
+    Then 앞의 응답에는 쿠키가 없고 뒤의 응답은 같은 세션 쿠키를 Max-Age 30일로 다시 내주며 함께 간 요청들도 같은 값이다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:39:53Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:edge
+  @flow:google-login.F3
+  @account.login.16
+  Scenario: 세션을 늘린 요청이 사진 파일, 묶음 파일, 오류 응답이어도 세션 쿠키가 실린다
+    Given 로그인한 지 한 시간이 지난 사람이 있다
+    When 사진 파일, 묶음 파일, 잘못된 입력, 없는 파일, 취소된 초대의 요청이 세션을 늘린다
+    Then 그 응답마다 30일짜리 세션 쿠키가 하나 실린다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:39:53Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:edge
+  @flow:google-login.F3
+  @account.login.17
+  Scenario: 서버만 세션을 늘려 온 기기도 다음 갱신에서 새 30일 쿠키를 받는다
+    Given 서버는 세션을 늘렸지만 쿠키는 로그인 때 받은 그대로인 기기가 있다
+    When 마지막으로 늘린 지 한 시간이 지나 앱이 요청한다
+    Then 응답이 30일짜리 세션 쿠키를 내준다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:39:53Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:failure
+  @flow:google-login.F4
+  @account.login.18
+  Scenario: 끝난 로그인의 요청에는 세션 쿠키를 다시 주지도 지우지도 않는다
+    Given 로그아웃해 끝난 세션의 쿠키를 가진 요청과 쿠키가 없는 요청이 있다
+    When 그 요청을 보낸다
+    Then 401이고 응답에는 쿠키를 주는 것도 지우는 것도 없다
+
+  # canon: {"schema":1,"at":"2026-12-23T06:39:54Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:failure
+  @flow:google-login.F4
+  @account.login.19
+  Scenario: 401의 로그는 오류 코드와 세션 쿠키가 있었는지를 남기고 값은 남기지 않는다
+    Given 끝난 세션의 쿠키를 가진 요청과 쿠키가 없는 요청이 있다
+    When 401로 답하고 요청 로그를 남긴다
+    Then 로그 줄에 오류 코드와 세션 쿠키 유무가 있고 쿠키 값은 없다

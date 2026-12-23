@@ -14,6 +14,7 @@ export * from "./ports/data.ts";
 export * from "./ports/ack.ts";
 export * from "./ports/journal-reader.ts";
 export * from "./ports/key.ts";
+export * from "./ports/login-renewal.ts";
 export * from "./ports/operator-emails.ts";
 export * from "./ports/background.ts";
 export * from "./ports/blobs.ts";

@@ -1,5 +1,5 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
-import { Sessions } from "@nabom/application";
+import { LoginRenewalSink, Sessions } from "@nabom/application";
 import { AuthExpired, AuthRequired } from "@nabom/contract";
 import { StoreFailed } from "@nabom/kernel";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
@@ -102,8 +102,8 @@ export const SessionsBetterAuth = (auth: Auth, db: D1Database): Layer.Layer<Sess
     Sessions,
     Sessions.of({
       resolve: Effect.fn("SessionsBetterAuth.resolve")(function* (headers) {
-        const found = yield* Effect.tryPromise({
-          try: () => auth.api.getSession({ headers }),
+        const { response: found, headers: answered } = yield* Effect.tryPromise({
+          try: () => auth.api.getSession({ headers, returnHeaders: true }),
           // failure-policy: a failed session read is the store failing: retryable, and the cause is in the message
           catch: (cause) => new StoreFailed({ message: `read the session: ${String(cause)}` }),
         });
@@ -111,6 +111,10 @@ export const SessionsBetterAuth = (auth: Auth, db: D1Database): Layer.Layer<Sess
           return yield* hasSessionCookie(headers)
             ? new AuthExpired({ message: "the login ended: sign in again" })
             : new AuthRequired({ message: "sign in with Google" });
+        // a session read an hour after its last renewal is renewed, and the library answers with the cookie for thirty more
+        // days. Only here: with no session it answers with a cookie that clears, which a late answer would do to a newer login
+        const renewed = answered.getSetCookie();
+        if (renewed.length > 0) (yield* LoginRenewalSink).record(renewed);
         return {
           id: found.user.id,
           name: found.user.name,

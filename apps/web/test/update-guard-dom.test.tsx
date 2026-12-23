@@ -68,7 +68,9 @@ test.each(["diary", "day"])(
       await screen.findByRole("button", { name: m.record_photo_add() });
     }
     fireEvent.change(chooser(), { target: { files: [picture("a.jpg")] } });
-    await screen.findByRole("status", { name: m.record_photo_reducing() });
+    await screen.findByRole(surface === "diary" ? "status" : "img", {
+      name: m.record_photo_reducing(),
+    });
 
     const build = await aNewBuildIsReady();
     await settle(50);

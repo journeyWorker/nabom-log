@@ -25,8 +25,12 @@ const DAY_PICKER = "[data-slot=day-photo-line] input[type=file][multiple]";
 const OWNER = "usr_seed001";
 const REDUCER = `nabom-photos:${OWNER}`;
 const STORE = storeNameOf(OWNER);
-/** A base text of 24px, 150%, chosen before the app draws. */
-const LARGE = "document.documentElement.style.fontSize = '24px';";
+/** A base text of 24px, 150%, chosen before the app draws: the script runs before the document has its root. */
+const LARGE =
+  "new MutationObserver((_, watch) => { if (document.documentElement === null) return; document.documentElement.style.fontSize = '24px'; watch.disconnect(); }).observe(document, { childList: true });";
+
+const baseText = (tab: Tab) =>
+  tab.evaluate<string>("getComputedStyle(document.documentElement).fontSize");
 
 /** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
 const pickUnreadable = (selector: string) =>
@@ -284,6 +288,7 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
         `document.querySelector(${JSON.stringify(DAY_PICKER)}) !== null && document.querySelector("[data-slot=day-list]") !== null`,
         before,
       );
+      expect(await baseText(tab)).toBe(text);
       const list = "[data-slot=day-list]";
       await walk(tab, "[data-slot=day-photo-line]", list, list, DAY_PICKER);
     }, 120_000);
@@ -297,6 +302,7 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
         "document.querySelector('[data-slot=day-card]') !== null",
         before,
       );
+      expect(await baseText(tab)).toBe(text);
       await diaryStep(tab);
       // the photos the walk picks take rows of the grid, and the diary under it moves by that pick: the grid's top is
       // under the title row alone
@@ -315,6 +321,7 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
         `document.querySelector(${JSON.stringify(CARD_PICKER)}) !== null`,
         `${clock};${before ?? ""}`,
       );
+      expect(await baseText(tab)).toBe(text);
       await walkAlbum(tab, before !== undefined);
     }, 120_000);
   }

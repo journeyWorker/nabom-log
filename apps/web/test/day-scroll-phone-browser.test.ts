@@ -153,6 +153,16 @@ describe("schedule.day-scroll.03: the date that has gone by is the head's name, 
     expect((await seen(tab)).title).toBe(passed);
     await scrollTo(tab, gone - 1);
     expect((await seen(tab)).title).toBe(week);
+    /* back by less than a pixel at a time: the edge of the line is met before any of it is seen */
+    await scrollTo(tab, gone + 1);
+    for (const by of [0.5, 0, -0.25, -0.5]) {
+      await tab.evaluate(`${SCROLL}.scrollTop = ${gone + by}`);
+      await wait(60);
+    }
+    await scrollTo(tab, gone - 3);
+    expect((await seen(tab)).title).toBe(week);
+    await scrollTo(tab, gone - 30);
+    expect((await seen(tab)).title).toBe(week);
     await scrollTo(tab, 500);
     const name = `document.querySelector("main h1 button")`;
     expect(await tab.evaluate(`${name}.hasAttribute("aria-haspopup")`)).toBe(false);

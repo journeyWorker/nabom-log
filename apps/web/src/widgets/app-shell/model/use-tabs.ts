@@ -99,12 +99,11 @@ export function useTabs(): TabState {
   const press = (tab: Tab): void => {
     if (lit === tab.id) {
       const today = todayOf();
-      if (tab.id === "day") {
-        openDayAnew(today);
-        dayToTop(today);
-      }
-      /* today at the address of its date is the same page: it is on its way to its top, which neither the router's own scroll nor a page's fade may stop */
-      const same = tab.id === "day" && pathname.startsWith(`/day/${today}`);
+      /* today that is shown, at the address of its date too, goes to its top on the same page: what is kept of where it stands is its scroll's to change, and neither the router's own scroll nor a page's fade may stop it. Any other day gives way to today opened anew */
+      const same =
+        tab.id === "day" && (pathname === tab.root || pathname.startsWith(`/day/${today}`));
+      if (same) dayToTop(today);
+      else if (tab.id === "day") openDayAnew(today);
       if (href !== tab.root)
         void router.navigate({
           to: tab.root,

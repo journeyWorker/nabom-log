@@ -398,6 +398,7 @@ export function useDayScroll({
       const element = box.current;
       if (element === null || placed.current !== at) return;
       gone.look(element);
+      gone.lookAtDate(element);
       leave(element);
     },
     gesture: () => {

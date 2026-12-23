@@ -182,6 +182,27 @@ describe("schedule.day-scroll.18: from 600 to 839px the day is as it was", () =>
   }, 120_000);
 });
 
+describe("schedule.day-scroll.18: late in the evening the hours open at now, whatever is under the last one", () => {
+  for (const [width, height, under] of [
+    [617, 960, false],
+    [859, 898, true],
+  ] as const) {
+    test(`schedule.day-scroll.18: at ten in the evening at ${width}x${height} the hour before now is under the line, and the day ${under ? "goes on until its last hour is there" : "ends at `다음 날 보기`, as it did"}`, async () => {
+      const back = holdPagesAt(`${TODAY}T22:00:00+09:00`);
+      const tab = await openTimetable(lab!, width, height, dayWorld()).finally(back);
+      const at = await seen(tab);
+      expect((await hourLine(tab, 21)) - (at.passed?.bottom ?? 0)).toBeCloseTo(18, 0);
+      await scrollTo(tab, 100_000);
+      const end = await seen(tab);
+      const next = await boxOf(tab, `document.querySelector("[data-slot=next-day]")`);
+      if (next === null) throw new Error("the way to the next day");
+      if (under) expect(next.top - (end.passed?.bottom ?? 0)).toBeLessThan(120);
+      else expect(next.bottom).toBeCloseTo(end.view.bottom, 0);
+      await tab.close();
+    }, 120_000);
+  }
+});
+
 /** The name of the first row that is seen whole or in part, and how far its top is from the top of what scrolls. */
 const firstRow = (tab: Tab) =>
   tab.evaluate<{ name: string; from: number }>(

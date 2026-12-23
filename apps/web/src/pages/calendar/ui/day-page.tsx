@@ -44,6 +44,7 @@ import { useOnline } from "~/widgets/app-shell/index.ts";
 import { RoutineStrip, useRoutineData } from "~/entities/routine/index.ts";
 import { useSlideLength } from "../model/use-slide-length.ts";
 import { useDayPlacing } from "../model/use-day-placing.ts";
+import { useFocusKept } from "../model/use-focus-kept.ts";
 import { useDayTurn } from "../model/use-day-turn.ts";
 import { useNamedEntries } from "../model/use-named-entries.ts";
 import { HeldLine } from "./held-line.tsx";
@@ -149,6 +150,7 @@ export function DayPage({
     filling: placing.coming,
   });
   const blank = view === "timetable" && !scroll.headStands;
+  useFocusKept(scroll.boxes[arrangement], blank && !visible);
   const standing = useStandingFace(!visible && (turning || blank));
   const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;
   const defer = (entry: Entry): void => setDeferKey(entry.key);

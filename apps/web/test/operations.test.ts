@@ -87,6 +87,7 @@ const inputs: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
   "days.clear-mood": { id: DAY, today: DAY },
   "days.line": { id: DAY, text: "한 줄", today: DAY },
   "days.diary": { id: DAY, text: "일기\n두 줄", today: DAY },
+  "days.memo": { id: DAY, text: "메모\n두 줄", today: DAY },
   "emotions.create": { id: EMO, name: "감사", emoji: "🙏", today: DAY },
   "emotions.update": { id: EMO, name: "고마움", emoji: "💐", today: DAY },
   "emotions.hide": { id: EMO, today: DAY },

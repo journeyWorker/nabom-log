@@ -124,8 +124,9 @@ export function DayPage({
   const dayRead = (result.status === "success" && (!result.placeholder || !online)) || unreachable;
   /* the day's rows are put in its lists once its own plans and its order are read (or cannot be): rows put there before would stand in the order they were written, under the place that is not seen yet, and the order that came would slide them (`Reorder.Item`) to their places in the frame the day is first seen (D40) */
   const read = dayRead && order.settled;
-  /* each day is drawn once its own plans, its order and the routines are read (or cannot be): until then its place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page is drawn the same way: not from the day before's rows, nor in the written order before its own order comes */
-  const settled = read && (routines.status !== "pending" || !online);
+  /* each day is drawn once its own plans, its order, the routines and its memo are read (or cannot be): until then its place under the date line is empty, as the app's first frame has it (`DayPending`), and the reads land where nothing is seen yet, so nothing seen is moved by them (D40). Another day opened in the same page is drawn the same way: not from the day before's rows, nor in the written order before its own order comes */
+  const settled =
+    read && ((routines.status !== "pending" && dayRecord.status !== "pending") || !online);
   const [drawnDay, setDrawnDay] = useState(settled ? date : undefined);
   if (settled && drawnDay !== date) setDrawnDay(date);
   const drawn = drawnDay === date;
@@ -189,6 +190,7 @@ export function DayPage({
       rows={lines.length}
       slide={slide}
       onAdded={() => setAdded((count) => count + 1)}
+      record={dayRecord}
     />
   );
   /* `시간표`: the band of what has no time over the axis, and the line that stands over the axis once the band is gone by, or under the head while the band is folded to it */
@@ -196,6 +198,7 @@ export function DayPage({
     date,
     routines,
     known: drawn,
+    memo: (dayRecord.record.memo ?? "").trim() !== "",
     rows: bandRows.filter((entry) => !bonus.includes(entry)),
     onPress: scroll.toBand,
   };

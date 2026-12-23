@@ -13,6 +13,7 @@ import {
   usePendingRows,
   useRefusalsAt,
   useSettlingRows,
+  type DayText,
 } from "~/shared/outbox/index.ts";
 
 /** How long `저장했어요` stays under the field. */
@@ -32,7 +33,7 @@ export const useFieldNote = ({
   typing,
   online,
 }: {
-  readonly kind: "line" | "diary";
+  readonly kind: DayText;
   readonly date: LocalDate;
   readonly text: string;
   readonly typing: boolean;

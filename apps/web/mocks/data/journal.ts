@@ -285,6 +285,10 @@ const recordDrafts = (state: MockState, day: string): ReadonlyArray<Draft> => {
       out.push(
         draft("record/DiarySaved", "day", each.day, each.day, { day: each.day, text: each.diary }),
       );
+    if (each.memo !== undefined)
+      out.push(
+        draft("record/MemoSaved", "day", each.day, each.day, { day: each.day, text: each.memo }),
+      );
   }
   for (const photo of state.record.photos)
     out.push(

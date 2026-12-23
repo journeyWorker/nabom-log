@@ -171,6 +171,19 @@ export const record = (): Plugin<"record", Record, RecordStore | DayStarts> => (
           );
           return dayOf(written, input.id);
         }),
+        "days.memo": Effect.fn("Record.memo")(function* (call, input) {
+          const written = yield* run(call, "days.memo", input, {
+            kind: "save-memo",
+            day: input.id,
+            text: input.text,
+            today: input.today,
+          }).pipe(
+            Effect.catchTag("RecordRefused", (refused) =>
+              Effect.fail(dayFailureOf(refused.reason, input.id)),
+            ),
+          );
+          return dayOf(written, input.id);
+        }),
         "emotions.list": Effect.fn("Record.listEmotions")(function* (call, input) {
           const parsed = yield* Effect.fromResult(
             parseQuery(emotionRegistry, {

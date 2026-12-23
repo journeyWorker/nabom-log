@@ -49,6 +49,12 @@ export type RecordCommand =
       readonly today: string;
     }
   | {
+      readonly kind: "save-memo";
+      readonly day: string;
+      readonly text: string;
+      readonly today: string;
+    }
+  | {
       readonly kind: "add-emotion";
       readonly id: string;
       readonly name: string;
@@ -86,7 +92,7 @@ const done = (...events: ReadonlyArray<RecordEvent>): RecordDecision => ({
   events,
 });
 
-/** A day that has not come has no record: what is felt, written and photographed is of a day that is here or gone. */
+/** A day that has not come has no record: what is felt, written and photographed is of a day that is here or gone. Its memo is no record of it: it may be written ahead. */
 const isFuture = (day: string, today: string): boolean => compareDays(day, today) > 0;
 
 /** An emotion that is still on the list: a deleted one is no more named, hidden or shown. */
@@ -172,6 +178,26 @@ export const decideRecord = (world: RecordWorld, command: RecordCommand): Record
       if (held === command.text) return done();
       return done({
         type: "record/DiarySaved",
+        subject,
+        occurredAt: command.day,
+        data: { day: command.day, text: command.text },
+      });
+    }
+    case "save-memo": {
+      const held = world.days.get(command.day)?.memo;
+      const subject = { kind: "day" as const, id: command.day };
+      if (command.text.trim() === "")
+        return held === undefined
+          ? done()
+          : done({
+              type: "record/MemoCleared",
+              subject,
+              occurredAt: command.day,
+              data: { day: command.day },
+            });
+      if (held === command.text) return done();
+      return done({
+        type: "record/MemoSaved",
         subject,
         occurredAt: command.day,
         data: { day: command.day, text: command.text },

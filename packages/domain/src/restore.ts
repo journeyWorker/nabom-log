@@ -206,13 +206,14 @@ export const planRestore = (
   return Result.succeed({ verdicts });
 };
 
-/** What a file brings, by kind, counted from the records that are entered: the plans, routines, stickers, emotions, diaries and photos. */
+/** What a file brings, by kind, counted from the records that are entered: the plans, routines, stickers, emotions, diaries, memos and photos. */
 export interface RestoreAdds {
   readonly plans: number;
   readonly routines: number;
   readonly stickers: number;
   readonly emotions: number;
   readonly diaries: number;
+  readonly memos: number;
   readonly photos: number;
   /** Every record that is entered, whatever it is of. */
   readonly records: number;
@@ -229,6 +230,7 @@ export const countAdds = (
   let records = 0;
   let photos = 0;
   const diaryDays = new Set<string>();
+  const memoDays = new Set<string>();
   restored.forEach((each, at) => {
     if (verdicts[at] !== "add") return;
     records += 1;
@@ -253,9 +255,21 @@ export const countAdds = (
       case "record/DiarySaved":
         diaryDays.add(each.fact.occurredAt ?? each.id);
         break;
+      case "record/MemoSaved":
+        memoDays.add(each.fact.occurredAt ?? each.id);
+        break;
       default:
         break;
     }
   });
-  return { plans, routines, stickers, emotions, diaries: diaryDays.size, photos, records };
+  return {
+    plans,
+    routines,
+    stickers,
+    emotions,
+    diaries: diaryDays.size,
+    memos: memoDays.size,
+    photos,
+    records,
+  };
 };

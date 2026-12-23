@@ -18,8 +18,11 @@ export interface Draft {
   readonly refused: boolean;
 }
 
-/** The key of the draft of a day's line or diary. */
-export const textDraftKey = (kind: "line" | "diary", day: string): string => `${kind}:${day}`;
+/** The texts of a day that save themselves. */
+export type DayText = "line" | "diary" | "memo";
+
+/** The key of the draft of a text of a day. */
+export const textDraftKey = (kind: DayText, day: string): string => `${kind}:${day}`;
 
 const SESSION_DRAFT = "nabom.draft:";
 const sessionKey = (owner: string, key: string): string => personalKey(`draft:${key}`, owner);
@@ -87,9 +90,10 @@ export const clearDraft = async (owner: string, key: string): Promise<void> => {
   await openStoreOf(owner)?.drafts.delete([owner, key]);
 };
 
-const TEXT_OPERATIONS: Readonly<Record<string, "line" | "diary">> = {
+const TEXT_OPERATIONS: Readonly<Record<string, DayText>> = {
   "days.line": "line",
   "days.diary": "diary",
+  "days.memo": "memo",
 };
 
 /** The text a write of a day's line or diary carries, and the draft it is kept under; none for any other write. */

@@ -7,7 +7,7 @@ const setIn = <V>(map: ReadonlyMap<string, V>, key: string, value: V): ReadonlyM
 const without = <V>(map: ReadonlyMap<string, V>, key: string): ReadonlyMap<string, V> =>
   new Map([...map].filter(([each]) => each !== key));
 
-type DayField = "mood" | "line" | "diary";
+type DayField = "mood" | "line" | "diary" | "memo";
 
 /** A day with one field set or taken away; a day with nothing left is no state. */
 const withField = (
@@ -19,7 +19,11 @@ const withField = (
   const old = world.days.get(day);
   const { [field]: _gone, ...rest } = old ?? { day };
   const next: DayState = { ...rest, day, ...(value === undefined ? {} : { [field]: value }) };
-  const empty = next.mood === undefined && next.line === undefined && next.diary === undefined;
+  const empty =
+    next.mood === undefined &&
+    next.line === undefined &&
+    next.diary === undefined &&
+    next.memo === undefined;
   return { ...world, days: empty ? without(world.days, day) : setIn(world.days, day, next) };
 };
 
@@ -48,6 +52,10 @@ export const evolveRecord = (world: RecordWorld, event: RecordEvent): RecordWorl
       return withField(world, event.data.day, "diary", event.data.text);
     case "record/DiaryCleared":
       return withField(world, event.data.day, "diary", undefined);
+    case "record/MemoSaved":
+      return withField(world, event.data.day, "memo", event.data.text);
+    case "record/MemoCleared":
+      return withField(world, event.data.day, "memo", undefined);
     case "record/EmotionAdded": {
       const { order } = event.data;
       // a person adds an emotion at the place after the last; one that lands on a taken place is a record from before

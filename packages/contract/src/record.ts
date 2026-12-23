@@ -8,6 +8,7 @@ import {
   EmotionState,
   Emoji,
   Line,
+  Memo,
   PhotoId,
   PhotoOrder,
   PhotoState,
@@ -18,7 +19,7 @@ import { EmotionConflict, EmotionNotFound, PhotoConflict, PhotoNotFound } from "
 import { QueryInvalid } from "./failures.ts";
 import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
 
-/** What a calendar reads of a day: the mood, the line and how long the diary is. The diary itself is `days.get`. */
+/** What a calendar reads of a day: the mood, the line and how long the diary and the memo are. The texts themselves are `days.get`. */
 export { DaySummary };
 
 /** What a day holds that is still there. A day with nothing left is `{ day }`. The mood is the id of an emotion, which a hidden one keeps. */
@@ -35,7 +36,7 @@ export type Emotion = typeof Emotion.Type;
 export const Photo = PhotoState;
 export type Photo = typeof Photo.Type;
 
-/** A day that has come: nothing is felt, written or photographed for a day that is ahead. */
+/** A day that has come: nothing is felt, written or photographed for a day that is ahead. The memo alone may be of one. */
 const dayWrite = { id: Day, today: Day } as const;
 
 export const MoodChoice = Schema.Struct({ ...dayWrite, emotionId: EmotionId });
@@ -44,6 +45,8 @@ export const MoodClear = Schema.Struct(dayWrite);
 export const LineWrite = Schema.Struct({ ...dayWrite, text: Line });
 /** The whole diary of the day, up to 10000 characters; blanks only takes the diary away. Each save is a version in the journal. */
 export const DiaryWrite = Schema.Struct({ ...dayWrite, text: Diary });
+/** The whole memo of any day, one that is ahead too, up to 2000 characters; blanks only takes it away. Each save is a version in the journal. */
+export const MemoWrite = Schema.Struct({ ...dayWrite, text: Memo });
 
 export const NewEmotion = Schema.Struct({
   id: EmotionId,
@@ -123,7 +126,7 @@ const photoErrors = [
 ] as const;
 
 /**
- * The `record` plugin's port: what a day holds (the mood, the line, the diary, the photos) and the person's list of
+ * The `record` plugin's port: what a day holds (the mood, the line, the diary, the memo, the photos) and the person's list of
  * emotions. Every write is a fact in the journal; the days keep what is left, the journal keeps what was done. The
  * bytes of a photo do not pass here: `POST /v1/photos` takes the file (multipart) and `GET /v1/photos/{id}/image` and
  * `/thumbnail` give it back to its owner only (ADR 0010); this port attaches an uploaded photo to a day and takes it off.
@@ -146,13 +149,14 @@ export const RecordSpec = definePort("record/Record", {
         list: {
           ...read,
           summary:
-            "List the days that hold something that is left, with conditions; the diary is only its length here",
+            "List the days that hold something that is left, with conditions; the diary and the memo are only their lengths here",
           errors: [...AUTH_ERRORS, QueryInvalid, StoreFailed],
           examples: [],
         },
         get: {
           ...read,
-          summary: "Read one day whole, with its diary; a day with nothing left is just its day",
+          summary:
+            "Read one day whole, with its diary and its memo; a day with nothing left is just its day",
           output: DayRecord,
           errors: [...AUTH_ERRORS, InputInvalid, StoreFailed],
           examples: [],
@@ -191,6 +195,16 @@ export const RecordSpec = definePort("record/Record", {
           summary:
             "Save the diary of a day that has come, whole; the last save is what the day shows",
           input: DiaryWrite,
+          output: DayRecord,
+          errors: dayErrors,
+          examples: [],
+        },
+        memo: {
+          ...write,
+          on: "item",
+          summary:
+            "Save the memo of a day, one that has not come too, whole; blanks take it away, and the last save is what the day shows",
+          input: MemoWrite,
           output: DayRecord,
           errors: dayErrors,
           examples: [],

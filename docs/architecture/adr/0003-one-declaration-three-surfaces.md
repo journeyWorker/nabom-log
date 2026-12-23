@@ -172,5 +172,5 @@ Content-Type: application/json
 - 접근 token은 better-auth의 bearer가 아니라 우리 표(`access_tokens`)에 해시만 저장한다(`nbm_` + 무작위 256비트, 앞 12자만 목록에 보인다). 90일 만료, 쓸 때마다 늘리지 않음, 사람당 만료 전 5개. `Authorization: Bearer`만 받고 주소의 token은 400이다.
 - 읽기 전용 강제와 운영자 제외는 `admit`(application) 한 곳이다. HTTP와 MCP가 같이 쓴다. token으로는 token을 만들거나 폐기하지 못한다.
 - journal의 actor는 token으로 쓴 변경에서 token 번호(`tok_…`)다. 내보내기 번들에는 `token/<번호>`로 나간다.
-- MCP는 `apps/api/src/edge-http/mcp/` 한 곳이다. `POST /mcp`, JSON-RPC 2.0, 세션 없음, 응답은 JSON. 일기·한 줄은 `include`가 없으면 `lineLength`·`diaryLength`로만 나간다. 쓰기 args의 `operation`(재시도 키)과 파괴적 op의 `confirm: true`는 MCP 쪽 규칙이다. 인증·권한 거절은 HTTP 401/403, 그 밖의 오류는 `isError` 결과다.
+- MCP는 `apps/api/src/edge-http/mcp/` 한 곳이다. `POST /mcp`, JSON-RPC 2.0, 세션 없음, 응답은 JSON. 일기·한 줄·하루의 메모는 `include`가 없으면 `lineLength`·`diaryLength`·`memoLength`로만 나간다. 쓰기 args의 `operation`(재시도 키)과 파괴적 op의 `confirm: true`는 MCP 쪽 규칙이다. 인증·권한 거절은 HTTP 401/403, 그 밖의 오류는 `isError` 결과다.
 - 파괴적 op의 목록: `effect: "destructive"`(routines.archive와 imports.apply를 올렸다).

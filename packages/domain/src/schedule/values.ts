@@ -89,10 +89,6 @@ export type Time = typeof Time.Type;
 export const Actual = Schema.Struct({ start: Time, end: Time });
 export type Actual = typeof Actual.Type;
 
-/** The note a plan carries: several lines, two thousand characters at most. Places are written in it. */
-export const MEMO_MAX = 2000;
-export const Memo = Schema.String.check(Schema.isMaxLength(MEMO_MAX));
-
 /** The five digits of a city, county or district, as the journal and the rows keep them: a table that changes does not unread what was written. */
 export const RegionCode = Schema.String.check(Schema.isPattern(/^\d{5}$/));
 

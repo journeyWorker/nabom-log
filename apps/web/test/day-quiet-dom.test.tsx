@@ -30,12 +30,12 @@ describe("a day that has not come", () => {
     expect(day.textContent).not.toMatch(/아직 오지 않은/);
     expect(day.textContent).not.toMatch(/남길 수 없/);
     expect(within(day).queryByRole("button", { name: m.day_face_add() })).toBeNull();
-    // the sections of the look back are not on the day: the one field is the plan's own line
+    // the sections of the look back are not on the day: the fields are the plans' own line and the day's memo
     expect(
       within(day)
         .getAllByRole("textbox")
         .map((box) => box.getAttribute("placeholder")),
-    ).toEqual([m.day_add()]);
+    ).toEqual([m.day_add(), m.day_memo_label()]);
   });
 });
 

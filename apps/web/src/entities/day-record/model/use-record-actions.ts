@@ -16,6 +16,8 @@ export interface RecordActions {
   readonly writeLine: (day: LocalDate, text: string) => Promise<boolean>;
   /** The whole diary of the day; a text of blanks takes it away. */
   readonly writeDiary: (day: LocalDate, text: string) => Promise<boolean>;
+  /** The whole memo of any day, one that has not come too; a text of blanks takes it away. */
+  readonly writeMemo: (day: LocalDate, text: string) => Promise<boolean>;
   readonly addEmotion: (input: { name: string; emoji: string }) => Promise<boolean>;
   readonly reviseEmotion: (
     id: string,
@@ -37,6 +39,7 @@ export const useRecordActions = (): RecordActions => {
       clearMood: (day) => write("days.clear-mood", { id: day, today: todayOf() }),
       writeLine: (day, text) => write("days.line", { id: day, text, today: todayOf() }),
       writeDiary: (day, text) => write("days.diary", { id: day, text, today: todayOf() }),
+      writeMemo: (day, text) => write("days.memo", { id: day, text, today: todayOf() }),
       addEmotion: ({ name, emoji }) =>
         write("emotions.create", { id: newId("emo"), name, emoji, today: todayOf() }),
       reviseEmotion: (id, patch) => write("emotions.update", { id, ...patch, today: todayOf() }),

@@ -54,6 +54,7 @@
   "rejected_kind_mood_clear": "감정 지우기",
   "rejected_kind_line": "한 줄 쓰기",
   "rejected_kind_diary": "일기 쓰기",
+  "rejected_kind_memo": "메모 쓰기",
   "rejected_kind_emotion_create": "감정 추가",
   "rejected_kind_emotion_update": "감정 고치기",
   "rejected_kind_emotion_hide": "감정 숨기기",

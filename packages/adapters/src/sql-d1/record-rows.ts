@@ -21,6 +21,7 @@ const DayColumns = Schema.Struct({
   mood: Schema.NullOr(EmotionId),
   line: Schema.NullOr(Schema.String),
   diary: Schema.NullOr(Schema.String),
+  memo: Schema.NullOr(Schema.String),
 });
 const MoodColumns = Schema.Struct({
   id: EmotionId,
@@ -44,6 +45,7 @@ export const dayOfRow = (row: unknown) =>
     ...(r.mood === null ? {} : { mood: r.mood }),
     ...(r.line === null ? {} : { line: r.line }),
     ...(r.diary === null ? {} : { diary: r.diary }),
+    ...(r.memo === null ? {} : { memo: r.memo }),
   }));
 
 export const emotionOfRow = (row: unknown) =>
@@ -66,6 +68,7 @@ export const rowOfDay = (owner: string, state: DayState): DayEntryRow => ({
   mood: state.mood ?? null,
   line: state.line ?? null,
   diary: state.diary ?? null,
+  memo: state.memo ?? null,
 });
 
 export const rowOfEmotion = (owner: string, state: EmotionState): MoodRow => ({

@@ -16,6 +16,7 @@ export const loadRecordFor = (
       case "clear-mood":
       case "set-line":
       case "save-diary":
+      case "save-memo":
         return yield* reader.day(command.day);
       case "add-emotion":
       case "revise-emotion":

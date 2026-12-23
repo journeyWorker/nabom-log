@@ -38,7 +38,7 @@ export const mood = (api: StartedApi, p: Person, day: string, emotion: string, t
 export const text = (
   api: StartedApi,
   p: Person,
-  what: "line" | "diary",
+  what: "line" | "diary" | "memo",
   day: string,
   value: string,
   today = TODAY,

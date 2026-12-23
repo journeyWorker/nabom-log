@@ -150,6 +150,7 @@ export const seed = async (api: StartedApi, p: Who) => {
   await w("POST", "/v1/days/2026-11-20/mood", { emotionId: proud, today: TODAY });
   await w("POST", "/v1/days/2026-11-20/line", { text: "한 줄", today: TODAY });
   await w("POST", "/v1/days/2026-11-21/diary", { text: "일기 글\n둘째 줄", today: TODAY });
+  await w("POST", "/v1/days/2026-12-24/memo", { text: "메모 글\n둘째 줄", today: TODAY });
   await w("POST", "/v1/emotions", {
     id: `emo_${uuid7()}`,
     name: "고마움",

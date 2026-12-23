@@ -51,6 +51,8 @@ export const ImportAdds = Schema.Struct({
   stickers: Schema.Int,
   emotions: Schema.Int,
   diaries: Schema.Int,
+  /** Not in a preview made before days had memos (version 15), which is kept for its seven days. */
+  memos: Schema.optionalKey(Schema.Int),
   photos: Schema.Int,
   records: Schema.Int,
 });

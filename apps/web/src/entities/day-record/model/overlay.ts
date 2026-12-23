@@ -34,6 +34,8 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
       return { kind: "set-line", day: text("id"), text: text("text"), today };
     case "days.diary":
       return { kind: "save-diary", day: text("id"), text: text("text"), today };
+    case "days.memo":
+      return { kind: "save-memo", day: text("id"), text: text("text"), today };
     case "emotions.create":
       return {
         kind: "add-emotion",
@@ -117,6 +119,7 @@ export const dayOfSummary = (summary: DaySummary): DayState => ({
   ...(summary.mood === undefined ? {} : { mood: summary.mood }),
   ...(summary.line === undefined ? {} : { line: summary.line }),
   ...(summary.diaryLength === undefined ? {} : { diary: " ".repeat(summary.diaryLength) }),
+  ...(summary.memoLength === undefined ? {} : { memo: " ".repeat(summary.memoLength) }),
 });
 
 /** The days of a month after the writes, in day order, as the calendar reads them. */

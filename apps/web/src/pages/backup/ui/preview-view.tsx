@@ -23,6 +23,7 @@ const KINDS = [
   ["stickers", m.backup_import_kind_stickers],
   ["emotions", m.backup_import_kind_emotions],
   ["diaries", m.backup_import_kind_diaries],
+  ["memos", m.backup_import_kind_memos],
   ["photos", m.backup_import_kind_photos],
 ] as const satisfies ReadonlyArray<readonly [keyof Import["adds"], SayCount]>;
 
@@ -122,9 +123,9 @@ export function PreviewView({
         ) : (
           <Card className="p-1.5">
             <ul className="flex flex-col gap-0.5">
-              {KINDS.filter(([key]) => preview.adds[key] > 0).map(([key, label]) => (
+              {KINDS.filter(([key]) => (preview.adds[key] ?? 0) > 0).map(([key, label]) => (
                 <li key={key}>
-                  <Item title={label({ count: preview.adds[key] })} className="tabular" />
+                  <Item title={label({ count: preview.adds[key] ?? 0 })} className="tabular" />
                 </li>
               ))}
             </ul>

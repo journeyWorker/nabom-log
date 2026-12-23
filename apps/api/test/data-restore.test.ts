@@ -99,6 +99,7 @@ describe("the preview", () => {
         stickers: 1,
         emotions: 1,
         diaries: 1,
+        memos: 1,
         photos: 1,
         records: source.bundle.events.length,
       },

@@ -14,6 +14,7 @@ export * from "./idempotency.ts";
 export * from "./insights.ts";
 export * from "./journal-fact.ts";
 export * from "./list-order.ts";
+export * from "./memo.ts";
 export * from "./record/decide.ts";
 export * from "./record/events.ts";
 export * from "./record/evolve.ts";

@@ -1,0 +1,26 @@
+{
+  "activity": "plan-review",
+  "actor": {
+    "agent_id": "BriefOnce",
+    "role": "reviewer",
+    "session_id": "01a2a37d-139f-7188-b20c-725ed0476401"
+  },
+  "at": "2026-12-23T15:33:51.623436Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-memo",
+  "digest": "sha256:f2ac828cb010ac1e0da57735e493245acea5e6a4d808a374c53df10a74034f50",
+  "kind": "review",
+  "pin": "2cc06c032aa4dd18a7c97554d0d2b1aa64add4e6",
+  "plan": {
+    "digest": "sha256:695234c300cdd2fad7975ca6c7b647ba66204223c149e5680c0b24555bb911ca",
+    "round": 1,
+    "verdict": "approve"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/day-memo/brief.md"
+  },
+  "review_id": "01MAHRK4C7A6JMAA4H6TGKMYP9",
+  "reviewer": "BriefOnce",
+  "schema": 3
+}

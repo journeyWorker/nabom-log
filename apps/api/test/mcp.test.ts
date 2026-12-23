@@ -226,6 +226,28 @@ describe("reading", () => {
       include: ["moments", "diary"],
     });
     expect(JSON.stringify(momentsText.document.data)).toContain("비밀 일기 글");
+    // the day's memo is a text of the day; a plan's is answered as it is
+    await as(api, p.cookie).write("POST", "/v1/days/2026-11-20/memo", {
+      text: "비밀 메모 글",
+      today: TODAY,
+    });
+    const memo = await tool(token.secret, "record", "days.get", { id: "2026-11-20" });
+    expect(JSON.stringify(memo.document)).not.toContain("비밀 메모 글");
+    expect(memo.document.data.memoLength).toBe(7);
+    const withMemo = await tool(token.secret, "record", "days.get", {
+      id: "2026-11-20",
+      include: ["memo"],
+    });
+    expect(withMemo.document.data.memo).toBe("비밀 메모 글");
+    await as(api, p.cookie).write("POST", "/v1/plan-items", {
+      id: itemId(),
+      title: "메모 있는 일정",
+      memo: "일정의 메모",
+      placement: { kind: "date", on: "2026-11-13" },
+    });
+    expect(
+      JSON.stringify((await tool(token.secret, "schedule", "plan-items.list", MONTH)).document),
+    ).toContain("일정의 메모");
     // the HTTP contract is as it was
     expect((await as(api, p.cookie).get("/v1/days/2026-11-20")).body.data.diary).toBe(
       "비밀 일기 글",

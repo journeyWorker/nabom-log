@@ -1,5 +1,5 @@
 /**
- * A text that saves itself: the line and the diary of a day. Typing writes nothing to the server. When the typing
+ * A text that saves itself: the line, the diary and the memo of a day. Typing writes nothing to the server. When the typing
  * stops for 1.5 seconds, or the focus leaves the field, or the screen is closed or hidden, the text is saved once (a
  * write on the device, sent by the outbox, which only keeps the last unsent write of each field). Drafts are kept
  * after a short pause under the person who wrote them, with a synchronous snapshot when the app is hidden.
@@ -9,6 +9,7 @@
  * What is typed here is the truth of the field. The server's answer, a read again, the write coming back: none of
  * them replaces it, whether it is being typed, waiting to go, sent, refused or turned down. Only a field nobody has
  * typed in, which is empty and does not hold the focus, follows what the server says (a text written on another device).
+ * The memo stands on a page that stays open (`follows`): once the server has what was typed in it, it follows again.
  */
 import {
   useCallback,
@@ -20,7 +21,14 @@ import {
   type RefObject,
 } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
-import { clearDraft, keepSessionDraft, loadDraft, saveDraft } from "~/shared/outbox/index.ts";
+import {
+  clearDraft,
+  keepSessionDraft,
+  loadDraft,
+  saveDraft,
+  textOfWrite,
+  useSettlingRows,
+} from "~/shared/outbox/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 
 /** How long the typing rests before the text is saved. */
@@ -100,6 +108,7 @@ export const useAutosavedText = ({
   max,
   singleLine = false,
   draftKey,
+  follows = false,
 }: {
   /** What the day holds now, with the waiting writes applied. */
   readonly held: string | undefined;
@@ -108,6 +117,8 @@ export const useAutosavedText = ({
   readonly singleLine?: boolean;
   /** Keeps a draft under this key. */
   readonly draftKey: string;
+  /** The field stands on a page that stays open: a text the server has and nobody is changing gives way to one written on another device. */
+  readonly follows?: boolean;
 }): AutosavedText => {
   const owner = useViewer().data?.id;
   const [text, setText] = useState(held ?? "");
@@ -159,17 +170,30 @@ export const useAutosavedText = ({
     saveTimer.current = window.setTimeout(flush, SAVE_AFTER_MS);
   }, [flush]);
 
-  /* what the server says is followed only by a field that is nobody's yet: empty, and not where the focus is */
+  const take = useCallback((next: string | undefined): void => {
+    setText(next ?? "");
+    latest.current.text = next ?? "";
+  }, []);
+
+  /* the server has the text as it stands here: it is the day's again, and what another device writes next is followed */
+  const applied = useSettlingRows(owner).findLast(
+    (row) => follows && textOfWrite(row)?.key === draftKey,
+  );
+  useEffect(() => {
+    if (applied === undefined || dirty.current || saving.current > 0) return;
+    if (textOfWrite(applied)?.text === latest.current.text) own.current = false;
+  }, [applied]);
+
+  /* what the server says is followed only by a field that is nobody's yet, and not where the focus is; one that does not follow (`follows`) has to be empty too */
   useEffect(() => {
     if (
       own.current ||
-      latest.current.text.trim() !== "" ||
+      (!follows && latest.current.text.trim() !== "") ||
       frame.current?.contains(document.activeElement) === true
     )
       return;
-    setText(held ?? "");
-    latest.current.text = held ?? "";
-  }, [held]);
+    take(held);
+  }, [held, follows, take]);
 
   /* the draft of this person, if the app was closed while they typed or the server refused the text: it is put back */
   useEffect(() => {
@@ -222,6 +246,8 @@ export const useAutosavedText = ({
   const onBlur = (event: FocusEvent): void => {
     if (event.currentTarget.contains(event.relatedTarget)) return;
     flush();
+    /* what came while the focus was here, over a text nobody touched */
+    if (follows && !own.current) take(latest.current.held);
   };
 
   const onChange = (next: string): void => {

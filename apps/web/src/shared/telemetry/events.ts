@@ -50,6 +50,7 @@ export const Event = {
   DayMoodCleared: "Day Mood Cleared",
   DayLineWritten: "Day Line Written",
   DayDiaryWritten: "Day Diary Written",
+  DayMemoWritten: "Day Memo Written",
   DayReviewCompleted: "Day Review Completed",
   EmotionCreated: "Emotion Created",
   EmotionUpdated: "Emotion Updated",
@@ -142,6 +143,7 @@ export interface EventProps {
   [Event.DayMoodCleared]: Record<string, never>;
   [Event.DayLineWritten]: { readonly is_cleared: boolean; readonly char_count: number };
   [Event.DayDiaryWritten]: { readonly is_cleared: boolean; readonly char_count: number };
+  [Event.DayMemoWritten]: { readonly is_cleared: boolean; readonly char_count: number };
   [Event.DayReviewCompleted]: Record<string, never>;
   [Event.EmotionCreated]: Record<string, never>;
   [Event.EmotionUpdated]: { readonly changed_fields: ReadonlyArray<string> };

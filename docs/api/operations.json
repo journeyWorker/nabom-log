@@ -672,7 +672,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "read",
-    "summary": "List the days that hold something that is left, with conditions; the diary is only its length here",
+    "summary": "List the days that hold something that is left, with conditions; the diary and the memo are only their lengths here",
     "audience": [
       "member"
     ],
@@ -701,7 +701,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "read",
-    "summary": "List the days that hold something that is left, with conditions; the diary is only its length here",
+    "summary": "List the days that hold something that is left, with conditions; the diary and the memo are only their lengths here",
     "audience": [
       "member"
     ],
@@ -730,7 +730,7 @@
     "plugin": "record",
     "port": "record/Record",
     "effect": "read",
-    "summary": "Read one day whole, with its diary; a day with nothing left is just its day",
+    "summary": "Read one day whole, with its diary and its memo; a day with nothing left is just its day",
     "audience": [
       "member"
     ],
@@ -890,6 +890,41 @@
     "cli": [
       "day",
       "diary"
+    ]
+  },
+  {
+    "name": "days.memo",
+    "method": "POST",
+    "path": "/v1/days/{id}/memo",
+    "plugin": "record",
+    "port": "record/Record",
+    "effect": "write",
+    "summary": "Save the memo of a day, one that has not come too, whole; blanks take it away, and the last save is what the day shows",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http",
+      "cli",
+      "mcp"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "INPUT_INVALID",
+      "OPERATION_REUSED",
+      "OPERATION_EXPIRED",
+      "STORE_UNAVAILABLE",
+      "INPUT_INVALID",
+      "EMOTION_NOT_FOUND",
+      "EMOTION_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "day",
+      "memo"
     ]
   },
   {

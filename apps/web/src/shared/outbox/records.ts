@@ -46,6 +46,7 @@ const KINDS: Readonly<Record<WriteName, Say>> = {
   "days.clear-mood": m.rejected_kind_mood_clear,
   "days.line": m.rejected_kind_line,
   "days.diary": m.rejected_kind_diary,
+  "days.memo": m.rejected_kind_memo,
   "emotions.create": m.rejected_kind_emotion_create,
   "emotions.update": m.rejected_kind_emotion_update,
   "emotions.hide": m.rejected_kind_emotion_hide,
@@ -122,6 +123,7 @@ export const writtenTextOf = (
   const input = fieldsOf(row.input);
   return row.operation === "days.line" ||
     row.operation === "days.diary" ||
+    row.operation === "days.memo" ||
     row.operation === "feedback-reports.create"
     ? textOf(input, "text")
     : undefined;

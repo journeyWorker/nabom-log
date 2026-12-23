@@ -1,14 +1,16 @@
+import type { DayRecordRead } from "~/entities/day-record/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { RefusalLines, UnsentMark, useRefusalsAt, useUnsentAt } from "~/shared/outbox/index.ts";
 import { Follow } from "~/shared/ui/motion/index.ts";
 import type { Slide } from "../../model/use-slide-length.ts";
 import { DayAddLine } from "../day-add-line.tsx";
+import { DayMemo } from "./day-memo.tsx";
 
 /**
  * What stands under the day's rows, in the list and in the band: the line that writes the next one, and what is said of
  * the writes of the day (waiting, refused). The band's routines and its plans are written in the same place of the day:
- * what is said of their writes waiting is said once, in the place held for it.
+ * what is said of their writes waiting is said once, in the place held for it. The memo of the day ends it, in both views.
  */
 export function DayFoot({
   date,
@@ -17,6 +19,7 @@ export function DayFoot({
   rows,
   slide,
   onAdded,
+  record,
 }: {
   readonly date: LocalDate;
   readonly online: boolean;
@@ -27,6 +30,8 @@ export function DayFoot({
   /** How it follows the rows over it. */
   readonly slide: Slide;
   readonly onAdded: () => void;
+  /** What the day holds besides its plans: its memo is the last of what is written on it. */
+  readonly record: DayRecordRead;
 }) {
   const owner = useViewer().data?.id;
   const reasons = useRefusalsAt(owner, "schedule", date);
@@ -42,6 +47,7 @@ export function DayFoot({
             <UnsentMark show={scheduleUnsent || routineUnsent} />
           </div>
           <RefusalLines messages={reasons} />
+          <DayMemo date={date} record={record} online={online} />
         </>
       )}
     </Follow>

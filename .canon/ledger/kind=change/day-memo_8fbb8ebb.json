@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-23T14:59:53.464350Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-memo",
+  "digest": "sha256:ae87350741075ef2c4679744a1befb9646d619fa93f7ad8fe156eb78fb51bf61",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "하루에 메모",
+  "title": "day-memo"
+}

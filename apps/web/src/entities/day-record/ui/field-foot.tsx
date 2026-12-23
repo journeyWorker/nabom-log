@@ -3,6 +3,7 @@ import { useFieldNote } from "../model/use-field-note.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import type { DayText } from "~/shared/outbox/index.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /**
@@ -19,7 +20,7 @@ export function FieldFoot({
   online,
   max,
 }: {
-  readonly kind: "line" | "diary";
+  readonly kind: DayText;
   readonly date: LocalDate;
   readonly text: string;
   readonly typing: boolean;

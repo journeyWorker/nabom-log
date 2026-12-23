@@ -1,14 +1,16 @@
 /**
- * The texts a person writes of their own days (the line, the diary and the lead lines of the diary on a moment) are the
- * ones a model provider would read through an MCP client. On MCP they are in an answer only when the call asked for
- * them (`include: ["line"]`, `include: ["diary"]`); otherwise there is how long they are. The table below is the one
- * place that says which field is which text and what stands for it. HTTP and the CLI keep the contract's own answers.
+ * The texts a person writes of their own days (the line, the diary, the memo and the lead lines of the diary on a moment)
+ * are the ones a model provider would read through an MCP client. On MCP they are in an answer only when the call asked
+ * for them (`include: ["line"]`, `["diary"]`, `["memo"]`); otherwise there is how long they are. The table below is the
+ * one place that says which field is which text and what stands for it. HTTP and the CLI keep the contract's own answers.
+ * A plan has a `memo` too, which its reads answer whole: the day's is told from it by the collection.
  */
-export const TEXT_REQUESTS = ["line", "diary"] as const;
-export type TextRequest = (typeof TEXT_REQUESTS)[number];
+const TEXT_REQUESTS = ["line", "diary", "memo"] as const;
+type TextRequest = (typeof TEXT_REQUESTS)[number];
 
-export const isTextRequest = (name: string): name is TextRequest =>
-  TEXT_REQUESTS.some((candidate) => candidate === name);
+export const isTextRequest = (name: string, collection: string | undefined): name is TextRequest =>
+  TEXT_REQUESTS.some((candidate) => candidate === name) &&
+  (name !== "memo" || collection === "days");
 
 /** A field that holds a text: what asks for it, and the member that stands for it when it was not asked for. */
 const TEXT_FIELDS: Readonly<
@@ -28,6 +30,7 @@ const TEXT_FIELDS: Readonly<
     stands: "diaryLineCount",
     size: (lines) => (Array.isArray(lines) ? lines.length : undefined),
   },
+  memo: { asked: "memo", stands: "memoLength", size: (text) => lengthOf(text) },
 };
 
 const lengthOf = (text: unknown): number | undefined =>
@@ -36,16 +39,23 @@ const lengthOf = (text: unknown): number | undefined =>
 const isObject = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-export const redactTexts = (value: unknown, asked: ReadonlySet<string>): unknown => {
-  if (Array.isArray(value)) return value.map((each) => redactTexts(each, asked));
+export const redactTexts = (
+  value: unknown,
+  asked: ReadonlySet<string>,
+  collection: string | undefined,
+): unknown => {
+  if (Array.isArray(value)) return value.map((each) => redactTexts(each, asked, collection));
   if (!isObject(value)) return value;
   return Object.fromEntries(
     Object.entries(value).flatMap(([name, member]): Array<[string, unknown]> => {
-      const field = Object.hasOwn(TEXT_FIELDS, name) ? TEXT_FIELDS[name] : undefined;
+      const field =
+        Object.hasOwn(TEXT_FIELDS, name) && (name !== "memo" || collection === "days")
+          ? TEXT_FIELDS[name]
+          : undefined;
       const size = field?.size(member);
       if (field !== undefined && size !== undefined && !asked.has(field.asked))
         return [[field.stands, size]];
-      return [[name, redactTexts(member, asked)]];
+      return [[name, redactTexts(member, asked, collection)]];
     }),
   );
 };

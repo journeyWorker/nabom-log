@@ -202,6 +202,17 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
+  "days.memo": impl((state, input: DayWrite & { readonly text: string }) =>
+    dayAnswer(
+      run(
+        state,
+        { kind: "save-memo", day: input.id, text: input.text, today: input.today },
+        input.id,
+        "/id",
+      ),
+      input.id,
+    ),
+  ),
 
   "emotions.list": impl((state, input: QueryRequest) => ({
     data: listOf(

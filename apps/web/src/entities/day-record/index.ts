@@ -16,6 +16,8 @@ export { useRecordActions, type RecordActions } from "./model/use-record-actions
 export { EmotionFace, emotionTint, EmotionFaceById, type FaceSize } from "./ui/emotion-face.tsx";
 export { EmotionName } from "./ui/emotion-name.tsx";
 export { PhotoThumb } from "./ui/photo-thumb.tsx";
+export { FieldFoot } from "./ui/field-foot.tsx";
+export { useAutosavedText } from "./model/use-autosave.ts";
 export { LineField } from "./ui/line-field.tsx";
 export { DayPhotoAdd } from "./ui/photo-diary/day-photo-add.tsx";
 export { PhotoDiary } from "./ui/photo-diary/photo-diary.tsx";

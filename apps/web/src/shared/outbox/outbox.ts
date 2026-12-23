@@ -86,7 +86,7 @@ export interface FlushHooks {
 const sending = new Set<number>();
 
 /**
- * The text of a day's line or diary is one record of the person's, however many times it was put on the device while
+ * The text of a day's line, diary or memo is one record of the person's, however many times it was put on the device while
  * they typed: of the writes of the same field that have not gone, only the last is kept. A write that is being sent is not
  * touched; `keep` is the row that stays (the last, when the rows are already there). Call it inside a transaction over the
  * outbox; the rows taken are returned for the screens to stop drawing them.

@@ -1,6 +1,7 @@
 import { Schema } from "effect";
 import { previousDay } from "../calendar.ts";
 import { Day } from "../day.ts";
+import { Memo } from "../memo.ts";
 import { Rrule } from "./recurrence.ts";
 import {
   Actual,
@@ -8,7 +9,6 @@ import {
   DayTime,
   ItemParent,
   KeptWhen,
-  Memo,
   Outcome,
   Place,
   PlaceChange,

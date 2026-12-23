@@ -12,6 +12,7 @@ import type {
   EmotionChange,
   EmotionRef,
   LineWrite,
+  MemoWrite,
   MoodChoice,
   MoodClear,
   NewEmotion,
@@ -65,6 +66,12 @@ export const RECORD_WRITES = {
     "days.diary",
     "POST",
     (input) => `${day(input)}/diary`,
+    ({ text, today }) => ({ text, today }),
+  ),
+  "days.memo": write<Input<typeof MemoWrite>>(
+    "days.memo",
+    "POST",
+    (input) => `${day(input)}/memo`,
     ({ text, today }) => ({ text, today }),
   ),
   "emotions.create": write<Input<typeof NewEmotion>>(

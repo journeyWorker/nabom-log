@@ -49,6 +49,10 @@ export const decodeRecordEvent = (fact: JournalFact): Result.Result<RecordEvent,
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/DiaryCleared":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
+    case "record/MemoSaved":
+      return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
+    case "record/MemoCleared":
+      return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/EmotionAdded":
       return Result.map(decodeAs(type, fact), (data) => ({ type, ...base, data }));
     case "record/EmotionRevised":

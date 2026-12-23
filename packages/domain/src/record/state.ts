@@ -24,15 +24,17 @@ export const DayState = Schema.Struct({
   mood: Schema.optionalKey(EmotionId),
   line: Schema.optionalKey(Schema.String),
   diary: Schema.optionalKey(Schema.String),
+  memo: Schema.optionalKey(Schema.String),
 });
 export type DayState = typeof DayState.Type;
 
-/** What a calendar needs of a day: the mood and the line, and how long the diary is, not the diary. */
+/** What a calendar needs of a day: the mood and the line, and how long the diary and the memo are, not the texts. */
 export const DaySummary = Schema.Struct({
   day: Day,
   mood: Schema.optionalKey(EmotionId),
   line: Schema.optionalKey(Schema.String),
   diaryLength: Schema.optionalKey(Schema.Int),
+  memoLength: Schema.optionalKey(Schema.Int),
 });
 export type DaySummary = typeof DaySummary.Type;
 
@@ -41,6 +43,7 @@ export const summaryOfDay = (state: DayState): DaySummary => ({
   ...(state.mood === undefined ? {} : { mood: state.mood }),
   ...(state.line === undefined ? {} : { line: state.line }),
   ...(state.diary === undefined ? {} : { diaryLength: state.diary.length }),
+  ...(state.memo === undefined ? {} : { memoLength: state.memo.length }),
 });
 
 /** A photo that is on a day. `order` says nothing but which photo of the day stands before which (`byPlace`). */

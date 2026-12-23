@@ -66,4 +66,5 @@ export { Segmented } from "./segmented.tsx";
 export { TimeColumn, TimeColumns, TimePicker } from "./time-picker.tsx";
 export { TimePickerSheet } from "./time-picker-sheet.tsx";
 export { TextArea, TextField } from "./text-field.tsx";
+export { Textarea } from "./textarea.tsx";
 export { showToast, Toasts, type ToastMessage } from "./toast.tsx";

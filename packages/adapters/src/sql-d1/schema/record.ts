@@ -9,6 +9,8 @@ export const dayEntries = sqliteTable(
     mood: text("mood"),
     line: text("line"),
     diary: text("diary"),
+    /** The day's memo. The one thing a day ahead may hold. */
+    memo: text("memo"),
   },
   (table) => [primaryKey({ columns: [table.owner, table.day] })],
 );

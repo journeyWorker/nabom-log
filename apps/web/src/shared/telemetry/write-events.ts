@@ -93,6 +93,11 @@ export const handlersOf = (track: Telemetry["track"]): Handlers => ({
       is_cleared: input.text.trim() === "",
       char_count: textLength(input.text),
     }),
+  "days.memo": (input) =>
+    track(Event.DayMemoWritten, {
+      is_cleared: input.text.trim() === "",
+      char_count: textLength(input.text),
+    }),
   "emotions.create": () => track(Event.EmotionCreated, {}),
   "emotions.update": (input) =>
     track(Event.EmotionUpdated, { changed_fields: changedFields(input) }),

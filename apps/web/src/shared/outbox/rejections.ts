@@ -12,13 +12,14 @@ import { textOfWrite } from "./drafts.ts";
 import { useRejectedRows } from "./hooks.ts";
 
 /** The places of a day that a write can come from; the photos and the diary are one section on screen, 사진 & 일기. */
-export type Section = "mood" | "line" | "routine" | "photos" | "diary" | "schedule";
+export type Section = "mood" | "line" | "routine" | "photos" | "diary" | "memo" | "schedule";
 
 const BY_OPERATION: Readonly<Record<string, Section>> = {
   "days.mood": "mood",
   "days.clear-mood": "mood",
   "days.line": "line",
   "days.diary": "diary",
+  "days.memo": "memo",
 };
 
 const BY_GROUP: Readonly<Record<string, Section>> = {
@@ -39,7 +40,7 @@ export const sectionOf = (operation: string): Section | undefined => {
   return Object.hasOwn(BY_GROUP, group) ? BY_GROUP[group] : undefined;
 };
 
-/** The day a refused write named, when it names one (a mood, a line, a diary, a photo put on a day, a sticker). */
+/** The day a refused write named, when it names one (a mood, a line, a diary, a memo, a photo put on a day, a sticker). */
 export const dayOf = (row: Pick<RejectedRow, "operation" | "input">): string | undefined => {
   const input = row.input as Readonly<Record<string, unknown>>;
   const named = (key: string): string | undefined =>
@@ -49,6 +50,7 @@ export const dayOf = (row: Pick<RejectedRow, "operation" | "input">): string | u
     case "days.clear-mood":
     case "days.line":
     case "days.diary":
+    case "days.memo":
       return named("id");
     case "photos.attach":
       return named("day");
@@ -133,7 +135,7 @@ const reasonKey = (code: string, row: Pick<RejectedRow, "operation" | "reason" |
 /** The sentence of a refused write, as a section says it. A line or a diary is not turned back: the text is still on the device. */
 export const reasonOf = (row: RejectedRow): string => {
   const section = sectionOf(row.operation);
-  return section === "line" || section === "diary"
+  return section === "line" || section === "diary" || section === "memo"
     ? m.record_rejected_text()
     : reasonKey(row.code, row)();
 };
@@ -145,7 +147,10 @@ export const reasonOf = (row: RejectedRow): string => {
 export const fullReasonOf = (row: RejectedRow): string => {
   const section = sectionOf(row.operation);
   const isText =
-    section === "line" || section === "diary" || row.operation === "feedback-reports.create";
+    section === "line" ||
+    section === "diary" ||
+    section === "memo" ||
+    row.operation === "feedback-reports.create";
   if (!isText || row.code === "OPERATION_EXPIRED" || row.code === "FEEDBACK_COUNT_TOO_LARGE")
     return reasonKey(row.code, row)();
   return (row.code === "INPUT_INVALID" ? m.rejected_text_invalid : m.rejected_text_refused)();

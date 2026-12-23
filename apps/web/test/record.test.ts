@@ -1,5 +1,5 @@
 import { contractOperations, parseQuery, RecordSpec } from "@nabom/contract";
-import { DEFAULT_EMOTIONS, type DayState, type PhotoState } from "@nabom/domain";
+import { DEFAULT_EMOTIONS, recordedDays, type DayState, type PhotoState } from "@nabom/domain";
 import { Result } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { clampText, wouldChange } from "~/entities/day-record/model/use-autosave.ts";
@@ -125,6 +125,14 @@ describe("what a writer sees before the server has it", () => {
       row("days.line", { id: "2026-12-30", text: "미리" }),
     ]);
     expect(after.days.size).toBe(0);
+  });
+
+  test("record.memo.04: a memo is on a day that has not come at once, and is no recorded day", () => {
+    const ahead = "2026-12-30";
+    const { days } = applyPending({}, [row("days.memo", { id: ahead, text: "미리" })]);
+    expect(days.get(ahead)).toEqual({ day: ahead, memo: "미리" });
+    const sources = { days: [...days.values()], photoDays: [], stickerDays: [], doneDays: [] };
+    expect(recordedDays(sources, "2026-12")).toEqual([]);
   });
 
   test("a renamed emotion and a new order are on the list at once", () => {

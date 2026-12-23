@@ -19,7 +19,7 @@ export const REQUEST_ID_HEADER = "X-Request-Id";
 export const SESSION_HEADER = "X-Nabom-Session";
 
 /** The contract version this build of the API and of its clients speaks. */
-export const CONTRACT_VERSION = 14;
+export const CONTRACT_VERSION = 15;
 
 /**
  * The versions that broke the apps before them: an old app would write what the server now refuses or reads as another
@@ -102,4 +102,8 @@ export const MIN_CLIENT_CONTRACT: number = BREAKING_CONTRACTS[BREAKING_CONTRACTS
 /*
  * 14: `photos.attach` takes `order`, where the photo stands among the ones of its day. Only added: a server of version 13
  * refuses a field it does not know, so it answers that it cannot take a write of version 14 yet and the app waits.
+ */
+/*
+ * 15: a day has a memo (`days.memo` writes it, `days.get` answers `memo` and `days.list` its length, `memoLength`), on any day,
+ * one that has not come too, and a file's preview counts `memos`. Only added: an app of version 14 does not show it.
  */

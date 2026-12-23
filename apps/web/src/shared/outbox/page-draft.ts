@@ -25,7 +25,7 @@ export type DraftFields = Readonly<Record<string, unknown>>;
 /** How long the typing rests before the draft is written. */
 export const PAGE_DRAFT_AFTER_MS = 400;
 
-/** The key of the draft of a page; the `page:` in front keeps it apart from the day's `line:` and `diary:`. */
+/** The key of the draft of a page; the `page:` in front keeps it apart from the day's `line:`, `diary:` and `memo:`. */
 export const pageDraftKey = (page: string): string => `page:${page}`;
 
 export interface PageDraftKeeper<T extends DraftFields> {

@@ -57,6 +57,7 @@
   "backup_import_kind_stickers": "스티커 {count}개",
   "backup_import_kind_emotions": "감정 {count}개",
   "backup_import_kind_diaries": "일기 {count}개",
+  "backup_import_kind_memos": "메모 {count}개",
   "backup_import_kind_photos": "사진 {count}개",
   "backup_import_already_there": "이미 있는 기록 {count}개",
   "backup_import_not_entered": "들어오지 않는 기록 {count}개",

@@ -1,6 +1,7 @@
 import { EventEnvelope } from "@nabom/kernel";
 import { Schema } from "effect";
 import { Day } from "../day.ts";
+import { Memo } from "../memo.ts";
 import { Rrule } from "./recurrence.ts";
 import {
   Actual,
@@ -9,7 +10,6 @@ import {
   ItemParent,
   KeptWhen,
   LegacyRule,
-  Memo,
   Place,
   PlaceChange,
   Placement,

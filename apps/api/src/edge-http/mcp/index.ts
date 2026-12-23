@@ -29,7 +29,7 @@ import { type Tool, toolsOf } from "./tools.ts";
  */
 const SERVER_NAME = "nabom-log";
 const INSTRUCTIONS =
-  "The tools are the plugins of nabom-log: call one with {op, args}. Writes carry args.operation (a UUIDv7) and, when they have a day to act on, args.today; what cannot be undone carries args.confirm: true. The line and the diary of a day come as lengths unless args.include asks for them.";
+  "The tools are the plugins of nabom-log: call one with {op, args}. Writes carry args.operation (a UUIDv7) and, when they have a day to act on, args.today; what cannot be undone carries args.confirm: true. The line, the diary and the memo of a day come as lengths unless args.include asks for them.";
 
 const decodeKey = Schema.decodeUnknownResult(IdempotencyKey);
 
@@ -71,7 +71,7 @@ const callOperation = <R>(
         });
       key = decoded.success;
     }
-    // the texts of a day come back as lengths unless the call asks for them: `line` and `diary` in include are ours
+    // the texts of a day come back as lengths unless the call asks for them: `line`, `diary` and a day's `memo` in include are ours
     let asked: ReadonlySet<string> = new Set();
     let forwarded: Readonly<Record<string, unknown>> = input;
     if ("include" in input) {
@@ -81,8 +81,9 @@ const callOperation = <R>(
           message: "include is a list of names",
           field: "/include",
         });
-      asked = new Set(include.filter(isTextRequest));
-      const relations = include.filter((each) => !isTextRequest(each));
+      const ours = (each: string): boolean => isTextRequest(each, operation.collection);
+      asked = new Set(include.filter(ours));
+      const relations = include.filter((each) => !ours(each));
       forwarded =
         relations.length === 0 && operation.collection === "days"
           ? rest
@@ -93,7 +94,7 @@ const callOperation = <R>(
       { principal, requestId, ...(key === undefined ? {} : { idempotencyKey: key }) },
       forwarded,
     );
-    return { data: redactTexts(data, asked), acked };
+    return { data: redactTexts(data, asked, operation.collection), acked };
   });
 
 const failedBody = (failure: unknown) =>

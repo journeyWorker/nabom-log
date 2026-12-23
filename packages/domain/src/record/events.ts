@@ -1,15 +1,18 @@
 import { EventEnvelope } from "@nabom/kernel";
 import { Schema } from "effect";
 import { Day } from "../day.ts";
+import { Memo } from "../memo.ts";
 import { Diary, EmotionId, EmotionName, Emoji, Line } from "./values.ts";
 
-/** The facts of a day's record and of the emotion list (ADR 0004). Every version of a diary is a whole text: the earlier ones stay in the journal. */
+/** The facts of a day's record and of the emotion list (ADR 0004). Every version of a diary or a memo is a whole text: the earlier ones stay in the journal. */
 export const MoodSetData = Schema.Struct({ day: Day, emotionId: EmotionId });
 export const MoodClearedData = Schema.Struct({ day: Day, emotionId: EmotionId });
 export const LineSetData = Schema.Struct({ day: Day, text: Line });
 export const LineClearedData = Schema.Struct({ day: Day });
 export const DiarySavedData = Schema.Struct({ day: Day, text: Diary });
 export const DiaryClearedData = Schema.Struct({ day: Day });
+export const MemoSavedData = Schema.Struct({ day: Day, text: Memo });
+export const MemoClearedData = Schema.Struct({ day: Day });
 export const EmotionAddedData = Schema.Struct({
   name: EmotionName,
   emoji: Emoji,
@@ -33,6 +36,8 @@ export const LineSet = EventEnvelope("record/LineSet", LineSetData);
 export const LineCleared = EventEnvelope("record/LineCleared", LineClearedData);
 export const DiarySaved = EventEnvelope("record/DiarySaved", DiarySavedData);
 export const DiaryCleared = EventEnvelope("record/DiaryCleared", DiaryClearedData);
+export const MemoSaved = EventEnvelope("record/MemoSaved", MemoSavedData);
+export const MemoCleared = EventEnvelope("record/MemoCleared", MemoClearedData);
 export const EmotionAdded = EventEnvelope("record/EmotionAdded", EmotionAddedData);
 export const EmotionRevised = EventEnvelope("record/EmotionRevised", EmotionRevisedData);
 export const EmotionHidden = EventEnvelope("record/EmotionHidden", EmotionHiddenData);
@@ -50,6 +55,8 @@ export const RECORD_DATA = {
   "record/LineCleared": LineClearedData,
   "record/DiarySaved": DiarySavedData,
   "record/DiaryCleared": DiaryClearedData,
+  "record/MemoSaved": MemoSavedData,
+  "record/MemoCleared": MemoClearedData,
   "record/EmotionAdded": EmotionAddedData,
   "record/EmotionRevised": EmotionRevisedData,
   "record/EmotionHidden": EmotionHiddenData,

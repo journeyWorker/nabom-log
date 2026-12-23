@@ -112,6 +112,8 @@ export const cardsWith = <Month extends Cards>(
       continue;
     }
     if (collectionOf(row) !== "days") return undefined;
+    // a memo is on no card
+    if (row.operation === "days.memo") continue;
     const { id: day, text = "" } = inputOf(row);
     const month = monthOf(day);
     const oldest = laid.at(-1)?.month;
@@ -144,7 +146,12 @@ export const insightStands = (
   include: ReadonlyArray<Include>,
 ): boolean =>
   writes.every((row) => {
-    if (collectionOf(row) === "emotions" || row.operation === "days.line") return true;
+    if (
+      collectionOf(row) === "emotions" ||
+      row.operation === "days.line" ||
+      row.operation === "days.memo"
+    )
+      return true;
     const { id, day, text = "" } = inputOf(row);
     if (row.operation === "photos.attach") return day === undefined || monthOf(day) !== month;
     // a photo taken off says no day

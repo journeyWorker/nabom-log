@@ -87,6 +87,7 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 | `Day Mood Cleared` | 감정을 지웠을 때 | |
 | `Day Line Written` | 한 줄을 적었을 때 | `is_cleared`, `char_count` |
 | `Day Diary Written` | 일기를 적었을 때 | `is_cleared`, `char_count` |
+| `Day Memo Written` | 하루의 메모를 적었을 때 | `is_cleared`, `char_count` |
 | `Day Review Completed` | 돌아보기를 마치고 그날의 카드에 닿았을 때(이미 기록을 남긴 날을 카드부터 열어 보기만 할 때는 나가지 않는다) | |
 | `Emotion Created` | 감정을 만들었을 때 | |
 | `Emotion Updated` | 감정을 고쳤을 때 | `changed_fields` |

@@ -1,0 +1,88 @@
+// @vitest-environment jsdom
+/** The memo of the day: written where it stands, on a day ahead too, given back once emptied, and never written over when it could not be read. */
+import { http, HttpResponse } from "msw";
+import { expect } from "vite-plus/test";
+import { m } from "~/shared/i18n/index.ts";
+import { addDays, formatFullDate, todayOf } from "~/shared/lib/dates.ts";
+import { untilAtServer } from "./support/at-server.ts";
+import { scenario } from "./support/day-world.ts";
+import {
+  goTo,
+  mockState,
+  openApp,
+  screen,
+  serverIs,
+  serverUses,
+  useApp,
+  waitFor,
+  waitingWrites,
+} from "./support/dom.tsx";
+
+useApp();
+
+const today = todayOf();
+const tomorrow = addDays(today, 1);
+
+const memoOf = (day: string) => mockState().record.days.find((each) => each.day === day)?.memo;
+const field = (day: string) =>
+  screen.findByRole<HTMLTextAreaElement>("textbox", {
+    name: m.day_memo_name({ date: formatFullDate(day) }),
+  });
+const todayHas = (memo: string) =>
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.record.days = [{ day: today, memo }];
+    },
+  });
+
+scenario(
+  "record.memo.05",
+  "a memo written on a day ahead is there when the app is opened again",
+  async () => {
+    serverIs({ empty: true });
+    const { user } = await openApp(`/day/${tomorrow}`);
+    await user.type(await field(tomorrow), "챙길 것{Enter}우산");
+    await user.tab();
+    await untilAtServer(() => memoOf(tomorrow) === "챙길 것\n우산");
+    await openApp(`/day/${tomorrow}`);
+    expect((await field(tomorrow)).value).toBe("챙길 것\n우산");
+  },
+);
+
+scenario(
+  "record.memo.06",
+  "a memo emptied and left is gone, and the undo gives it back to its own day from another one",
+  async () => {
+    todayHas("남겨 둔 글");
+    const { user } = await openApp(`/day/${today}`);
+    await user.clear(await field(today));
+    await user.tab();
+    await screen.findByText(m.day_memo_cleared());
+    await untilAtServer(() => memoOf(today) === undefined);
+    await goTo(`/day/${tomorrow}`);
+    expect((await field(tomorrow)).value).toBe("");
+    await user.click(screen.getByRole("button", { name: m.common_undo() }));
+    await untilAtServer(() => memoOf(today) === "남겨 둔 글");
+    expect(memoOf(tomorrow)).toBeUndefined();
+  },
+);
+
+scenario(
+  "record.memo.07",
+  "a day whose record cannot be read has no field to write over its memo, and the retry brings the memo",
+  async () => {
+    todayHas("읽지 못한 글");
+    let fails = true;
+    serverUses(http.get(`*/v1/days/${today}`, () => (fails ? HttpResponse.error() : undefined)));
+    const { user } = await openApp(`/day/${today}`);
+    await screen.findByText(m.day_memo_unread(), {}, { timeout: 8000 });
+    const name = m.day_memo_name({ date: formatFullDate(today) });
+    expect(screen.queryByRole("textbox", { name })).toBeNull();
+    fails = false;
+    await user.click(screen.getByRole("button", { name: m.common_retry() }));
+    await waitFor(async () => expect((await field(today)).value).toBe("읽지 못한 글"));
+    expect(await waitingWrites()).toEqual([]);
+    expect(memoOf(today)).toBe("읽지 못한 글");
+  },
+);

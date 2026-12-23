@@ -59,6 +59,7 @@ export {
   saveDraft,
   textDraftKey,
   textOfWrite,
+  type DayText,
 } from "./drafts.ts";
 export { onAppliedElsewhere } from "./elsewhere.ts";
 export { rememberedName, rememberReadNames } from "./names.ts";

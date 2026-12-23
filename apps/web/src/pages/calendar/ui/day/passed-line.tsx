@@ -11,6 +11,7 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { IconPen } from "~/shared/ui/art/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { Fade } from "~/shared/ui/motion/index.ts";
 
@@ -61,11 +62,13 @@ interface BandLineProps {
   readonly known: boolean;
   /** The day's plans with no time, but for the bonus stickers. */
   readonly rows: ReadonlyArray<Entry>;
+  /** The day has a memo, which is in the band: a pen says so, as the band that is folded or gone by shows none of it. */
+  readonly memo: boolean;
   readonly onPress: () => void;
 }
 
 /** The line itself: over the axis once the band has gone by, and under the head of the day while the band is folded to it. */
-function BandLine({ date, routines, known, rows, onPress }: BandLineProps) {
+function BandLine({ date, routines, known, rows, memo, onPress }: BandLineProps) {
   const read = routines.status === "success";
   const routinesLeft = read
     ? stripLines(routines.data, date).filter(
@@ -125,6 +128,15 @@ function BandLine({ date, routines, known, rows, onPress }: BandLineProps) {
             : said.length > 0
               ? said.join(" · ")
               : m.day_fold_empty()}
+      </span>{" "}
+      {/* the pen's place is there on every day: `보기` and the end of the words are where they are with a memo or without */}
+      <span data-slot="memo-mark" className="ml-auto size-4 shrink-0 text-muted-foreground">
+        {known && memo && (
+          <>
+            <IconPen size={16} />
+            <span className="sr-only">{m.day_memo_there()}</span>
+          </>
+        )}
       </span>{" "}
       {/* not to be pressed yet: the words alone are dimmed, as the surface covers what goes by under it */}
       <span

@@ -118,9 +118,9 @@ scenario(
   "record.memo.12",
   "a memo another device wrote after this one is drawn once the day is read again, whatever other days and lists are old",
   async () => {
-    const other = addDays(today, 3);
+    // a day that was seen and is not opened again: its read stays older than the memo written after it
     todayHas("처음 글");
-    const { user } = await openApp(`/day/${other}`);
+    const { user } = await openApp(`/day/${addDays(today, 3)}`);
     await untilReadsHaveLanded();
     await goTo(`/day/${today}`);
     await waitFor(async () => expect((await field(today)).value).toBe("처음 글"));
@@ -128,7 +128,7 @@ scenario(
     await user.tab();
     await untilAtServer(() => memoOf(today) === "처음 글 더");
     await untilReadsHaveLanded();
-    await goTo(`/day/${other}`);
+    await goTo(`/day/${tomorrow}`);
     serverUses(
       http.get(`*/v1/days/${today}`, () => ok({ day: today, memo: "다른 기기에서 고친 글" })),
     );

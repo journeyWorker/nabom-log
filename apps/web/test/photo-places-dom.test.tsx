@@ -3,13 +3,13 @@
  * A picked photo that could not be read or made small keeps its place on its day until the person tries it again or
  * erases it. What a closed app and the version before this one leave is in `photo-places-restart-dom`.
  */
-import { fireEvent } from "@testing-library/react";
+import { act, fireEvent } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
-import { screen, settle, useApp, waitFor, within } from "./support/dom.tsx";
-import { rowsInTable } from "./support/device-store.ts";
+import { screen, useApp, waitFor, within } from "./support/dom.tsx";
+import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
 import { stripGone } from "./support/photo-pick.ts";
 import {
   chooseNext,
@@ -17,6 +17,7 @@ import {
   made,
   onServer,
   openDiary,
+  openStoreOfApp,
   pick,
   press,
   reducingOn,
@@ -28,6 +29,7 @@ import {
   textOf,
   tiles,
   PICK_WAIT,
+  watchResume,
 } from "./support/photo-order.ts";
 
 const reduce = vi.hoisted(() => ({ next: vi.fn() }));
@@ -233,8 +235,9 @@ test("record.photo.25: 닫기 leaves the place, and only 지우기 with its ques
   await waitFor(() => expect(tiles()).toEqual(["a"]), PICK_WAIT);
   await stripGone();
   expect(await rowsInTable("photoSlots")).toEqual([]);
+  const resumed = watchResume();
   await openDiary();
-  await settle();
+  await resumed();
   expect(tiles()).toEqual(["a"]);
 });
 
@@ -247,6 +250,142 @@ test("record.photo.22: every picked file is being read before the picking event 
     // nothing is awaited here: a read begun later can fail on some devices
     expect(reads.mock.calls.map(([file]) => (file as File).name)).toEqual(["a.jpg", "b.jpg"]);
     await waitFor(() => expect(onServer()).toEqual(["a", "b"]), PICK_WAIT);
+  } finally {
+    reads.mockRestore();
+  }
+});
+
+test("record.photo.25: each failed tile is told apart by where it stands", async () => {
+  reducing({ a: "format", c: "size" });
+  await startDiary();
+  takeUploads();
+  pick("a", "b", "c");
+  await strip(2);
+  await waitFor(() => expect(tiles()).toEqual(["failed", "b", "failed"]), PICK_WAIT);
+  expect(failedTiles().map((tile) => tile.getAttribute("aria-label"))).toEqual([
+    m.record_photo_not_up_at({ n: 1, total: 3 }),
+    m.record_photo_not_up_at({ n: 3, total: 3 }),
+  ]);
+});
+
+/** The device takes no new place from here on, as a full one. */
+const refusePlaces = () => {
+  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
+  const add = IDBObjectStore.prototype.add;
+  return vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
+    this: IDBObjectStore,
+    ...asked
+  ) {
+    if (this.name === "photoSlots")
+      throw new DOMException("the storage is full", "QuotaExceededError");
+    return add.apply(this, asked);
+  });
+};
+
+const idOfFailed = () => failedTiles()[0]?.closest("li")?.getAttribute("data-tile");
+
+/** One failed place beside `a`, and it is not the place of before. */
+const untilNewPlace = (old: string | null | undefined) =>
+  waitFor(() => {
+    expect(tiles()).toEqual(["a", "failed"]);
+    expect(idOfFailed()).not.toBe(old);
+  }, PICK_WAIT);
+
+/** The places are read from the store again, and drawn: a row of another day shows when. */
+const readPlacesAgain = async () => {
+  const store = await openStoreOfApp();
+  await store?.photoSlots.add({
+    id: "pho_00000000-0000-7000-8000-000000000006",
+    day: "2000-01-01",
+    order: 1,
+    original: false,
+    failed: "format",
+  });
+  // dynamic on purpose, as `openApp`'s are: the module of the open launch
+  const { photoSlotRows } = await import("~/shared/outbox/photo-slots.ts");
+  await act(() =>
+    waitFor(
+      () => expect(photoSlotRows.rowsOf(SEED_OWNER).map((row) => row.day)).toContain("2000-01-01"),
+      PICK_WAIT,
+    ),
+  );
+};
+
+/** A day with `a` on it and the place of `b`, which was not read; then, on a full device, `tag` chosen for that place. */
+const chooseForUnread = async (tag: string) => {
+  await startDiary();
+  takeUploads();
+  pick("a", "b");
+  press(await strip(1), m.common_close());
+  await stripGone();
+  await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
+  const old = idOfFailed();
+  const full = refusePlaces();
+  fireEvent.click(failedTiles()[0] as HTMLElement);
+  chooseNext(tag);
+  press(await strip(1), m.record_photo_retry());
+  return { old, full };
+};
+
+test("record.photo.22: a new choice whose place the device cannot write does not stand beside the old one, before or after a restart", async () => {
+  const reads = refuseReads(["b"]);
+  try {
+    const { full } = await chooseForUnread("again");
+    try {
+      await waitFor(() => expect(onServer()).toEqual(["a", "again"]), PICK_WAIT);
+      await waitFor(() => expect(tiles()).toEqual(["a", "again"]), PICK_WAIT);
+    } finally {
+      full.mockRestore();
+    }
+    const resumed = watchResume();
+    await openDiary();
+    await resumed();
+    await waitFor(() => expect(tiles()).toEqual(["a", "again"]), PICK_WAIT);
+    expect(await rowsInTable("photoSlots")).toEqual([]);
+  } finally {
+    reads.mockRestore();
+  }
+});
+
+test("record.photo.22: a new choice that is not read either, with no place written for it, leaves one place, and the old one after a restart", async () => {
+  const reads = refuseReads(["b"]);
+  try {
+    const { old, full } = await chooseForUnread("b");
+    try {
+      await untilNewPlace(old);
+    } finally {
+      full.mockRestore();
+    }
+    // the old row is still on the device, and a read of it does not put it back beside the new one
+    await readPlacesAgain();
+    expect(tiles()).toEqual(["a", "failed"]);
+    expect(idOfFailed()).not.toBe(old);
+    await openDiary();
+    await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
+    expect(idOfFailed()).toBe(old);
+  } finally {
+    reads.mockRestore();
+  }
+});
+
+test("record.photo.25: 지우기 on a place the device could not write takes away the one it took over too", async () => {
+  const reads = refuseReads(["b"]);
+  try {
+    const { old, full } = await chooseForUnread("b");
+    try {
+      await untilNewPlace(old);
+      fireEvent.click(failedTiles()[0] as HTMLElement);
+      press(await strip(1), m.routine_offplan_erase());
+      fireEvent.click(
+        within(await screen.findByRole("alertdialog")).getByRole("button", {
+          name: m.rejected_delete(),
+        }),
+      );
+      await waitFor(() => expect(tiles()).toEqual(["a"]), PICK_WAIT);
+      await waitFor(async () => expect(await rowsInTable("photoSlots")).toEqual([]), PICK_WAIT);
+    } finally {
+      full.mockRestore();
+    }
   } finally {
     reads.mockRestore();
   }

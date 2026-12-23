@@ -19,7 +19,6 @@ import {
   screen,
   serverBackToMock,
   serverSaysViewerIs,
-  settle,
   useApp,
   waitFor,
   within,
@@ -33,8 +32,10 @@ import {
   made,
   onServer,
   openDiary,
+  openStoreOfApp,
   pick,
   press,
+  readsLanded,
   reducingOn,
   refuseReads,
   startDiary,
@@ -45,6 +46,7 @@ import {
   tiles,
   URL_OF_DAY,
   PICK_WAIT,
+  watchResume,
 } from "./support/photo-order.ts";
 import { toReviewStep } from "./support/review.ts";
 
@@ -66,28 +68,6 @@ vi.mock("~/shared/telemetry/index.ts", async (original) => {
 useApp();
 
 const reducing = reducingOn(reduce.next);
-
-/* the open launch's own store: `openApp` reads the modules anew, so a static import would be another copy of them */
-const openStoreOfApp = async () =>
-  (await import("~/shared/outbox/index.ts")).openStoreOf(SEED_OWNER);
-
-/**
- * Gives the page the Web Locks and says when the resume of `owner` that begins after this call has ended (it ends with
- * the reducer's turn): that something did not happen is only known then. The locks are taken away again.
- */
-const watchResume = (owner: string = SEED_OWNER) => {
-  installLocks();
-  const asked = vi.spyOn(navigator.locks, "request");
-  return async (): Promise<void> => {
-    const turn = () => asked.mock.calls.findIndex(([name]) => name === `nabom-photos:${owner}`);
-    await waitFor(() => expect(turn()).not.toBe(-1), PICK_WAIT);
-    await act(async () => {
-      await asked.mock.results[turn()]?.value;
-    });
-    asked.mockRestore();
-    removeLocks();
-  };
-};
 
 beforeEach(() => {
   reduce.next.mockReset();
@@ -306,7 +286,8 @@ test("record.photo.29: a day with a place is never drawn without it, so nothing 
     await goTo("/day");
     await goTo(URL_OF_DAY);
     await toReviewStep(user, "diary");
-    await settle();
+    await readsLanded();
+    expect(tiles()).toEqual(["failed", "b"]);
     const resumed = watchResume();
     await openDiary();
     await resumed();
@@ -343,11 +324,17 @@ test("record.photo.29: places the store says after a day was drawn without them 
     await toReviewStep(user, "line");
     await user.click(screen.getByRole("button", { name: m.record_next() }));
     await waitFor(() => expect(tiles()).toEqual(["b"]), PICK_WAIT);
-    done.resolve();
     // dynamic on purpose, as `openApp`'s are: the module of the open launch
     const { photoSlotRows } = await import("~/shared/outbox/photo-slots.ts");
-    await waitFor(() => expect(photoSlotRows.answered(SEED_OWNER)).toBe(true), PICK_WAIT);
-    await settle();
+    // the screen listened first: it has been told of the rows by the time this listener is
+    const heard = Promise.withResolvers<void>();
+    const stop = photoSlotRows.watch(SEED_OWNER, () => heard.resolve());
+    await act(async () => {
+      done.resolve();
+      await heard.promise;
+    });
+    stop();
+    expect(photoSlotRows.rowsOf(SEED_OWNER)).toHaveLength(1);
     expect(tiles()).toEqual(["b"]);
   } finally {
     done.resolve();
@@ -424,7 +411,8 @@ test("record.photo.30: after a version that does not know of places handled the 
   );
   await user.click(await screen.findByRole("button", { name: m.record_photo_detach() }));
   await waitFor(() => expect(tiles()).not.toContain("b"), PICK_WAIT);
-  await settle();
+  await readsLanded();
+  expect(onServer()).not.toContain("b");
   expect(failedTiles()).toEqual([]);
   expect(await rowsInTable("photoSlots")).toEqual([]);
 });

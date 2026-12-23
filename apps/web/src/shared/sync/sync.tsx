@@ -390,7 +390,13 @@ export function SyncProvider({
     const scope = new AbortController();
     photoScope.current = scope;
     resumePhotos(owner, scope.signal);
+    /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to the front (a pick that still goes on holds its places) */
+    const front = (): void => {
+      if (document.visibilityState === "visible") resumePhotos(owner, scope.signal);
+    };
+    document.addEventListener("visibilitychange", front);
     return () => {
+      document.removeEventListener("visibilitychange", front);
       photoScope.current = null;
       scope.abort();
     };

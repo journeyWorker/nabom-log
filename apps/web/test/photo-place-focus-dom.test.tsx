@@ -7,7 +7,7 @@ import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
-import { screen, settle, useApp, waitFor, within } from "./support/dom.tsx";
+import { screen, useApp, waitFor, within } from "./support/dom.tsx";
 import { rowsInTable } from "./support/device-store.ts";
 import { stripGone } from "./support/photo-pick.ts";
 import {
@@ -55,11 +55,14 @@ const onStripOfPlace = async (user: UserEvent, name: string): Promise<void> => {
 
 const erasePlace = async (user: UserEvent): Promise<void> => {
   await onStripOfPlace(user, m.routine_offplan_erase());
-  await user.click(
-    within(await screen.findByRole("alertdialog")).getByRole("button", {
-      name: m.rejected_delete(),
-    }),
-  );
+  const question = await screen.findByRole("alertdialog");
+  // Radix says so on the card as it hands the focus on, a turn after the card has left
+  const handedOn = Promise.withResolvers<void>();
+  question.addEventListener("focusScope.autoFocusOnUnmount", () => handedOn.resolve(), {
+    once: true,
+  });
+  await user.click(within(question).getByRole("button", { name: m.rejected_delete() }));
+  await handedOn.promise;
 };
 
 test("닫기 on the strip of a place gives the focus to the place", async () => {
@@ -137,8 +140,6 @@ test("지우기 gives the focus to the tile after the erased one", async () => {
   await erasePlace(user);
   await waitFor(() => expect(tiles()).toEqual(["a", "c"]), PICK_WAIT);
   await stripGone();
-  // the question gives its focus back after it has gone
-  await settle();
   expect(document.activeElement).toBe(item(1).querySelector("button"));
 });
 
@@ -152,7 +153,6 @@ test("지우기 of the last tile gives the focus to 사진 추가", async () => 
   await erasePlace(user);
   await waitFor(() => expect(tiles()).toEqual(["a"]), PICK_WAIT);
   await stripGone();
-  await settle();
   expect(document.activeElement).toBe(
     within(diary()).getByRole("button", { name: m.record_photo_add() }),
   );

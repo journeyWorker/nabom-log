@@ -69,10 +69,15 @@ function Sending({ id }: { readonly id: string }) {
 /** A picked photo's place: turning while its photo is read and made small, marked when that did not work. */
 function Place({
   place,
+  at,
+  total,
   progress,
   onOpen,
 }: {
   readonly place: PhotoSlotRow;
+  /** Where the tile stands among the `total` of the grid, `사진 추가` left out. */
+  readonly at: number;
+  readonly total: number;
   readonly progress: string | undefined;
   readonly onOpen: () => void;
 }) {
@@ -80,6 +85,7 @@ function Place({
     return (
       <Pressable
         data-slot="photo-place"
+        aria-label={m.record_photo_not_up_at({ n: at, total })}
         onClick={onOpen}
         className={`${TILE} flex flex-col items-center justify-center gap-1 bg-muted`}
       >
@@ -165,12 +171,14 @@ export function PhotoGrid({
   );
   return (
     <ul ref={listRef} className="grid grid-cols-3 gap-2">
-      {tiles.map(({ id, order, n, photo, place }) => (
+      {tiles.map(({ id, order, n, photo, place }, index) => (
         // the item stays while its place turns and becomes the photo, so it can hold the focus its button had
         <li key={id} data-tile={id} data-order={order} tabIndex={-1} className={ITEM}>
           {photo === undefined ? (
             <Place
               place={place}
+              at={index + 1}
+              total={tiles.length}
               progress={
                 id === first?.id && total > 1 && done < total
                   ? m.record_photo_progress({ done: Math.min(done + 1, total), total })

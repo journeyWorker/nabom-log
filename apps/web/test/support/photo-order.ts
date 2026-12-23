@@ -3,16 +3,26 @@
  * and the diary's grid as a person sees it.
  */
 import { byPlace } from "@nabom/domain";
-import { fireEvent } from "@testing-library/react";
+import { act, fireEvent } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { vi, type Mock } from "vite-plus/test";
+import { expect, vi, type Mock } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { PhotoUnreadable, type UnreadableWhy } from "~/shared/lib/image/index.ts";
 import { ok } from "../../mocks/envelope.ts";
 import type { MockState } from "../../mocks/types.ts";
-import { mockState, openApp, screen, serverIs, serverUses, within } from "./dom.tsx";
-import { rowsInTable } from "./device-store.ts";
+import {
+  mockState,
+  openApp,
+  screen,
+  serverIs,
+  serverUses,
+  waitFor,
+  waitingWrites,
+  within,
+} from "./dom.tsx";
+import { rowsInTable, SEED_OWNER } from "./device-store.ts";
+import { installLocks, removeLocks } from "./locks.ts";
 import { chooser, photoIdIn } from "./photo-pick.ts";
 import { jpeg } from "./photos.ts";
 import { toReviewStep } from "./review.ts";
@@ -24,6 +34,29 @@ import { toReviewStep } from "./review.ts";
 export const PICK_WAIT = { timeout: 15_000 };
 
 export const URL_OF_DAY = `/day/${todayOf()}/review`;
+
+/* the open launch's own store: `openApp` reads the modules anew, so a static import would be another copy of them */
+export const openStoreOfApp = async () =>
+  (await import("~/shared/outbox/index.ts")).openStoreOf(SEED_OWNER);
+
+/**
+ * Says when the resume of `owner` that begins after this call has ended (it ends with the reducer's turn): that something
+ * did not happen is only known then. A page with no Web Locks is given them until then.
+ */
+export const watchResume = (owner: string = SEED_OWNER) => {
+  const mine = !("locks" in navigator);
+  if (mine) installLocks();
+  const asked = vi.spyOn(navigator.locks, "request");
+  return async (): Promise<void> => {
+    const turn = () => asked.mock.calls.findIndex(([name]) => name === `nabom-photos:${owner}`);
+    await waitFor(() => expect(turn()).not.toBe(-1), PICK_WAIT);
+    await act(async () => {
+      await asked.mock.results[turn()]?.value;
+    });
+    asked.mockRestore();
+    if (mine) removeLocks();
+  };
+};
 
 /* every file is its tag, and stays its tag when made small, so a photo can be told from another wherever it got to */
 export const textOf = async (file: Blob): Promise<string> =>
@@ -44,6 +77,19 @@ export const reducingOn =
       return made(photo);
     });
   };
+
+/** What was written has gone and is in the reads, and the screen has drawn what it heard. */
+export const readsLanded = async (): Promise<void> => {
+  // dynamic on purpose, as `openApp`'s are: the modules of the open launch
+  const { queryClient } = await import("~/app/query-client.ts");
+  const { appliedRows } = await import("~/shared/outbox/index.ts");
+  await waitFor(async () => {
+    expect(await waitingWrites()).toEqual([]);
+    expect(appliedRows()).toEqual([]);
+    expect(queryClient.isFetching()).toBe(0);
+  }, PICK_WAIT);
+  await act(async () => undefined);
+};
 
 /** The device cannot read the files tagged in `tags` (the picker lost them), or, with `never`, does not finish reading them. */
 export const refuseReads = (tags: ReadonlyArray<string>, never = false) => {
@@ -129,8 +175,11 @@ export const chooseNext = (...tags: ReadonlyArray<string>) => {
   );
 };
 
+/* a failed tile's name is its words and where it stands */
 export const failedTiles = () =>
-  within(diary()).queryAllByRole("button", { name: m.record_photo_not_up() });
+  within(diary()).queryAllByRole("button", {
+    name: (name) => name.startsWith(m.record_photo_not_up()),
+  });
 
 /** The strip that says `count` photos did not get on. */
 export const strip = async (count: number): Promise<HTMLElement> =>

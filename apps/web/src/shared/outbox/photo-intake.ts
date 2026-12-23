@@ -22,6 +22,7 @@ import {
   keepPlaces,
   markPlace,
   orderOfPlace,
+  placesTakenBy,
   unfailed,
   type PhotoFill,
 } from "./photo-slots.ts";
@@ -148,6 +149,8 @@ async function stagePicked(
         await store.photoIntake.add({ id, input: { ...date, id }, file });
         const slot = await store.photoSlots.get(id);
         if (slot !== undefined) await store.photoSlots.put({ ...unfailed(slot), original: true });
+        // the new photo is kept: a place it took over that the pick's own write left goes now
+        await store.photoSlots.bulkDelete(placesTakenBy(store, id));
       },
     );
     drawPlace(store, owner, id, (row) => ({ ...row, original: true }));
@@ -186,6 +189,7 @@ async function stageAgain(
         }
         const slot = await store.photoSlots.get(id);
         if (slot !== undefined) await store.photoSlots.put({ ...unfailed(slot), original: true });
+        await store.photoSlots.bulkDelete(placesTakenBy(store, id));
         return true;
       },
     );
@@ -285,7 +289,18 @@ const unheld = async <Result>(
       );
 
 /**
- * What a launch finds of the places an earlier one left. A place whose photo is already on its way, or whose original
+ * A row a resume leaves to this page: one whose photo it has said did not get on while the device has no mark of it (not
+ * tried again and not said twice) and, without locks, every row a pick of this page holds.
+ */
+const leftToPage = (store: NabomDb, id: string): boolean => {
+  const place = heldPlaces(store).get(id);
+  return (
+    place !== undefined && (place.failed !== undefined || typeof navigator.locks === "undefined")
+  );
+};
+
+/**
+ * What a launch, or a window coming to the front, finds of the places an earlier launch or a closed window left. A place whose photo is already on its way, or whose original
  * another version of the app took care of, is done with. A place that was never filled, held by no pick, is one the app
  * closed on before it kept the file: it says so. Each row is judged under its own lock, so this waits for no reducer.
  */
@@ -318,9 +333,7 @@ async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
   for (const { id, original, failed } of await store.photoSlots.toArray()) {
     if (!current(store, owner, signal)) return;
     // nothing to judge, and a lock held on it here would make another window's resume pass its original over
-    if (original || failed !== undefined) continue;
-    // without locks, a row of a pick of this page is told apart by what the page holds of it
-    if (typeof navigator.locks === "undefined" && heldPlaces(store).has(id)) continue;
+    if (original || failed !== undefined || leftToPage(store, id)) continue;
     const lost = await unheld(id, () =>
       store.transaction("rw", store.photoSlots, async () => {
         const slot = await store.photoSlots.get(id);
@@ -345,6 +358,7 @@ async function resume(stage: Stage, outcome: Outcome): Promise<void> {
   const { store, owner, signal } = stage;
   for (const id of await store.photoIntake.toCollection().primaryKeys()) {
     if (!current(store, owner, signal)) return;
+    if (leftToPage(store, id)) continue;
     const result = await unheld(id, async () =>
       (await store.photoSlots.get(id))?.failed === undefined ? finish(stage, id) : undefined,
     );
@@ -352,7 +366,10 @@ async function resume(stage: Stage, outcome: Outcome): Promise<void> {
   }
 }
 
-/** One reducer per account across tabs. A closed tab releases the lock; the next launch resumes from IndexedDB. */
+/**
+ * One reducer per account across tabs. A closed tab releases the lock; what it left is resumed from IndexedDB by the next
+ * launch, or by another window as it comes to the front.
+ */
 async function drain(
   stage: Stage,
   picks: ReadonlyArray<string> | undefined,

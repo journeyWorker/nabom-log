@@ -68,6 +68,14 @@ export const heldPlaces = (store: NabomDb): Map<string, HeldPlace> => {
   return made;
 };
 
+/* per store: the places a new choice took over, each with the photo that took it. None of them is drawn here from then
+   on; one the store would not take off goes with the write that keeps its new photo, or when the person erases that */
+const takenOver = new WeakMap<NabomDb, Map<string, string>>();
+
+/** The places `id` took over. */
+export const placesTakenBy = (store: NabomDb, id: string): string[] =>
+  [...(takenOver.get(store) ?? [])].flatMap(([old, by]) => (by === id ? [old] : []));
+
 export const photoSlotRows = watchedRows<PhotoSlotRow>(async (owner) => {
   const store = deviceStore(owner);
   const rows = await store.transaction("r", store.photoSlots, store.photoIntake, async () => {
@@ -77,7 +85,9 @@ export const photoSlotRows = watchedRows<PhotoSlotRow>(async (owner) => {
     ]);
     const left = new Set<string>(originals);
     // an original that should be there and is not was taken care of by another version of the app: not drawn
-    return slots.filter((slot) => !slot.original || left.has(slot.id));
+    return slots.filter(
+      (slot) => (!slot.original || left.has(slot.id)) && !takenOver.get(store)?.has(slot.id),
+    );
   });
   return rows.map((row) => {
     const failed = heldPlaces(store).get(row.id)?.failed;
@@ -147,6 +157,14 @@ export const keepPlaces = async (
 ): Promise<void> => {
   const filled = fill.slice(0, ids.length);
   const gone = new Set(filled.map((each) => each.id));
+  const taken = takenOver.get(store) ?? new Map<string, string>();
+  takenOver.set(store, taken);
+  filled.forEach(({ id: old }, at) => {
+    const by = ids[at] as string;
+    // one taken over again hands on what it had taken
+    for (const earlier of placesTakenBy(store, old)) taken.set(earlier, by);
+    taken.set(old, by);
+  });
   const rows = (fresh: number): PhotoSlotRow[] =>
     ids.map((id, at) => ({
       id,
@@ -187,7 +205,7 @@ export const keepPlaces = async (
           .filter((each) => each.day === day)
           .flatMap((each) => (typeof each.order === "number" ? [each.order] : []));
         const next = rows(count === 0 ? 0 : giveOrders(count, [...known, ...onDay]));
-        await store.photoSlots.bulkDelete([...gone]);
+        await store.photoSlots.bulkDelete(ids.flatMap((id) => placesTakenBy(store, id)));
         await store.photoSlots.bulkAdd(next);
         return next;
       },
@@ -216,15 +234,23 @@ export const markPlace = async (
   failed: PhotoSlotFailure,
   within: number,
 ): Promise<void> => {
+  let marked = false;
   try {
-    await keepWithin(
+    marked = await keepWithin(
       owner,
       within,
       (keep) => store.transaction("rw", store.photoSlots, keep),
-      () => store.photoSlots.where("id").equals(id).modify({ failed }),
+      async () => {
+        const slot = await store.photoSlots.get(id);
+        if (slot !== undefined) await store.photoSlots.put({ ...slot, failed });
+        return slot !== undefined;
+      },
     );
   } catch {
-    // failure-policy: the row stays as it was on the device; this page draws it failed, and the next open reads it again
+    // failure-policy: the row stays as it was on the device, and the next open reads it again
+  }
+  if (!marked) {
+    // the device has no mark of it: this page draws it failed, and a resume here leaves the photo alone
     const places = heldPlaces(store);
     places.set(id, { ...places.get(id), failed });
   }
@@ -244,7 +270,12 @@ export const erasePhotoSlot = async (owner: string, id: string, within: number):
     owner,
     within,
     (keep) => store.transaction("rw", store.photoSlots, store.photoIntake, keep),
-    () => Promise.all([store.photoSlots.delete(id), store.photoIntake.delete(id)]),
+    () =>
+      Promise.all([
+        // with the places it took over: the person is done with the photo they stood for
+        store.photoSlots.bulkDelete([id, ...placesTakenBy(store, id)]),
+        store.photoIntake.delete(id),
+      ]),
   );
   forgetPlaces(store, owner, [id]);
 };

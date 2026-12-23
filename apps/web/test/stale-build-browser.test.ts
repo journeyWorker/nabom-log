@@ -1,6 +1,5 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import type { ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { launchBrowser, type Tab } from "./support/browser.ts";
-import { serveBuild } from "./support/static-server.ts";
+import { emptyAccount, serveBuild } from "./support/static-server.ts";
 
 /**
  * The page of an older build opened after a deploy (C-26 of the design review of 2026.12.02-7, round 3): the page names
@@ -247,22 +246,31 @@ const laterScript = (name: string): string => {
   return script;
 };
 
-describe("what the app loads ahead, after its first screen, is gone from the server", () => {
-  /* the build with no worker, so each file is asked of the server when the page wants it */
-  const serveWithout = (answer: (path: string, response: ServerResponse) => boolean) =>
-    serveBuild(dist, 0, (request, response) => {
-      const path = (request.url ?? "").split("?")[0] ?? "";
-      if (path !== "/sw.js") return answer(path, response);
-      response.writeHead(404).end();
-      return true;
-    });
+/** Resolves once the server has been asked what `asked` says. */
+const untilAsked = async (asked: () => boolean): Promise<void> => {
+  const deadline = Date.now() + 20_000;
+  while (!asked() && Date.now() < deadline)
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(asked()).toBe(true);
+};
 
+/** Types `text` in the field `field` (an expression of the page), as React hears it. */
+const typeIn = (tab: Tab, field: string, text: string): Promise<void> =>
+  tab.evaluate(`(() => {
+    const field = ${field};
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(field, ${JSON.stringify(text)});
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+
+describe("what the app loads ahead, after its first screen, is gone from the server", () => {
+  /* the builds here have no worker (`/sw.js` is gone), so each file is asked of the server when the page wants it */
   test("the page the person looks at is not drawn again", async () => {
     const ahead = laterScript("expand");
     let asked = 0;
-    const server = await serveWithout((path, response) => {
-      if (path !== ahead) return false;
-      asked += 1;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (path !== "/sw.js" && path !== ahead) return false;
+      if (path === ahead) asked += 1;
       response.writeHead(404).end();
       return true;
     });
@@ -272,9 +280,7 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
       await tab.goto(`${server.origin}/login`);
       await until(tab, APP_DRAWN, "the app drawn");
       const shown = await tab.evaluate<number>("performance.timeOrigin");
-      const deadline = Date.now() + 20_000;
-      while (asked === 0 && Date.now() < deadline)
-        await new Promise((resolve) => setTimeout(resolve, 100));
+      await untilAsked(() => asked > 0);
       expect(asked).toBe(1);
       // nothing to wait on says the page was left alone: the browser's own time is given to it (two seconds)
       await new Promise((resolve) => setTimeout(resolve, 2_000));
@@ -293,14 +299,7 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
     let asked = 0;
     const server = await serveBuild(dist, 0, (request, response) => {
       const path = (request.url ?? "").split("?")[0] ?? "";
-      const answers = (data: unknown): true => {
-        response.writeHead(200, { "Content-Type": "application/json" });
-        response.end(JSON.stringify({ ok: true, data, meta: { requestId: "req_fake" } }));
-        return true;
-      };
-      if (path === "/v1/whoami") return answers({ id: "usr_g1", name: "g", operator: false });
-      // an account with nothing in it: a month that could not be read has no days to press
-      if (request.method === "QUERY") return answers({ items: [] });
+      if (emptyAccount(request, response)) return true;
       if (path !== "/sw.js" && path !== ahead) return false;
       if (path === ahead) asked += 1;
       response.writeHead(404).end();
@@ -323,18 +322,15 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
         `${make} !== undefined && ${daily} !== undefined && ${day} !== null && ${listRead}`,
         "the page to write an event, over the list",
       );
-      const deadline = Date.now() + 20_000;
-      while (asked === 0 && Date.now() < deadline)
-        await new Promise((resolve) => setTimeout(resolve, 100));
+      await untilAsked(() => asked > 0);
       expect(asked).toBe(1);
       const shown = await tab.evaluate<number>("performance.timeOrigin");
-      await tab.evaluate(`(() => {
-        const field = document.querySelector("[data-form-scope] input:not([type=radio])");
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(field, ${JSON.stringify(title)});
-        field.dispatchEvent(new Event("input", { bubbles: true }));
-        ${daily}.click();
-        ${day}.click();
-      })()`);
+      await typeIn(
+        tab,
+        'document.querySelector("[data-form-scope] input:not([type=radio])")',
+        title,
+      );
+      await tab.evaluate(`${daily}.click(); ${day}.click()`);
       await until(
         tab,
         `${daily}.getAttribute("aria-checked") === "true" && !${make}.disabled && ${make}.getAttribute("aria-disabled") !== "true"`,
@@ -358,42 +354,81 @@ describe("what the app loads ahead, after its first screen, is gone from the ser
     }
   }, 60_000);
 
-  test("a screen the person opens in the meantime, whose own file is gone, draws the page again from the newer build", async () => {
+  test("a screen the person opens in the meantime, whose own file is gone, draws the page again from the newer build, once what they wrote is on the device", async () => {
     const ahead = laterScript("expand");
     const screen = laterScript("login.denied");
     let held = false;
     let gone = 0;
-    const server = await serveWithout((path, response) => {
+    let deployed = false;
+    const server = await serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (emptyAccount(request, response)) return true;
       // the load ahead is on its way for as long as the test runs
       if (path === ahead) {
         held = true;
         return true;
       }
-      if (path !== screen || gone > 0) return false;
-      gone += 1;
+      if (path !== "/sw.js" && (path !== screen || deployed)) return false;
+      if (path === screen) gone += 1;
       response.writeHead(404).end();
       return true;
     });
     const browser = await launchBrowser();
     try {
       const tab = await browser.newTab();
-      await tab.goto(`${server.origin}/login`);
-      await until(tab, APP_DRAWN, "the app drawn");
-      const deadline = Date.now() + 20_000;
-      while (!held && Date.now() < deadline)
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      expect(held).toBe(true);
+      await tab.viewport(390, 844);
+      await tab.goto(`${server.origin}/someday`);
+      const line = `[...document.querySelectorAll("input")].find((input) => input.placeholder === ${JSON.stringify(m.someday_event_line())})`;
+      /* the person's store as the app names it (`storeNameOf`), read past the app */
+      const isKept = (text: string): string => `new Promise((done) => {
+        const open = indexedDB.open("nabom:usr_g1");
+        open.onsuccess = () => {
+          const rows = open.result.transaction("drafts").objectStore("drafts").getAll();
+          rows.onsuccess = () => {
+            open.result.close();
+            done(rows.result.some((row) => row.text.includes(${JSON.stringify(text)})));
+          };
+        };
+      })`;
+      await until(tab, `${line} !== undefined`, "the line to write on");
+      await typeIn(tab, line, "산책");
+      await until(tab, isKept("산책"), "the words on the device");
+      await untilAsked(() => held);
+
+      // the device is slow: another write holds the drafts until `letGo`, so the words typed now are not kept yet
+      await tab.evaluate(`new Promise((holds) => {
+        const open = indexedDB.open("nabom:usr_g1");
+        open.onsuccess = () => {
+          const drafts = open.result.transaction("drafts", "readwrite").objectStore("drafts");
+          const stay = () => {
+            if (window.letGo === true) return;
+            drafts.count().onsuccess = () => {
+              holds(true);
+              stay();
+            };
+          };
+          stay();
+        };
+      })`);
+      await typeIn(tab, line, "산책 가기");
       const shown = await tab.evaluate<number>("performance.timeOrigin");
       await tab.evaluate(
         "history.pushState(null, '', '/login/denied'); window.dispatchEvent(new PopStateEvent('popstate'))",
       );
+      await untilAsked(() => gone > 0);
+      // as above: the browser's own time is given to a page that would be drawn again too early
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+
+      deployed = true;
+      await tab.evaluate("window.letGo = true");
       await until(tab, `performance.timeOrigin !== ${shown}`, "the page drawn again");
       await until(
         tab,
         `document.body.textContent.includes(${JSON.stringify(m.auth_denied_title())})`,
         "the screen the person opened",
       );
-      expect(gone).toBe(1);
+      expect(await tab.evaluate<boolean>(isKept("산책 가기"))).toBe(true);
     } finally {
       await browser.quit();
       await server.stop();

@@ -57,7 +57,11 @@ let stopHearing: (() => void) | undefined;
 
 const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined> => {
   try {
-    const { default: posthog } = await loadSpare(() => import("posthog-js"));
+    // with the part that hears errors there as it begins, PostHog hears them from `init` on, not once it has fetched that part itself
+    const [{ default: posthog }] = await Promise.all([
+      loadSpare(() => import("posthog-js")),
+      loadSpare(() => import("posthog-js/dist/exception-autocapture")),
+    ]);
     posthog.init(given.key, {
       api_host: given.apiHost,
       ui_host: POSTHOG_UI_HOST,

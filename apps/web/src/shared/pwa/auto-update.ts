@@ -26,7 +26,7 @@
  */
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
-import { isSpareError, isSpareOnItsWay } from "./spare-load.ts";
+import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
@@ -232,20 +232,22 @@ let listeningForChunks = false;
 /**
  * A file of the page's build that is not there any more (the page is older than the files the server has: its chunk's
  * name was changed by a newer build, and what is answered for the name is the app's own page): the page is drawn again
- * from the newer build at once, as when the server turns the build away.
+ * from the newer build at once, as when the server turns the build away. The error never goes on to who asked for the
+ * file: the router reloads the page by itself for a screen's (`lazyRouteComponent`), and would not wait for what is
+ * being kept on the device, as `updateNow` does.
  */
 export const listenForStaleChunks = (): void => {
   if (listeningForChunks) return;
   listeningForChunks = true;
   window.addEventListener("vite:preloadError", (event) => {
+    event.preventDefault();
     if (!isSpareOnItsWay()) {
-      event.preventDefault();
       void updateNow();
       return;
     }
-    // the event does not say which part it is about: the error goes on to who asked for the part, and is a spare one's when that was `loadSpare`
+    // the event does not say which part it is about: by the next task `loadSpare` has said so when it was one of its own
     setTimeout(() => {
-      if (!isSpareError(event.payload)) void updateNow();
+      if (!takeSpareFailure()) void updateNow();
     }, 0);
   });
 };

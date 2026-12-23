@@ -31,6 +31,16 @@ export interface Serving {
 /** A path the test answers itself (a fake server of the person's account); true when it did. */
 export type Answer = (request: IncomingMessage, response: ServerResponse) => boolean;
 
+/** Answers as the server of a signed-in person with nothing written: every list is read and empty (one that could not be read has an error in its place). */
+export const emptyAccount: Answer = (request, response) => {
+  const who = (request.url ?? "").split("?")[0] === "/v1/whoami";
+  if (!who && request.method !== "QUERY") return false;
+  const data = who ? { id: "usr_g1", name: "g", operator: false } : { items: [] };
+  response.writeHead(200, { "Content-Type": "application/json" });
+  response.end(JSON.stringify({ ok: true, data, meta: { requestId: "req_fake" } }));
+  return true;
+};
+
 export const serveBuild = async (
   dist: string,
   port = 0,

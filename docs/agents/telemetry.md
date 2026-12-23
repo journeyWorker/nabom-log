@@ -16,10 +16,10 @@ PostHog는 OTLP 로그는 받지만 OTLP 트레이스는 받지 않는다(Cloudf
 
 ## 웹은 언제 PostHog를 받는가
 
-PostHog(압축 약 123 KB)는 첫 화면을 그린 뒤에 받는다. 첫 화면이 받는 파일과 겨루지 않게 하려는 것이다(`apps/web/src/app/telemetry.ts`).
+PostHog(예외 수집 파일까지 압축 약 130 KB)는 첫 화면을 그린 뒤에 받는다. 첫 화면이 받는 파일과 겨루지 않게 하려는 것이다(`apps/web/src/app/telemetry.ts`).
 
 - 받기 전에 일어난 일은 차례대로 기다렸다가 나간다. 이벤트와 `$pageview`의 시각은 일어난 때이고, `$identify`와 `$exception`의 시각은 나간 때다.
-- 첫 화면이 그려지지 않아도 10초가 지나면 받는다. 오류가 나면 기다리지 않고 받는다. 받기 전에 아무도 잡지 않은 오류는 앱이 직접 듣고 `failure: uncaught`로 보낸다.
+- 첫 화면이 그려지지 않아도 10초가 지나면 받는다. 오류가 나면 기다리지 않고 받는다. 받기 전에 아무도 잡지 않은 오류는 앱이 직접 듣고 `failure: uncaught`로 보낸다. 예외 수집 파일(`posthog-js/dist/exception-autocapture`)을 함께 받으므로 PostHog는 시작하는 순간부터 오류를 듣는다.
 - 받기 전에 나간 요청에는 `X-Nabom-Session`이 없다. 앱을 열 때의 첫 읽기가 그렇다. 그 요청은 세션 id로 찾지 못하므로 `client_build`와 시각으로 찾는다.
 - `$web_vitals`의 LCP·FCP·CLS는 늦게 받아도 같은 값이다. web-vitals 6.2.1이 `buffered: true`로 지난 항목을 받고, 값은 그 항목의 시각에서 나온다. INP는 받기 전에 있었던 104 ms 미만의 누름을 세지 못한다(브라우저가 남겨 두는 기준이다). 첫 화면이 그려지기 전에 떠난 방문은 값을 보내지 않는다.
 

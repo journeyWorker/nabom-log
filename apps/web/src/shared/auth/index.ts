@@ -8,6 +8,7 @@ export {
   settleLogout,
   startLogout,
   useLogoutWaiting,
+  viewerStays,
 } from "./device.ts";
 export { forgetReads, lapseSession, wipeDevice } from "./forget.ts";
 export { personalKey } from "./personal.ts";

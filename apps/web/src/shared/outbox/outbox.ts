@@ -74,6 +74,8 @@ export interface FlushHooks {
   /** A row was refused and moved to the rejected table. */
   readonly rejected: (row: OutboxRow, refusal: Refusal) => void;
   readonly stopped: (reason: FlushStop) => void;
+  /** Asked before anything is sent: false ends the flush (`signed-out`), this window may not send these writes any more. */
+  readonly maySend?: () => boolean;
 }
 
 /**
@@ -419,12 +421,12 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
     for (const row of batch) sending.add(row.seq as number);
     try {
       photos = await answered(owner, Promise.all(batch.map((row) => waitingPhoto(store, row))));
-      if (openStoreOf(owner) === undefined) return "signed-out";
+      if (openStoreOf(owner) === undefined || hooks.maySend?.() === false) return "signed-out";
       const transfers = await Promise.allSettled(
         photos.map((photo) => (photo === undefined ? Promise.resolve() : transferPhoto(photo))),
       );
       for (const [index, row] of batch.entries()) {
-        if (openStoreOf(owner) === undefined) return "signed-out";
+        if (openStoreOf(owner) === undefined || hooks.maySend?.() === false) return "signed-out";
         const operation = operationOf(row.operation);
         if (operation === undefined) return "unsupported";
         const seq = row.seq as number;

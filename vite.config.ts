@@ -1,4 +1,5 @@
 import { defineConfig } from "vite-plus";
+import { TimedSequencer } from "./tools/ci-shards.ts";
 
 // Formatter (oxfmt), linter (oxlint, type-aware) and tests (vitest) for the workspace, all through vite-plus.
 // The formatter must not touch what canon reads or what a generator writes: a rewritten file is drift
@@ -51,6 +52,8 @@ export default defineConfig({
     exclude: ["**/node_modules/**", "tools/arch-check/test/fixtures/**"],
     testTimeout: 60_000,
     hookTimeout: 60_000,
+    // a `--shard` run (CI's test jobs) is split and ordered by the seconds each file takes (tools/ci-shards.ts)
+    sequence: { sequencer: TimedSequencer },
   },
   run: { cache: true },
 });

@@ -39,7 +39,7 @@ Source: `docs/design/decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 �
 | 갤러리 | `/dev/gallery`(`apps/web/src/pages/gallery`, 개발 서버에만 있다) |
 | 캐릭터 | `apps/web/src/shared/brand/characters/` |
 | 문구 | `apps/web/messages/ko/<group>.json`을 Paraglide JS가 메시지 함수(`m.<key>()`)로 컴파일한다. 코드에 한글을 쓰지 않는다(`tools/arch-check`의 `no-raw-korean`). `copy.md` |
-| 검사 | `tools/arch-check/`, `.dependency-cruiser.cjs`, `tools/seeded/`, 시나리오 `.canon/specs/kind=feature/area=app/design.feature` |
+| 검사 | `tools/arch-check/`, `.dependency-cruiser.cjs`, 시나리오 `.canon/specs/kind=feature/area=app/design.feature` |
 
 ## 갤러리
 

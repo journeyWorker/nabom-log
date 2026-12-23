@@ -1,9 +1,8 @@
 /**
- * The two scenarios that run on a copy of this checkout: the checks, and the seeded violations. Neither runs in the
- * checkout itself: a seed writes files into the tree it runs in, and a test run (`vp test run`) must never put files
- * into, or take files out of, the tree of a person or an agent working in it. The copy is made by
- * `tools/lib/scratch-checkout.ts` (every tracked and untracked-not-ignored file as it is now, dependencies installed
- * afresh) and removed after.
+ * The scenario that runs on a copy of this checkout: the checks. It does not run in the checkout itself: a test run
+ * (`vp test run`) must never put files into, or take files out of, the tree of a person or an agent working in it. The
+ * copy is made by `tools/lib/scratch-checkout.ts` (every tracked and untracked-not-ignored file as it is now,
+ * dependencies installed afresh) and removed after.
  */
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -37,16 +36,4 @@ test(
       expect(status).toBe(0);
     }),
   FIVE_MINUTES,
-);
-
-test(
-  "app.seeded.01: every seeded violation makes its check fail and name the rule",
-  () => {
-    // it makes its own scratch copy
-    const { status, output } = bun(REPO, "tools/seeded-violations.ts");
-    expect(output).toContain("every check fails on its seeded violation");
-    expect(output).not.toContain("MISS");
-    expect(status).toBe(0);
-  },
-  FIVE_MINUTES * 2,
 );

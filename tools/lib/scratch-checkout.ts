@@ -1,6 +1,6 @@
 /**
- * A copy of this checkout to run the checks that write files in (`check:seeded`) or that must not depend on what else
- * happens in the tree (the real-tree tests). The copy is every file git knows of or would add (tracked, and untracked
+ * A copy of this checkout to run what must not depend on what else happens in the tree, or write into it (the real-tree
+ * test). The copy is every file git knows of or would add (tracked, and untracked
  * but not ignored), as they are on disk now, so uncommitted work is checked too and is only ever read. Dependencies
  * are installed afresh from the lockfile. The copy lives under `$TMPDIR` (never inside the checkout) and is removed
  * afterwards, also when the run is interrupted. Nothing here writes to `repo`.

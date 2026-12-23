@@ -10,7 +10,6 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, test } from "vite-plus/test";
-import { DEPCRUISE_SEEDS } from "../seeded/seeds-depcruise.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const scratchRoot = mkdtempSync(join(tmpdir(), "nabom-base-"));
@@ -25,9 +24,6 @@ const archCheck = (root: string) => {
   });
   return { status: run.status, output: `${run.stdout}${run.stderr}` };
 };
-
-const HEADLESS = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("headless-base"));
-const GSAP = DEPCRUISE_SEEDS.filter((seed) => seed.check.includes("one-animation-library"));
 
 /** A scratch tree holding `files` (path -> text) and the repo's tsconfig, which the check reads. */
 const tree = (files: Readonly<Record<string, string>>): string => {
@@ -45,23 +41,32 @@ const BASE_UI = 'import { Drawer } from "@base-ui/react/drawer";\nexport const d
 const GSAP_IMPORT = 'import { gsap } from "gsap";\nexport const tween = gsap;\n';
 const RADIX_IMPORT = 'import { Dialog } from "radix-ui";\nexport const dialog = Dialog;\n';
 
+/** A screen or a part that imports what `headless-base` refuses: what it is, the file, its text. */
+const HEADLESS = [
+  [
+    "React Aria, even in shared/ui",
+    "apps/web/src/shared/ui/__aria.ts",
+    'import { Button } from "react-aria-components";\nexport const button = Button;\n',
+  ],
+  [
+    "@internationalized, even in shared/ui",
+    "apps/web/src/shared/ui/__dates.ts",
+    'import { parseDate } from "@internationalized/date";\nexport const parse = parseDate;\n',
+  ],
+  ["Base UI in a screen", "apps/web/src/features/__drawer.ts", BASE_UI],
+  ["Radix in a screen", "apps/web/src/pages/__radix.ts", RADIX_IMPORT],
+  [
+    "react-day-picker in a screen",
+    "apps/web/src/pages/__picker.ts",
+    'import { DayPicker } from "react-day-picker";\nexport const picker = DayPicker;\n',
+  ],
+] as const;
+
 describe("app.design.13: a file that uses React Aria again, or Radix or Base UI from a screen, is reported", () => {
-  const OF_13 = HEADLESS.filter((seed) => !seed.check.includes("Base UI in shared/ui"));
-
-  test("app.design.13: the seeds of headless-base are the inputs of React Aria in shared/ui, @internationalized, Base UI in a screen, Radix in a screen and react-day-picker in a screen", () => {
-    expect(OF_13.map((seed) => seed.check)).toEqual([
-      "check:arch: dependency-cruiser headless-base (React Aria, even in shared/ui)",
-      "check:arch: dependency-cruiser headless-base (@internationalized, even in shared/ui)",
-      "check:arch: dependency-cruiser headless-base (Base UI in a screen)",
-      "check:arch: dependency-cruiser headless-base (Radix in a screen)",
-      "check:arch: dependency-cruiser headless-base (react-day-picker in a screen)",
-    ]);
-  });
-
-  for (const seed of OF_13)
-    test(`app.design.13: ${seed.check.replace("check:arch: dependency-cruiser ", "")}: the check fails and names the file that imports it`, () => {
-      const { status, output } = archCheck(tree(seed.files));
-      expect(output).toContain(seed.expect);
+  for (const [what, file, text] of HEADLESS)
+    test(`app.design.13: headless-base (${what}): the check fails and names the file that imports it`, () => {
+      const { status, output } = archCheck(tree({ [file]: text }));
+      expect(output).toContain(`headless-base: ${file}`);
       expect(status).toBe(1);
     }, 120_000);
 
@@ -72,12 +77,6 @@ describe("app.design.13: a file that uses React Aria again, or Radix or Base UI 
 });
 
 describe("app.design.55: gsap is imported by no file", () => {
-  test("app.design.55: the seed of one-animation-library is gsap in shared/ui", () => {
-    expect(GSAP.map((seed) => seed.check)).toEqual([
-      "check:arch: dependency-cruiser one-animation-library",
-    ]);
-  });
-
   for (const file of [
     "apps/web/src/shared/ui/__gsap_part.ts",
     "apps/web/src/pages/__gsap_screen.ts",
@@ -92,10 +91,9 @@ describe("app.design.55: gsap is imported by no file", () => {
 
 describe("app.design.56: Base UI is imported by no file, the shared components too", () => {
   test("app.design.56: a part file of shared/ui that imports Base UI is reported by name", () => {
-    const seed = HEADLESS.find((each) => each.check.includes("Base UI in shared/ui"));
-    expect(seed).toBeDefined();
-    const { status, output } = archCheck(tree(seed?.files ?? {}));
-    expect(output).toContain(seed?.expect ?? "");
+    const file = "apps/web/src/shared/ui/__base.ts";
+    const { status, output } = archCheck(tree({ [file]: BASE_UI }));
+    expect(output).toContain(`headless-base: ${file}`);
     expect(status).toBe(1);
   }, 120_000);
 

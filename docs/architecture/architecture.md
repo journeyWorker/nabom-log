@@ -161,7 +161,6 @@ apps/api               @nabom/api          app 정의(src/app.ts), composition r
 apps/web               @nabom/web          React PWA(FSD). contract와 domain의 순수 함수만
 apps/cli               @nabom/cli          bun CLI `nabom`. contract의 spec을 접어 HTTP로 부른다
 tools/arch-check                           이 레포만의 구조 규칙
-tools/seeded-violations.ts                 검사가 실제로 실패하는지 확인
 ```
 
 ```mermaid

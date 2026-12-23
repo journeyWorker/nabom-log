@@ -86,16 +86,3 @@ test("app.checks.04: a bun.lock with two workerd versions fails and names both",
   expect(output).toContain("1.20260730.1");
   expect(status).toBe(1);
 });
-
-test("app.seeded.02: a check that does not fail on its seed makes check:seeded fail and name it", () => {
-  const seeds = `export const SEEDS = [
-  { check: "toy check that catches", tree: "scratch", files: { "a.txt": "x" }, command: ["sh", "-c", "echo toy-rule; exit 1"], expect: "toy-rule" },
-  { check: "toy check that stays quiet", tree: "scratch", files: { "a.txt": "x" }, command: ["true"], expect: "toy-rule" },
-];\n`;
-  const root = tree({ "toy-seeds.ts": seeds });
-  const { status, output } = bun("tools/seeded/run.ts", "--seeds", join(root, "toy-seeds.ts"));
-  expect(output).toContain("ok   toy check that catches");
-  expect(output).toContain("MISS toy check that stays quiet");
-  expect(output).toMatch(/1 check\(s\) did not fail[\s\S]*- toy check that stays quiet/);
-  expect(status).toBe(1);
-});

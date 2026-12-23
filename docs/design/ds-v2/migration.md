@@ -59,7 +59,6 @@ React Aria 위의 부품을 Base UI 위의 부품으로 바꾼다. 모양은 건
 |---|---|
 | `interaction-via-shared-ui` | 화면의 생 `<button>`·`<input>`·`<select>`·`<textarea>`·`<a>` 금지는 그대로다. `onClick` 금지는 DOM 요소에 붙은 것으로 좁힌다(부품의 `onClick`은 허용) |
 | `headless-base`(새로) | `react-aria*`, `@internationalized/*` import는 어디서든 위반이다. `@base-ui/react`, `react-day-picker`는 `shared/ui` 밖에서 위반이다 |
-| `check:seeded` | 위 두 규칙에 일부러 어긴 입력을 하나씩 넣는다 |
 
 - `bun run check`, `bun run test`.
 - 0단계 화면과 눈으로 견준다. 달라진 곳은 이유를 PR에 적는다.

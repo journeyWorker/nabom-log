@@ -293,7 +293,7 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 
 ## 검사
 
-브라우저 없이 CSS와 소스를 읽어 `tools/arch-check`가 본다(`bun run check:arch`). 일부러 어긴 입력이 실제로 실패하는지는 `tools/test/tokens.test.ts`, `tools/test/design-themes.test.ts`, `tools/test/design-shape-color.test.ts`와 `bun run check:seeded`의 입력이 본다.
+브라우저 없이 CSS와 소스를 읽어 `tools/arch-check`가 본다(`bun run check:arch`). 일부러 어긴 입력이 실제로 실패하는지는 `tools/test/tokens.test.ts`, `tools/test/design-themes.test.ts`, `tools/test/design-shape-color.test.ts`가 본다.
 
 | 규칙 | 보는 것 |
 |---|---|

@@ -374,4 +374,3 @@ APCA는 쓰지 않는다. WCAG 3 초안의 방식이고 아직 권고가 아니�
 | `radius-roles` | 새로 | 화면 코드의 모서리는 `none`, `full`, 역할 이름 넷 |
 | `no-decorative-rotate` | 새로 | 화면 코드의 `rotate-*`는 90도 단위만 |
 
-새 규칙마다 `check:seeded`에 일부러 어긴 입력을 하나씩 넣는다.

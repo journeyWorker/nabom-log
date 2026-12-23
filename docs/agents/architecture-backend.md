@@ -13,7 +13,7 @@ packages/adapters     adapter module마다 폴더(src/sql-d1, src/blobs-r2, ...)
 apps/api              app 정의, composition root(src/app-layer*.ts), edge(src/edge-http, src/edge-mcp), Worker entry(src/main.ts)
 apps/web              React PWA. contract와 domain의 순수 함수만
 apps/cli              bun CLI. contract의 spec을 접어 HTTP로 부른다
-tools/                검사 장치(arch-check, seeded, check, check-workerd), 생성기
+tools/                검사 장치(arch-check, check, check-workerd), CI의 시험 나누기, 생성기
 ```
 
 의존은 안쪽으로만 간다: kernel ← domain ← contract ← application ← adapters ← apps/api. web과 cli는 contract와 domain만 본다.
@@ -70,33 +70,31 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 
 `bun run check`가 아래 여섯을 차례로 돈다. CI가 같은 명령을 돈다. package.json에 script가 없는 검사는 `check not configured: <이름>`으로 실패하고 나머지는 그대로 돈다.
 
-| 검사 | 명령 | 어디에 있나 | `check:seeded`가 심는 위반 |
-|---|---|---|---|
-| type과 Effect 진단 | `bun run typecheck` | `tsconfig.json`의 language service plugin(`@effect/tsgo` patch) | `floatingEffect`, `globalDate`, `globalRandom`, `globalFetch`, `globalConsole`, `processEnv`, `nodeBuiltinImport`, `schemaNumber` |
-| oxlint | `bun run lint` (`--deny-warnings`) | `vite.config.ts` | `no-debugger` |
-| oxfmt | `bun run fmt:check` | `vite.config.ts` | 서식이 틀린 파일 |
-| layer 규칙과 구조 규칙 | `bun run check:arch` | `.dependency-cruiser.cjs`(1장의 depcruise 규칙), `tools/arch-check/`(2장의 규칙) | 규칙마다 하나 |
-| workerd 한 판 | `bun run check:workerd` | `tools/check-workerd.ts`: `bun.lock`에 `miniflare`와 `workerd`(`@cloudflare/workerd-*`)가 한 판씩인지 본다. 하나도 없으면 통과가 아니라 실행 불가(exit 2)다 | workerd 두 판, miniflare 두 판, workerd 없음 |
-| 웹의 FSD layer | `bun run check:fsd` | `apps/web/steiger.config.ts`(steiger, 모든 규칙을 켠다). 위반이 0건이어야 한다 | 한 feature가 다른 feature를 import |
-| 생성물 | `bun run gen:check` | `tools/gen.ts --check`: 생성기 출력과 체크인된 파일을 바이트로 비교(`--root <dir>`은 다른 tree를 비교한다) | 생성기 출력과 다른 `docs/api/operations.json` |
+| 검사 | 명령 | 어디에 있나 |
+|---|---|---|
+| type과 Effect 진단 | `bun run typecheck` | `tsconfig.json`의 language service plugin(`@effect/tsgo` patch) |
+| oxlint | `bun run lint` (`--deny-warnings`) | `vite.config.ts` |
+| oxfmt | `bun run fmt:check` | `vite.config.ts` |
+| layer 규칙과 구조 규칙 | `bun run check:arch` | `.dependency-cruiser.cjs`(1장의 depcruise 규칙), `tools/arch-check/`(2장의 규칙) |
+| workerd 한 판 | `bun run check:workerd` | `tools/check-workerd.ts`: `bun.lock`에 `miniflare`와 `workerd`(`@cloudflare/workerd-*`)가 한 판씩인지 본다. 하나도 없으면 통과가 아니라 실행 불가(exit 2)다 |
+| 웹의 FSD layer | `bun run check:fsd` | `apps/web/steiger.config.ts`(steiger, 모든 규칙을 켠다). 위반이 0건이어야 한다 |
+| 생성물 | `bun run gen:check` | `tools/gen.ts --check`: 생성기 출력과 체크인된 파일을 바이트로 비교(`--root <dir>`은 다른 tree를 비교한다) |
 
 `tools/arch-check/`의 규칙 id: `no-ambient-time`, `no-effect-promise`, `no-sync-fs-outside-try`, `no-json-parse`, `effect-fn-port-methods`, `no-unchecked-casts`, `tagged-error-tags`, `effect-run-only-at-entry`, `env-only-at-entry`, `max-file-lines`, `no-silent-swallow`, `language-service-gate`, `plugin-owns-its-names`, `routes-follow-url-rules`, `no-raw-korean`, `copy-denylist`, `max-component-size`, `reduced-motion-followed`. 한 줄에 `<rule>: <path>:<line> <message>`로 나온다. exit 0은 통과, 1은 위반, 2는 검사를 돌릴 수 없음이다(분석한 TypeScript 모듈이 0개이거나 소스가 비었거나 파일이 읽히지 않을 때: 아무것도 보지 않고 통과하지 않는다).
 
 - `bun run check:arch --root <dir>`는 다른 tree를 검사한다. `--no-depcruise`는 구조 규칙만 돈다.
 - pack(팀의 `pack-effect-ts`)은 쓰지 않는다. 사설 registry에 있어 GitHub-hosted CI가 받을 수 없다. 같은 규칙을 이 레포의 코드(`tools/arch-check`)와 dependency-cruiser가 가진다.
 
-### check:seeded
-
-`bun run check:seeded`는 검사마다 그 검사만 깨는 파일을 심고, 검사를 돌려, exit가 0이 아니고 규칙 이름이 출력에 있는지 본다. 심은 파일은 끝나면(중간에 끊겨도) 지운다. 통과하는 검사가 있으면 그 이름을 대며 exit 1이다. `ok`와 `MISS`가 한 줄씩 나온다.
-
-- 위치: `tools/seeded-violations.ts`(진입), `tools/seeded/run.ts`(harness), `tools/seeded/seeds-*.ts`(seed). 검사를 더하면 seed를 같이 더한다.
-- seed는 레포에 파일을 쓰거나(`tsc`, lint, fmt, depcruise, 구조 규칙) 임시 tree를 만든다(`routes-follow-url-rules`, `check:workerd`, `check` 자체). 돌리는 동안 같은 tree에서 `bun run check`를 함께 돌리지 않는다.
-- 임시 tree는 `$TMPDIR` 아래에 만든다. 로컬에서는 `TMPDIR`을 저장소 밖 폴더로 둔다.
-- 검사 장치의 설정(`tools/**`, `.dependency-cruiser.cjs`, `tsconfig*.json`, `vite.config.ts`)이 바뀐 PR과 매일 밤 CI가 돌린다.
-
 ### test
 
-`bun run test`(`vp test run --exclude '**/*-browser.test.ts'`)가 돈다. 실제 Chrome을 띄우는 test는 이름이 `-browser.test.ts`로 끝나고(`app-pwa-browser.test.ts`처럼) `bun run test:e2e`로만 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터 `app.seeded.02`까지). `tools/test/real-tree.test.ts`는 이 checkout에서 `bun run check`와 `bun run check:seeded`를 돌린다. CI는 이 둘을 각자의 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.
+`bun run test`(`vp test run --exclude '**/*-browser.test.ts'`)가 돈다. 실제 Chrome을 띄우는 test는 이름이 `-browser.test.ts`로 끝나고(`app-pwa-browser.test.ts`처럼) `bun run test:e2e`로만 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터). `tools/test/real-tree.test.ts`는 이 checkout의 복사본에서 `bun run check`를 돌린다. CI는 이것을 자기 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.
+
+CI는 시험을 `tests` job 여럿에서 나란히 돌린다(job 수는 `.github/workflows/ci.yml`의 `matrix.shard` 길이 하나가 정한다).
+
+- 파일은 수가 아니라 앞 전체 실행에서 걸린 초로 가른다(`tools/ci-shards.ts`: vitest의 `--shard`와 sequencer). 시간표는 `tools/test-times.json`이고 job 사이가 벌어지면 `bun tools/test-times.ts <unit-junit.xml>`로 다시 쓴다. 시간표에 없는 새 파일은 같은 종류(`-dom`, 그 밖) 파일의 중앙값으로 친다. 없어진 파일은 셈에 들지 않는다.
+- 첫 job은 audit, `bun run check`, 웹 build도 돌려 그만큼 시험을 덜 받는다.
+- 필수 검사 `check`는 job이 모두 성공했는지 보고, `tools/check-junit-files.ts --shards`로 job들이 같은 목록을 갈랐는지, 겹치거나 빠진 파일이 없는지, 전체 실행이면 디스크의 시험 파일이 다 돌았는지 본다. 그리고 job들의 junit을 `unit-junit` 하나로 합친다.
+- 글(`docs/`와 루트의 `README.md`, `AGENTS.md`, `CLAUDE.md`; `docs/agents/tracking-plan.md`는 `check:arch`가 읽으므로 뺀다)만 바뀐 PR은 시험을 돌리지 않는다.
 
 ### evidence
 
@@ -104,5 +102,5 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 
 - 거절: 실행이 성공으로 끝나지 않음, 실행의 head가 `HEAD`와 다름, `HEAD`가 public main에 없음, junit에 실패가 있거나 artifact가 없음, 추적 파일에 커밋되지 않은 변경이 있음.
 - pull request 실행(release PR 포함)은 base와 합친 tree를 시험하므로 받지 않는다. 그 커밋에서 돈 수동 실행(main에 넣기 전 가지에서 돈 것 포함, `ff.sh`가 `MAIN-CI-ALREADY-PASSED`로 출력한다)이나 main에서 밤에 돈 실행의 id를 쓴다.
-- CI는 `tools/test/real-tree.test.ts`를 빼므로 `app.checks.01`, `app.seeded.01`은 이 길로 기록되지 않고 전의 증거가 남는다. 둘이 stale이면 sandbox에서 그 파일을 돌려 그 junit을 기록한다: `bun run test tools/test/real-tree.test.ts --reporter=junit --outputFile=test-results/real-tree-junit.xml` 다음 `bun run canon evidence add-all --report junit:test-results/real-tree-junit.xml --actor <이름> --session <세션> --role implementer`.
+- CI는 `tools/test/real-tree.test.ts`를 빼므로 `app.checks.01`은 이 길로 기록되지 않고 전의 증거가 남는다. stale이면 sandbox에서 그 파일을 돌려 그 junit을 기록한다: `bun run test tools/test/real-tree.test.ts --reporter=junit --outputFile=test-results/real-tree-junit.xml` 다음 `bun run canon evidence add-all --report junit:test-results/real-tree-junit.xml --actor <이름> --session <세션> --role implementer`.
 - `--from-run` 없는 `bun run evidence:refresh`는 전체 시험을 그 자리에서 돌려 `HEAD`에 기록한다.

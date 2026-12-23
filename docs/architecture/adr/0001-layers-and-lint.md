@@ -22,7 +22,6 @@ journey의 레포 가운데 layer와 lint가 가장 최근에 정리된 곳이 o
 | CLI 문법 | `pack-cli-design`, CI의 `atip check` | `oqa/.agent-packs.yaml`, `oqa/docs/cli/atip.md` |
 | lint와 format | `vp lint --deny-warnings`, `vp fmt --check`. `vite.config.ts` 하나에 `lint { typeAware, typeCheck }`, `fmt`, `run.cache` | `oqa/vite.config.ts` |
 | 웹 layer | steiger(FSD) | `oqa/docs/agents/architecture-frontend.md` |
-| 검사의 검사 | `bun run check:seeded`: 검사마다 위반을 심고 실패하는지 본다 | `oqa/tools/seeded-violations.ts` |
 | 생성물 | `bun run gen:check`: 생성기 출력과 체크인된 파일을 바이트로 비교 | `kino/package.json`의 `outputs:check` |
 
 3. 줄 수: source 파일 600줄, 웹 UI 컴포넌트 파일(`ui/*.tsx`) 400줄(journey: "너무 타이트하게 잡진마. 너무 루즈하게도 하지말고". kino의 250보다 느슨하고 일괄 600보다 빡빡하다). 기준선 파일을 두지 않는다. 처음부터 넘는 파일이 없다.

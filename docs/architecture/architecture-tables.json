@@ -2254,13 +2254,6 @@
       "source": "`oqa/docs/agents/architecture-frontend.md`"
     },
     {
-      "id": "r08",
-      "layer": "검사의 검사",
-      "tool": "`bun run check:seeded`",
-      "catches": "위 검사마다 위반을 일부러 심어 실제로 실패하는지",
-      "source": "`oqa/tools/seeded-violations.ts`"
-    },
-    {
       "id": "r09",
       "layer": "생성물",
       "tool": "`bun run gen:check`",
@@ -3246,7 +3239,7 @@
     {
       "id": "r01",
       "increment": "0. 뼈대",
-      "deliverables": "모노레포, `bun run check`의 모든 검사, `check:seeded`, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조",
+      "deliverables": "모노레포, `bun run check`의 모든 검사, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조",
       "doneCondition": "위반을 심으면 각 검사가 실패한다. `atip check` L1 통과. 대표 요청의 CPU p99를 쟀다. D1 batch 위의 idempotency suite가 로컬과 원격에서 통과한다. trigger가 든 migration이 `--local`과 `--remote`에 적용된다. `curl -X QUERY`가 dev Worker에 닿고 두 기기의 앱 안 `fetch`가 QUERY를 보낸다. test용 plugin을 setup에서 빼면 그 route와 명령이 사라지고, 배열에서만 빼면 compile되지 않는다"
     },
     {

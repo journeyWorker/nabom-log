@@ -559,7 +559,6 @@
 | <a id="check-tool-r05"></a>CLI 문법 | `pack-cli-design`, `atip check` | 동사 목록, option 이름, envelope, exit | `oqa/.agent-packs.yaml`, `oqa/docs/cli/atip.md` |
 | <a id="check-tool-r06"></a>lint와 format | `vp lint --deny-warnings`, `vp fmt --check`(oxlint, oxfmt) | `vite.config.ts` 한 파일의 `lint { typeAware, typeCheck }`, `fmt` | `oqa/vite.config.ts` |
 | <a id="check-tool-r07"></a>FSD | steiger | 웹의 layer와 slice | `oqa/docs/agents/architecture-frontend.md` |
-| <a id="check-tool-r08"></a>검사의 검사 | `bun run check:seeded` | 위 검사마다 위반을 일부러 심어 실제로 실패하는지 | `oqa/tools/seeded-violations.ts` |
 | <a id="check-tool-r09"></a>생성물 | `bun run gen:check` | OpenAPI, operation 목록, CLI 문서, auth schema가 생성기 출력과 같은지 | oqa의 후회 |
 
 ## 4.13 도구와 버전 고정
@@ -748,7 +747,7 @@
 
 | 증분 | 내는 것 | 끝나는 조건 |
 | --- | --- | --- |
-| <a id="increment-r01"></a>0. 뼈대 | 모노레포, `bun run check`의 모든 검사, `check:seeded`, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조 | 위반을 심으면 각 검사가 실패한다. `atip check` L1 통과. 대표 요청의 CPU p99를 쟀다. D1 batch 위의 idempotency suite가 로컬과 원격에서 통과한다. trigger가 든 migration이 `--local`과 `--remote`에 적용된다. `curl -X QUERY`가 dev Worker에 닿고 두 기기의 앱 안 `fetch`가 QUERY를 보낸다. test용 plugin을 setup에서 빼면 그 route와 명령이 사라지고, 배열에서만 빼면 compile되지 않는다 |
+| <a id="increment-r01"></a>0. 뼈대 | 모노레포, `bun run check`의 모든 검사, CI, 빈 Worker 배포(dev), kernel과 `defineSetup`·`defineApp`, operation 하나(`GET /v1/status`)가 HTTP와 CLI에서 같은 envelope으로 답함, QUERY로 읽는 list 하나, 생성물 대조 | 위반을 심으면 각 검사가 실패한다. `atip check` L1 통과. 대표 요청의 CPU p99를 쟀다. D1 batch 위의 idempotency suite가 로컬과 원격에서 통과한다. trigger가 든 migration이 `--local`과 `--remote`에 적용된다. `curl -X QUERY`가 dev Worker에 닿고 두 기기의 앱 안 `fetch`가 QUERY를 보낸다. test용 plugin을 setup에서 빼면 그 route와 명령이 사라지고, 배열에서만 빼면 compile되지 않는다 |
 | <a id="increment-r02"></a>1. 얇은 한 줄기 | Google 로그인(초대)과 로그아웃, 단건 일정 추가·함·삭제, 월 보기, journal + projection, outbox 뼈대(Dexie), PWA 설치 | 두 기기의 설치한 앱에서 로그인하고 일정을 적고 함으로 바꾼다. 4.7의 절차로 로그인 뒤 session이 남는지 두 기기에서 확인했다. 로그아웃 뒤 다른 계정이 로그인해도 앞 사람의 대기 쓰기가 올라가지 않고 남는다 |
 | <a id="increment-r03"></a>2. 제보 | 제보 화면, Workflow, GitHub issue, 내가 보낸 제안 | 또뚱이가 보낸 제보가 issue로 뜬다. GitHub를 끊고 보내도 나중에 뜬다 |
 | <a id="increment-r04"></a>3. 미룸, 언젠가, 반복 | schedule-status, someday-list, monthly-repeat, plan-suggest | brief의 흐름대로 된다 |

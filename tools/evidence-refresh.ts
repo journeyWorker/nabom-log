@@ -16,8 +16,8 @@
  * `.github/workflows/ci.yml`, and the records name the run's address. They are written for the run's head commit, so it
  * takes a successful run that tested exactly that commit (not a pull_request run, which tests a merge with the base), with
  * HEAD on that commit, on public main, and no uncommitted change to a tracked file. Only `--actor`, `--session`, `--role`
- * and `--as` go to canon then. CI leaves out tools/test/real-tree.test.ts, so app.checks.01 and app.seeded.01 get no
- * record from a run (docs/agents/architecture-backend.md).
+ * and `--as` go to canon then. CI leaves out tools/test/real-tree.test.ts, so app.checks.01 gets no record from a run
+ * (docs/agents/architecture-backend.md).
  *
  * Exit 0 = the records are written; 1 = a test failed or the run is refused (nothing is recorded) or canon refused;
  * 2 = wrong arguments.

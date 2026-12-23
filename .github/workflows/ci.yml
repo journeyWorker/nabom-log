@@ -4,6 +4,7 @@
 # suite, the real-Chrome tests (`e2e`) and the web tests on the dawn clocks (`web-dawn`) run only for a release: a pull
 # request whose title starts with `release ` (tools/pr/land.sh), the nightly on main, and a manual run (D95).
 # The tests run in the jobs of `tests`, split by the time each file takes; `check`, the one required check, holds them.
+# The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
 # No pack: the team's `pack-effect-ts` lives on a private registry that a GitHub-hosted runner cannot reach, so the
 # same rules run as our own code: layers in .dependency-cruiser.cjs, the Effect and structure rules in
@@ -213,13 +214,19 @@ jobs:
 
   # The tests that start a real Chrome (`*-browser.test.ts`: several windows of one device, the service worker offline, the
   # app bar and the save slot as a browser lays them out). `bun run test` leaves them out: they are the longest files of
-  # the suite and a Chrome and a `vp build` each. They run for a release, every night on main's tip and on a manual run.
+  # the suite and a Chrome and a `vp build` each. They run for a release, every night on main's tip and on a manual run,
+  # split over jobs as `tests` are (the number of jobs is the length of `shard` here); `e2e` holds them.
   # What they prove is the same scenarios, recorded the same way: `bun run evidence:refresh` runs `vp test run` whole, the
-  # browser files included, or takes the junit reports of this job and of `check` from a run (`--from-run`).
-  e2e:
+  # browser files included, or takes the junit reports `e2e` and `check` wrote in a run (`--from-run`).
+  e2e-tests:
+    name: e2e-tests (${{ matrix.shard }})
     if: github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - *checkout
       - *setup-node
@@ -228,17 +235,54 @@ jobs:
       - *report-cache
       - run: bun install --frozen-lockfile
       # the runner's own Google Chrome (/usr/bin/google-chrome, found by apps/web/test/support/browser.ts); one file at a
-      # time: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the first (the
-      # tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
-      - run: bun run test:e2e --maxWorkers=1 --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
-      - run: bun tools/check-junit-files.ts test-results/e2e-junit.xml --browser
+      # time in a job: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the
+      # first (the tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
+      - name: Test
+        env:
+          NABOM_SHARD_PLAN: test-results/shard.json
+        run: >-
+          bun run test:e2e --maxWorkers=1 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: e2e-shard-${{ matrix.shard }}
+          path: |
+            test-results/shard.json
+            test-results/e2e-junit.xml
+          if-no-files-found: ignore
+          retention-days: 30
+          # a re-run of this job uploads this name again
+          overwrite: true
+
+  # What `check` is to `tests`: every job of `e2e-tests` ended in success, and together they ran every browser file on
+  # disk, each once. It writes their reports as one, `e2e-junit`, which `evidence:refresh --from-run` records.
+  e2e:
+    needs: e2e-tests
+    if: ${{ always() && (github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup-bun
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
+        with:
+          pattern: e2e-shard-*
+          path: shards
+      - name: Hold the browser jobs to what had to run
+        env:
+          TESTS: ${{ needs.e2e-tests.result }}
+        run: |
+          set -euo pipefail
+          if [ "$TESTS" != success ]; then echo "the browser test jobs ended in: $TESTS"; exit 1; fi
+          bun tools/check-junit-files.ts --shards shards --browser --disk --merge test-results/e2e-junit.xml
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: e2e-junit
           path: test-results/e2e-junit.xml
           if-no-files-found: ignore
           retention-days: 30
+          overwrite: true
 
   # A run on main (the nightly, or the one tools/pr/ff.sh starts after a PR whose release-only jobs were skipped and whose
   # commit no manual run had passed) has no PR to show its failure on, and two nightlies failed unseen (runs 46911946846
@@ -246,7 +290,9 @@ jobs:
   # read between releases.
   main-failed:
     needs: [check, atip, web-dawn, e2e]
-    if: failure() && github.event_name != 'pull_request'
+    # not a cancelled run: `check` and `e2e` run under `always()` and fail in one, which is not a failure of main; nor a
+    # manual run of a branch, whose failure is its own
+    if: failure() && !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

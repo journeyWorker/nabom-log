@@ -26,3 +26,14 @@ test("a file the table has not weighs the median of its kind, and a file that is
   expect(weigh("new.test.ts")).toBe(4);
   expect(split(["a-dom.test.tsx"], 3, weigh, 0).flat()).toEqual(["a-dom.test.tsx"]);
 });
+
+test("a browser file is weighed by the browser files, and no job of theirs starts with anything else to do", () => {
+  const browser = { ...times, "a-browser.test.ts": 100, "b-browser.test.ts": 90 };
+  const weigh = weigher(browser);
+  expect(weigh("new-browser.test.ts")).toBe(100);
+  expect(weigh("new.test.ts")).toBe(4);
+  expect(split(["a-browser.test.ts", "b-browser.test.ts"], 2, weigh)).toEqual([
+    ["a-browser.test.ts"],
+    ["b-browser.test.ts"],
+  ]);
+});

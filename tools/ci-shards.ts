@@ -23,29 +23,38 @@ export interface Plan {
 
 const byName = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
+type Kind = "screen" | "browser" | "other";
+const kindOf = (file: string): Kind => {
+  if (file.endsWith("-dom.test.tsx")) return "screen";
+  return file.endsWith("-browser.test.ts") ? "browser" : "other";
+};
+
 /**
  * The seconds a file is taken to need: the table's, or for a file the table has not (a new one) the median of its kind,
- * a screen's (`-dom`) or another. A file the table has and the run has not is nothing: only the run's files are weighed.
+ * a screen's (`-dom`), a real Chrome's (`-browser`) or another. A file the table has and the run has not is nothing:
+ * only the run's files are weighed.
  */
 export const weigher = (times: Readonly<Record<string, number>>): ((file: string) => number) => {
-  const screen = (file: string): boolean => file.endsWith("-dom.test.tsx");
-  const median = (wanted: boolean): number => {
+  const median = (kind: Kind): number => {
     const values = Object.entries(times)
-      .filter(([file]) => screen(file) === wanted)
+      .filter(([file]) => kindOf(file) === kind)
       .map(([, seconds]) => seconds)
       .sort((a, b) => a - b);
     return values[Math.floor(values.length / 2)] ?? 1;
   };
-  const unknown = { screen: median(true), other: median(false) };
-  return (file) => times[file] ?? (screen(file) ? unknown.screen : unknown.other);
+  const unknown = { screen: median("screen"), browser: median("browser"), other: median("other") };
+  return (file) => times[file] ?? unknown[kindOf(file)];
 };
 
-/** The files of each job: the longest first, each to the job with the least so far (the first starts at `head`). */
+/**
+ * The files of each job: the longest first, each to the job with the least so far. The first starts at `head`, what it
+ * does beside the tests: nothing in a run of the browser files.
+ */
 export const split = (
   files: ReadonlyArray<string>,
   count: number,
   weigh: (file: string) => number,
-  head: number = FIRST_JOB_ALSO,
+  head: number = files.every((file) => kindOf(file) === "browser") ? 0 : FIRST_JOB_ALSO,
 ): ReadonlyArray<ReadonlyArray<string>> => {
   const jobs = Array.from({ length: count }, (_, at) => ({
     load: at === 0 ? head : 0,

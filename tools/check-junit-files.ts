@@ -2,16 +2,14 @@
  * What a run of the tests ran, held to what it had to run: a runner that leaves files out (a setting of its workers or
  * its harness, a glob that no longer matches, a split that drops one) ends green with fewer tests.
  *
- *   bun tools/check-junit-files.ts --shards <dir> [--disk] [--merge <junit.xml>]
- *   bun tools/check-junit-files.ts <junit.xml> --browser
+ *   bun tools/check-junit-files.ts --shards <dir> [--browser] [--disk] [--merge <junit.xml>]
  *
- * `--shards`: `<dir>` holds one folder per job of CI's `tests`, with its `shard.json` (`tools/ci-shards.ts`) and its
- * `unit-junit.xml`. Every job was there and split the same list, no file ran twice, every file of the list ran and no
- * other. With `--disk` (a run of every test) every test file on disk ran too, but the `*-browser.test.ts` ones and
- * `tools/test/real-tree.test.ts` (CI runs what that one runs as steps of their own). `--merge` writes the jobs' reports
- * as one, which `evidence:refresh --from-run` reads.
- *
- * `--browser`: the report of `bun run test:e2e` has every `*-browser.test.ts` file on disk.
+ * `<dir>` holds one folder per job of CI's `tests` (with `--browser`, of `e2e-tests`), with its `shard.json`
+ * (`tools/ci-shards.ts`) and its `unit-junit.xml` (`e2e-junit.xml`). Every job was there and split the same list, no
+ * file ran twice, every file of the list ran and no other. With `--disk` (a run of every test) every test file on disk
+ * ran too: with `--browser` the `*-browser.test.ts` ones, without it all others but `tools/test/real-tree.test.ts` (CI
+ * runs what that one runs as steps of their own). `--merge` writes the jobs' reports as one, which
+ * `evidence:refresh --from-run` reads.
  */
 import { existsSync, globSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -27,12 +25,13 @@ const shards = take("--shards", 1);
 const merge = take("--merge", 1);
 const disk = take("--disk", 0) !== undefined;
 const browser = take("--browser", 0) !== undefined;
-if (shards === undefined ? !browser || args.length !== 1 : browser || args.length !== 0) {
+if (shards === undefined || args.length !== 0) {
   console.error(
-    "usage: bun tools/check-junit-files.ts --shards <dir> [--disk] [--merge <junit.xml>] | <junit.xml> --browser",
+    "usage: bun tools/check-junit-files.ts --shards <dir> [--browser] [--disk] [--merge <junit.xml>]",
   );
   process.exit(2);
 }
+const reportName = browser ? "e2e-junit.xml" : "unit-junit.xml";
 
 const byName = (a: string, b: string): number => a.localeCompare(b);
 const suitesOf = (report: string): ReadonlyArray<string> =>
@@ -75,7 +74,7 @@ const planIn = (path: string): Plan => JSON.parse(readFileSync(path, "utf8"));
 const checkShards = (folder: string): void => {
   const jobs = (existsSync(folder) ? readdirSync(folder).sort(byName) : []).map((name) => {
     const plan = join(folder, name, "shard.json");
-    const report = join(folder, name, "unit-junit.xml");
+    const report = join(folder, name, reportName);
     return {
       plan: existsSync(plan) ? planIn(plan) : undefined,
       report: existsSync(report) ? report : undefined,
@@ -127,14 +126,7 @@ const checkShards = (folder: string): void => {
   }
 };
 
-if (shards === undefined) {
-  const [report = ""] = args;
-  const ran = new Set(suitesOf(report));
-  const files = onDisk();
-  console.log(`check-junit-files: ${files.length} test files on disk, ${ran.size} in ${report}`);
-  if (files.length === 0) problems.push("no test file on disk");
-  missing(files, ran);
-} else checkShards(shards);
+checkShards(shards);
 
 if (problems.length > 0) {
   for (const problem of problems) console.error(`  ${problem}`);

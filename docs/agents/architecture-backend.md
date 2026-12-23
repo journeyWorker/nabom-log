@@ -89,11 +89,12 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 
 `bun run test`(`vp test run --exclude '**/*-browser.test.ts'`)가 돈다. 실제 Chrome을 띄우는 test는 이름이 `-browser.test.ts`로 끝나고(`app-pwa-browser.test.ts`처럼) `bun run test:e2e`로만 돈다. 검사 장치의 test는 `tools/**/test/*.test.ts`에 있고 이름은 canon scenario id로 시작한다(`app.checks.01`부터). `tools/test/real-tree.test.ts`는 이 checkout의 복사본에서 `bun run check`를 돌린다. CI는 이것을 자기 step으로 돌리므로 `bun run test --exclude tools/test/real-tree.test.ts`로 돈다.
 
-CI는 시험을 `tests` job 여럿에서 나란히 돌린다(job 수는 `.github/workflows/ci.yml`의 `matrix.shard` 길이 하나가 정한다).
+CI는 시험을 `tests` job 여럿에서, `-browser.test.ts`는 `e2e-tests` job 여럿에서 나란히 돌린다(job 수는 `.github/workflows/ci.yml`의 각 `matrix.shard` 길이 하나가 정한다).
 
-- 파일은 수가 아니라 앞 전체 실행에서 걸린 초로 가른다(`tools/ci-shards.ts`: vitest의 `--shard`와 sequencer). 시간표는 `tools/test-times.json`이고 job 사이가 벌어지면 `bun tools/test-times.ts <unit-junit.xml>`로 다시 쓴다. 시간표에 없는 새 파일은 같은 종류(`-dom`, 그 밖) 파일의 중앙값으로 친다. 없어진 파일은 셈에 들지 않는다.
+- 파일은 수가 아니라 앞 전체 실행에서 걸린 초로 가른다(`tools/ci-shards.ts`: vitest의 `--shard`와 sequencer). 시간표는 `tools/test-times.json`이고 job 사이가 벌어지면 `bun tools/test-times.ts <unit-junit.xml> <e2e-junit.xml>`로 다시 쓴다(보고에 없는 파일의 시간은 그대로 둔다). 시간표에 없는 새 파일은 같은 종류(`-dom`, `-browser`, 그 밖) 파일의 중앙값으로 친다. 없어진 파일은 셈에 들지 않는다.
 - 첫 job은 audit, `bun run check`, 웹 build도 돌려 그만큼 시험을 덜 받는다.
 - 필수 검사 `check`는 job이 모두 성공했는지 보고, `tools/check-junit-files.ts --shards`로 job들이 같은 목록을 갈랐는지, 겹치거나 빠진 파일이 없는지, 전체 실행이면 디스크의 시험 파일이 다 돌았는지 본다. 그리고 job들의 junit을 `unit-junit` 하나로 합친다.
+- `e2e-tests`의 job도 같은 길로 갈리고 job 안에서는 `--maxWorkers=1`로 돈다. `e2e`가 `check`처럼 job 결과와 빠짐·겹침을 보고(`--browser --disk`) junit을 `e2e-junit` 하나로 합친다.
 - 글(`docs/`와 루트의 `README.md`, `AGENTS.md`, `CLAUDE.md`; `docs/agents/tracking-plan.md`는 `check:arch`가 읽으므로 뺀다)만 바뀐 PR은 시험을 돌리지 않는다.
 
 ### evidence

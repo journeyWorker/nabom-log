@@ -1,6 +1,6 @@
 /**
- * `tools/check-junit-files.ts` on a tree of its own: the reports of CI's test jobs against the list they split and, for
- * a run of every test, against the test files on disk.
+ * `tools/check-junit-files.ts` on a tree of its own: the reports of CI's test jobs, the browser ones too, against the
+ * list they split and, for a run of every test, against the test files on disk.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -41,6 +41,7 @@ interface Job {
 let case_ = 0;
 /** The reports of a run of `count` jobs, of which `jobs` left one, checked with `flags`. */
 const jobs = (count: number, given: ReadonlyArray<Job>, ...flags: ReadonlyArray<string>) => {
+  const report = flags.includes("--browser") ? "e2e-junit.xml" : "unit-junit.xml";
   const folder = `shards-${(case_ += 1)}`;
   for (const [at, { ran, all = [DOM, DOMAIN], text }] of given.entries()) {
     const job = join(root, folder, `shard-${at + 1}`);
@@ -49,7 +50,7 @@ const jobs = (count: number, given: ReadonlyArray<Job>, ...flags: ReadonlyArray<
       join(job, "shard.json"),
       JSON.stringify({ index: at + 1, count, all, mine: ran, text }),
     );
-    if (ran.length > 0) writeFileSync(join(job, "unit-junit.xml"), junit(ran));
+    if (ran.length > 0) writeFileSync(join(job, report), junit(ran));
   }
   return run("--shards", folder, ...flags);
 };
@@ -90,9 +91,12 @@ test("a change of text only runs no test and passes, unless every test had to ru
   expect(jobs(1, given, "--disk").status).toBe(1);
 });
 
-test("--browser holds the report of the browser run to the browser files on disk", () => {
-  writeFileSync(join(root, "e2e.xml"), junit([BROWSER]));
-  expect(run("e2e.xml", "--browser").status).toBe(0);
-  writeFileSync(join(root, "e2e.xml"), junit([DOM]));
-  expect(run("e2e.xml", "--browser").said).toContain(`did not run: ${BROWSER}`);
+test("--browser holds the reports of the browser jobs to the browser files on disk, and writes them as one", () => {
+  const given = [{ ran: [BROWSER], all: [BROWSER] }];
+  const ran = jobs(1, given, "--browser", "--disk", "--merge", "e2e.xml");
+  expect(ran.status).toBe(0);
+  expect(readFileSync(join(root, "e2e.xml"), "utf8")).toContain(`<testsuite name="${BROWSER}"`);
+  expect(jobs(1, [{ ran: [DOM], all: [DOM] }], "--browser", "--disk").said).toContain(
+    `did not run: ${BROWSER}`,
+  );
 });

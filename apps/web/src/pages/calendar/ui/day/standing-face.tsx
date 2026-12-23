@@ -1,9 +1,15 @@
 import { Component, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 
-/** Where the faces of the slot stood on the screen, and how tall the slot was, as the next draw was about to change them. */
+/** Where a face stood on the screen, and how wide it was laid out. */
+interface Place {
+  readonly top: number;
+  readonly width: number;
+}
+
+/** The places of the faces of the slot, and how tall the slot was, as the next draw was about to change them. */
 interface Stood {
   readonly height: number;
-  readonly tops: ReadonlyMap<HTMLElement, number>;
+  readonly places: ReadonlyMap<HTMLElement, Place>;
 }
 
 /** The faces in the slot of the `Fade` that `box` holds: the one that is there and the ones that leave. */
@@ -22,7 +28,12 @@ class Slot extends Component<SlotProps> {
     const box = this.props.box.current;
     return {
       height: box?.offsetHeight ?? 0,
-      tops: new Map(facesIn(box).map((face) => [face, face.getBoundingClientRect().top])),
+      places: new Map(
+        facesIn(box).map((face) => {
+          const { top, width } = face.getBoundingClientRect();
+          return [face, { top, width }];
+        }),
+      ),
     };
   }
   override componentDidUpdate(_props: SlotProps, _state: unknown, stood: Stood): void {
@@ -37,13 +48,14 @@ class Slot extends Component<SlotProps> {
  * The face of a day that leaves fades out where the person saw it. It is laid over the slot while it goes, and the slot
  * moves under it: another day has another head over its rows and is scrolled to its own place. So each draw reads where the
  * faces stood and, once the day's scroll is put (call this after `useDayScroll`: its effects come first), puts the leaving
- * ones back there. While the day that comes is not placed yet (`waits`) the slot stays as tall as it was, or a day scrolled
+ * ones back there, as wide as they were: a day that does not scroll has no scroll bar, and a title laid out in the room it
+ * leaves would break elsewhere and move the rows under it. While the day that comes is not placed yet (`waits`) the slot stays as tall as it was, or a day scrolled
  * to its end would be pulled down as its rows go.
  */
 export function useStandingFace(waits: boolean) {
   const box = useRef<HTMLDivElement>(null);
   const stood = useRef<Stood>(undefined);
-  const leaving = useRef(new WeakMap<HTMLElement, number>());
+  const leaving = useRef(new WeakMap<HTMLElement, Place>());
   useLayoutEffect(() => {
     const element = box.current;
     if (element === null) return;
@@ -52,12 +64,14 @@ export function useStandingFace(waits: boolean) {
       if (!face.hasAttribute("data-fade-leaving")) {
         leaving.current.delete(face);
         face.style.top = "";
+        face.style.width = "";
         continue;
       }
-      const top = leaving.current.get(face) ?? stood.current?.tops.get(face);
-      if (top === undefined) continue;
-      leaving.current.set(face, top);
-      face.style.top = `${top - element.getBoundingClientRect().top}px`;
+      const place = leaving.current.get(face) ?? stood.current?.places.get(face);
+      if (place === undefined) continue;
+      leaving.current.set(face, place);
+      face.style.width = `${place.width}px`;
+      face.style.top = `${place.top - element.getBoundingClientRect().top}px`;
     }
   });
   return {

@@ -150,7 +150,8 @@ export function DayPage({
     filling: placing.coming,
   });
   const hours = view === "timetable";
-  const blank = hours && !scroll.headStands;
+  /* a day that was drawn has its head on the screen from the press on, before the address (and `date`) is the next one's */
+  const blank = hours && !scroll.headStands && !(drawn && turning);
   useFocusKept(scroll.boxes[blank ? arrangement : "asIs"], hours && !visible);
   const standing = useStandingFace(!visible && (turning || hours));
   const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;

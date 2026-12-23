@@ -275,16 +275,13 @@ export function useDayScroll({
     opensAtBand.current = head || (by !== undefined && filling);
     touched.current = false;
     setAbove(aboveIn());
-    const axis = element.querySelector<HTMLElement>(`[data-fade-active] ${AXIS}`);
     if (by !== undefined) {
       setPlacing(under(by, opensAtBand.current));
       return;
     }
-    if (saved !== undefined) setPlacing(comeBack(saved));
-    else {
-      const to = (axis === null ? 0 : topIn(element, axis)) + lead - PASSED_LINE_PX;
-      setPlacing({ fold: undefined, top: head ? 0 : Math.max(0, to) });
-    }
+    /* the hours are looked for once the band is drawn open over them: the day before may have left it folded */
+    const own = head ? { top: 0 } : { anchor: { find: AXIS, offset: -lead } };
+    setPlacing(saved === undefined ? { ...own, fold: undefined } : comeBack(saved));
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- a day is put in its place once, when it is read: nothing read after moves it
   }, [at, ready]);
 

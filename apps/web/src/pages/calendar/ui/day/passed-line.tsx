@@ -126,7 +126,15 @@ function BandLine({ date, routines, known, rows, onPress }: BandLineProps) {
               ? said.join(" · ")
               : m.day_fold_empty()}
       </span>{" "}
-      <span className="shrink-0 font-bold">{m.day_fold_expand()}</span>
+      {/* not to be pressed yet: the words alone are dimmed, as the surface covers what goes by under it */}
+      <span
+        className={cx(
+          "shrink-0 font-bold transition-opacity duration-base motion-reduce:transition-none",
+          !known && "opacity-50",
+        )}
+      >
+        {m.day_fold_expand()}
+      </span>
     </Pressable>
   );
 }

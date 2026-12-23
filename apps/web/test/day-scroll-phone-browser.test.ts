@@ -9,6 +9,7 @@ import {
   DAY,
   dayShown,
   dayWorld,
+  hourLine,
   INSTALLABLE,
   openList,
   openTimetable,
@@ -315,14 +316,16 @@ describe("schedule.day-scroll.32: another day opened from the timetable, its rea
       await keep(tab, `day-384-unread-head-${by}`);
       await dayShown(tab, TOMORROW);
       await keep(tab, `day-384-read-head-${by}`);
+      /* from before the press on: it does not go for a frame as the day changes either, the first time it does */
+      stand(await tab.evaluate<ReadonlyArray<Frame>>("window.__frames"), "week", before.week);
       const frames = await framesOf(tab, "12월 1일");
-      stand(frames, "week", before.week);
       stand(frames, "date", before.date);
       stand(frames, "choice", before.choice);
       for (const { chosen } of frames) expect(chosen).toMatch(/^12월 1일/);
       expect(frames.filter(({ axis }) => axis === null).length).toBeGreaterThan(30);
       expect(placesOf(frames, "axis")).toHaveLength(1);
       expect(placesOf(frames, "line")).toHaveLength(1);
+      expect((await hourLine(tab, 8)) - ((await seen(tab)).line?.bottom ?? 0)).toBeCloseTo(18, 0);
       await tab.close();
     }, 120_000);
   }
@@ -339,7 +342,10 @@ describe("schedule.day-scroll.32: another day opened from the timetable, its rea
     await pressAt(tab, DAY(TOMORROW));
     await wait(700);
     await keep(tab, "day-384-unread-folded");
+    const more = `(() => { const press = document.querySelector("[data-slot=band-line] button"); return { inert: press.inert, dim: getComputedStyle(press.lastElementChild).opacity }; })()`;
+    expect(await tab.evaluate(more)).toEqual({ inert: true, dim: "0.5" });
     await dayShown(tab, TOMORROW);
+    expect(await tab.evaluate(more)).toEqual({ inert: false, dim: "1" });
     const passing = await framesOf(tab, "12월 2일");
     const frames = await framesOf(tab, "12월 1일");
     for (const each of [passing, frames]) {
@@ -353,6 +359,7 @@ describe("schedule.day-scroll.32: another day opened from the timetable, its rea
     for (const { chosen } of frames) expect(chosen).toMatch(/^12월 1일/);
     expect(placesOf(passing, "axis")).toHaveLength(0);
     expect(placesOf(frames, "axis")).toHaveLength(1);
+    expect((await hourLine(tab, 8)) - ((await seen(tab)).line?.bottom ?? 0)).toBeCloseTo(18, 0);
     await tab.close();
   }, 120_000);
 
@@ -370,6 +377,58 @@ describe("schedule.day-scroll.32: another day opened from the timetable, its rea
     for (const { title } of frames) expect(title).toBe("첫째 주 · 1일 화");
     for (const at of placesOf(frames, "choice")) expect(at).toBeLessThan(before.view.top - 40);
     expect(placesOf(frames, "axis")).toHaveLength(1);
+    await tab.close();
+  }, 120_000);
+
+  /** The view pressed in the head, so the band is folded, and then the hours scrolled until the head has gone by. */
+  const foldAndPass = async (tab: Tab): Promise<void> => {
+    await scrollTo(tab, 0);
+    await pressAt(tab, VIEW("목록"));
+    await settled(tab);
+    await pressAt(tab, VIEW("시간표"));
+    await settled(tab);
+    const { line, top } = await seen(tab);
+    expect(line).not.toBeNull();
+    await scrollTo(tab, top + 450);
+    expect((await seen(tab)).passed).not.toBeNull();
+  };
+  const atHour = async (tab: Tab, hour: number): Promise<void> => {
+    const { passed, view, dateEnd } = await seen(tab);
+    expect(dateEnd).toBeLessThan(view.top);
+    expect(passed?.top ?? 0).toBeCloseTo(view.top, 0);
+    expect((await hourLine(tab, hour)) - (passed?.bottom ?? 0)).toBeCloseTo(18, 0);
+  };
+
+  test("schedule.day-scroll.32: from today with its band folded and its head gone by, the day opens on the hour before its first plan, once, and today opened from it on the hour before now", async () => {
+    const tab = await openTimetable(lab!, 384, 778, `${dayWorld()}${LATE}`);
+    await foldAndPass(tab);
+    const before = await seen(tab);
+    await watch(tab);
+    await tab.evaluate(`${DAY(TOMORROW)}.click()`);
+    await dayShown(tab, TOMORROW);
+    await wait(2000);
+    const frames = await framesOf(tab, "12월 1일");
+    stand(frames, "passed", before.passed?.top ?? 0);
+    expect(placesOf(frames, "axis")).toHaveLength(1);
+    await atHour(tab, 8);
+    await tab.evaluate("window.__late = 0");
+    await foldAndPass(tab);
+    await tab.evaluate(`${DAY(TODAY)}.click()`);
+    await dayShown(tab, TODAY);
+    await atHour(tab, 13);
+    await tab.close();
+  }, 120_000);
+
+  test("schedule.day-scroll.32: from today with its band folded and its head gone by, a day with no plan at a time opens at its top with the band open", async () => {
+    const tab = await openTimetable(lab!, 384, 778, `${dayWorld()}${LATE}`);
+    await foldAndPass(tab);
+    await tab.evaluate(`window.__late = 1500; ${DAY("2026-12-02")}.click()`);
+    await dayShown(tab, "2026-12-02");
+    const { top, week, bar, line, band } = await seen(tab);
+    expect(top).toBe(0);
+    expect(week).toBeCloseTo(bar, 0);
+    expect(line).toBeNull();
+    expect(band).not.toBeNull();
     await tab.close();
   }, 120_000);
 });

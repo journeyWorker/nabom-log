@@ -77,3 +77,5 @@ Source: `docs/design/decisions/decisions.gen.md#decision-d151`
 
 - 서버가 쓰는 오픈소스의 고지.
 - 앱 정보 화면, 검색 칸, 개수, 머리말.
+
+Approved: journey 2026-12-23T16:21:13Z (approval) — "clean plan review: round 3 approve, no open blocker (review 01MAHSZS1T72BT0FPHAMQBFYRN)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAHSZS1T72BT0FPHAMQBFYRN) (code tree 7bc110005495d330e9813d9efeed004057894d6e) (brief sha256:559d736e1eebbaa07ccccfa05f1739ab499011dc1882327d399ef643216f6354)

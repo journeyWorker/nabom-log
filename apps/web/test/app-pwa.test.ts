@@ -232,6 +232,8 @@ describe("app.pwa.07: what the service worker keeps", () => {
       .filter((path) => path !== "/sw.js" && !/^\/workbox-[^/]+\.js$/.test(path))
       // not the app's frame: nothing of the app loads the notices, and a first install must not grow by them
       .filter((path) => path !== `/${NOTICES_FILE}`)
+      // read as the Worker is deployed, and served to nobody: a worker that asked for it would not install
+      .filter((path) => path !== "/_headers")
       .toSorted();
 
   test("app.pwa.07: installing keeps the files of the app's frame and nothing the server answers, and the server's paths are not answered from it", async () => {

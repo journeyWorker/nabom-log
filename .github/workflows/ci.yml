@@ -74,7 +74,9 @@ jobs:
       - name: Audit dependencies (high and critical)
         run: bun audit --audit-level=high
       - run: bun run check
-      # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes
+      # a release, the nightly and a manual run: every test; any other pull request: the tests related to its changes.
+      # A run of every test also writes junit, which `evidence:refresh --from-run` records (the reporters named here are
+      # the ones vitest takes on a runner by itself, so the log reads the same).
       - name: Test
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -82,10 +84,20 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$FULL" = true ]; then
-            bun run test --exclude tools/test/real-tree.test.ts
+            bun run test --exclude tools/test/real-tree.test.ts \
+              --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/unit-junit.xml
           else
             bun run test --exclude tools/test/real-tree.test.ts --changed "origin/$BASE_REF" --passWithNoTests
           fi
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: unit-junit
+          path: test-results/unit-junit.xml
+          if-no-files-found: ignore
+          retention-days: 30
+          # a later step of this job can fail; its re-run uploads this name again
+          overwrite: true
       # the production web build (vite-plugin-pwa included) that `deploy:prod` serves; the checks above do not bundle
       - run: bun run --cwd apps/web build
       # check:seeded when the tooling that makes the checks changed in this pull request or push, and always at night
@@ -153,7 +165,7 @@ jobs:
   # app bar and the save slot as a browser lays them out). `bun run test` leaves them out: they are the longest files of
   # the suite and a Chrome and a `vp build` each. They run for a release, every night on main's tip and on a manual run.
   # What they prove is the same scenarios, recorded the same way: `bun run evidence:refresh` runs `vp test run` whole, the
-  # browser files included, and the junit report of this job is kept as an artifact.
+  # browser files included, or takes the junit reports of this job and of `check` from a run (`--from-run`).
   e2e:
     if: github.event_name != 'pull_request' || startsWith(github.event.pull_request.title, 'release ')
     runs-on: ubuntu-latest

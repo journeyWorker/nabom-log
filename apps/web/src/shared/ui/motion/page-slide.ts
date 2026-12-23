@@ -2,6 +2,27 @@ import { animate, useMotionValue } from "motion/react";
 import { useEffect, useEffectEvent } from "react";
 import { DURATIONS, EASES } from "./tokens.ts";
 
+const HELD = "data-page-held";
+
+/**
+ * Runs `start` with the fades of the page move that draws this page: now, or as the router lets go of them (`holdFades`
+ * in `app/router.tsx`, the one that says how long) while they are held. It gives back how to call that off.
+ */
+const withPageFades = (start: () => void): (() => void) => {
+  const root = document.documentElement;
+  if (!root.hasAttribute(HELD)) {
+    start();
+    return () => {};
+  }
+  const watch = new MutationObserver(() => {
+    if (root.hasAttribute(HELD)) return;
+    watch.disconnect();
+    start();
+  });
+  watch.observe(root, { attributeFilter: [HELD] });
+  return () => watch.disconnect();
+};
+
 /** The body and footer share one movement. Seed its first frame independently of the parent's entrance. */
 export function usePageSlide(
   inline: boolean,
@@ -30,10 +51,19 @@ export function usePageSlide(
         if (leaving) leave();
       },
     };
-    const movement = reduce
-      ? animate(opacity, leaving ? 0 : 1, timing)
-      : animate(x, leaving ? end : rest, timing);
-    return () => movement.stop();
+    if (reduce || leaving) {
+      const movement = reduce ? animate(opacity, leaving ? 0 : 1, timing) : animate(x, end, timing);
+      return () => movement.stop();
+    }
+    // out of the window until then: gone by under the held fades, it would not be seen to come in
+    let entrance: { readonly stop: () => void } | undefined;
+    const callOff = withPageFades(() => {
+      entrance = animate(x, rest, timing);
+    });
+    return () => {
+      callOff();
+      entrance?.stop();
+    };
   }, [end, leaving, opacity, reduce, rest, x]);
   return { x, opacity };
 }

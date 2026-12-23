@@ -22,7 +22,8 @@ import { forgetSessionDrafts } from "../outbox/drafts.ts";
 import { forgetWatchedRows } from "../outbox/hooks.ts";
 import { forgetLineDraftsAhead } from "../outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "../outbox/settling.ts";
-import { forgetViewer, lastViewer, rememberViewer, viewerReplaced } from "./device.ts";
+import { holdWhile } from "../pwa/index.ts";
+import { drawnViewer, forgetViewer, lastViewer, rememberViewer, viewerReplaced } from "./device.ts";
 import { forgetPersonalKeys } from "./personal.ts";
 import { forgetSavedReads } from "./persist.ts";
 
@@ -77,11 +78,16 @@ export const lapseSession = (client: QueryClient): Promise<void> => {
  * Everything of the person is taken off the device: the mark of who was signed in first, then the reads, what is drawn
  * in memory, the photo files, the keys the app keeps for them in the browser's storage, and their store whole. Resolves
  * when the browser has deleted it. A sign-out the server has not heard is not this: that mark (`logoutWaiting`) is
- * the server's to finish and is left (`device.ts`). Nothing is erased once another account has the browser: the mark,
- * and with it what would go, is theirs by then.
+ * the server's to finish and is left (`device.ts`). Once another account has the browser only the keys and the store of
+ * the one this window drew go: the mark, the photo files and the rest are the other's, or go with the page.
  */
 export const wipeDevice = (client: QueryClient): Promise<void> => {
-  if (viewerReplaced()) return Promise.resolve();
+  const mine = drawnViewer();
+  if (mine !== undefined && viewerReplaced()) {
+    forgetPersonalKeys(mine);
+    // the page is opened anew once their store is gone
+    return holdWhile(eraseDeviceStore(mine));
+  }
   const owners = new Set(
     [lastViewer()?.id, openStore()?.owner].filter((owner) => owner !== undefined),
   );

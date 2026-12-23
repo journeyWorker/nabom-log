@@ -28,6 +28,7 @@ import {
   safeRedirect,
   settleLogout,
   viewerQuery,
+  viewerReplaced,
   wipeDevice,
 } from "~/shared/auth/index.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
@@ -41,8 +42,8 @@ export const startSession = (): (() => void) => {
   const endSession = (revoked: boolean): void => {
     telemetry.track(Event.UserSessionEnded, { end_reason: revoked ? "revoked" : "expired" });
     telemetry.reset();
-    // the mark and the reads go in this call's first step, before the login screen is asked for
-    void (revoked ? wipeDevice(queryClient) : lapseSession(queryClient));
+    // the mark and the reads go in this call's first step, before the login screen is asked for. In a window another account has taken over the 403 may be the answer about them, and what the first one wrote stays
+    void (revoked && !viewerReplaced() ? wipeDevice(queryClient) : lapseSession(queryClient));
     // where the person was goes along, so the login ends there; not from a login screen, and not from the calendar's own address
     const { pathname, href } = router.state.location;
     const asked = pathname.startsWith("/login") ? undefined : safeRedirect(href);

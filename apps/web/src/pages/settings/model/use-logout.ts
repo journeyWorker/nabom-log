@@ -1,7 +1,13 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { startLogout, useLogoutWaiting, useViewer, wipeDevice } from "~/shared/auth/index.ts";
+import {
+  startLogout,
+  useLogoutWaiting,
+  useViewer,
+  viewerReplaced,
+  wipeDevice,
+} from "~/shared/auth/index.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { countLeftOnDevice } from "~/shared/outbox/index.ts";
@@ -42,9 +48,11 @@ export const useLogout = () => {
     // the first step of both is synchronous: the mark and the reads are gone before the server is asked anything
     telemetry.track(Event.UserSignedOut, {});
     telemetry.reset();
+    // asked before anything is let go. A window another account has taken over is opened anew by this and goes nowhere itself: the mark there is theirs, and the login would send it back
+    const replaced = viewerReplaced();
     const forgetting = wipeDevice(queryClient);
     const outcome = startLogout();
-    await navigate({ to: "/login" });
+    if (!replaced) await navigate({ to: "/login" });
     await Promise.all([forgetting, outcome]);
   };
 

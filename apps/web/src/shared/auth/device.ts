@@ -86,7 +86,8 @@ const reopen = (): void => {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) window.location.replace("/");
   });
-  void whenIdle().then(() => window.location.replace("/"));
+  // a step later: what the caller begins in this one to keep on the device, or to take off it, is waited for too
+  queueMicrotask(() => void whenIdle().then(() => window.location.replace("/")));
 };
 
 /**
@@ -99,6 +100,9 @@ export const viewerReplaced = (): boolean => {
   reopen();
   return true;
 };
+
+/** The account this window draws, which is not the mark's once another one has the browser (`viewerReplaced`). */
+export const drawnViewer = (): string | undefined => drawn;
 
 /**
  * Whether this window may still send what `owner` wrote: the mark still names them. Not when it names another, nor when it
@@ -242,9 +246,11 @@ export const settleLogout = async (): Promise<boolean> => {
 
 /**
  * Signs out on the server, now if it can be reached and when it can be if not. The wait is put down first, so no
- * other request goes out in between. `pending` is a sign-out the server has not heard yet.
+ * other request goes out in between. `pending` is a sign-out the server has not heard yet. Pressed in a window another
+ * account has taken over, the server is not asked and nothing is left waiting: the cookie is theirs.
  */
 export const startLogout = async (): Promise<"done" | "pending"> => {
+  if (viewerReplaced()) return "done";
   asking = true;
   setLogoutWaiting(true);
   try {

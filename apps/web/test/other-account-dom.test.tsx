@@ -14,6 +14,7 @@ import {
   requestsSent,
   restoreConnection,
   serverDoes,
+  screen,
   serverSaysViewerIs,
   settle,
   untilReadsHaveLanded,
@@ -23,7 +24,14 @@ import {
 } from "./support/dom.tsx";
 import { deviceOf } from "./support/device-store.ts";
 import { todayCell } from "./support/flows.tsx";
-import { lapseSession, onViewerForgotten, viewerQuery, wipeDevice } from "~/shared/auth/index.ts";
+import {
+  lapseSession,
+  onViewerForgotten,
+  personalKey,
+  viewerQuery,
+  wipeDevice,
+} from "~/shared/auth/index.ts";
+import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
 import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
@@ -137,6 +145,24 @@ describe("app.logout.13: another window of the device signed another account in"
     20_000,
   );
 
+  test("app.logout.13: 로그아웃 pressed in that window asks the server nothing, leaves no sign-out waiting and opens the app anew", async () => {
+    const { user } = await openApp("/settings");
+    const logout = await screen.findByRole("button", { name: m.auth_logout() });
+    await untilReadsHaveLanded();
+    serverSaysViewerIs(B);
+    localStorage.setItem(MARK, JSON.stringify(B));
+    const opened = watchOpening();
+    forgetSentRequests();
+
+    await user.click(logout);
+
+    await waitFor(() => expect(opened).toHaveBeenCalledWith("/"));
+    await settle(800);
+    expect(requestsSent()).toEqual([]);
+    expect(localStorage.getItem("nabom.logoutWaiting")).toBeNull();
+    expect(localStorage.getItem(MARK)).toBe(JSON.stringify(B));
+  }, 20_000);
+
   test("app.logout.13: with the mark taken and nothing heard of it, the send that runs sends nothing and the write waits", async () => {
     drawsTheFirst();
     await enqueue(A.id, "days.line", { id: todayOf(), text: "남는 줄", today: todayOf() });
@@ -173,5 +199,24 @@ describe("app.logout.13: another window of the device signed another account in"
 
     expect(localStorage.getItem(MARK)).toBe(JSON.stringify(B));
     expect(await waitingWrites()).toMatchObject([{ owner: B.id, operation: "days.line" }]);
+  });
+
+  test("app.logout.13: a sign-out in that window takes the first account's store and keys, and nothing of the other's", async () => {
+    drawsTheFirst();
+    await enqueue(A.id, "days.line", { id: todayOf(), text: "앞 줄", today: todayOf() });
+    openDeviceStore(B.id);
+    await enqueue(B.id, "days.line", { id: todayOf(), text: "남의 줄", today: todayOf() });
+    openDeviceStore(A.id);
+    localStorage.setItem(personalKey("export", A.id), "exp_a");
+    localStorage.setItem(personalKey("export", B.id), "exp_b");
+    localStorage.setItem(MARK, JSON.stringify(B));
+    watchOpening();
+
+    await wipeDevice(new QueryClient());
+
+    expect(localStorage.getItem(MARK)).toBe(JSON.stringify(B));
+    expect(localStorage.getItem(personalKey("export", A.id))).toBeNull();
+    expect(localStorage.getItem(personalKey("export", B.id))).toBe("exp_b");
+    expect(await waitingWrites()).toMatchObject([{ owner: B.id }]);
   });
 });

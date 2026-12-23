@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { DAILY_LIMIT_CODE, feedbackReportsList } from "~/shared/api/index.ts";
 import type { FeedbackContext, NewFeedbackReport } from "~/shared/api/index.ts";
 import { type LocalDate, todayOf } from "~/shared/lib/dates.ts";
-import { useViewer } from "~/shared/auth/index.ts";
+import { useViewer, viewerStays } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useToday } from "~/shared/lib/day/index.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
@@ -148,7 +148,8 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
     const dropEarlier = (): Promise<unknown> =>
       Promise.all(earlier.map((id) => deleteRejected(owner, id)));
     let unreachable = !online;
-    if (online) {
+    // a window whose person the mark no longer names keeps the report, as it keeps its other writes
+    if (online && viewerStays(owner)) {
       const sent = await sendDirect(owner, "feedback-reports.create", input, key);
       if (sent.status === "refused") {
         await dropEarlier();

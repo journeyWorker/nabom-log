@@ -75,10 +75,8 @@ const keepWhatIsSaid = (tab: Tab): Promise<void> =>
       if (location.search !== said.addresses.at(-1)) said.addresses.push(location.search);
     };
     new MutationObserver(look).observe(document.body, { childList: true, subtree: true, characterData: true });
-    for (const name of ["pushState", "replaceState"]) {
-      const own = history[name];
-      history[name] = function (...args) { const done = own.apply(this, args); look(); return done; };
-    }
+    // the router writes its addresses by a way of its own: they are looked for
+    setInterval(look, 10);
     look();
   })()`);
 
@@ -115,6 +113,8 @@ const evenFrames = (tab: Tab): Promise<void> =>
     const own = window.requestAnimationFrame.bind(window);
     let real = 0;
     let told = performance.now();
+    // a move counts from its press
+    document.addEventListener("click", () => { told = performance.now(); }, true);
     window.requestAnimationFrame = (run) => own((now) => { if (now !== real) { real = now; told += 16; } run(told); });
   })()`);
 
@@ -158,8 +158,10 @@ describe("‹ goes back as many months as it is pressed", () => {
       const months = [0, -1, -2, -3].map((by) => shiftMonth(NOW, by));
       const rest = await atRest(tab);
       expect(rest.heads).toEqual(months.map((each) => formatMonthHead(each)));
-      // two presses can be one address when the second comes before the first is written, but none is another month's
-      expect(months.map(addressOf)).toEqual(expect.arrayContaining([...rest.addresses]));
+      // two presses can be one address when the second comes before the first is written: the others come in their order
+      expect(rest.addresses).toEqual(
+        months.map(addressOf).filter((each) => rest.addresses.includes(each)),
+      );
       expect(rest.address).toBe(addressOf(shiftMonth(NOW, -3)));
       expect(await offPlace(tab, shiftMonth(NOW, -3))).toBeLessThan(2);
       await tab.close();
@@ -185,6 +187,34 @@ describe("‹ goes back as many months as it is pressed", () => {
     expect(rest.head).toBe(formatMonthHead(from));
     expect(rest.address).toBe(addressOf(from));
     expect(await offPlace(tab, from)).toBeLessThan(2);
+    await tab.close();
+  }, 120_000);
+
+  test("a back in the moment ‹ has written its month brings the calendar back, and leaves both entries as they were", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(384, 778);
+    const before = await tab.entries();
+    // the router writes the address in a microtask of the press: the back is asked for before anything is drawn
+    await tab.evaluate(`new Promise((done) => {
+      ${prev}.click();
+      let tries = 0;
+      const back = () => {
+        if (location.search !== "") { history.back(); done(true); }
+        else if ((tries += 1) < 1000) queueMicrotask(back);
+        else setTimeout(back);
+      };
+      back();
+    })`);
+    const rest = await atRest(tab);
+    expect(rest.head).toBe(formatMonthHead(NOW));
+    expect(rest.address).toBe("");
+    expect(await offPlace(tab, NOW)).toBeLessThan(2);
+    const after = await tab.entries();
+    expect(after.index).toBe(before.index);
+    expect(after.urls.map((url) => new URL(url).search).slice(before.index)).toEqual([
+      "",
+      addressOf(shiftMonth(NOW, -1)),
+    ]);
     await tab.close();
   }, 120_000);
 });
@@ -216,6 +246,23 @@ describe("a finger put on the calendar while it is on its way", () => {
     if (month === undefined) throw new Error(`the window is at ${seen}`);
     expect(rest.head).toBe(formatMonthHead(month));
     expect(rest.address).toBe(addressOf(month));
+    await tab.close();
+  }, 120_000);
+
+  test("does not press the day it came down on, and the next press does", async () => {
+    if (lab === undefined) throw new Error("the lab did not start");
+    const tab = await lab.openCalendar(384, 778);
+    await evenFrames(tab);
+    const press = `
+      const box = scroller.getBoundingClientRect();
+      const day = [...scroller.querySelectorAll("[data-date]")].find((each) => { const at = each.getBoundingClientRect(); return at.top >= box.top && at.bottom <= box.bottom; });
+      for (const type of ["pointerdown", "pointerup"]) day.dispatchEvent(new PointerEvent(type, { pointerType: "touch", clientX: 190, clientY: 400, bubbles: true }));
+      day.click();`;
+    await tab.evaluate(onTheWay(`${press} return done(true);`));
+    await atRest(tab);
+    expect(await tab.evaluate<string>("location.pathname")).toBe("/calendar");
+    await tab.evaluate(`(() => { const scroller = ${SCROLLER}; ${press} })()`);
+    await untilTrue(tab, `location.pathname.startsWith("/day/")`);
     await tab.close();
   }, 120_000);
 

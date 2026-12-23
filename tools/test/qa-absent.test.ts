@@ -19,7 +19,7 @@ const API_MARKERS = [
   "/api/qa/login",
   "/api/qa/runs",
   "qa.nabom.test",
-  "qa-journey+",
+  "qa-user-b+",
   "qa_runs",
   "qa_run_personas",
   "x-qa-now",

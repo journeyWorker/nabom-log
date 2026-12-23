@@ -16,7 +16,7 @@ beforeAll(async () => {
   for (const email of ["member@example.com", "other@example.com"])
     await as(api, boss).write("POST", "/v1/invites", { id: inviteId(), email });
   member = await signInAs(api.db, { id: "usr_member", email: "member@example.com" });
-  another = await signInAs(api.db, { id: "usr_other", email: "another@example.com" });
+  another = await signInAs(api.db, { id: "usr_other", email: "other@example.com" });
 });
 afterAll(async () => {
   await api.close();

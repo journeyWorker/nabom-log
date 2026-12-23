@@ -69,7 +69,7 @@ export const qaRuns = (db: D1Database) => {
     hasOperator: async (email: string): Promise<boolean> =>
       (await db
         .prepare(
-          "SELECT 1 FROM qa_run_personas AS p JOIN auth_user AS u ON u.id = p.user_id WHERE p.persona = 'journey' AND u.email = ?",
+          "SELECT 1 FROM qa_run_personas AS p JOIN auth_user AS u ON u.id = p.user_id WHERE p.persona = 'user-b' AND u.email = ?",
         )
         .bind(email)
         .first()) !== null,

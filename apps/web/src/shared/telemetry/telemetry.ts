@@ -52,15 +52,22 @@ export const superPropsNow = (): SuperProps => ({
   is_dev: isDevBuild(),
 });
 
-/** The way to stop hearing the errors nobody caught (`hearUncaught`): PostHog hears them itself once it has begun. */
+/** The way to stop hearing the errors nobody caught (`hearUncaught`): PostHog hears them itself once it has begun with its part for that. */
 let stopHearing: (() => void) | undefined;
 
 const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined> => {
   try {
     // with the part that hears errors there as it begins, PostHog hears them from `init` on, not once it has fetched that part itself
-    const [{ default: posthog }] = await Promise.all([
+    const [{ default: posthog }, hears] = await Promise.all([
       loadSpare(() => import("posthog-js")),
-      loadSpare(() => import("posthog-js/dist/exception-autocapture")),
+      loadSpare(() => import("posthog-js/dist/exception-autocapture")).then(
+        () => true,
+        (error: unknown) => {
+          // failure-policy: without this part alone PostHog begins all the same, and the errors nobody caught are still told by `hearUncaught`
+          console.warn("analytics began without its part that hears errors", error);
+          return false;
+        },
+      ),
     ]);
     posthog.init(given.key, {
       api_host: given.apiHost,
@@ -76,7 +83,7 @@ const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined
       // a page view is a change of the route (`app/telemetry.ts`), not a load of the document: the app is one page
       capture_pageview: false,
       capture_pageleave: true,
-      capture_exceptions: {
+      capture_exceptions: hears && {
         capture_unhandled_errors: true,
         capture_unhandled_rejections: true,
         capture_console_errors: false,
@@ -91,7 +98,7 @@ const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined
         blockSelector: "img, picture, canvas, video, svg image",
       },
     });
-    stopHearing?.();
+    if (hears) stopHearing?.();
     posthog.register({ ...superPropsNow() });
     noteSession(posthog.get_session_id());
     posthog.onSessionId((id) => noteSession(id));

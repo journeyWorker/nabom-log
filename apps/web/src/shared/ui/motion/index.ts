@@ -16,3 +16,4 @@ export { useCarry } from "./carry.ts";
 export { SHEET_NO_DRAG, useSheetDrag } from "./sheet-drag.ts";
 export { useCountUp } from "./count-up.ts";
 export { useReducedMotion } from "./reduced-motion.ts";
+export { moveScroll } from "./move-scroll.ts";

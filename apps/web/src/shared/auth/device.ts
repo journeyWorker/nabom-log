@@ -82,6 +82,10 @@ let reopening = false;
 const reopen = (): void => {
   if (reopening) return;
   reopening = true;
+  // only the current entry of the history is replaced: the page left behind can be brought back from the back/forward cache, still drawing them
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) window.location.replace("/");
+  });
   void whenIdle().then(() => window.location.replace("/"));
 };
 

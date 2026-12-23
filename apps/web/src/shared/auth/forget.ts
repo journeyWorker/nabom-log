@@ -64,9 +64,11 @@ export const forgetReads = async (
 
 /**
  * The person's login is over (401): the mark of who was signed in goes first, then what was read for them. What they
- * wrote stays in their store and goes up when they sign in again.
+ * wrote stays in their store and goes up when they sign in again. A refusal that comes once another account has the
+ * browser was for the one before: nothing is let go for it (`viewerReplaced`).
  */
 export const lapseSession = (client: QueryClient): Promise<void> => {
+  if (viewerReplaced()) return Promise.resolve();
   forgetViewer();
   return forgetReads(client);
 };
@@ -75,9 +77,11 @@ export const lapseSession = (client: QueryClient): Promise<void> => {
  * Everything of the person is taken off the device: the mark of who was signed in first, then the reads, what is drawn
  * in memory, the photo files, the keys the app keeps for them in the browser's storage, and their store whole. Resolves
  * when the browser has deleted it. A sign-out the server has not heard is not this: that mark (`logoutWaiting`) is
- * the server's to finish and is left (`device.ts`).
+ * the server's to finish and is left (`device.ts`). Nothing is erased once another account has the browser: the mark,
+ * and with it what would go, is theirs by then.
  */
 export const wipeDevice = (client: QueryClient): Promise<void> => {
+  if (viewerReplaced()) return Promise.resolve();
   const owners = new Set(
     [lastViewer()?.id, openStore()?.owner].filter((owner) => owner !== undefined),
   );

@@ -2,11 +2,11 @@
 /**
  * A window the browser froze while it drew one account comes back after another account signed in on the same browser.
  * The cookie is the other's now: the window sends nothing, opens the app anew, and what was written stays in its
- * writer's store.
+ * writer's store. Nor does it erase anything of the other's for an answer that was the first one's.
  */
-import { describe, expect, onTestFinished, test, vi } from "vite-plus/test";
-import { todayOf } from "~/shared/lib/dates.ts";
-import { uuidv7 } from "~/shared/lib/ids.ts";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import {
   cutConnection,
   forgetSentRequests,
@@ -23,11 +23,23 @@ import {
 } from "./support/dom.tsx";
 import { deviceOf } from "./support/device-store.ts";
 import { todayCell } from "./support/flows.tsx";
+import { lapseSession, onViewerForgotten, viewerQuery, wipeDevice } from "~/shared/auth/index.ts";
+import { todayOf } from "~/shared/lib/dates.ts";
+import { uuidv7 } from "~/shared/lib/ids.ts";
+import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
+import { enqueue } from "~/shared/outbox/outbox.ts";
+import { SyncProvider } from "~/shared/sync/index.ts";
 
 useApp();
+// the sync of a test that draws it alone stops before the store closes under it
+afterEach(() => {
+  cleanup();
+  closeDeviceStore();
+});
 
-const A = "usr_seed001";
-const B = { id: "usr_other", name: "봄이" };
+const MARK = "nabom.lastViewer";
+const A = { id: "usr_seed001", name: "A", operator: false };
+const B = { id: "usr_other", name: "B", operator: false };
 
 /** jsdom cannot open a page: what the window asks the browser to open is what is looked at. */
 const watchOpening = () => {
@@ -61,6 +73,31 @@ const connectionWasBack = (): void => {
   Object.defineProperty(navigator, "onLine", { value: true, configurable: true });
 };
 
+/** The app open on the first account, with a line of theirs waiting, as another window signs the other account in. */
+const frozenAsTheOtherSignsIn = async (): Promise<void> => {
+  await openApp("/calendar");
+  await todayCell();
+  cutConnection();
+  await deviceOf().outbox.add({
+    key: uuidv7(),
+    owner: A.id,
+    operation: "days.line",
+    input: { id: todayOf(), text: "얼기 전에 적은 줄", today: todayOf() },
+    createdAt: Date.now(),
+  });
+  await untilReadsHaveLanded();
+  // the other window's login, as this one finds it on waking: the cookie and the mark are theirs, no event was heard
+  serverSaysViewerIs(B);
+  localStorage.setItem(MARK, JSON.stringify(B));
+};
+
+/** The first account's window as far as its marks go, with no app around it: `startSession` listens for the mark so. */
+const drawsTheFirst = (): void => {
+  openDeviceStore(A.id);
+  localStorage.setItem(MARK, JSON.stringify(A));
+  onTestFinished(onViewerForgotten(() => undefined));
+};
+
 describe("app.logout.13: another window of the device signed another account in", () => {
   test.each([
     ["the connection comes back", restoreConnection],
@@ -81,20 +118,7 @@ describe("app.logout.13: another window of the device signed another account in"
   ])(
     "app.logout.13: the window that still draws the first sends none of their writes as the other when %s",
     async (_, comeBack) => {
-      await openApp("/calendar");
-      await todayCell();
-      cutConnection();
-      await deviceOf().outbox.add({
-        key: uuidv7(),
-        owner: A,
-        operation: "days.line",
-        input: { id: todayOf(), text: "얼기 전에 적은 줄", today: todayOf() },
-        createdAt: Date.now(),
-      });
-      await untilReadsHaveLanded();
-      // the other window's login, as this one finds it on waking: the cookie and the mark are theirs, no event was heard
-      serverSaysViewerIs(B);
-      localStorage.setItem("nabom.lastViewer", JSON.stringify({ ...B, operator: false }));
+      await frozenAsTheOtherSignsIn();
       const opened = watchOpening();
       forgetSentRequests();
 
@@ -103,8 +127,51 @@ describe("app.logout.13: another window of the device signed another account in"
       await waitFor(() => expect(opened).toHaveBeenCalledWith("/"));
       await settle(800);
       expect(requestsSent()).toEqual([]);
-      expect(await waitingWrites()).toMatchObject([{ owner: A, operation: "days.line" }]);
+      expect(await waitingWrites()).toMatchObject([{ owner: A.id, operation: "days.line" }]);
+
+      // opened anew, the page it left can still be brought back from the back/forward cache: it is opened anew again
+      opened.mockClear();
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      expect(opened).toHaveBeenCalledWith("/");
     },
     20_000,
   );
+
+  test("app.logout.13: with the mark taken and nothing heard of it, the send that runs sends nothing and the write waits", async () => {
+    drawsTheFirst();
+    await enqueue(A.id, "days.line", { id: todayOf(), text: "남는 줄", today: todayOf() });
+    // taken with no event: the other account is signing in, and its cookie may already be the browser's
+    localStorage.removeItem(MARK);
+    const client = new QueryClient();
+    client.setQueryData(viewerQuery.queryKey, A);
+    forgetSentRequests();
+
+    render(
+      <QueryClientProvider client={client}>
+        <SyncProvider onChange={async () => {}} onWrite={async () => {}}>
+          {null}
+        </SyncProvider>
+      </QueryClientProvider>,
+    );
+    await settle(800);
+
+    expect(requestsSent()).toEqual([]);
+    expect(await waitingWrites()).toMatchObject([{ owner: A.id, operation: "days.line" }]);
+  });
+
+  test("app.logout.13: a refusal that comes late to the first account's window takes nothing of the other's", async () => {
+    drawsTheFirst();
+    openDeviceStore(B.id);
+    await enqueue(B.id, "days.line", { id: todayOf(), text: "남의 줄", today: todayOf() });
+    openDeviceStore(A.id);
+    localStorage.setItem(MARK, JSON.stringify(B));
+    watchOpening();
+    const client = new QueryClient();
+
+    await lapseSession(client);
+    await wipeDevice(client);
+
+    expect(localStorage.getItem(MARK)).toBe(JSON.stringify(B));
+    expect(await waitingWrites()).toMatchObject([{ owner: B.id, operation: "days.line" }]);
+  });
 });

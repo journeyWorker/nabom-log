@@ -120,7 +120,7 @@ Source: `.canon/changes/photo-status/design.md`
 - `다른 사진 고르기`는 새 사진을 기기에 담는 것과 옛 사진을 지우는 것을 한 번에 한다. 담는 동안 시트의 단추는 눌리지 않고 옛 사진이 그대로다. 담기면 시트가 닫힌다.
 - 고르거나 담는 동안 그 사진이 올라갔거나 다른 창에서 지우거나 바꿨으면 아무것도 지우지 않고, 고른 사진을 모두 `사진 추가`처럼 맨 뒤에 붙인다.
 - `사진 추가`로 더한 사진은 못 올린 칸을 채우지 않고 맨 뒤에 붙는다.
-- `지우기`는 `이 사진을 지울까요?`와 `이 날에서 사라져요. 폰에 있는 원본은 그대로예요.`로 한 번 묻고, 단추는 `취소`와 `지우기`다. 지우면 시트가 닫히고 그날과 `반영하지 못한 기록`에서 사라지며 다시 나타나지 않는다.
+- `지우기`는 `이 사진을 지울까요?`와 `이 날에서 사라져요.`로 한 번 묻고, 단추는 `취소`와 `지우기`다. 지우면 시트가 닫히고 그날과 `반영하지 못한 기록`에서 사라지며 다시 나타나지 않는다.
 - 지운 사진은 `아직 올리지 못했어요`, 안 보낸 기록의 수, `아직 올리지 못한 기록`의 줄로 남지 않는다. 지우거나 뗀 일이 다른 사진의 올리기를 막지 않는다.
 - 못 올린 사진도 크게 보기에서 `떼기`할 수 있다. 떼면 앱 바의 장수가 바로 줄고, `되돌리기`를 누르면 사진이 돌아와 다시 보낸다.
 - 뒤로 가거나 바깥을 눌러 닫으면 스크롤 자리가 같다.
@@ -345,4 +345,4 @@ Source: `.canon/changes/photo-status/design.md`
 - 하루 화면의 배치와 달력 칸.
 - 창끼리 진행과 실패를 알리는 것. 올리는 중과 보내기 실패는 보낸 창만 알고, 다른 창에는 올리는 중으로 보인다.
 
-Approved: journey 2026-12-23T07:50:09Z (approval) — "clean plan review: round 3 approve, no open blocker (review 01MAGXZHF1THG9A5VB2B1TWK3K)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAGXZHF1THG9A5VB2B1TWK3K) (code tree 5b7555ec608a7d6d287c989960566c20b46e4827) (brief sha256:9f71e74687a8051cbe9dfe490750cb611a808837386c0cd5c11031baa08df0ca)
+Approved: journey 2026-12-23T10:01:42Z (approval) — "clean plan review: round 3 approve, no open blocker (review 01MAH5FYJETYRWB5S26T5ZA0VB)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAH5FYJETYRWB5S26T5ZA0VB) (code tree 5faaef61b24696aaad025f1fac123304302789e6) (brief sha256:81a1e835484e4bcc1bb79106a583337dbb4d9d922a5ffcbe51c05a15cac30f80)

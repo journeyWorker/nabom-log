@@ -65,14 +65,30 @@ interface Shown {
   readonly of: number;
 }
 
-/** Runs what waits for the sheet to have gone, after the layer has given the focus back. */
-function Gone({ run }: { readonly run: RefObject<() => void> }) {
-  useEffect(
-    () => () => {
-      window.setTimeout(() => run.current());
-    },
-    [run],
-  );
+/** What of the sheet's two layers is still on the screen: each gives the focus back as it goes. */
+interface Drawn {
+  sheets: number;
+  question: boolean;
+}
+
+/** Counts the sheet on the screen and, once it has gone and given the focus back, runs what waits for that. */
+function Gone({
+  drawn,
+  run,
+}: {
+  readonly drawn: RefObject<Drawn>;
+  readonly run: RefObject<() => void>;
+}) {
+  useEffect(() => {
+    const there = drawn.current;
+    there.sheets += 1;
+    return () => {
+      window.setTimeout(() => {
+        there.sheets -= 1;
+        run.current();
+      });
+    };
+  }, [drawn, run]);
   return null;
 }
 
@@ -131,6 +147,7 @@ export function PhotoSheet({
     latest.current = { openId, onOpenId, onReplaced, onActed };
   });
   const after = useRef<(() => void) | undefined>(undefined);
+  const there = useRef<Drawn>({ sheets: 0, question: false });
   /* what was pressed to open it, for the one case the sheet cannot give the focus back itself: after `취소` of `지우기` */
   const opener = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
@@ -139,9 +156,11 @@ export function PhotoSheet({
       opener.current = document.activeElement;
   }, [openId]);
   const gone = useRef(() => {
+    /* whichever layer goes last: one still going would take the focus back from where the screen puts it */
+    if (there.current.sheets > 0 || there.current.question) return;
     const next = after.current;
     after.current = undefined;
-    /* hidden for the question of `지우기`: it is still open */
+    /* nothing waits, and the sheet is to stay open */
     if (next === undefined && latest.current.openId !== undefined) return;
     const was = opener.current;
     opener.current = null;
@@ -197,7 +216,7 @@ export function PhotoSheet({
     const main = again === undefined;
     return (
       <div className="flex flex-col gap-5">
-        <Gone run={gone} />
+        <Gone drawn={there} run={gone} />
         <div className="flex items-start gap-4">
           <span className="relative flex size-22 shrink-0 items-center justify-center overflow-hidden rounded-control bg-muted text-muted-foreground">
             <IconPhoto size={28} />
@@ -265,7 +284,11 @@ export function PhotoSheet({
             size="touch"
             className="w-full"
             disabled={busy}
-            onClick={() => (stale ? onOpenId(undefined) : setAsking(true))}
+            onClick={() => {
+              if (stale) return onOpenId(undefined);
+              there.current.question = true;
+              setAsking(true);
+            }}
           >
             {m.routine_offplan_erase()}
           </Button>
@@ -304,9 +327,12 @@ export function PhotoSheet({
         open={asking}
         onOpenChange={(next) => !next && !erasing && setAsking(false)}
         title={m.record_photo_erase_title()}
-        detail={`${m.record_photo_erase_detail()} ${m.record_photo_erase_original()}`}
+        detail={m.record_photo_erase_detail()}
         cancelLabel={m.common_cancel()}
-        onClosed={() => gone.current()}
+        onClosed={() => {
+          there.current.question = false;
+          gone.current();
+        }}
         actions={[
           {
             label: m.routine_offplan_erase(),

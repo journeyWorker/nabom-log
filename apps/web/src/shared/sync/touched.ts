@@ -30,6 +30,7 @@ import { appliedRows, readHead, readOrder, type AppliedRow } from "~/shared/outb
 
 /** The reads a write is drawn over (the ones `useShownWrites` is given the keys of). */
 const OVERLAID_READS: ReadonlySet<string> = new Set([
+  daysGet.name,
   daysList.name,
   photosList.name,
   emotionsList.name,

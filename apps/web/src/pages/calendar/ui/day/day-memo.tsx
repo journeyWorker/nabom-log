@@ -1,18 +1,18 @@
 import { MEMO_MAX } from "@nabom/domain";
-import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent } from "react";
 import {
   FieldFoot,
   useAutosavedText,
+  useDayAsked,
   useRecordActions,
   type DayRecordRead,
 } from "~/entities/day-record/index.ts";
-import { linksOf } from "~/entities/plan-item/index.ts";
+import { MemoLinks } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
 import { textDraftKey } from "~/shared/outbox/index.ts";
 import { IconPen } from "~/shared/ui/art/index.ts";
-import { Button, ExternalLink, showToast, Textarea } from "~/shared/ui/index.ts";
-import { Collapse } from "~/shared/ui/motion/index.ts";
+import { Button, showToast, Textarea } from "~/shared/ui/index.ts";
 
 /** The pen at the head of the memo's line. */
 const PEN = (
@@ -51,7 +51,6 @@ function MemoField({
     draftKey: textDraftKey("memo", date),
     follows: true,
   });
-  const links = linksOf(field.text);
 
   /* what the memo was when the focus came: the text is saved as it is erased, so the last one saved is not it */
   const began = useRef<string | undefined>(undefined);
@@ -87,7 +86,7 @@ function MemoField({
   }, []);
 
   return (
-    <div data-slot="day-memo">
+    <>
       <div
         ref={field.frame}
         onFocus={() => {
@@ -114,6 +113,7 @@ function MemoField({
               placeholder={m.day_memo_label()}
               value={field.text}
               onChange={(event) => field.onChange(event.target.value)}
+              maxLength={MEMO_MAX}
               autoComplete="off"
               className={`h-full min-h-0 field-sizing-fixed overflow-hidden rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:border-0 focus-visible:ring-0 ${LINES}`}
             />
@@ -129,19 +129,23 @@ function MemoField({
           online={online}
           max={MEMO_MAX}
         />
-        {/* an address cannot be pressed inside a field: they stand under it, as under a plan's note */}
-        <Collapse show={links.length > 0} duration="base">
-          <ul aria-label={m.day_memo_links()} className="flex flex-col">
-            {links.map((address) => (
-              <li key={address}>
-                <ExternalLink href={address} label={m.day_memo_link_new_tab({ url: address })}>
-                  {address}
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </Collapse>
+        <MemoLinks text={field.text} />
       </div>
+    </>
+  );
+}
+
+/** The line that says the memo was not read, as tall as a memo of one line. */
+function UnreadMemo({ date, onRetry }: { readonly date: LocalDate; readonly onRetry: () => void }) {
+  const asked = useDayAsked(date);
+  return (
+    <div className="mb-4 flex min-h-row items-center justify-between gap-2">
+      <p role="status" className="pl-12 text-label text-muted-foreground">
+        {m.day_memo_unread()}
+      </p>
+      <Button variant="outline" size="touch" pending={asked} onClick={onRetry}>
+        {m.common_retry()}
+      </Button>
     </div>
   );
 }
@@ -150,7 +154,8 @@ function MemoField({
  * The memo's place under the day's rows. A day whose record is not read has no field: an empty one would say there is no
  * memo, and be written over the one there is. While the first read is on its way the list has the pen alone here, and once
  * the read failed a line says so, which stands while the record is asked for again. Both are as tall as a memo of one line.
- * One day's: give it a `key`.
+ * The memo that comes takes the place of the button that asked for it: the focus it had goes to the memo's box, and not in
+ * the field, which would bring the keyboard up. One day's: give it a `key`.
  */
 export function DayMemo({
   date,
@@ -162,24 +167,38 @@ export function DayMemo({
   readonly online: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const retried = useRef(false);
+  const read = record.status === "success";
   const unread = record.status === "error" || (record.status === "pending" && !online);
   if (unread && !failed) setFailed(true);
-  if (record.status === "success")
-    return <MemoField date={date} held={record.record.memo} online={online} />;
-  if (!unread && !failed)
-    return (
-      <div data-slot="day-memo" className="pb-4">
-        {PEN}
-      </div>
+  useLayoutEffect(() => {
+    if (!read || !retried.current) return;
+    retried.current = false;
+    if (document.activeElement === document.body) box.current?.focus({ preventScroll: true });
+  }, [read]);
+  let body = <div className="pb-4">{PEN}</div>;
+  if (read) body = <MemoField date={date} held={record.record.memo} online={online} />;
+  else if (unread || failed)
+    body = (
+      <UnreadMemo
+        date={date}
+        onRetry={() => {
+          retried.current = true;
+          record.refetch();
+        }}
+      />
     );
   return (
-    <div data-slot="day-memo" className="mb-4 flex min-h-row items-center justify-between gap-2">
-      <p role="status" className="pl-12 text-label text-muted-foreground">
-        {m.day_memo_unread()}
-      </p>
-      <Button variant="outline" size="touch" onClick={record.refetch}>
-        {m.common_retry()}
-      </Button>
+    <div
+      ref={box}
+      data-slot="day-memo"
+      role="group"
+      aria-label={m.day_memo_name({ date: formatFullDate(date) })}
+      tabIndex={-1}
+      className="outline-none"
+    >
+      {body}
     </div>
   );
 }

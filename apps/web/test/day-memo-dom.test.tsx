@@ -7,12 +7,16 @@ import { addDays, formatFullDate, todayOf } from "~/shared/lib/dates.ts";
 import { untilAtServer } from "./support/at-server.ts";
 import { scenario } from "./support/day-world.ts";
 import {
+  cutConnection,
+  goOffline,
+  goOnline,
   goTo,
   mockState,
   openApp,
   screen,
   serverIs,
   serverUses,
+  untilReadsHaveLanded,
   useApp,
   waitFor,
   waitingWrites,
@@ -84,5 +88,27 @@ scenario(
     await waitFor(async () => expect((await field(today)).value).toBe("읽지 못한 글"));
     expect(await waitingWrites()).toEqual([]);
     expect(memoOf(today)).toBe("읽지 못한 글");
+    // the button that asked is gone: whoever pressed it by a key or a reader is at the memo, and no keyboard comes up
+    expect(document.activeElement).toBe(screen.getByRole("group", { name }));
+  },
+);
+
+scenario(
+  "record.memo.10",
+  "a memo changed with no connection and sent from another day is not drawn as it was before, though the day is not read again",
+  async () => {
+    todayHas("처음 글");
+    const { user } = await openApp(`/day/${today}`);
+    await waitFor(async () => expect((await field(today)).value).toBe("처음 글"));
+    goOffline();
+    await user.type(await field(today), " 더");
+    await user.tab();
+    await goTo(`/day/${addDays(today, 3)}`);
+    goOnline();
+    await untilAtServer(() => memoOf(today) === "처음 글 더");
+    await untilReadsHaveLanded();
+    cutConnection();
+    await goTo(`/day/${today}`);
+    expect((await field(today)).value).toBe("처음 글 더");
   },
 );

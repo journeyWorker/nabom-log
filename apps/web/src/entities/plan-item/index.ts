@@ -22,7 +22,6 @@ export {
   useChildren,
 } from "./model/children.ts";
 export { categoryName } from "./model/category-name.ts";
-export { linksOf } from "./model/memo.ts";
 export {
   orderQueryKey,
   pendingOrder,
@@ -44,6 +43,7 @@ export { useBlockGesture } from "./model/use-block-gesture.ts";
 export { useCarryOut } from "./model/use-carry-out.ts";
 export { chainEndOf, endDay, type ChainEnd } from "./model/chain.ts";
 export { MemoField } from "./ui/memo-field.tsx";
+export { MemoLinks } from "./ui/memo-links.tsx";
 export { CategoryPicker } from "./ui/category-picker.tsx";
 export { DONE_STICKER, DoneSticker } from "./ui/done-sticker.tsx";
 export { KindCircle } from "./ui/kind-circle.tsx";

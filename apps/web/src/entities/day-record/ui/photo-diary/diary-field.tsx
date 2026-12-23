@@ -40,6 +40,7 @@ export function DiaryField({
           label={m.record_diary_label()}
           value={field.text}
           onValueChange={field.onChange}
+          maxLength={DIARY_MAX}
           large
         />
         <FieldFoot

@@ -14,6 +14,8 @@ const drafts = vi.hoisted(() => ({
   clear: vi.fn(async () => undefined),
   load: vi.fn(async () => undefined),
 }));
+/* the memo's writes the server has applied, as `textOfWrite` reads them */
+const server = vi.hoisted(() => ({ applied: [] as Array<{ key: string; text: string }> }));
 
 vi.mock("~/shared/auth/index.ts", () => ({ useViewer: () => ({ data: { id: "usr_a" } }) }));
 vi.mock("~/shared/outbox/index.ts", () => ({
@@ -21,8 +23,8 @@ vi.mock("~/shared/outbox/index.ts", () => ({
   keepSessionDraft: vi.fn(),
   clearDraft: drafts.clear,
   loadDraft: drafts.load,
-  textOfWrite: () => undefined,
-  useSettlingRows: () => [],
+  textOfWrite: (write: unknown) => write,
+  useSettlingRows: () => server.applied,
 }));
 
 import { SAVE_AFTER_MS, useAutosavedText } from "~/entities/day-record/model/use-autosave.ts";
@@ -32,7 +34,10 @@ beforeEach(() => {
   drafts.save.mockClear();
   drafts.clear.mockClear();
 });
-afterEach(() => void vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  server.applied = [];
+});
 
 const field = (save: (text: string) => Promise<boolean>) =>
   renderHook(() =>
@@ -104,4 +109,27 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     expect(save).toHaveBeenCalledWith("남은 글");
     expect(drafts.clear).not.toHaveBeenCalled();
   });
+});
+
+test("record.memo.11: a memo this device has sent, or typed and took back, gives way to what another device writes", async () => {
+  const memo = { save: async () => true, max: 100, draftKey: "memo:2026-11-29", follows: true };
+  const { result, rerender } = renderHook(
+    ({ held }: { readonly held: string }) => useAutosavedText({ ...memo, held }),
+    { initialProps: { held: "처음" } },
+  );
+  const rest = () => act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS)));
+  await rest();
+  act(() => result.current.onChange("처음 글"));
+  rerender({ held: "아직 모르는 글" });
+  expect(result.current.text).toBe("처음 글");
+  await rest();
+  server.applied = [{ key: memo.draftKey, text: "처음 글" }];
+  rerender({ held: "처음 글" });
+  rerender({ held: "다른 기기의 글" });
+  expect(result.current.text).toBe("다른 기기의 글");
+  act(() => result.current.onChange("다른 기기의 글!"));
+  act(() => result.current.onChange("다른 기기의 글"));
+  await rest();
+  rerender({ held: "그다음 글" });
+  expect(result.current.text).toBe("그다음 글");
 });

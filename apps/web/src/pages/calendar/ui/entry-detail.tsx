@@ -6,7 +6,7 @@ import {
   chainEndOf,
   datedEntries,
   endDay,
-  linksOf,
+  MemoLinks,
   useScheduleActions,
   type ChainEnd,
   type Entry,
@@ -20,7 +20,6 @@ import { IconTrash } from "~/shared/ui/art/index.ts";
 import {
   Button,
   ErrorState,
-  ExternalLink,
   PageShell,
   Skeleton,
   useStaleMark,
@@ -149,7 +148,6 @@ function EntryDetail({
 
 /** What a row says of its time and its note, to read. */
 function EntryFacts({ entry }: { readonly entry: Entry }) {
-  const links = entry.memo === undefined ? [] : linksOf(entry.memo);
   return (
     <>
       {entry.when?.kind === "timed" && (
@@ -159,18 +157,10 @@ function EntryFacts({ entry }: { readonly entry: Entry }) {
       )}
       {entry.place !== undefined && <p className="break-words text-body">{entry.place.text}</p>}
       {entry.memo !== undefined && (
-        <p className="whitespace-pre-line break-words text-body">{entry.memo}</p>
-      )}
-      {links.length > 0 && (
-        <ul aria-label={m.day_memo_links()} className="flex flex-col">
-          {links.map((address) => (
-            <li key={address}>
-              <ExternalLink href={address} label={m.day_memo_link_new_tab({ url: address })}>
-                {address}
-              </ExternalLink>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="whitespace-pre-line break-words text-body">{entry.memo}</p>
+          <MemoLinks text={entry.memo} />
+        </>
       )}
     </>
   );

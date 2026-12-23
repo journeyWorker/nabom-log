@@ -1,4 +1,5 @@
 export {
+  useDayAsked,
   useDayPhotos,
   useDayRecord,
   useEmotions,

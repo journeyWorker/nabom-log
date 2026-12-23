@@ -34,7 +34,12 @@ export function LineField({
   });
   return (
     <div ref={field.frame} onBlur={field.onBlur} className="-mb-5 flex flex-col gap-1">
-      <TextField label={m.record_line_label()} value={field.text} onValueChange={field.onChange} />
+      <TextField
+        label={m.record_line_label()}
+        value={field.text}
+        onValueChange={field.onChange}
+        maxLength={LINE_MAX}
+      />
       <FieldFoot
         kind="line"
         date={date}

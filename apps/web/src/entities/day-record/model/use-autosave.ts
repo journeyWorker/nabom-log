@@ -144,6 +144,8 @@ export const useAutosavedText = ({
     setTyping(false);
     const { text: next, held: now, save: write } = latest.current;
     if (!wouldChange(now, next)) {
+      // typed and taken back: it is as the day has it, and what another device writes next is followed
+      if (follows) own.current = false;
       draftQueueForField?.queue(null);
       return;
     }
@@ -161,7 +163,7 @@ export const useAutosavedText = ({
       .finally(() => {
         saving.current--;
       });
-  }, [draftQueueForField]);
+  }, [draftQueueForField, follows]);
 
   const arm = useCallback((): void => {
     dirty.current = true;

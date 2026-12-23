@@ -3,7 +3,7 @@
  * server cannot answer now shows what was last read (`stale`); the shell reads everything again after the server has
  * applied writes, and a write cancels a read in flight, so none of these needs a hook of its own for that.
  */
-import { useQuery, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
+import { useIsFetching, useQuery, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
 import { useMemo } from "react";
 import {
   type DayState,
@@ -161,6 +161,10 @@ export interface DayRecordRead extends ReadState {
   /** The server has answered for the day, or refused to, since this page was opened: what is shown is not only what an earlier visit left on the device. */
   readonly heard: boolean;
 }
+
+/** The server is being asked for the day now. */
+export const useDayAsked = (day: LocalDate): boolean =>
+  useIsFetching({ queryKey: [daysGet.name, day], exact: true }) > 0;
 
 /** One day whole, with its diary, and the writes waiting on the device applied. */
 export const useDayRecord = (

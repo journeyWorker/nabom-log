@@ -24,7 +24,7 @@ const sameOrder = (a: ReadonlyArray<string>, b: ReadonlyArray<string>): boolean 
  *
  * With `rest`, the list is the first rows of a longer one (a card that shows three): the last row drawn has 아래로 too, and
  * it trades with the first of the rest, which comes into the list as the row goes out of it; a reader is told its place in
- * the whole, and the focus goes to the 아래로 of the row that came in.
+ * the whole, and the focus goes to the 아래로 of the row that came in (a `fixed` one has none: to the row's own press).
  */
 export function ReorderList<T>({
   items,
@@ -168,7 +168,8 @@ export function ReorderList<T>({
     if (wanted.focus)
       (
         row.querySelector<HTMLElement>('[data-move="down"]') ??
-        row.querySelector<HTMLElement>('[data-move="up"]')
+        row.querySelector<HTMLElement>('[data-move="up"]') ??
+        row.querySelector<HTMLElement>("button")
       )?.focus();
   }, [order]);
   const move = (index: number, by: -1 | 1): void => {

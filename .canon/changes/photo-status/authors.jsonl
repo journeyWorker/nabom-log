@@ -11,3 +11,5 @@
 {"actor":"PhotoStatusBrief","session":"01a2a1c6-a21e-71a0-af98-043b5881a81e","digest":"sha256:2a437f4fc3b4041633135aa635055ed3462a7fe1940327cdb6b393b1dcf1ad74","at":"2026-12-23T07:43:51Z"}
 {"actor":"PhotoStatusBrief","session":"01a2a1c6-a21e-71a0-af98-043b5881a81e","digest":"sha256:9f71e74687a8051cbe9dfe490750cb611a808837386c0cd5c11031baa08df0ca","at":"2026-12-23T07:46:20Z"}
 {"actor":"nabom-owner","session":"01a29f7d-f659-723c-8a39-43a8bd069535","digest":"sha256:81a1e835484e4bcc1bb79106a583337dbb4d9d922a5ffcbe51c05a15cac30f80","at":"2026-12-23T09:59:24Z"}
+{"actor":"PhotoJudgeFix","session":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77","digest":"sha256:c829be8b83b53f173b35734ed9f1370e1b4ec305646c70ced63edc8958be5c9d","at":"2026-12-23T13:49:04Z"}
+{"actor":"PhotoJudgeFix","session":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77","digest":"sha256:00fcb9c99ab05daea18879b19ea7c3ac4b5e4027b9bc259e66aea276f223e758","at":"2026-12-23T13:50:33Z"}

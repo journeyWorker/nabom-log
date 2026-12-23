@@ -134,38 +134,61 @@ const refuse = (way: "add" | "put", table: string) => {
   return spy;
 };
 
-test("record.photo.26: a place another window closed on while reading is called unread as this one comes to the front, once", async () => {
+test("record.photo.26: places another window closed on while reading are called unread once its locks go, when this one came to the front before that, and once", async () => {
   await startDiary();
-  await addPlace(FIRST);
   installLocks();
   try {
-    const other = await holdLock(`nabom-photo-row:${FIRST}`);
     let resumed = watchResume();
     await openDiary();
     await resumed();
-    const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
-    // it comes to the front while the other window still reads: left alone
+    const notices = noticesOf(m.record_photo_reduce_failed({ count: 2 }));
+    // the window being used picks, and is closed: this one is in front before the browser has let its locks go
+    const others = [
+      await holdLock(`nabom-photo-row:${FIRST}`),
+      await holdLock(`nabom-photo-row:${SECOND}`),
+    ];
+    await addPlace(FIRST);
+    await addPlace(SECOND);
     resumed = watchResume();
     comeToFront();
     await resumed();
-    expect(tiles()).toEqual(["turning"]);
+    await waitFor(() => expect(tiles()).toEqual(["turning", "turning"]), PICK_WAIT);
     expect(told.photo).not.toHaveBeenCalled();
-    // the other window is closed
-    await act(async () => other.release());
-    comeToFront();
-    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+    // nothing brings it to the front again
+    await act(async () => {
+      for (const other of others) other.release();
+    });
+    await waitFor(() => expect(tiles()).toEqual(["failed", "failed"]), PICK_WAIT);
     await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
     resumed = watchResume();
     comeToFront();
     await resumed();
     expect(notices()).toBe(1);
+    expect(told.photo).toHaveBeenCalledTimes(2);
+  } finally {
+    removeLocks();
+  }
+});
+
+test("record.photo.26: a place a window beside this one closed on is called unread, with this one never brought to the front", async () => {
+  installLocks();
+  try {
+    await startDiary();
+    const notices = noticesOf(m.record_photo_reduce_failed({ count: 1 }));
+    const other = await holdLock(`nabom-photo-row:${FIRST}`);
+    await addPlace(FIRST);
+    await waitFor(() => expect(tiles()).toEqual(["turning"]), PICK_WAIT);
+    expect(told.photo).not.toHaveBeenCalled();
+    await act(async () => other.release());
+    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
+    await waitFor(() => expect(notices()).toBe(1), PICK_WAIT);
     expect(told.photo).toHaveBeenCalledTimes(1);
   } finally {
     removeLocks();
   }
 });
 
-test("record.photo.27: an original another window closed on while making it small is made as this one comes to the front", async () => {
+test("record.photo.27: an original another window closed on while making it small is made once its lock goes", async () => {
   await startDiary();
   takeUploads();
   await addPlace(FIRST, { original: true });
@@ -179,7 +202,6 @@ test("record.photo.27: an original another window closed on while making it smal
     expect(reduce.next).not.toHaveBeenCalled();
     expect(tiles()).toEqual(["turning"]);
     await act(async () => other.release());
-    comeToFront();
     await waitFor(() => expect(onServer()).toEqual(["x"]), PICK_WAIT);
     await waitFor(() => expect(tiles()).toEqual(["x"]), PICK_WAIT);
     expect(reduce.next).toHaveBeenCalledTimes(1);
@@ -212,7 +234,7 @@ test("record.photo.26: a place with nothing to judge takes no lock, so another w
   }
 });
 
-test("record.photo.27: without Web Locks, a pick still being made small is not made a second time as the window comes to the front", async () => {
+test("record.photo.27: without Web Locks, coming to the front takes nothing up, so a pick still being made small is not made twice", async () => {
   const { asked, release } = slowFirst();
   await startDiary();
   takeUploads();
@@ -221,13 +243,15 @@ test("record.photo.27: without Web Locks, a pick still being made small is not m
   // an original nobody holds, taken after the pick's
   await keepOriginal(LAST, "z");
   comeToFront();
-  await waitFor(() => expect(asked).toHaveLength(2), PICK_WAIT);
-  expect(asked).toEqual(["a", "z"]);
   release();
-  await waitFor(() => expect(onServer().toSorted()).toEqual(["a", "z"]), PICK_WAIT);
+  // a resume would have asked for `z` long before `a` is on the server
+  await waitFor(() => expect(onServer()).toEqual(["a"]), PICK_WAIT);
+  expect(asked).toEqual(["a"]);
 });
 
 test("record.photo.27: a photo this window said did not get on, with no mark of it on the device, is not tried again as it comes to the front", async () => {
+  installLocks();
+  onTestFinished(removeLocks);
   const { asked, release } = slowFirst();
   await startDiary();
   takeUploads();
@@ -248,6 +272,8 @@ test("record.photo.27: a photo this window said did not get on, with no mark of 
 });
 
 test("record.photo.26: a photo this window said was not kept is not called unread as it comes to the front", async () => {
+  installLocks();
+  onTestFinished(removeLocks);
   await startDiary();
   const originals = refuse("add", "photoIntake");
   const places = refuse("put", "photoSlots");
@@ -263,6 +289,8 @@ test("record.photo.26: a photo this window said was not kept is not called unrea
 });
 
 test("record.photo.27: a photo kept without a place, said not to have got on, is not tried or told again as the window comes to the front", async () => {
+  installLocks();
+  onTestFinished(removeLocks);
   const { asked } = slowFirst();
   await startDiary();
   takeUploads();

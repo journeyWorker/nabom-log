@@ -132,7 +132,8 @@ test("app.photo.07: a lost photo selection can be picked again without attaching
       "[role=alert]",
     ) as HTMLElement;
     expect(alert.textContent).toContain(m.record_photo_why_read());
-    expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
+    // the lost photo's place is the first tile, so the other photo is the second
+    expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeTruthy();
 
     const input = chooser();
     input.addEventListener(
@@ -142,7 +143,7 @@ test("app.photo.07: a lost photo selection can be picked again without attaching
     );
     fireEvent.click(within(alert).getByRole("button", { name: m.record_photo_retry() }));
     await stripGone();
-    expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
     await waitFor(() => expect(mockState().record.photos).toHaveLength(2));
   } finally {
     reads.mockRestore();

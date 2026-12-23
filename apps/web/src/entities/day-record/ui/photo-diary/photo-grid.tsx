@@ -154,21 +154,8 @@ export function PhotoGrid({
   readonly pickerRef: AddPhotos["pickerRef"];
 }) {
   const tiles = [
-    // a photo's number counts photos alone: a place is not one yet
-    ...photos.map((photo, index) => ({
-      id: photo.id,
-      order: photo.order,
-      photo,
-      n: index + 1,
-      place: undefined,
-    })),
-    ...places.map((place) => ({
-      id: place.id,
-      order: place.order,
-      photo: undefined,
-      n: 0,
-      place,
-    })),
+    ...photos.map((photo) => ({ id: photo.id, order: photo.order, photo, place: undefined })),
+    ...places.map((place) => ({ id: place.id, order: place.order, photo: undefined, place })),
   ].toSorted(byPlace);
   const first = tiles.find(
     (tile) => tile.place !== undefined && tile.place.failed === undefined && !earlier.has(tile.id),
@@ -176,7 +163,8 @@ export function PhotoGrid({
   return (
     <ul ref={listRef} className="grid grid-cols-3 gap-2">
       <MotionRows>
-        {tiles.map(({ id, order, n, photo, place }, index) => (
+        {/* a photo and a place are named by where they stand among the tiles, so no two have one number */}
+        {tiles.map(({ id, order, photo, place }, index) => (
           // the item stays while its place turns and becomes the photo, so it can hold the focus its button had
           <MotionRow
             key={id}
@@ -200,7 +188,7 @@ export function PhotoGrid({
               />
             ) : (
               <Pressable
-                aria-label={m.record_photo_open({ n })}
+                aria-label={m.record_photo_open({ n: index + 1 })}
                 onClick={() => onOpen(photo)}
                 className={`${TILE} block`}
               >

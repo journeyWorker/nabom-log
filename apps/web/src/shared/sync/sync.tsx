@@ -45,6 +45,7 @@ import {
   StoreClosed,
   StoreSilent,
   waitingRowsOf,
+  watchOthersPlaces,
   watchPhotoSlots,
   type FlushStop,
   type PhotoFill,
@@ -382,21 +383,31 @@ export function SyncProvider({
   );
   const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
     void afterPhotos(signal, (outcome, tell) =>
-      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome, tell),
+      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, outcome, tell, () => {
+        if (!signal.aborted) resumePhotos(owner, signal);
+      }),
     );
   });
   useEffect(() => {
     if (owner === undefined) return;
     const scope = new AbortController();
     photoScope.current = scope;
-    resumePhotos(owner, scope.signal);
-    /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to the front (a pick that still goes on holds its places) */
+    const look = (): void => resumePhotos(owner, scope.signal);
+    look();
+    /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to
+       the front, and as another window's place turns up beside this one (a pick that still goes on holds its places).
+       Without Web Locks a pick that goes on cannot be told from a closed one, so only a launch looks */
     const front = (): void => {
-      if (document.visibilityState === "visible") resumePhotos(owner, scope.signal);
+      if (document.visibilityState === "visible") look();
     };
-    document.addEventListener("visibilitychange", front);
+    let unwatch: (() => void) | undefined;
+    if (typeof navigator.locks !== "undefined") {
+      document.addEventListener("visibilitychange", front);
+      unwatch = watchOthersPlaces(owner, look);
+    }
     return () => {
       document.removeEventListener("visibilitychange", front);
+      unwatch?.();
       photoScope.current = null;
       scope.abort();
     };

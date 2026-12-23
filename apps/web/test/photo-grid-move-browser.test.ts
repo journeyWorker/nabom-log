@@ -82,6 +82,12 @@ const neighbourOnItsWay = (seen: Seen): number => {
   return onItsWay(seen, (look) => look.tiles[id]?.[axis] ?? Number.NaN);
 };
 
+/** How far, at most, the diary and `사진 추가` came closer or further apart on their way than they end. */
+const parted = (seen: Seen): number => {
+  const gap = (look: Look): number => look.diary - (look.tiles["add"]?.[1] ?? Number.NaN);
+  return Math.max(...seen.frames.map((frame) => Math.abs(gap(frame) - gap(seen.after))));
+};
+
 /** A file chooser's answer: `bad` files that are no picture, then `good` photos. */
 const pick = (bad: number, good: number) => `(async () => {
   const picked = new DataTransfer();
@@ -173,6 +179,8 @@ test("app.motion: 지우기, a photo added, 떼기 and 되돌리기 give the til
   const added = await watched(tab, `await ${pick(0, 1)}`, `${COUNT} === ${count}`);
   expect(onItsWay(added, (look) => look.diary)).toBeGreaterThan(0);
   expect(neighbourOnItsWay(added)).toBeGreaterThan(0);
+  // `사진 추가` goes to a new row and the diary with it, on one curve: neither runs into the other
+  expect(parted(added)).toBeLessThanOrEqual(3);
   await sent(tab);
 
   await openLastButOne(tab);

@@ -296,6 +296,26 @@ export const dropPhotoSlots = (owner: string, ids: ReadonlyArray<string>): void 
 export const watchPhotoSlots = (owner: string): (() => void) =>
   photoSlotRows.watch(owner, () => undefined);
 
+/**
+ * Calls `turnedUp` when a turning place shows that this page did not pick: another window's, which may be closed while
+ * this one stays in front of the person and is never brought to it.
+ */
+export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => void) => {
+  const seen = new Set<string>();
+  return photoSlotRows.watch(owner, () => {
+    const store = openStoreOf(owner);
+    if (store === undefined) return;
+    const mine = heldPlaces(store);
+    let others = false;
+    for (const { id, failed } of photoSlotRows.rowsOf(owner)) {
+      if (failed !== undefined || seen.has(id) || mine.has(id)) continue;
+      seen.add(id);
+      others = true;
+    }
+    if (others) turnedUp();
+  });
+};
+
 /** How long the first drawing of a day waits for the store's places. */
 export const PLACES_WAIT_MS = 3000;
 

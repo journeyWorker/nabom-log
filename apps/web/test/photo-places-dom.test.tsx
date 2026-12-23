@@ -88,7 +88,7 @@ test("record.photo.22: a photo that could not be read keeps the second place thr
     await waitFor(() => expect(tiles()).toEqual(["a", "failed", "c"]), PICK_WAIT);
     // nothing opens by itself after a restart, and a place is no photo of the day
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.queryByRole("button", { name: m.record_photo_open({ n: 3 }) })).toBeNull();
+    expect(screen.queryByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeNull();
 
     fireEvent.click(failedTiles()[0] as HTMLElement);
     const alert = await strip(1);
@@ -266,17 +266,19 @@ test("record.photo.25: each failed tile is told apart by where it stands", async
     m.record_photo_not_up_at({ n: 1, total: 3 }),
     m.record_photo_not_up_at({ n: 3, total: 3 }),
   ]);
+  // the photo between them is named by its tile too
+  expect(screen.getByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeTruthy();
 });
 
-/** The device takes no new place from here on, as a full one. */
-const refusePlaces = () => {
+/** The device takes nothing new into `tables` from here on, as a full one. */
+const refuseNew = (tables: ReadonlyArray<string>) => {
   // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
   const add = IDBObjectStore.prototype.add;
   return vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,
     ...asked
   ) {
-    if (this.name === "photoSlots")
+    if (tables.includes(this.name))
       throw new DOMException("the storage is full", "QuotaExceededError");
     return add.apply(this, asked);
   });
@@ -311,8 +313,8 @@ const readPlacesAgain = async () => {
   );
 };
 
-/** A day with `a` on it and the place of `b`, which was not read; then, on a full device, `tag` chosen for that place. */
-const chooseForUnread = async (tag: string) => {
+/** A day with `a` on it and the place of `b`, which was not read; then, with `refused` full, `tag` chosen for that place. */
+const chooseForUnread = async (tag: string, refused: ReadonlyArray<string> = ["photoSlots"]) => {
   await startDiary();
   takeUploads();
   pick("a", "b");
@@ -320,7 +322,7 @@ const chooseForUnread = async (tag: string) => {
   await stripGone();
   await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
   const old = idOfFailed();
-  const full = refusePlaces();
+  const full = refuseNew(refused);
   fireEvent.click(failedTiles()[0] as HTMLElement);
   chooseNext(tag);
   press(await strip(1), m.record_photo_retry());
@@ -386,6 +388,46 @@ test("record.photo.25: 지우기 on a place the device could not write takes awa
     } finally {
       full.mockRestore();
     }
+  } finally {
+    reads.mockRestore();
+  }
+});
+
+test("record.photo.22: a place chosen for again and again on a full device takes the first one off with the photo that gets on", async () => {
+  const reads = refuseReads(["b"]);
+  try {
+    const { old, full } = await chooseForUnread("b");
+    try {
+      await untilNewPlace(old);
+    } finally {
+      full.mockRestore();
+    }
+    // the second choice, which was never written, is chosen for in its turn
+    fireEvent.click(failedTiles()[0] as HTMLElement);
+    chooseNext("again");
+    press(await strip(1), m.record_photo_retry());
+    await waitFor(() => expect(onServer()).toEqual(["a", "again"]), PICK_WAIT);
+    await waitFor(async () => expect(await rowsInTable("photoSlots")).toEqual([]), PICK_WAIT);
+  } finally {
+    reads.mockRestore();
+  }
+});
+
+test("record.photo.22: a second try of an original this page holds takes the place it took over off the device", async () => {
+  const reads = refuseReads(["b"]);
+  try {
+    // neither the new place nor its original is kept: this page holds it, and the old row stays
+    const { old, full } = await chooseForUnread("again", ["photoSlots", "photoIntake"]);
+    try {
+      await untilNewPlace(old);
+    } finally {
+      full.mockRestore();
+    }
+    expect(await rowsInTable("photoSlots")).toHaveLength(1);
+    fireEvent.click(failedTiles()[0] as HTMLElement);
+    press(await strip(1), m.record_photo_retry());
+    await waitFor(() => expect(onServer()).toEqual(["a", "again"]), PICK_WAIT);
+    await waitFor(async () => expect(await rowsInTable("photoSlots")).toEqual([]), PICK_WAIT);
   } finally {
     reads.mockRestore();
   }

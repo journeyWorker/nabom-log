@@ -45,6 +45,7 @@ export {
   erasePhotoSlot,
   holdsOriginal,
   usePhotoSlots,
+  watchOthersPlaces,
   watchPhotoSlots,
   type PhotoFill,
 } from "./photo-slots.ts";

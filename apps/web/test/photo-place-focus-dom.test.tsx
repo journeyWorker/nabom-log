@@ -143,6 +143,26 @@ test("지우기 gives the focus to the tile after the erased one", async () => {
   expect(document.activeElement).toBe(item(1).querySelector("button"));
 });
 
+test("지우기 passes over a next tile that is fading out", async () => {
+  reducing({ b: "size" });
+  const user = await startDiary();
+  takeUploads();
+  pick("a", "b", "c");
+  await strip(1);
+  await waitFor(() => expect(tiles()).toEqual(["a", "failed", "c"]), PICK_WAIT);
+  // as `MotionRow` marks a row on its way out: it can take no focus in a browser
+  item(2).setAttribute("inert", "");
+  await erasePlace(user);
+  await stripGone();
+  await waitFor(
+    () =>
+      expect(document.activeElement).toBe(
+        within(diary()).getByRole("button", { name: m.record_photo_add() }),
+      ),
+    PICK_WAIT,
+  );
+});
+
 test("지우기 of the last tile gives the focus to 사진 추가", async () => {
   reducing({ b: "size" });
   const user = await startDiary();

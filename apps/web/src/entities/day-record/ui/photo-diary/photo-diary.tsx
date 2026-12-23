@@ -15,7 +15,14 @@ import {
 } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { ConfirmDialog, SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
-import { Collapse, DURATIONS, Fade, Follow, useReducedMotion } from "~/shared/ui/motion/index.ts";
+import {
+  Collapse,
+  DURATIONS,
+  EASES,
+  Fade,
+  Follow,
+  useReducedMotion,
+} from "~/shared/ui/motion/index.ts";
 import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
 import {
@@ -210,7 +217,7 @@ export function PhotoDiary({
                   )}
                 </Fade>
               </div>
-              <Follow slides={DURATIONS.base} turn={turn}>
+              <Follow slides={DURATIONS.base} ease={EASES.enter} turn={turn}>
                 <Collapse show={upload.count > 0} duration="base">
                   <div className="pt-3">
                     <PhotoFailure
@@ -224,7 +231,7 @@ export function PhotoDiary({
               </Follow>
             </div>
             {/* what stands under the photos is carried to its new place when a row of them comes or goes by the person */}
-            <Follow slides={DURATIONS.base} turn={turn}>
+            <Follow slides={DURATIONS.base} ease={EASES.enter} turn={turn}>
               <div className="flex flex-col gap-3">
                 <RefusalLines messages={reasons} />
                 <DiaryField key={date} date={date} held={day.record.diary} online={online} />

@@ -104,6 +104,8 @@ interface Stage {
   readonly owner: string;
   readonly within: number;
   readonly signal: AbortSignal;
+  /** Where a resume puts the rows it finds held, to look at them again once they are let go. */
+  readonly held?: string[];
 }
 
 const failureAt = (
@@ -279,14 +281,32 @@ async function finish(stage: Stage, id: string): Promise<PhotoIntakeResult> {
 
 /** A row that a resume may work on: under its own lock, so never one a pick holds. */
 const unheld = async <Result>(
+  { held }: Stage,
   id: string,
   work: () => Promise<Result>,
 ): Promise<Result | undefined> =>
   typeof navigator.locks === "undefined"
     ? work()
-    : navigator.locks.request(rowLock(id), { ifAvailable: true }, (lock) =>
-        lock === null ? undefined : work(),
-      );
+    : navigator.locks.request(rowLock(id), { ifAvailable: true }, (lock) => {
+        if (lock !== null) return work();
+        held?.push(id);
+        return undefined;
+      });
+
+/**
+ * Calls `again` once every one of `rows` is let go. A window that has just been closed may still hold its locks when the
+ * one beside it comes to the front; they go together, so what it left is judged, and said, at once.
+ */
+const whenLetGo = (rows: ReadonlyArray<string>, signal: AbortSignal, again: () => void): void => {
+  if (rows.length === 0) return;
+  void Promise.all(
+    rows.map((id) => navigator.locks.request(rowLock(id), { signal }, () => undefined)),
+  ).then(
+    again,
+    // failure-policy: the wait ends with the person's scope, and nobody is left to look for
+    () => undefined,
+  );
+};
 
 /**
  * A row a resume leaves to this page: one whose photo it has said did not get on while the device has no mark of it (not
@@ -300,7 +320,7 @@ const leftToPage = (store: NabomDb, id: string): boolean => {
 };
 
 /**
- * What a launch, or a window coming to the front, finds of the places an earlier launch or a closed window left. A place
+ * What a resume finds of the places an earlier launch or a closed window left. A place
  * whose photo is already on its way, or whose original another version of the app took care of, is done with. A place that
  * was never filled, held by no pick, is one the app closed on before it kept the file: it says so. Each row is judged
  * under its own lock, so this waits for no reducer.
@@ -335,7 +355,7 @@ async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
     if (!current(store, owner, signal)) return;
     // nothing to judge, and a lock held on it here would make another window's resume pass its original over
     if (original || failed !== undefined || leftToPage(store, id)) continue;
-    const lost = await unheld(id, () =>
+    const lost = await unheld(stage, id, () =>
       store.transaction("rw", store.photoSlots, async () => {
         const slot = await store.photoSlots.get(id);
         if (slot === undefined || slot.original || slot.failed !== undefined) return undefined;
@@ -360,7 +380,7 @@ async function resume(stage: Stage, outcome: Outcome): Promise<void> {
   for (const id of await store.photoIntake.toCollection().primaryKeys()) {
     if (!current(store, owner, signal)) return;
     if (leftToPage(store, id)) continue;
-    const result = await unheld(id, async () =>
+    const result = await unheld(stage, id, async () =>
       (await store.photoSlots.get(id))?.failed === undefined ? finish(stage, id) : undefined,
     );
     if (result !== undefined) outcome(result);
@@ -369,7 +389,7 @@ async function resume(stage: Stage, outcome: Outcome): Promise<void> {
 
 /**
  * One reducer per account across tabs. A closed tab releases the lock; what it left is resumed from IndexedDB by the next
- * launch, or by another window as it comes to the front.
+ * launch, or by another window that is open.
  */
 async function drain(
   stage: Stage,
@@ -459,6 +479,25 @@ export async function pickPhotoIntake(
   }
 }
 
+/* the judging under way on this page */
+let judging: Promise<void> | undefined;
+
+/**
+ * One judging at a time on a page: two at once would share out the rows a closed window left, and say them apart. With
+ * none under way it starts at once.
+ */
+const judgeInTurn = (stage: Stage, outcome: Outcome): Promise<void> => {
+  const pass = judging?.then(() => judgePlaces(stage, outcome)) ?? judgePlaces(stage, outcome);
+  // failure-policy: the next one only waits for this one, whose failure is met by the resume that asked for it
+  const over: Promise<void> = pass
+    .catch(() => undefined)
+    .then(() => {
+      if (judging === over) judging = undefined;
+    });
+  judging = over;
+  return pass;
+};
+
 export async function resumePhotoIntake(
   owner: string,
   within: number,
@@ -466,13 +505,19 @@ export async function resumePhotoIntake(
   outcome: Outcome,
   /* the places the app closed on have been told to `outcome`: the originals are made small only after this */
   placesJudged: () => void,
+  /* asked for once rows this resume found held are let go */
+  again: () => void,
 ): Promise<void> {
   const store = openStoreOf(owner);
   if (store === undefined) return;
-  const stage: Stage = { store, owner, within, signal };
+  const held: string[] = [];
+  const stage: Stage = { store, owner, within, signal, held };
   // judged before the reducer's turn: while another window makes photos small, a lost place must not go on turning
   await drain(stage, undefined, outcome, async () => {
-    await judgePlaces(stage, outcome);
+    await judgeInTurn(stage, outcome);
     placesJudged();
+    whenLetGo(held.splice(0), signal, again);
   });
+  // the originals found held in the reducer's turn
+  whenLetGo(held, signal, again);
 }

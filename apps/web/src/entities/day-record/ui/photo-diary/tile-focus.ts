@@ -16,6 +16,10 @@ type Held =
 const tileOf = (list: Element, id: string): Element | null =>
   list.querySelector(`:scope > [data-tile="${id}"]:not([inert])`);
 
+/** The first tile from `tile` on that is not fading out. */
+const standing = (tile: Element | null): Element | null =>
+  tile?.hasAttribute("inert") === true ? standing(tile.nextElementSibling) : tile;
+
 /** The tile's button; its list item while it has none that takes a press (a turning place, a waiting `사진 추가`). */
 const give = (tile: Element | null): void =>
   (tile?.querySelector<HTMLElement>("button:enabled") ?? (tile as HTMLElement | null))?.focus({
@@ -43,7 +47,8 @@ export function useTileFocus() {
     if ("erased" in at) {
       if (tileOf(grid, at.erased) !== null) return;
       held.current = undefined;
-      give(at.next?.isConnected === true ? at.next : grid.lastElementChild);
+      const next = at.next?.isConnected === true ? standing(at.next) : null;
+      give(next ?? grid.lastElementChild);
     } else {
       const active = document.activeElement;
       // a tile that is fading out still has the focus until the browser's next frame takes it away
@@ -66,7 +71,7 @@ export function useTileFocus() {
     /** Call before the tile is erased. */
     leave: (id: string): void => {
       const tile = list.current === null ? null : tileOf(list.current, id);
-      held.current = { erased: id, next: tile?.nextElementSibling ?? null };
+      held.current = { erased: id, next: standing(tile?.nextElementSibling ?? null) };
     },
   };
 }

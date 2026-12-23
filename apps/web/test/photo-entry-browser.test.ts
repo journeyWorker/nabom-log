@@ -76,11 +76,15 @@ const visitAgain = async (tab: Tab, leave: () => Promise<void> = async () => und
     UI_TIMEOUT_MS,
   );
   await leave();
-  for (const path of ["/calendar", "/album"]) {
+  const go = async (path: string) => {
     const link = `document.querySelector('nav:not([inert]) a[href="${path}"]')`;
     await untilTrue(tab, `${link} !== null`, UI_TIMEOUT_MS);
     await tab.evaluate(`${link}.click()`);
-  }
+  };
+  await go("/calendar");
+  // the album has been left once it is gone: a second press while the calendar is still being loaded stays on it
+  await untilTrue(tab, `document.querySelector("[data-slot=album-photo-add]") === null`);
+  await go("/album");
 };
 
 const seePhoto = async (tab: Tab, from: number, count: number) => {
@@ -167,7 +171,11 @@ test(
     await press(tab, "main", "이 달의 한 장");
     const monthPage = "[role=dialog]";
     await upload(tab, monthPage);
-    await visitAgain(tab, () => press(tab, monthPage, "닫기"));
+    await visitAgain(tab, async () => {
+      await press(tab, monthPage, "닫기");
+      // the page takes its history entry back as it goes: a tab pressed before that would be undone by it
+      await untilTrue(tab, `document.querySelector("[role=dialog]") === null`);
+    });
     await viewDay(tab, day);
     await seePhoto(tab, 1, 1);
   },

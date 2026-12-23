@@ -47,9 +47,12 @@ export function useTileFocus(
   add?: () => HTMLElement | null | undefined,
 ) {
   const held = useRef<Held>(undefined);
+  /* the erase the focus has followed: a layer that closes after may take the focus away again (`stay`) */
+  const followed = useRef<Extract<Held, { readonly erased: string }>>(undefined);
   useEffect(() => {
     const letGo = (): void => {
       held.current = undefined;
+      followed.current = undefined;
     };
     document.addEventListener("pointerdown", letGo, true);
     document.addEventListener("keydown", letGo, true);
@@ -58,7 +61,7 @@ export function useTileFocus(
       document.removeEventListener("keydown", letGo, true);
     };
   }, []);
-  /* once the erased tile has gone. A question that still stands over the screen keeps the focus in itself, so the tile
+  /* once the erased tile has gone. A layer that still stands over the screen keeps the focus in itself, so the tile
    * stays held until the focus is where it goes: the sheet asks again when it has gone (`stay`). */
   const settle = (tiles: Element, at: Extract<Held, { readonly erased: string }>): void => {
     if (tileOf(tiles, at.erased) !== null) return;
@@ -66,7 +69,9 @@ export function useTileFocus(
     if (next !== undefined) give(next);
     else add?.()?.focus({ preventScroll: true });
     const active = document.activeElement;
-    if (next !== undefined ? next.contains(active) : active === add?.()) held.current = undefined;
+    if (next !== undefined ? !next.contains(active) : active !== add?.()) return;
+    held.current = undefined;
+    followed.current = at;
   };
   useLayoutEffect(() => {
     const at = held.current;
@@ -90,7 +95,7 @@ export function useTileFocus(
     /** Gives the focus to this tile and keeps it there. */
     stay: (tile: Tile): void => {
       // erased meanwhile: it has its own place to go to
-      const at = held.current;
+      const at = held.current ?? followed.current;
       if (at !== undefined && "erased" in at && at.erased === tile.id) {
         if (list.current !== null) settle(list.current, at);
         return;

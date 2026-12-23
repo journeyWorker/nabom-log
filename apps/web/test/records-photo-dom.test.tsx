@@ -139,8 +139,15 @@ describe("record.photo-status.19 .20: a photo the server refused", () => {
     await user.click(pressOf(lines()[0] as HTMLElement) as HTMLElement);
     const sheet = await screen.findByRole("dialog", { name: m.record_photo_sheet_title() });
     await user.click(within(sheet).getByRole("button", { name: m.rejected_resend() }));
-    await waitFor(() => expect(lines().filter(saysSent)).toHaveLength(1), { timeout: 8000 });
-    expect(lines().filter(saysFailed)).toHaveLength(1);
+    // the words that leave are still drawn while the new ones come in
+    await waitFor(
+      () => {
+        expect(lines().filter(saysSent)).toHaveLength(1);
+        expect(lines().filter(saysFailed)).toHaveLength(1);
+      },
+      { timeout: 8000 },
+    );
+    expect(lines()).toHaveLength(2);
 
     serverSaysViewerIs({ id: "usr_01890000000070008000000000000002", name: "다른 사람" });
     await openApp("/rejected");

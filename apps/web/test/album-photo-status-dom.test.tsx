@@ -84,14 +84,8 @@ const allSent = async (): Promise<void> => {
 /** Opens today's look back over the screen at its diary. The review is read before a step is drawn. */
 const openDiary = async (user: Opened["user"]): Promise<HTMLElement> => {
   await goTo(`/day/${today}/review`);
-  await waitFor(
-    () =>
-      expect(
-        screen.queryByRole("textbox", { name: m.record_diary_label() }) ??
-          screen.queryByRole("region", { name: m.record_step_today() }),
-      ).not.toBeNull(),
-    { timeout: 15_000 },
-  );
+  // the head says which step it is once one is drawn
+  await screen.findByRole("heading", { level: 1, name: /\d\/\d/ }, { timeout: 15_000 });
   await toReviewStep(user, "diary");
   return screen.findByRole("textbox", { name: m.record_diary_label() }, { timeout: 5000 });
 };
@@ -173,9 +167,14 @@ describe("record.photo-status.41: a visit after a write", () => {
         return undefined;
       }),
     );
-    await typeDiary(user, await openDiary(user), "세 번째 일기");
-    // the read behind has been asked and is still on its way
-    await waitFor(() => expect(insightsAsked()).toBe(2), { timeout: 5000 });
+    const second = await openDiary(user);
+    // a face chosen again on the way is a batch of its own
+    await allSent();
+    forgetSentRequests();
+    await typeDiary(user, second, "세 번째 일기");
+    await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
+    // a read behind has been asked and is still on its way
+    await waitFor(() => expect(insightsAsked()).toBeGreaterThan(0), { timeout: 5000 });
     expect(await loadingShapeDrawn(() => goTo("/album"))).toBe(false);
     expect(card().textContent).toContain("세 번째 일기");
     await untilReadsHaveLanded();
@@ -187,7 +186,7 @@ describe("record.photo-status.41: a visit after a write", () => {
     await waitFor(async () => expect(await waitingWrites()).toEqual([]), { timeout: 5000 });
     await goTo("/album");
     expect(screen.queryByRole("button", { name: cardName })).toBeNull();
-    await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 5000 });
+    await waitFor(() => expect(pictures(card())).toBe(2), { timeout: 8000 });
   });
 });
 

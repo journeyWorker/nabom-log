@@ -174,15 +174,23 @@ test("app.photo.01 app.photo.03: the picker accepts a camera image outside the o
   const { user } = await openApp(`/day/${todayOf()}/review`);
   await toReviewStep(user, "diary");
   await screen.findByRole("button", { name: m.record_photo_add() });
+  // set first: each request takes its time, and then this answers the upload
+  acceptPhotoUpload();
   serverTakesTime(1500);
   // chosen as a person does: a file the input does not accept is not taken, and nothing is made small
   await user.upload(chooser(), new File(["camera"], "camera.webp", { type: "image/webp" }));
   expect(await within(diary()).findByText(m.record_photo_reducing())).toBeTruthy();
 
   reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
-  expect(await screen.findAllByText(new RegExp(m.record_photo_uploading()))).not.toHaveLength(0);
-  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
-});
+  const onTile = within(diary());
+  const going = { name: m.record_photo_name_sending({ n: 1 }) };
+  const tile = await onTile.findByRole("button", going);
+  expect(await within(tile).findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+  // once it is up, the picture is named as one to look at
+  const up = { name: m.record_photo_open({ n: 1 }) };
+  expect(await onTile.findByRole("button", up, { timeout: 15_000 })).toBeTruthy();
+  expect(mockState().record.photos).toHaveLength(1);
+}, 30_000);
 
 test("with a connection a photo that takes its time going up makes no status in the head, and the head counts it among the photos once its upload has failed", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });

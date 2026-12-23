@@ -174,18 +174,26 @@ export interface Lines {
   readonly refused: ReadonlyArray<RecordView>;
 }
 
+/** What the person did with the photos of the lines since the list was opened. */
+interface Acted {
+  readonly erased: ReadonlySet<string>;
+  /** The pictures another one took the place of: the device's answer may still have them for a moment. */
+  readonly replaced: ReadonlySet<string>;
+}
+
 /**
- * The lines as the list holds them: a photo's line stays in the part and the place where the list first showed it,
- * whatever the sending does (it goes up, the server refuses it, another picture takes its place), until the list is
- * opened again or the person erases it (`erased`). Every other record is where the device has it now. Laid over its own
+ * The lines as the list holds them, one for each photo: its line stays in the part and the place where the list first
+ * showed it, whatever the sending does (it goes up, the server refuses it, another picture takes its place), until the
+ * list is opened again or the person erases it. Every other record is where the device has it now. Laid over its own
  * answer it gives the same.
  */
-const linesOver = (held: Lines | undefined, now: Lines, erased: ReadonlySet<string>): Lines => {
+const linesOver = (held: Lines | undefined, now: Lines, { erased, replaced }: Acted): Lines => {
   const photos = new Map(
     [...now.waiting, ...now.refused].flatMap((view) =>
       view.photo === undefined ? [] : [[view.photo.id, view] as const],
     ),
   );
+  /* the photos that have their line */
   const drawn = new Set(
     held === undefined
       ? []
@@ -211,7 +219,10 @@ const linesOver = (held: Lines | undefined, now: Lines, erased: ReadonlySet<stri
     });
     const came = after.flatMap((view): ReadonlyArray<RecordView> => {
       if (view.photo === undefined) return rest.has(view.key) ? [view] : [];
-      return drawn.has(view.photo.id) ? [] : [{ ...view, key: `p:${view.photo.id}` }];
+      const { id } = view.photo;
+      if (drawn.has(id) || replaced.has(id)) return [];
+      drawn.add(id);
+      return [{ ...view, key: `p:${id}` }];
     });
     return newestFirst ? [...came, ...stayed] : [...stayed, ...came];
   };
@@ -239,6 +250,7 @@ export const useRecords = () => {
   /* what the list holds of the photos' lines, and what the person did to them */
   const held = useRef<Lines>(undefined);
   const erased = useRef(new Set<string>());
+  const swapped = useRef(new Set<string>());
   const [edited, setEdited] = useState(0);
 
   const views = useMemo(() => {
@@ -262,7 +274,10 @@ export const useRecords = () => {
   }, [lists, client, today, resending]);
   const lines = useMemo(() => {
     if (views === undefined) return undefined;
-    held.current = linesOver(held.current, views, erased.current);
+    held.current = linesOver(held.current, views, {
+      erased: erased.current,
+      replaced: swapped.current,
+    });
     return held.current;
     // `edited`: a line was told what the person did with it
   }, [views, edited]);
@@ -278,6 +293,7 @@ export const useRecords = () => {
     },
     /** `to` stands where the photo `from` stood: so does its line. */
     replaced: (from: string, to: string) => {
+      swapped.current.add(from);
       const swap = (part: ReadonlyArray<RecordView>): ReadonlyArray<RecordView> =>
         part
           .filter((view) => view.photo?.id !== to)

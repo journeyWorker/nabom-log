@@ -24,6 +24,7 @@ import { http, HttpResponse, delay, type HttpHandler } from "msw";
 import { todayOf } from "../src/shared/lib/dates.ts";
 import { dataFileHandlers } from "./data/index.ts";
 import { failure, inputInvalid, ok } from "./envelope.ts";
+import { noticesHandler } from "./notices.ts";
 import { implementations } from "./operations.ts";
 import { photoHandlers } from "./record/index.ts";
 import { currentScenario } from "./scenario.ts";
@@ -228,6 +229,7 @@ export const handlers: ReadonlyArray<HttpHandler> = [
 
   ...photoHandlers,
   ...dataFileHandlers,
+  noticesHandler,
 
   http.post("*/api/auth/sign-in/social", async ({ request }) => {
     if (currentScenario() === "offline") return HttpResponse.error();

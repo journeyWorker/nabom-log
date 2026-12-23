@@ -18,7 +18,7 @@ import { WeatherRow } from "./weather-row.tsx";
 /**
  * The settings, one screen: the person's card on top, then the groups, each a card of rows: what is kept (the routines and the emotions), what is said to the makers (a
  * report, the reports sent, the records the server refused while there are some), the records' way out and in and the
- * keys, the home screen, and the sign-out. The gear of the growth tab and of the side navigation opens it. A group of
+ * keys, the home screen, the licences of what the app is made with, and the sign-out. The gear of the growth tab and of the side navigation opens it. A group of
  * the list is a screen of its own.
  */
 export function SettingsPage() {
@@ -75,6 +75,9 @@ export function SettingsPage() {
           <SettingsRow to="/settings/tokens" label={m.settings_tokens()} />
           {viewer?.operator === true && <SettingsRow to="/invites" label={m.auth_invites()} />}
           <InstallRow />
+        </SettingsGroup>
+        <SettingsGroup>
+          <SettingsRow to="/settings/licenses" label={m.settings_licenses()} />
         </SettingsGroup>
         <LogoutRow />
       </div>

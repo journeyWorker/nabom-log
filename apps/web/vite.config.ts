@@ -20,6 +20,7 @@ import {
   type BootGuard,
 } from "./src/shared/pwa/boot-guard.ts";
 import { thirdPartyNotices } from "./notices/plugin.ts";
+import { NOTICES_FILE } from "./src/shared/pwa/notices-file.ts";
 import { APP_SHEET } from "./src/shared/pwa/app-sheet.ts";
 
 const require = createRequire(import.meta.url);
@@ -259,6 +260,28 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,wasm,css,html,woff2,webp,png,svg}"],
+        // the notices are no part of an install: the server's as long as it answers (5 s), else the last ones this device was given
+        runtimeCaching: [
+          {
+            urlPattern: `/${NOTICES_FILE}`,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "notices",
+              networkTimeoutSeconds: 5,
+              plugins: [
+                {
+                  // an error of the server, or a page in the file's place, is no answer: it is not kept, and the kept one is given
+                  // (the function is written into `sw.js` as it stands: it names nothing from outside itself)
+                  fetchDidSucceed: async ({ response }) => {
+                    const type = response.headers.get("Content-Type") ?? "";
+                    if (response.ok && type.startsWith("application/json")) return response;
+                    throw new Error("the server did not answer with the notices");
+                  },
+                },
+              ],
+            },
+          },
+        ],
         importScripts: ["/push-sw.js"],
         navigateFallbackDenylist: [/^\/v1\//, /^\/api\//, /^\/mcp/],
       },

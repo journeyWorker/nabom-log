@@ -19,6 +19,7 @@ export function SettingsRow({
     | "/settings/export"
     | "/settings/import"
     | "/settings/tokens"
+    | "/settings/licenses"
     | "/settings/day-start"
     | "/settings/weather"
     | "/settings/weather/region";

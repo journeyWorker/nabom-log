@@ -35,6 +35,7 @@ import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.ind
 import { Route as AppSettingsDayStartRouteImport } from './routes/_app.settings.day-start'
 import { Route as AppSettingsExportRouteImport } from './routes/_app.settings.export'
 import { Route as AppSettingsImportRouteImport } from './routes/_app.settings.import'
+import { Route as AppSettingsLicensesRouteImport } from './routes/_app.settings.licenses'
 import { Route as AppSomedayIndexRouteImport } from './routes/_app.someday.index'
 import { Route as AppSomedayIdRouteImport } from './routes/_app.someday.$id'
 import { Route as AppSomedayPlaceRouteImport } from './routes/_app.someday.place'
@@ -179,6 +180,11 @@ const AppSettingsImportRoute = AppSettingsImportRouteImport.update({
   path: '/settings/import',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsLicensesRoute = AppSettingsLicensesRouteImport.update({
+  id: '/settings/licenses',
+  path: '/settings/licenses',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSomedayIndexRoute = AppSomedayIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -274,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/settings/day-start': typeof AppSettingsDayStartRoute
   '/settings/export': typeof AppSettingsExportRoute
   '/settings/import': typeof AppSettingsImportRoute
+  '/settings/licenses': typeof AppSettingsLicensesRoute
   '/someday/$id': typeof AppSomedayIdRoute
   '/someday/place': typeof AppSomedayPlaceRoute
   '/day/': typeof AppDayIndexRoute
@@ -312,6 +319,7 @@ export interface FileRoutesByTo {
   '/settings/day-start': typeof AppSettingsDayStartRoute
   '/settings/export': typeof AppSettingsExportRoute
   '/settings/import': typeof AppSettingsImportRoute
+  '/settings/licenses': typeof AppSettingsLicensesRoute
   '/someday/$id': typeof AppSomedayIdRoute
   '/someday/place': typeof AppSomedayPlaceRoute
   '/day': typeof AppDayIndexRoute
@@ -355,6 +363,7 @@ export interface FileRoutesById {
   '/_app/settings/day-start': typeof AppSettingsDayStartRoute
   '/_app/settings/export': typeof AppSettingsExportRoute
   '/_app/settings/import': typeof AppSettingsImportRoute
+  '/_app/settings/licenses': typeof AppSettingsLicensesRoute
   '/_app/someday/$id': typeof AppSomedayIdRoute
   '/_app/someday/place': typeof AppSomedayPlaceRoute
   '/_app/day/': typeof AppDayIndexRoute
@@ -398,6 +407,7 @@ export interface FileRouteTypes {
     | '/settings/day-start'
     | '/settings/export'
     | '/settings/import'
+    | '/settings/licenses'
     | '/someday/$id'
     | '/someday/place'
     | '/day/'
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/settings/day-start'
     | '/settings/export'
     | '/settings/import'
+    | '/settings/licenses'
     | '/someday/$id'
     | '/someday/place'
     | '/day'
@@ -478,6 +489,7 @@ export interface FileRouteTypes {
     | '/_app/settings/day-start'
     | '/_app/settings/export'
     | '/_app/settings/import'
+    | '/_app/settings/licenses'
     | '/_app/someday/$id'
     | '/_app/someday/place'
     | '/_app/day/'
@@ -687,6 +699,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsImportRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/licenses': {
+      id: '/_app/settings/licenses'
+      path: '/settings/licenses'
+      fullPath: '/settings/licenses'
+      preLoaderRoute: typeof AppSettingsLicensesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/someday/': {
       id: '/_app/someday/'
       path: '/'
@@ -847,6 +866,7 @@ interface AppRouteChildren {
   AppSettingsDayStartRoute: typeof AppSettingsDayStartRoute
   AppSettingsExportRoute: typeof AppSettingsExportRoute
   AppSettingsImportRoute: typeof AppSettingsImportRoute
+  AppSettingsLicensesRoute: typeof AppSettingsLicensesRoute
   AppRoutinesIndexRoute: typeof AppRoutinesIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
   AppSettingsTokensNewRoute: typeof AppSettingsTokensNewRoute
@@ -873,6 +893,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsDayStartRoute: AppSettingsDayStartRoute,
   AppSettingsExportRoute: AppSettingsExportRoute,
   AppSettingsImportRoute: AppSettingsImportRoute,
+  AppSettingsLicensesRoute: AppSettingsLicensesRoute,
   AppRoutinesIndexRoute: AppRoutinesIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
   AppSettingsTokensNewRoute: AppSettingsTokensNewRoute,

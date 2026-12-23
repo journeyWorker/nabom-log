@@ -10,7 +10,7 @@ import { createElement } from "react";
 import type { InstallGuide as InstallGuideOnThisDevice } from "~/features/install-guide/index.ts";
 import type { usePrefs as usePrefsOnThisDevice } from "~/shared/prefs/index.ts";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vite-plus/test";
-import { NOTICES_FILE } from "../notices/plugin.ts";
+import { NOTICES_FILE } from "~/shared/pwa/notices-file.ts";
 import { MonthView } from "~/widgets/day-calendar/ui/month-view.tsx";
 import { CACHE_VERSION, verdictOf } from "~/shared/auth/persist.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -230,7 +230,7 @@ describe("app.pwa.07: what the service worker keeps", () => {
       .filter((entry) => entry.isFile())
       .map((entry) => `/${join(entry.parentPath, entry.name).slice(dist.length + 1)}`)
       .filter((path) => path !== "/sw.js" && !/^\/workbox-[^/]+\.js$/.test(path))
-      // not the app's frame: nothing of the app loads the notices, and a first install must not grow by them
+      // not the app's frame: the settings' licences ask the server for the notices, and a first install must not grow by them
       .filter((path) => path !== `/${NOTICES_FILE}`)
       // read as the Worker is deployed, and served to nobody: a worker that asked for it would not install
       .filter((path) => path !== "/_headers")
@@ -280,6 +280,37 @@ describe("app.pwa.07: what the service worker keeps", () => {
     expect((await worker.request("/calendar", { navigate: true })).by).toBe("worker");
     await expect(worker.request("/v1/days/2026-11-25")).rejects.toThrow();
     await expect(worker.request("/v1/exports/exp_1/bundle", { navigate: true })).rejects.toThrow();
+  });
+});
+
+describe("app.licenses.08: the licences with no connection", () => {
+  beforeAll(built, BUILD_MS);
+
+  test("app.licenses.08: an install keeps nothing of the notices, and a device that asked for them once has them when the server fails and with no connection", async () => {
+    const path = `/${NOTICES_FILE}`;
+    const worker = await startWorker(dist);
+    await worker.install();
+    await worker.activate();
+    expect(worker.cached()).not.toContain(path);
+
+    await worker.request(path);
+    // asked again, the server is: a new build's file is not hidden behind the kept one
+    const asked = worker.asked.length;
+    await worker.request(path);
+    expect(worker.asked.slice(asked).map((url) => new URL(url).pathname)).toEqual([path]);
+
+    const kept = builtFile(NOTICES_FILE).toString("utf8");
+    const read = async (): Promise<string> => (await worker.request(path)).response.text();
+    // a failure of the server and a page in the file's place give the kept ones, and do not take their place
+    for (const answer of [
+      () => Response.json({ ok: false }, { status: 503 }),
+      () => new Response("<!doctype html>", { headers: { "Content-Type": "text/html" } }),
+    ]) {
+      worker.answers(path, answer);
+      expect(await read()).toBe(kept);
+    }
+    worker.online(false);
+    expect(await read()).toBe(kept);
   });
 });
 

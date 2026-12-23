@@ -95,7 +95,7 @@ export const hidesBar = (pathname: string): boolean => {
  */
 const AS_DIALOG: ReadonlyArray<RegExp> = [
   /^\/(moods|feedback-sent|rejected|invites|routines)$/,
-  /^\/settings(\/(tokens|export|import))?$/,
+  /^\/settings(\/(tokens|export|import|licenses))?$/,
 ];
 
 /** The screens that lay out their own columns across the whole window (the day: its side column is the place of what is put on it next, or the plan of a block; the 할 일 tab: its side column is the page of what was pressed in the list): the shell does not cap their width. */

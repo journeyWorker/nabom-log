@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2026-12-23T14:26:03.477744Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "license-notices",
+  "digest": "sha256:167631ded2105fe3b0dfd185cdce78fabbf617b795cb660eecfbe11ce11dc17c",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "app"
+  ],
+  "summary": "오픈소스 라이선스를 설정에서 보기",
+  "title": "license-notices"
+}

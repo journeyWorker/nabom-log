@@ -38,6 +38,7 @@ export const SCREEN_NAMES: Readonly<Record<string, Say>> = {
   "/settings/weather/region": m.weather_region,
   "/settings/tokens": m.tokens_title,
   "/settings/tokens/new": m.tokens_form_title,
+  "/settings/licenses": m.settings_licenses,
 };
 
 /** The screen's name; a pattern with no name here (a route added and not named) is shown as it is. */

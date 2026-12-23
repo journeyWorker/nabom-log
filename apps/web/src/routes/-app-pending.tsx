@@ -24,6 +24,7 @@ const PAGE_TITLES: Readonly<Record<string, Say>> = {
   "/settings/import": m.backup_import_title,
   "/settings/tokens": m.tokens_title,
   "/settings/tokens/new": m.tokens_form_title,
+  "/settings/licenses": m.settings_licenses,
   "/rejected": m.rejected_title,
   "/feedback": m.feedback_title,
   "/feedback-sent": m.feedback_sent_list,

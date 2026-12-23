@@ -4,6 +4,9 @@
   "settings_export": "내보내기",
   "settings_import": "가져오기",
   "settings_tokens": "접근 키",
+  "settings_licenses": "오픈소스 라이선스",
+  "settings_licenses_source_open": "{url}, 새 탭에서 열려요",
+  "settings_licenses_others": "같은 소스의 패키지 {count}개",
   "settings_day_start": "하루 시작 시각",
   "settings_day_start_error": "시작 시각을 정하지 못했어요. 다시 눌러 주세요."
 }

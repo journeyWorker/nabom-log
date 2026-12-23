@@ -77,6 +77,8 @@ export interface Worker {
   readonly skipped: () => number;
   /** The connection comes and goes. */
   online(on: boolean): void;
+  /** From here on the server answers a file of the build this way (a failure, a page in its place). */
+  answers(path: string, answer: () => Response): void;
 }
 
 /** A path of the build's files to the file, or none. */
@@ -99,7 +101,14 @@ const SERVER_PATH = /^\/(v1|api|mcp)(\/|$)/;
 
 /** The stand-in network: the build's files, the server's answer for its paths, and nothing when it is cut. */
 const networkOf =
-  (dist: string, state: { on: boolean; asked: Array<string> }) =>
+  (
+    dist: string,
+    state: {
+      on: boolean;
+      asked: Array<string>;
+      readonly answers: Map<string, () => Response>;
+    },
+  ) =>
   async (input: RequestInfo | URL): Promise<Response> => {
     const request = new WorkerRequest(input);
     state.asked.push(request.url);
@@ -107,10 +116,15 @@ const networkOf =
     const { pathname } = new URL(request.url);
     if (SERVER_PATH.test(pathname))
       return Response.json({ ok: true, data: "from the server" }, { status: 200 });
+    const answer = state.answers.get(pathname);
+    if (answer !== undefined) return answer();
     const file = fileOf(dist, pathname);
     return file === undefined
       ? new Response("not found", { status: 404 })
-      : new Response(file as BufferSource, { status: 200 });
+      : new Response(file as BufferSource, {
+          status: 200,
+          headers: pathname.endsWith(".json") ? { "Content-Type": "application/json" } : {},
+        });
   };
 
 /** A request as the browser makes it; a navigation is a request whose `mode` is `navigate`, which a script cannot construct. */
@@ -134,7 +148,11 @@ const requestFor = (url: string, method: string, navigate: boolean): Request => 
 export const startWorker = async (dist: string): Promise<Worker> => {
   const listeners = new Map<string, Array<Listener>>();
   const stores = new Map<string, FakeCache>();
-  const net = { on: true, asked: [] as Array<string> };
+  const net = {
+    on: true,
+    asked: [] as Array<string>,
+    answers: new Map<string, () => Response>(),
+  };
   let skipped = 0;
 
   const scope = {
@@ -241,5 +259,6 @@ export const startWorker = async (dist: string): Promise<Worker> => {
     online: (on) => {
       net.on = on;
     },
+    answers: (path, answer) => void net.answers.set(path, answer),
   };
 };

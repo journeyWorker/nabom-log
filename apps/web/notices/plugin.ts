@@ -5,23 +5,14 @@
  * `rollup-plugin-license` reads what the bundler put into the chunks, in the page's build and in every Web Worker's (Vite's
  * `build.license` reads the page's only). What no bundler sees (a font, the codec inside a `.wasm`, the service worker,
  * style sheets, copied or generated source) is listed in `notices.json`, with the texts in `licenses/`. A package without
- * an identifier, a source or a text stops the build. Nothing loads the file: it is fetched by whoever shows it.
+ * an identifier, a source or a text stops the build. The app does not load the file as it opens: the settings' licences
+ * ask for it when they are opened.
  */
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import license, { type Dependency } from "rollup-plugin-license";
 import type { Plugin } from "vite-plus";
-
-export const NOTICES_FILE = "third-party-notices.json";
-
-export interface Notice {
-  readonly name: string;
-  /** Not there for source copied into the repository, which has no release of its own. */
-  readonly version?: string;
-  readonly license: string;
-  readonly source: string;
-  readonly text: string;
-}
+import { NOTICES_FILE, type Notice } from "../src/shared/pwa/notices-file.ts";
 
 /** A file of an installed package. */
 interface PackageFile {
@@ -236,7 +227,12 @@ const gather = (
 
   // rollup-plugin-license skips a private or a nameless package without a word: every package whose code is in a chunk
   // must have been met above (the workspace's own `@nabom/*` are ours)
-  for (const dir of shipped) {
+  const packages = [...shipped];
+  if (packages.length === 0)
+    problems.push(
+      "no package was found in the chunks: their modules are not under node_modules as the notices look for them",
+    );
+  for (const dir of packages) {
     const { name, version } = manifestOf(dir);
     if (!name || !version)
       problems.push(`${dir}: its code ships and its package.json has no name and version`);

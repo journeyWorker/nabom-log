@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { build } from "vite";
 import { afterAll, describe, expect, it } from "vite-plus/test";
-import { NOTICES_FILE, type Notice, thirdPartyNotices } from "../notices/plugin.ts";
+import { NOTICES_FILE, type Notice } from "~/shared/pwa/notices-file.ts";
+import { thirdPartyNotices } from "../notices/plugin.ts";
 
 const roots: Array<string> = [];
 afterAll(() => {
@@ -85,7 +86,8 @@ describe("the third-party notices of a web build", () => {
 
   it("name what notices.json lists and no bundle shows", async () => {
     const notices = await built({
-      "main.js": "console.log(1);",
+      "main.js": `import shown from "shown"; console.log(shown);`,
+      ...dependency("shown", true),
       "notices/notices.json": JSON.stringify({
         installed: [{ package: "style-only" }],
         written: [
@@ -104,6 +106,7 @@ describe("the third-party notices of a web build", () => {
     });
     expect(notices.map(({ name, text }) => [name, text])).toEqual([
       ["A Font", "the licence of the font"],
+      ["shown", "the licence of shown"],
       ["style-only", "the licence of style-only"],
     ]);
   });
@@ -118,13 +121,88 @@ describe("the third-party notices of a web build", () => {
     await expect(failed).rejects.toThrow(/unsourced@1\.0\.0: no source URL/);
   });
 
-  it("stop the build for a package whose code ships and that has no notice", async () => {
+  it("stop the build for a package whose code ships and that has no notice, the worker's too", async () => {
     // a private package is one the scan leaves out without a word
-    await expect(
+    const failed = built({
+      "main.js": `import hidden from "page-hidden"; console.log(hidden); ${WORKER}`,
+      "worker.js": `import hidden from "worker-hidden"; postMessage(hidden);`,
+      ...dependency("page-hidden", true, { private: true }),
+      ...dependency("worker-hidden", true, { private: true }),
+    });
+    await expect(failed).rejects.toThrow(
+      /page-hidden@1\.0\.0: its code ships and it has no notice/,
+    );
+    await expect(failed).rejects.toThrow(
+      /worker-hidden@1\.0\.0: its code ships and it has no notice/,
+    );
+  });
+
+  it("stop the build that finds no package in its chunks", async () => {
+    await expect(built({ "main.js": "console.log(1);" })).rejects.toThrow(
+      /no package was found in the chunks/,
+    );
+  });
+
+  it("put a package's NOTICE after its licence", async () => {
+    const notices = await built({
+      "main.js": `import noted from "noted"; console.log(noted);`,
+      ...dependency("noted", true),
+      "node_modules/noted/NOTICE": "the notice of noted\n",
+    });
+    expect(notices.map(({ text }) => text)).toEqual([
+      "the licence of noted\n\nthe notice of noted",
+    ]);
+  });
+
+  it("give a package with no licence file the text listed for it, while it keeps that licence", async () => {
+    const under = (license: string) =>
       built({
-        "main.js": `import hidden from "hidden"; console.log(hidden);`,
-        ...dependency("hidden", true, { private: true }),
-      }),
-    ).rejects.toThrow(/hidden@1\.0\.0: its code ships and it has no notice/);
+        "main.js": `import bare from "bare"; console.log(bare);`,
+        ...dependency("bare", false, { license }),
+        "notices/notices.json": JSON.stringify({
+          installed: [],
+          written: [],
+          missingTexts: { bare: { license: "MIT", textFile: "licenses/bare.txt" } },
+        }),
+        "notices/licenses/bare.txt": "the text put by for bare\n",
+      });
+    expect((await under("MIT")).map(({ text }) => text)).toEqual(["the text put by for bare"]);
+    await expect(under("ISC")).rejects.toThrow(
+      /bare@1\.0\.0: its licence is ISC, the text listed under missingTexts is MIT/,
+    );
+  });
+
+  it("read a written entry's version from the package that holds it, and stop when the shipped file says another", async () => {
+    const holding = (inside: string) =>
+      built({
+        "main.js": `import holder from "holder"; console.log(holder);`,
+        ...dependency("holder", true, { bundled: { codec: "2.5.0" } }),
+        "node_modules/holder/codec.wasm": `codec ${inside}`,
+        "notices/notices.json": JSON.stringify({
+          installed: [],
+          written: [
+            {
+              name: "codec",
+              versionFrom: { package: "holder", field: "bundled.codec" },
+              license: "LGPL-3.0-or-later",
+              source: "https://example.com/codec/v{version}",
+              textFile: "licenses/codec.txt",
+              inFile: { package: "holder", path: "codec.wasm" },
+            },
+          ],
+          missingTexts: {},
+        }),
+        "notices/licenses/codec.txt": "the licence of codec\n",
+      });
+    expect((await holding("2.5.0")).find(({ name }) => name === "codec")).toEqual({
+      name: "codec",
+      version: "2.5.0",
+      license: "LGPL-3.0-or-later",
+      source: "https://example.com/codec/v2.5.0",
+      text: "the licence of codec",
+    });
+    await expect(holding("2.6.0")).rejects.toThrow(
+      /codec: holder\/codec\.wasm does not say version 2\.5\.0/,
+    );
   });
 });

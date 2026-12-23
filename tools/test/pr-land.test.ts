@@ -252,6 +252,18 @@ test("ff.sh waits for checks to appear and allows optional jobs to skip", () => 
   expect(gh.main()).toBe(LANDED);
 });
 
+test("ff.sh does not wait for another agent's review that has not been given", () => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }],
+      checks: { [LANDED]: [...PASSED, ["agent-review", "pending"]] },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("FF-PUSHED");
+  expect(gh.main()).toBe(LANDED);
+});
+
 test.each([
   ["check is missing", [["atip", "pass"]]],
   [
@@ -262,6 +274,7 @@ test.each([
     ],
   ],
   ["a check was cancelled", [...PASSED, ["e2e", "cancel"]]],
+  ["another agent's review says no", [...PASSED, ["agent-review", "fail"]]],
 ] as const)("ff.sh does not fast-forward when %s", (_reason, checks) => {
   const gh = stubbed(
     {

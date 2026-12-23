@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ff.sh <land-branch> [sha]: wait for every check of the open PR land/<land-branch> on journeyWorker/nabom-log, and
-# fast-forward main only when `check` and `atip` pass and every other bucket is `pass` or `skipping`.
+# fast-forward main only when `check` and `atip` pass and every other bucket is `pass` or `skipping`. `agent-review` is
+# another agent's answer: it is not waited for (it stays pending until one is given), and one that says no holds main.
 # The JSON buckets decide, not the table's display or the exit code alone. Allow six retries for unreported checks.
 # The PR is the open one whose head is the commit: a branch name also names every closed or merged PR that once had it,
 # and `gh pr checks <branch>` falls back to one of those, whose checks are another commit's (PR #43, merged at d87f88db,
@@ -60,7 +61,7 @@ while :; do
         esac
         ;;
       skipping) if [ "$name" != main-failed ]; then dispatch=true; fi ;;
-      pending) pending=true ;;
+      pending) if [ "$name" != agent-review ]; then pending=true; fi ;;
       fail | cancel) failed=true ;;
       *) echo "NOT-MERGED: unknown check bucket '$bucket' for $name"; exit 1 ;;
     esac

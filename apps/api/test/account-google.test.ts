@@ -1,5 +1,12 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vite-plus/test";
-import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
+import {
+  fixedClock,
+  signInAs,
+  startApi,
+  type StartedApi,
+  testBindings,
+} from "../../../tools/test-support/api.ts";
+import { webHandler } from "../src/app-layer.ts";
 import { logged } from "../src/request-log.ts";
 import { exported } from "./data-support.ts";
 import { cleanJpeg, photoId, upload } from "./record-support.ts";
@@ -294,5 +301,46 @@ describe("a login that goes on being used", () => {
       { status: 401, failure_code: "AUTH_REQUIRED", session_cookie: false },
     ]);
     expect(JSON.stringify(lines)).not.toContain("gone.signature");
+  });
+
+  test("account.login.20: requests of two people in flight together are each answered with their own cookie and no other", async () => {
+    const first = await signedIn("first");
+    const second = await signedIn("second");
+    const photo = photoId();
+    expect((await upload(api, first.cookie, photo, { image: cleanJpeg(10) })).status).toBe(200);
+    // an app over the same store whose photo files wait: the first person's requests stay in flight, renewed already
+    let waiting = 0;
+    const allWaiting = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const media = {
+      get: async (key: string) => {
+        waiting += 1;
+        if (waiting === 3) allWaiting.resolve();
+        await release.promise;
+        return api.media.get(key);
+      },
+    } as unknown as R2Bucket;
+    const web = webHandler(testBindings(api.db, media), { clock: fixedClock });
+    const send = async (cookie: string, path: string) => {
+      const response = await web.handler(
+        new Request(`http://localhost:5173${path}`, { headers: { cookie } }),
+      );
+      await response.arrayBuffer();
+      return { status: response.status, cookies: response.headers.getSetCookie() };
+    };
+    later(2 * HOUR);
+    const held = [1, 2, 3].map(() => send(first.cookie, `/v1/photos/${photo}/thumbnail`));
+    await allWaiting.promise;
+    const between = await Promise.all([1, 2, 3].map(() => send(second.cookie, "/v1/whoami")));
+    release.resolve();
+    for (const [person, answers] of [
+      [first, await Promise.all(held)],
+      [second, between],
+    ] as const) {
+      expect(answers.map((each) => each.status)).toEqual([200, 200, 200]);
+      expect(answers.filter((each) => each.cookies.length > 1)).toEqual([]);
+      expect(new Set(answers.flatMap((each) => each.cookies))).toEqual(new Set([person.line]));
+    }
+    await web.dispose();
   });
 });

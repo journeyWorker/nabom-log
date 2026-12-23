@@ -209,3 +209,14 @@ Feature: account login
     Given 끝난 세션의 쿠키를 가진 요청과 쿠키가 없는 요청이 있다
     When 401로 답하고 요청 로그를 남긴다
     Then 로그 줄에 오류 코드와 세션 쿠키 유무가 있고 쿠키 값은 없다
+
+  # canon: {"schema":1,"at":"2026-12-23T07:10:08Z","actor":{"agent_id":"SessionCookie","role":"implementer"}}
+  @subject:account
+  @lane:behavior
+  @case:edge
+  @flow:google-login.F3
+  @account.login.20
+  Scenario: 두 사람의 요청이 겹쳐도 각 응답에는 자기 세션 쿠키만 실린다
+    Given 로그인한 지 한 시간이 지난 두 사람이 있다
+    When 한 사람의 요청들이 끝나기 전에 다른 사람의 요청들이 간다
+    Then 각 응답에 실린 쿠키는 그 요청을 보낸 사람의 것 하나뿐이고 두 사람 모두 자기 쿠키를 받는다

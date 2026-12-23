@@ -249,19 +249,27 @@ describe("a finger put on the calendar while it is on its way", () => {
     await tab.close();
   }, 120_000);
 
-  test("does not press the day it came down on, and the next press does", async () => {
+  test("does not press the day it came down on, and the next press does, a key's or a reader's too though the one that stopped it ended with no click", async () => {
     if (lab === undefined) throw new Error("the lab did not start");
     const tab = await lab.openCalendar(384, 778);
     await evenFrames(tab);
-    const press = `
+    const aDay = `
       const box = scroller.getBoundingClientRect();
-      const day = [...scroller.querySelectorAll("[data-date]")].find((each) => { const at = each.getBoundingClientRect(); return at.top >= box.top && at.bottom <= box.bottom; });
-      for (const type of ["pointerdown", "pointerup"]) day.dispatchEvent(new PointerEvent(type, { pointerType: "touch", clientX: 190, clientY: 400, bubbles: true }));
-      day.click();`;
-    await tab.evaluate(onTheWay(`${press} return done(true);`));
+      const day = [...scroller.querySelectorAll("[data-date]")].find((each) => { const at = each.getBoundingClientRect(); return at.top >= box.top && at.bottom <= box.bottom; });`;
+    const touch = `${aDay}
+      for (const type of ["pointerdown", "pointerup"]) day.dispatchEvent(new PointerEvent(type, { pointerType: "touch", clientX: 190, clientY: 400, bubbles: true }));`;
+    // a finger's click counts its press (`detail`)
+    await tab.evaluate(
+      onTheWay(
+        `${touch} day.dispatchEvent(new MouseEvent("click", { detail: 1, bubbles: true })); return done(true);`,
+      ),
+    );
     await atRest(tab);
     expect(await tab.evaluate<string>("location.pathname")).toBe("/calendar");
-    await tab.evaluate(`(() => { const scroller = ${SCROLLER}; ${press} })()`);
+    await tab.evaluate(onTheWay(`${touch} return done(true);`));
+    await atRest(tab);
+    // a click alone that counts none, as Enter and a reader send it
+    await tab.evaluate(`(() => { const scroller = ${SCROLLER}; ${aDay} day.click(); })()`);
     await untilTrue(tab, `location.pathname.startsWith("/day/")`);
     await tab.close();
   }, 120_000);

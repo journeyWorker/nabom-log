@@ -10,13 +10,13 @@ import {
 } from "react";
 import { m } from "../i18n/index.ts";
 import { MINUTE_STEP, partsOfTime, timeOfParts, type ClockTime } from "../lib/clock.ts";
-import { SHEET_NO_DRAG } from "./motion/index.ts";
+import { moveScroll, SHEET_NO_DRAG, useReducedMotion } from "./motion/index.ts";
 
 /** The height of a line: the 44px of a target. */
 const LINE = 44;
 /** Lines seen in a column: the chosen one in the middle and two above and under it. */
 const SEEN = 5;
-/** ms after the last scroll that the line in the middle is taken as the choice. */
+/** ms the column has stood, as the frames find it, before the line in the middle is taken as the choice. */
 const SETTLE = 120;
 /** ms in which the digits typed on a column are one number (`1`, `2` is 12). */
 const TYPED = 700;
@@ -34,7 +34,10 @@ export interface TimeOption<Value extends string> {
  * the column rolls, the line that passes the middle is drawn bold at each frame (read from the scroll), so the finger
  * sees what it is on; the choice is taken only when the roll stops, because a chosen line is rolled to the middle (and
  * the minute column drops a minute between two steps once another is chosen), which would pull the column under the
- * finger. The keyboard and a screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys
+ * finger. That it has stopped is seen in the frames, never by a timer: on a page that is busy a timer comes due before
+ * the page has heard how far the column has rolled, and would take a line it was only passing. A chosen line is rolled
+ * to by the app's own move (`moveScroll`): nothing on its way is chosen, and a finger that rolls the column or a wheel
+ * ends it. The keyboard and a screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys
  * go to the line before and after, Home and End to the first and the last, the digits to the line of that number, and
  * the chosen line is the active one a reader reads (`aria-activedescendant`, the WAI-ARIA listbox). A press on a line
  * chooses it. A drag on a column rolls it and does not drag the sheet it is in. `autoFocus`: the column takes the focus
@@ -54,10 +57,12 @@ export function TimeColumn<Value extends string>({
   readonly autoFocus?: boolean;
 }) {
   const id = useId();
+  const reduce = useReducedMotion();
   const list = useRef<HTMLDivElement>(null);
   const drawn = useRef(false);
-  const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const frame = useRef(0);
+  /* the watch for the column to stand, after it has scrolled, and a move to the chosen line that is on its way */
+  const watching = useRef(0);
+  const moving = useRef<(() => void) | undefined>(undefined);
   const typed = useRef({ text: "", at: 0 });
   const at = Math.max(
     0,
@@ -68,31 +73,80 @@ export function TimeColumn<Value extends string>({
   const lineInMiddle = (element: HTMLElement): number =>
     Math.min(Math.max(Math.round(element.scrollTop / LINE), 0), options.length - 1);
 
+  const choose = (index: number): void => {
+    const option = options[Math.min(Math.max(index, 0), options.length - 1)];
+    if (option !== undefined && option.value !== value) onChange(option.value);
+  };
+  /* a watch that was begun at one drawing chooses by what the column is given when it ends */
+  const latest = useRef(choose);
+  latest.current = choose;
+
+  const unwatch = (): void => {
+    cancelAnimationFrame(watching.current);
+    watching.current = 0;
+  };
+  const halt = (): void => moving.current?.();
+  const watch = (): void => {
+    let top = Number.NaN;
+    let since = 0;
+    let stood = 0;
+    const look = (now: number): void => {
+      const element = list.current;
+      if (element === null) return;
+      setMiddle(lineInMiddle(element));
+      if (element.scrollTop === top) stood += 1;
+      else {
+        top = element.scrollTop;
+        since = now;
+        stood = 0;
+      }
+      if (stood >= 2 && now - since >= SETTLE) {
+        watching.current = 0;
+        latest.current(lineInMiddle(element));
+        return;
+      }
+      watching.current = requestAnimationFrame(look);
+    };
+    watching.current = requestAnimationFrame(look);
+  };
+
   /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */
   useLayoutEffect(() => {
     const element = list.current;
     if (element === null) return;
-    if (Math.abs(element.scrollTop - at * LINE) >= 1) {
-      element.style.scrollBehavior = drawn.current ? "" : "auto";
-      element.scrollTop = at * LINE;
+    halt();
+    const to = at * LINE;
+    if (Math.abs(element.scrollTop - to) >= 1) {
+      if (!drawn.current) element.scrollTop = to;
+      else {
+        unwatch();
+        /* a column that snaps takes every write to a line: it does not snap while it is moved */
+        element.style.scrollSnapType = "none";
+        const end = (): void => {
+          moving.current = undefined;
+          element.style.scrollSnapType = "";
+        };
+        const stop = moveScroll(element, to, !reduce, { stood: end, gaveUp: end });
+        moving.current = () => {
+          stop();
+          end();
+        };
+      }
     }
     drawn.current = true;
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once for each line that is chosen
   }, [at]);
   useEffect(() => {
     if (autoFocus) list.current?.focus({ preventScroll: true });
   }, [autoFocus]);
   useEffect(
     () => () => {
-      clearTimeout(settle.current);
-      cancelAnimationFrame(frame.current);
+      halt();
+      unwatch();
     },
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- as the column goes; both read the refs alone
     [],
   );
-
-  const choose = (index: number): void => {
-    const option = options[Math.min(Math.max(index, 0), options.length - 1)];
-    if (option !== undefined && option.value !== value) onChange(option.value);
-  };
 
   const key = (event: KeyboardEvent<HTMLDivElement>): void => {
     const moves: Partial<Record<string, number>> = {
@@ -125,20 +179,17 @@ export function TimeColumn<Value extends string>({
       aria-activedescendant={`${id}-${at}`}
       {...{ [SHEET_NO_DRAG]: "" }}
       onKeyDown={key}
+      onWheel={halt}
+      /* the browser rolls the column with the finger from here on */
+      onPointerCancel={halt}
       onScroll={() => {
-        if (frame.current === 0)
-          frame.current = requestAnimationFrame(() => {
-            frame.current = 0;
-            if (list.current !== null) setMiddle(lineInMiddle(list.current));
-          });
-        clearTimeout(settle.current);
-        settle.current = setTimeout(() => {
-          const element = list.current;
-          if (element !== null) choose(lineInMiddle(element));
-        }, SETTLE);
+        const element = list.current;
+        if (element === null) return;
+        if (moving.current !== undefined) setMiddle(lineInMiddle(element));
+        else if (watching.current === 0) watch();
       }}
       style={{ height: SEEN * LINE, paddingBlock: ((SEEN - 1) / 2) * LINE }}
-      className="relative w-20 snap-y snap-mandatory overflow-y-auto overscroll-contain scroll-smooth rounded-control outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+      className="relative w-20 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-control outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
     >
       {options.map((option, index) => (
         <div

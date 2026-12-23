@@ -9,7 +9,6 @@ import {
   type RefObject,
   type WheelEvent,
 } from "react";
-import { cubicBezier } from "motion/react";
 import { monthOf, todayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
 import { TILE_GAP } from "~/shared/ui/index.ts";
 import {
@@ -25,7 +24,7 @@ import {
   visibleIndex,
   type Strip,
 } from "./months.ts";
-import { DURATIONS, EASES, useReducedMotion } from "~/shared/ui/motion/index.ts";
+import { moveScroll, useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** A day tile in the calendar tab is never lower than this: when the window is shorter the calendar is scrolled (D58). */
 export const TILE_FLOOR = 96;
@@ -42,10 +41,6 @@ const SETTLED_MS = 160;
 const SWIPE = 56;
 /** A month this near to the one in the window is slid to; one that is farther is gone to at once. */
 const NEAR = 2;
-const SLIDE_MS = DURATIONS.base * 1000;
-const slide = cubicBezier(...EASES.enter);
-/** The frames a window that does not stay at its month is put back there for: one with no height of its own yet has one within these. */
-const HOLD_FRAMES = 60;
 
 export interface MonthScroll {
   readonly scroller: RefObject<HTMLDivElement | null>;
@@ -65,7 +60,10 @@ export interface MonthScroll {
     readonly onPointerDown: (event: PointerEvent) => void;
     readonly onPointerUp: (event: PointerEvent) => void;
     readonly onPointerCancel: () => void;
-    readonly onClickCapture: (event: { stopPropagation: () => void }) => void;
+    readonly onClickCapture: (event: {
+      readonly detail: number;
+      stopPropagation: () => void;
+    }) => void;
   };
   /** The person scrolls the window by a key: a move that is on its way ends where it is. */
   readonly takeOver: () => void;
@@ -84,11 +82,9 @@ export interface MonthScroll {
  * with most of the window is the one the head names, a month asked for is scrolled to, and a swipe across turns one.
  * In `fill` the tile is the height that puts five weeks in the window (96px at the least).
  *
- * A move to a month is the app's own, frame by frame, and never `scrollTo({ behavior: "smooth" })`. Chrome runs that one
- * off the main thread: a page that is busy hears nothing of it for a while, cannot tell whether it has ended, and what it
- * writes to `scrollTop` meanwhile has the part it has not heard of added to it, so the window goes past the month. Until
- * the window stands at its month the move is not over and the months that go by are not named; the person's hand (a
- * finger, the wheel, a key) ends it where it is, and another month asked for goes on from there.
+ * A move to a month is the app's own, frame by frame (`moveScroll`, which says why the browser's smooth scroll is not
+ * used). Until the window stands at its month the move is not over and the months that go by are not named; the person's
+ * hand (a finger, the wheel, a key) ends it where it is, and another month asked for goes on from there.
  *
  * A calendar that is chosen from (`openDay`) opens with the week of that day at the top of the window, so the weeks
  * after it are in sight: on the last days of a month the next month's first week is there, not a month of days that
@@ -212,55 +208,42 @@ export function useMonthScroll({
     name(visibleIndex(stripRef.current, element.scrollTop, heightRef.current));
   }, [draw, settle, name]);
 
-  /* takes the window to `top`, slid or at once. It is there when two frames in a row find it there: a scroll the browser had not told of yet (the wheel's, a fling's) can still take it away, and it is put back */
+  /* takes the window to `top`, slid or at once: the move is on its way until the window stands there */
   const moveTo = useCallback(
     (top: number, slides: boolean): void => {
       const element = scroller.current;
       if (element === null) return;
       moving.current?.stop();
       window.clearTimeout(settling.current);
-      const from = element.scrollTop;
       const there = rangeAt(stripRef.current, top, heightRef.current, heightRef.current / 2);
       if (slides) {
         /* every month on the way is drawn once, before it moves */
-        const here = rangeAt(stripRef.current, from, heightRef.current, heightRef.current / 2);
+        const here = rangeAt(
+          stripRef.current,
+          element.scrollTop,
+          heightRef.current,
+          heightRef.current / 2,
+        );
         drawRange(Math.min(here.first, there.first), Math.max(here.last, there.last));
       } else {
         drawRange(there.first, there.last);
-        element.scrollTop = top;
       }
-      const begun = performance.now();
-      let arrived = !slides;
-      let stood = 0;
-      let held = 0;
-      const next = (now: number): void => {
-        if (arrived) {
-          stood = Math.abs(element.scrollTop - top) <= 1 ? stood + 1 : 0;
-          held += 1;
-          if (stood === 2) {
-            moving.current = undefined;
-            draw(element.scrollTop);
-            settle();
-            return;
-          }
-          if (held > HOLD_FRAMES) {
-            moving.current = undefined;
-            /* it cannot stand there: the month named is the one it stands at, unless it is not laid out and stands nowhere */
-            if (element.clientHeight > 0) follow();
-            return;
-          }
-        }
-        /* a frame can be told a time just before the press it follows */
-        const gone = Math.min(1, Math.max(0, (now - begun) / SLIDE_MS));
-        arrived ||= gone === 1;
-        element.scrollTop = arrived ? top : from + (top - from) * slide(gone);
-        frame = requestAnimationFrame(next);
-      };
-      let frame = requestAnimationFrame(next);
+      const stop = moveScroll(element, top, slides, {
+        stood: () => {
+          moving.current = undefined;
+          draw(element.scrollTop);
+          settle();
+        },
+        gaveUp: () => {
+          moving.current = undefined;
+          /* it cannot stand there: the month named is the one it stands at, unless it is not laid out and stands nowhere */
+          if (element.clientHeight > 0) follow();
+        },
+      });
       moving.current = {
         slides,
         stop: () => {
-          cancelAnimationFrame(frame);
+          stop();
           moving.current = undefined;
         },
       };
@@ -382,10 +365,11 @@ export function useMonthScroll({
       spent.current = false;
       letGo();
     },
-    onClickCapture: (event: { stopPropagation: () => void }): void => {
+    /* the click of the finger or the mouse that was spent; a key's press or a reader's counts no press (`detail` 0) and is heard, though the one that was spent ended with no click */
+    onClickCapture: (event: { readonly detail: number; stopPropagation: () => void }): void => {
       if (!spent.current) return;
       spent.current = false;
-      event.stopPropagation();
+      if (event.detail !== 0) event.stopPropagation();
     },
   };
 

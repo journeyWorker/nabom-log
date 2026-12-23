@@ -30,6 +30,15 @@ write:
 # The language briefs are written in: templates and prose rules ship for
 # `en` and `ko`; any other tag gets `en` headings and the structure rules.
 language: ko
+# A feature brief links the section of the design it builds (`path#anchor`), in its `Source:` line or `## Materials`: a
+# decision in docs/design/decisions, a page of the design system, or the architecture. `canon briefs check` and the
+# approval stop without it; a brief approved before this and a chore are not stopped. Work the design does not have needs
+# a `waive:` with `rule: brief.design-ref` that says where you looked and who said to go on.
+briefs:
+  require_refs:
+    design:
+      paths: ["docs/design/**/*.md", "docs/architecture/**/*.md"]
+      anchor: true
 # Harnesses the canon skill is installed for: any of claude, codex, omp, pi
 # (`[]` for none). `canon skills-install`, `canon skills-check` and `canon skills-doctor`
 # follow this list; `canon skills-install --harness <name>` (once per name) or `--no-harness` rewrites it.

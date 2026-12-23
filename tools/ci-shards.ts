@@ -9,8 +9,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { BaseSequencer, type TestSpecification } from "vite-plus/test/node";
 
-/** What the audit, `bun run check` and the web build take of the first job's four workers, in file seconds. */
-export const FIRST_JOB_ALSO = 70;
+/**
+ * What the audit, `bun run check` and the web build take of the first job, in file seconds: under 20 s of its time (run
+ * 51283240523: 12 s of `check`, 4 s of the build), in which its workers would have run some 60 s of files.
+ */
+export const FIRST_JOB_ALSO = 60;
 
 /** One job's part of a run: what `NABOM_SHARD_PLAN` holds. `text`: a change of text only, which runs no test. */
 export interface Plan {

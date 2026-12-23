@@ -9,7 +9,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import type * as TelemetryModule from "~/shared/telemetry/index.ts";
-import { useApp, waitFor } from "./support/dom.tsx";
+import { screen, useApp, waitFor } from "./support/dom.tsx";
 import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
 import { stripGone } from "./support/photo-pick.ts";
 import { holdLock, installLocks, removeLocks } from "./support/locks.ts";
@@ -247,26 +247,8 @@ test("record.photo.27: a place another window marked and then makes again is loo
     other = await holdLock(`nabom-photo-row:${FIRST}`);
     await store?.photoSlots.put(slot);
     await waitFor(() => expect(tiles()).toEqual(["turning"]), PICK_WAIT);
-    await act(async () => other.release());
-    await waitFor(() => expect(onServer()).toEqual(["x"]), PICK_WAIT);
-  } finally {
-    removeLocks();
-  }
-});
-
-test("record.photo.27: an original another window closed on while making it small is made once its lock goes", async () => {
-  await startDiary();
-  takeUploads();
-  await addPlace(FIRST, { original: true });
-  await keepOriginal(FIRST, "x");
-  installLocks();
-  try {
-    const other = await holdLock(`nabom-photo-row:${FIRST}`);
-    const resumed = watchResume();
-    await openDiary();
-    await resumed();
+    // nothing of it was made here while the other window held it
     expect(reduce.next).not.toHaveBeenCalled();
-    expect(tiles()).toEqual(["turning"]);
     await act(async () => other.release());
     await waitFor(() => expect(onServer()).toEqual(["x"]), PICK_WAIT);
     await waitFor(() => expect(tiles()).toEqual(["x"]), PICK_WAIT);
@@ -290,6 +272,10 @@ test("record.photo.26: a place with nothing to judge takes no lock, so another w
     await openDiary();
     // the last of the three is judged, so the two before it have been passed
     await waitFor(() => expect(tiles()).toEqual(["turning", "failed", "failed"]), PICK_WAIT);
+    // and the lost one is said, while the other window is still making photos small
+    expect(
+      await screen.findByText(m.record_photo_reduce_failed({ count: 1 }), {}, PICK_WAIT),
+    ).toBeTruthy();
     const names = asked.mock.calls.map(([name]) => name);
     expect(names).toContain(`nabom-photo-row:${THIRD}`);
     expect(names).not.toContain(`nabom-photo-row:${FIRST}`);

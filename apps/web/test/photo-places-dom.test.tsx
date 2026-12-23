@@ -48,7 +48,7 @@ beforeEach(() => {
   reducing();
 });
 
-test("record.photo.21: one photo the device cannot keep does not stop the others, and goes into its own place on a second try", async () => {
+test("record.photo.21 record.photo.22: every picked file is read in the picking event, and one the device cannot keep does not stop the others and goes into its own place on a second try", async () => {
   await startDiary();
   takeUploads();
   // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
@@ -62,8 +62,16 @@ test("record.photo.21: one photo the device cannot keep does not stop the others
       throw new DOMException("the storage is full", "QuotaExceededError");
     return add.apply(this, asked);
   });
+  const reads = vi.spyOn(FileReader.prototype, "readAsArrayBuffer");
   try {
     pick("a", "b", "c");
+    // nothing is awaited here: a read begun later can fail on some devices
+    expect(reads.mock.calls.map(([file]) => (file as File).name)).toEqual([
+      "a.jpg",
+      "b.jpg",
+      "c.jpg",
+    ]);
+    reads.mockRestore();
     const alert = await strip(1);
     expect(alert.textContent).toContain(m.record_photo_why_storage());
     await waitFor(() => expect(tiles()).toEqual(["a", "failed", "c"]), PICK_WAIT);
@@ -71,6 +79,7 @@ test("record.photo.21: one photo the device cannot keep does not stop the others
     press(alert, m.record_photo_retry());
     await waitFor(() => expect(onServer()).toEqual(["a", "b", "c"]), PICK_WAIT);
   } finally {
+    reads.mockRestore();
     full.mockRestore();
   }
 });
@@ -145,7 +154,7 @@ test("record.photo.23: after a chooser left with nothing, photos added by 사진
   }
 });
 
-test("record.photo.24: a strip of an unread photo and an unopenable one says the read, and its second try fills the unread place alone", async () => {
+test("record.photo.24 record.photo.25: a strip of an unread photo and an unopenable one says the read, each failed tile is told apart by where it stands, and the second try fills the unread place alone", async () => {
   reducing({ c: "format" });
   await startDiary();
   takeUploads();
@@ -155,6 +164,12 @@ test("record.photo.24: a strip of an unread photo and an unopenable one says the
     const alert = await strip(2);
     expect(alert.textContent).toContain(m.record_photo_why_read());
     await waitFor(() => expect(tiles()).toEqual(["failed", "b", "failed", "d"]), PICK_WAIT);
+    // record.photo.25: the photo between them is named by its tile too
+    expect(failedTiles().map((tile) => tile.getAttribute("aria-label"))).toEqual([
+      m.record_photo_not_up_at({ n: 1, total: 4 }),
+      m.record_photo_not_up_at({ n: 3, total: 4 }),
+    ]);
+    expect(screen.getByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeTruthy();
     chooseNext("again", "more");
     press(alert, m.record_photo_retry());
     await waitFor(() => expect(onServer()).toEqual(["again", "b", "d", "more"]), PICK_WAIT);
@@ -239,35 +254,6 @@ test("record.photo.25: 닫기 leaves the place, and only 지우기 with its ques
   await openDiary();
   await resumed();
   expect(tiles()).toEqual(["a"]);
-});
-
-test("record.photo.22: every picked file is being read before the picking event ends", async () => {
-  await startDiary();
-  takeUploads();
-  const reads = vi.spyOn(FileReader.prototype, "readAsArrayBuffer");
-  try {
-    pick("a", "b");
-    // nothing is awaited here: a read begun later can fail on some devices
-    expect(reads.mock.calls.map(([file]) => (file as File).name)).toEqual(["a.jpg", "b.jpg"]);
-    await waitFor(() => expect(onServer()).toEqual(["a", "b"]), PICK_WAIT);
-  } finally {
-    reads.mockRestore();
-  }
-});
-
-test("record.photo.25: each failed tile is told apart by where it stands", async () => {
-  reducing({ a: "format", c: "size" });
-  await startDiary();
-  takeUploads();
-  pick("a", "b", "c");
-  await strip(2);
-  await waitFor(() => expect(tiles()).toEqual(["failed", "b", "failed"]), PICK_WAIT);
-  expect(failedTiles().map((tile) => tile.getAttribute("aria-label"))).toEqual([
-    m.record_photo_not_up_at({ n: 1, total: 3 }),
-    m.record_photo_not_up_at({ n: 3, total: 3 }),
-  ]);
-  // the photo between them is named by its tile too
-  expect(screen.getByRole("button", { name: m.record_photo_open({ n: 2 }) })).toBeTruthy();
 });
 
 /** The device takes nothing new into `tables` from here on, as a full one. */

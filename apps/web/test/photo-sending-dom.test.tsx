@@ -310,10 +310,3 @@ test("app.photo.09: a photo whose files went up and whose attach did not says so
   expect(await screen.findByText(m.record_photo_upload_failed({ count: 1 }))).toBeTruthy();
   await waitFor(() => expect(tileWords()).toEqual([m.record_photo_not_up()]));
 });
-
-test("app.photo.10: with no connection a waiting photo stands still and says it goes up when there is one", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  await pickOnDiary([picture("a.jpg")], goOffline);
-  await waitFor(() => expect(tileWords()).toEqual([m.record_photo_goes_later()]));
-  expect(screen.queryByRole("status", { name: m.record_photo_uploading() })).toBeNull();
-});

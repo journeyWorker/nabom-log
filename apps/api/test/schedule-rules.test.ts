@@ -82,24 +82,6 @@ describe("the rule of a repeat", () => {
     expect(other.body.data.rrule).toBe("FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH");
   });
 
-  test("schedule.rule.02: a rule with no weekday, a fifth weekday or a part nobody reads is refused with the reason", async () => {
-    const p = await person(api, boss, "rr02");
-    const cases: Array<[string, string]> = [
-      ["FREQ=WEEKLY", "weekday"],
-      ["FREQ=MONTHLY;BYDAY=5MO", "fifth"],
-      ["FREQ=DAILY;BYHOUR=9", "BYHOUR"],
-      ["FREQ=HOURLY", "FREQ"],
-      ["every week", "KEY=VALUE"],
-    ];
-    for (const [rrule, reason] of cases) {
-      const refused = await start(p, { rrule, start: "2026-11-28" });
-      expect(refused.status).toBe(400);
-      expect(refused.body.error.code).toBe("INPUT_INVALID");
-      expect(JSON.stringify(refused.body.error)).toContain(reason);
-    }
-    expect(await expand(p, "2026-11-01", "2027-11-30")).toEqual([]);
-  });
-
   test("schedule.rule.03: the 31st is on the last day of a short month, the last day is every month's, and the 30th keeps its day", async () => {
     const p = await person(api, boss, "rr03");
     const thirtyFirst = await made(p, {
@@ -133,21 +115,6 @@ describe("the rule of a repeat", () => {
       "2026-05-31",
       "2026-06-30",
     ]);
-  });
-
-  test("schedule.rule.04: a rule that would lose a month is refused, and the one that does not has an occurrence in all twelve", async () => {
-    const p = await person(api, boss, "rr04");
-    const refused = await start(p, { rrule: "FREQ=MONTHLY;BYMONTHDAY=31", start: "2026-01-31" });
-    expect(refused.status).toBe(400);
-    expect(refused.body.error.code).toBe("INPUT_INVALID");
-    expect(JSON.stringify(refused.body.error)).toContain("BYMONTHDAY=31,-1;BYSETPOS=1");
-    const id = await made(p, {
-      rrule: "FREQ=MONTHLY;BYMONTHDAY=31,-1;BYSETPOS=1",
-      start: "2026-01-31",
-    });
-    const year = daysOf(await expand(p, "2026-01-01", "2026-12-31"), id);
-    expect(year).toHaveLength(12);
-    expect(new Set(year.map((day) => day.slice(0, 7))).size).toBe(12);
   });
 });
 

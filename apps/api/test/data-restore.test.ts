@@ -7,6 +7,7 @@ import {
   DAY_MS,
   exported,
   fileGet,
+  manyPlans,
   previewFile,
   restored,
   screens,
@@ -235,7 +236,7 @@ describe("the restore", () => {
 
   test("data.restore.08: a file longer than one step is written in steps, and the progress is in counts", async () => {
     const owner = await person(api, boss, "dr8s");
-    for (let n = 0; n < 60; n += 1) await plan(api, owner, "2026-11-10", `일정 ${n}`);
+    await manyPlans(api, owner, 60);
     const { text } = await exported(api, owner);
     const t = await person(api, boss, "dr8");
     const got = await previewFile(api, t.cookie, text);
@@ -283,7 +284,7 @@ describe("a preview that is not applied", () => {
 });
 
 describe("a file that does not fit", () => {
-  test("data.restore.06: another format, not JSON, records that do not read, a file too large and no login are refused and nothing is stored", async () => {
+  test("data.restore.06, data.onboarding.02: another format, not JSON, records that do not read, a file too large and no login are refused and nothing is stored, and the new account stays empty", async () => {
     const t = await person(api, boss, "dr6");
     const refused = async (text: string, status: number, reason?: string) => {
       const got = await previewFile(api, t.cookie, text);
@@ -306,7 +307,10 @@ describe("a file that does not fit", () => {
     expect(anonymous.status).toBe(401);
     expect(await jobCount(t.id)).toBe(0);
     expect((await api.media.list({ prefix: `imports/${t.id}/` })).objects).toEqual([]);
-    expect((await screens(api, t)).items).toEqual([]);
+    const shown = await screens(api, t);
+    expect(shown.items).toEqual([]);
+    expect(shown.days).toEqual([]);
+    expect(await journalOf(t.id)).toEqual([]);
   });
 });
 
@@ -407,20 +411,6 @@ describe("an account that is new", () => {
       "답답함",
     ]);
     expect(shown.insight).toMatchObject([{ planned: 0, done: 0, open: 0, recovered: 0, bonus: 0 }]);
-    expect(await journalOf(n.id)).toEqual([]);
-  });
-
-  test("data.onboarding.02: a file that does not fit is refused and the new account stays empty", async () => {
-    const n = await person(api, boss, "dn2");
-    const got = await previewFile(
-      api,
-      n.cookie,
-      JSON.stringify({ format: "nabom-log/export/2", events: [] }),
-    );
-    expect(got.status).toBe(422);
-    const shown = await screens(api, n);
-    expect(shown.items).toEqual([]);
-    expect(shown.days).toEqual([]);
     expect(await journalOf(n.id)).toEqual([]);
   });
 });

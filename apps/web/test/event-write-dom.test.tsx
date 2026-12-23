@@ -3,8 +3,7 @@
  * 이벤트 적기 as a person uses it: the title, the days pressed in the calendar and written over it, the repeat and the
  * time, 적기 in the bar at the foot, and the line after it with 되돌리기.
  */
-import { describe, expect, test, vi } from "vite-plus/test";
-import { Event } from "~/shared/telemetry/events.ts";
+import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, formatShortWeekday, monthOf, todayOf } from "~/shared/lib/dates.ts";
 import {
@@ -24,17 +23,15 @@ useApp();
 
 const today = todayOf();
 
-/** `12월 16일`: how a day of the calendar begins its name. */
-const dayWords = (date: string): string =>
-  `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`;
-
-/** The page's own calendar (the list's column holds the calendar too): the day is pressed in the page; the months are one scroll, so the days of the next month are there to press. */
+/** The page's own calendar (the list's column holds the calendar too): the day is pressed in the page; the months are one scroll, so the days of the next month are there to press. A day is found by its date and not by its name: a role query reads the name of every button of those months at each press. */
 const pageOf = (): HTMLElement => document.querySelector("[data-form-scope]") as HTMLElement;
 const dayButton = async (date: string): Promise<HTMLElement> => {
   // the form is there when the device has read the draft of it (a wait stands in its place until then), not when the screen is
   await screen.findByRole("textbox", { name: m.someday_title_label() });
-  return within(pageOf()).findByRole("button", {
-    name: new RegExp(`^(${m.calendar_cell_today()}, )?${dayWords(date)}`),
+  return waitFor(() => {
+    const day = pageOf().querySelector<HTMLElement>(`button[data-date="${date}"]`);
+    expect(day).not.toBeNull();
+    return day as HTMLElement;
   });
 };
 const title = async (user: Opened["user"], text: string): Promise<void> => {
@@ -214,28 +211,6 @@ describe("이벤트 적기", () => {
     expect(field.value).toBe("못 적음");
     expect(disabled(await screen.findByRole("button", { name: m.someday_write_make() }))).toBe(
       false,
-    );
-  });
-
-  test("app.todo.30: a device that cannot keep the write is told to PostHog, with the write and why", async () => {
-    const { user } = await openApp("/someday/write/event");
-    // the launch's own module: a closed app keeps nothing in memory, and the test reads the one that is open
-    const { telemetry } = await import("~/shared/telemetry/index.ts");
-    const heard = vi.spyOn(telemetry, "exception").mockImplementation(() => undefined);
-    const tracked = vi.spyOn(telemetry, "track").mockImplementation(() => undefined);
-    await title(user, "못 적음");
-    await user.click(await dayButton(today));
-    deviceIsFull();
-    await make(user);
-    await waitFor(() =>
-      expect(tracked).toHaveBeenCalledWith(
-        Event.DeviceWriteFailed,
-        expect.objectContaining({ error_name: "QuotaExceededError" }),
-      ),
-    );
-    expect(heard).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "QuotaExceededError" }),
-      expect.objectContaining({ failure: "device-write" }),
     );
   });
 

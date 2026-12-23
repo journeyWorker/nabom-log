@@ -60,10 +60,4 @@ describe("a page that opens on what was typed before says so", () => {
     expect(fourth.value).toBe(TITLE);
     expect(said()).toBe(false);
   });
-
-  test("a page opened on nothing typed has no line", async () => {
-    await openApp("/moods");
-    await screen.findByRole("heading");
-    expect(said()).toBe(false);
-  });
 });

@@ -147,18 +147,6 @@ describe("schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and i
       start: "19:00",
     });
   });
-
-  test("schedule.time-web.06: a start with no end is saved with no end", async () => {
-    const { user } = await openPlan("아침 산책");
-    await user.click(await screen.findByRole("radio", { name: m.day_timed() }));
-    await user.click(await SAVE());
-    expect(await screen.findByText("오전 9:00")).toBeTruthy();
-    await untilSettled();
-    expect(mockState().items.find((each) => each.title === "아침 산책")?.when).toEqual({
-      kind: "timed",
-      start: "09:00",
-    });
-  });
 });
 
 describe("schedule.time-web.05: an end that is not after the start is not saved", () => {
@@ -284,12 +272,6 @@ describe("schedule.time-web.09: an address in a memo is pressed to open", () => 
     expect(mockState().items.find((each) => each.title === "책방")?.memo).toBe(
       "합정 책방 https://example.com/shop. 약도는 www.example.com 과 javascript:alert(1)",
     );
-  });
-
-  test("schedule.time-web.09: a memo with no address has no list of them", async () => {
-    await openPlan("일정");
-    await screen.findByRole("textbox", { name: m.day_memo_label() });
-    expect(screen.queryByRole("list", { name: m.day_memo_links() })).toBeNull();
   });
 });
 

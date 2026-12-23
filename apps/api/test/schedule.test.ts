@@ -58,8 +58,14 @@ describe("a plan item", () => {
     expect((await month(tto)).map((item) => item.id)).toContain(made.body.data.id);
   });
 
-  test("schedule.item.02: a blank title is 400 and nothing is written", async () => {
-    const before = (await month(tto)).length;
+  test("schedule.item.02, schedule.time.02, schedule.someday.02: a blank title is 400 and nothing is written, on a day or on the someday list", async () => {
+    const someday = async () =>
+      (
+        await as(api, tto).query("/v1/plan-items", {
+          where: { placement: "someday", moved: false },
+        })
+      ).body.data.items;
+    const before = [(await month(tto)).length, await someday()];
     for (const title of ["", "   "]) {
       const refused = await add(tto, "2026-11-27", title);
       expect(refused.status).toBe(400);
@@ -67,7 +73,14 @@ describe("a plan item", () => {
     }
     const long = await add(tto, "2026-11-27", "가".repeat(101));
     expect(long.status).toBe(400);
-    expect((await month(tto)).length).toBe(before);
+    const unplaced = await as(api, tto).write("POST", "/v1/plan-items", {
+      id: itemId(),
+      title: "   ",
+      placement: { kind: "someday" },
+    });
+    expect(unplaced.status).toBe(400);
+    expect(unplaced.body.error.code).toBe("INPUT_INVALID");
+    expect([(await month(tto)).length, await someday()]).toEqual(before);
   });
 
   test("schedule.item.03: done before its day is dated today and early; pressing again opens it", async () => {

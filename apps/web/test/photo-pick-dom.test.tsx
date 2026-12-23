@@ -53,16 +53,6 @@ useApp();
 
 beforeEach(() => reduce.next.mockReset());
 
-test("app.photo.01: the picker accepts a camera image outside the old MIME allowlist", async () => {
-  reduce.next.mockResolvedValueOnce({ image: jpeg(), thumbnail: jpeg() });
-  serverIs({ empty: true });
-  const { user } = await openApp(`/day/${todayOf()}/review`);
-  await toReviewStep(user, "diary");
-  await screen.findByRole("button", { name: m.record_photo_add() });
-  await user.upload(chooser(), new File(["camera"], "camera.webp", { type: "image/webp" }));
-  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
-});
-
 test("app.photo.03: when the device cannot keep a photo, the row says so and lets the person retry", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   await pickOnDiary([picture("camera.jpg")], deviceIsFull);
@@ -91,17 +81,6 @@ test("app.review.22: a photo that went wrong on the way says why, in words, and 
   await stripGone();
   expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
   await waitFor(() => expect(mockState().record.photos.map(({ day }) => day)).toEqual([todayOf()]));
-});
-
-test("app.photo.03: a photo this device cannot open has 닫기 and no 다시 해보기: the same photo would come out the same", async () => {
-  reduce.next.mockRejectedValueOnce(new PhotoUnreadable("cannot open", "format"));
-  await pickOnDiary([picture("a.heic")]);
-  const alert = await screen.findByRole("alert");
-  expect(alert.textContent).toContain(m.record_photo_why_format());
-  expect(within(alert).queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
-  fireEvent.click(within(alert).getByRole("button", { name: m.common_close() }));
-  await stripGone();
-  expect(reduce.next).toHaveBeenCalledTimes(1);
 });
 
 function refusePickedRead(target: File, refused: () => boolean = () => true) {
@@ -183,56 +162,49 @@ test("app.photo.03: a photo that takes too long says so with 닫기 alone, and t
   expect(reduce.next).toHaveBeenCalledTimes(2);
 });
 
-test("app.photo.03: a photo that the server could not take says so, with 다시 해보기, and it goes up when the server can", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  // the server of a proxy that fails the upload with a page of its own, as it does when it is down
-  serverUses(http.post("*/v1/photos", () => new HttpResponse("bad gateway", { status: 500 })));
-  await pickOnDiary([picture("a.jpg")]);
-  const alert = await screen.findByRole("alert", {}, { timeout: 5000 });
-  expect(alert.textContent).toContain(m.record_photo_upload_failed({ count: 1 }));
-  expect(alert.textContent).toContain(m.record_photo_why_upload());
-
-  // the server can take it now: the words are gone and the photo is on the day, not waiting
-  serverUses(http.post("*/v1/photos", () => ok({})));
-  fireEvent.click(screen.getByRole("button", { name: m.record_photo_retry() }));
-  await stripGone();
-  await waitFor(
-    () => expect(screen.queryByRole("status", { name: m.record_photo_uploading() })).toBeNull(),
-    { timeout: 5000 },
-  );
-});
-
-test("app.photo.03: while a photo is made small and while it goes up, the words are on the tile, not only for a reader", async () => {
+test("app.photo.01 app.photo.03: the picker accepts a camera image outside the old MIME allowlist, and the words of its making and going up are on the tile", async () => {
   const reduced = Promise.withResolvers<{ image: Blob; thumbnail: Blob }>();
   reduce.next.mockReturnValueOnce(reduced.promise);
-  await pickOnDiary([picture("a.jpg")], () => serverTakesTime(1500));
+  serverIs({ empty: true });
+  const { user } = await openApp(`/day/${todayOf()}/review`);
+  await toReviewStep(user, "diary");
+  await screen.findByRole("button", { name: m.record_photo_add() });
+  serverTakesTime(1500);
+  // chosen as a person does: a file the input does not accept is not taken, and nothing is made small
+  await user.upload(chooser(), new File(["camera"], "camera.webp", { type: "image/webp" }));
   expect(await screen.findByText(m.record_photo_reducing())).toBeTruthy();
 
   reduced.resolve({ image: jpeg(), thumbnail: jpeg() });
   expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+  expect(await screen.findByRole("button", { name: m.record_photo_open({ n: 1 }) })).toBeTruthy();
 });
 
-test("with a connection a photo that takes its time going up makes no status in the head, and one whose upload failed does", async () => {
+test("with a connection a photo that takes its time going up makes no status in the head, and the head counts it once its upload has failed", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  await pickOnDiary([picture("a.jpg")], () => serverTakesTime(3000));
-  expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
-  // the two seconds a write may wait before the head says it is not up pass with the photo still on its way
-  await settle(2600);
-  expect(screen.queryByText(new RegExp(m.record_photo_uploading()))).not.toBeNull();
-  slotIsEmpty();
-}, 30_000);
-
-test("the head counts a photo once its upload has failed", async () => {
-  reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
-  serverUses(http.post("*/v1/photos", () => new HttpResponse("bad gateway", { status: 500 })));
-  await pickOnDiary([picture("a.jpg")]);
+  const answer = Promise.withResolvers<void>();
+  serverUses(
+    http.post("*/v1/photos", async () => {
+      await answer.promise;
+      return new HttpResponse("bad gateway", { status: 500 });
+    }),
+  );
+  try {
+    await pickOnDiary([picture("a.jpg")]);
+    expect(await screen.findByText(new RegExp(m.record_photo_uploading()))).toBeTruthy();
+    // the two seconds a write may wait before the head says it is not up pass with the photo still on its way
+    await settle(2600);
+    expect(screen.queryByText(new RegExp(m.record_photo_uploading()))).not.toBeNull();
+    slotIsEmpty();
+  } finally {
+    answer.resolve();
+  }
   await screen.findByText(
     m.record_photo_upload_failed({ count: 1 }),
     { exact: false },
     { timeout: 5000 },
   );
   await slotButton(m.sync_pending({ count: 1 }));
-});
+}, 30_000);
 
 test("app.photo.08: all selected photos reach the server before the first response", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
@@ -270,7 +242,7 @@ test("app.photo.08: all selected photos reach the server before the first respon
   );
 });
 
-test("app.photo.09: a failed photo leaves its peers attached and only it is sent again", async () => {
+test("app.photo.03 app.photo.09: a photo the server could not take says why, leaves its peers attached, and only it is sent again", async () => {
   reduce.next.mockResolvedValue({ image: jpeg(), thumbnail: jpeg() });
   const takes: string[] = [];
   let failed: string | undefined;
@@ -289,6 +261,7 @@ test("app.photo.09: a failed photo leaves its peers attached and only it is sent
     );
   });
   const alert = await screen.findByText(m.record_photo_upload_failed({ count: 1 }));
+  expect(alert.closest("[role=alert]")?.textContent).toContain(m.record_photo_why_upload());
   await waitFor(() => expect(mockState().record.photos).toHaveLength(2));
   canRetry = true;
   fireEvent.click(
@@ -332,29 +305,25 @@ test("app.photo.10: reopening the app restores waiting photos only for the accou
   expect(mockState().record.uploads).toHaveLength(2);
 });
 
-test.each([0, 500, 1000])(
-  "app.photo.11: changing days %i ms after the pick keeps all four on the original day",
-  async (delay) => {
-    const day = todayOf();
-    const otherDay = addDays(day, -1);
-    const reduction = Promise.withResolvers<{ image: Blob; thumbnail: Blob }>();
-    reduce.next.mockReturnValue(reduction.promise);
-    await pickOnDiary(
-      [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
-      acceptPhotoUpload,
-    );
-    if (delay > 0) await settle(delay);
-    try {
-      await goTo(`/day/${otherDay}/review`);
-    } finally {
-      reduction.resolve({ image: jpeg(), thumbnail: jpeg() });
-    }
-    await waitFor(() =>
-      expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day, day, day]),
-    );
-    expect(new Set(mockState().record.uploads).size).toBe(4);
-  },
-);
+test("app.photo.11: changing days right after the pick keeps all four on the original day", async () => {
+  const day = todayOf();
+  const otherDay = addDays(day, -1);
+  const reduction = Promise.withResolvers<{ image: Blob; thumbnail: Blob }>();
+  reduce.next.mockReturnValue(reduction.promise);
+  await pickOnDiary(
+    [picture("a.jpg"), picture("b.jpg"), picture("c.jpg"), picture("d.jpg")],
+    acceptPhotoUpload,
+  );
+  try {
+    await goTo(`/day/${otherDay}/review`);
+  } finally {
+    reduction.resolve({ image: jpeg(), thumbnail: jpeg() });
+  }
+  await waitFor(() =>
+    expect(mockState().record.photos.map((photo) => photo.day)).toEqual([day, day, day, day]),
+  );
+  expect(new Set(mockState().record.uploads).size).toBe(4);
+});
 
 test("app.photo.12: a failure after leaving is announced and the other photo still attaches to the pick day", async () => {
   const day = todayOf();

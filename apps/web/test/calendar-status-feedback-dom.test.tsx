@@ -25,7 +25,6 @@ import {
   useApp,
   waitFor,
   within,
-  theDay,
   theDayAsDrawn,
   pageOfPlan,
 } from "./support/dom.tsx";
@@ -52,11 +51,6 @@ describe("app.design.31: C-417: the head of a month says this year's month by it
     const older = await screen.findByRole("heading", { level: 1 });
     expect(older.textContent).toBe(`${thisYear - 1}년 10월`);
     expect(older.getAttribute("aria-label")).toBe(`${thisYear - 1}년 10월`);
-
-    await openApp(`/growth?m=${same}`);
-    const growth = await screen.findByRole("heading", { level: 1 });
-    expect(growth.textContent).toBe(m.common_month_short({ month: 10 }));
-    expect(growth.getAttribute("aria-label")).toBe(formatMonthTitle(same));
   });
 
   test("app.design.31: the rule is one function of the month and today", () => {
@@ -188,35 +182,29 @@ describe("app.design.34: C-420: the burst of a landing sticker flies out of the 
 });
 
 describe("app.design.35: C-421: what the form says of the first field's words is in the label's line", () => {
-  const FORMS: ReadonlyArray<readonly [string, () => string, string, RegExp]> = [
-    ["a new routine", () => "/routines/new", m.routine_name_label(), /./],
-    ["a new access key", () => "/settings/tokens/new", m.tokens_form_name(), /./],
-  ];
-  for (const [name, pathOf, label] of FORMS)
-    test(`app.design.35: ${name}: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label`, async () => {
-      const path = pathOf();
-      const first = await openApp(path);
-      const field = await screen.findByRole("textbox", { name: label });
-      await first.user.type(field, "쓰다 만");
-      await settle(700);
-      const { user } = await openApp(path);
-      await screen.findByRole("textbox", { name: label });
-      void user;
-      const note = await screen.findByText(m.common_draft_restored());
-      // the label's line is the div that holds the label and the note (a form may put a count beside the note, in a span)
-      const row = note.closest("div") as HTMLElement;
-      // the label and the note are one line; the note is as tall as the label (14px) so the line does not grow with it
-      expect(within(row).getByText(label)).toBeTruthy();
-      expect(note.parentElement?.className).toContain("h-3.5");
-      expect(note.parentElement?.className).toContain("justify-end");
-      // nothing is drawn above the first field's line in the form but what the form's own first line is
-      const form = row.closest("form") as HTMLElement;
-      const own = [...form.children].find((child) => child.contains(row)) as HTMLElement;
-      const above = [...form.children].slice(0, [...form.children].indexOf(own));
-      // at most the form's own line of words (the date of a new plan) is above the first field
-      expect(above.every((each) => each.tagName === "P")).toBe(true);
-      expect(above.length).toBeLessThanOrEqual(1);
-    });
+  test("app.design.35: a new routine: the restored-draft words and 되돌리기 stand at the end of the label, and nothing stands above the label", async () => {
+    const label = m.routine_name_label();
+    const first = await openApp("/routines/new");
+    const field = await screen.findByRole("textbox", { name: label });
+    await first.user.type(field, "쓰다 만");
+    await settle(700);
+    await openApp("/routines/new");
+    await screen.findByRole("textbox", { name: label });
+    const note = await screen.findByText(m.common_draft_restored());
+    // the label's line is the div that holds the label and the note (a form may put a count beside the note, in a span)
+    const row = note.closest("div") as HTMLElement;
+    // the label and the note are one line; the note is as tall as the label (14px) so the line does not grow with it
+    expect(within(row).getByText(label)).toBeTruthy();
+    expect(note.parentElement?.className).toContain("h-3.5");
+    expect(note.parentElement?.className).toContain("justify-end");
+    // nothing is drawn above the first field's line in the form but what the form's own first line is
+    const form = row.closest("form") as HTMLElement;
+    const own = [...form.children].find((child) => child.contains(row)) as HTMLElement;
+    const above = [...form.children].slice(0, [...form.children].indexOf(own));
+    // at most the form's own line of words (the date of a new plan) is above the first field
+    expect(above.every((each) => each.tagName === "P")).toBe(true);
+    expect(above.length).toBeLessThanOrEqual(1);
+  });
 
   test("app.design.35: a page opened on nothing typed has the label alone: no line is held above the field", async () => {
     await openApp("/routines/new");
@@ -261,15 +249,6 @@ describe("app.design.36: C-422: the day's page has the holiday's name in its own
     expect(line.className).toContain("text-holiday");
     // the cell of the calendar says it for a reader, as before
     expect(screen.getByRole("heading", { level: 2, name: new RegExp(`10월 9일`) })).toBeTruthy();
-  });
-
-  test("app.design.36: an ordinary day has the line and no words", async () => {
-    await openApp(`/day/${today}`);
-    const layer = await theDay();
-    await settle(600);
-    const line = layer.querySelector("[data-slot=holiday-name]") as HTMLElement;
-    expect(line).not.toBeNull();
-    expect(line.textContent).toBe("");
   });
 });
 

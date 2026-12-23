@@ -44,28 +44,6 @@ const act = (cookie: string, id: string, date: string, verb: string, body: unkno
   as(api, cookie).write("POST", `/v1/plan-series/${id}/occurrences/${date}/${verb}`, body);
 
 describe("the rule", () => {
-  test("schedule.repeat.01: the 31st lands on the last day of a short month and the last-day rule is stored apart", async () => {
-    const p = await person(api, boss, "rp1");
-    const thirtyFirst = await repeat(p.cookie, 31, "2026-01-01", "31일");
-    const thirtieth = await repeat(p.cookie, 30, "2026-01-01", "30일");
-    const last = await repeat(p.cookie, -1, "2026-01-01", "말일");
-    const at = async (id: string, from: string, to: string) =>
-      days((await expand(p.cookie, from, to)).filter((each) => each.seriesId === id));
-    expect(await at(thirtyFirst, "2026-02-01", "2026-02-28")).toEqual(["2026-02-28"]);
-    expect(await at(thirtyFirst, "2026-04-01", "2026-04-30")).toEqual(["2026-04-30"]);
-    expect(await at(thirtieth, "2026-05-01", "2026-05-31")).toEqual(["2026-05-30"]);
-    expect(await at(last, "2026-05-01", "2026-05-31")).toEqual(["2026-05-31"]);
-    const stored = await api.db
-      .prepare("SELECT title, rrule FROM plan_series WHERE owner = ? ORDER BY title")
-      .bind(p.id)
-      .all<{ title: string; rrule: string }>();
-    expect(stored.results).toEqual([
-      { title: "30일", rrule: "FREQ=MONTHLY;BYMONTHDAY=30,-1;BYSETPOS=1" },
-      { title: "31일", rrule: "FREQ=MONTHLY;BYMONTHDAY=31,-1;BYSETPOS=1" },
-      { title: "말일", rrule: "FREQ=MONTHLY;BYMONTHDAY=-1" },
-    ]);
-  });
-
   test("schedule.repeat.02: a repeat with no day chosen is not made", async () => {
     const p = await person(api, boss, "rp2");
     const refused = await as(api, p.cookie).write("POST", "/v1/plan-series", {

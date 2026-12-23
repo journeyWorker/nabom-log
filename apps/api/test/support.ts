@@ -93,6 +93,31 @@ export const person = async (
   return { id, cookie: await signInAs(api.db, { id, email }) };
 };
 
+/**
+ * Writes `copies` more rows of a table like the one there is, with what `changed` names for the n-th (from 1): for a
+ * test of what happens past many rows, which would otherwise spend its time asking for each.
+ */
+export const copyRows = (
+  api: StartedApi,
+  table: string,
+  row: Readonly<Record<string, unknown>> | null,
+  copies: number,
+  changed: (n: number) => Readonly<Record<string, unknown>>,
+) => {
+  if (row === null) throw new Error(`no row of ${table} to copy`);
+  return api.db.batch(
+    Array.from({ length: copies }, (_, at) => {
+      const next = { ...row, ...changed(at + 1) };
+      const columns = Object.keys(next);
+      return api.db
+        .prepare(
+          `INSERT INTO ${table} (${columns.map((column) => `"${column}"`).join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`,
+        )
+        .bind(...columns.map((column) => next[column]));
+    }),
+  );
+};
+
 /** The journal of a person, in order: what the tests read to see that a fact was recorded. */
 export const journalOf = async (
   api: StartedApi,

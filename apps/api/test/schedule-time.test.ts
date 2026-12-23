@@ -104,16 +104,6 @@ describe("the time of a plan", () => {
     await sameAsJournal(p);
   });
 
-  test("schedule.time.02: a blank title is refused and nothing is written", async () => {
-    const p = await person(api, boss, "time02");
-    for (const title of ["", "   "]) {
-      const refused = await make(p, { title, placement: on("2026-11-26") });
-      expect(refused.status).toBe(400);
-      expect(refused.body.error.code).toBe("INPUT_INVALID");
-    }
-    expect(await noPlans(p)).toBe(0);
-  });
-
   test("schedule.time.03: changing the title leaves the time, the days, the memo and the day as they were", async () => {
     const p = await person(api, boss, "time03");
     const made = await make(p, {

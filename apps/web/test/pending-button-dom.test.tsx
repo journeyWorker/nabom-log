@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /**
- * A button that is waited for looks off, says it is busy and takes no second press. The face and the attribute are the
- * shared button's own (`shared/ui`), so every waiting button has them; the second press is also let go by the handler,
- * which two presses in one pass of the screen (nothing drawn between them) prove.
+ * A button that is waited for takes no second press: the second press is let go by the handler, which two presses in
+ * one pass of the screen (nothing drawn between them) prove. The face of a wait and the report's page are asked in
+ * `design-pending-dom.test.tsx` (app.design.04).
  */
-import { act, fireEvent, render } from "@testing-library/react";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { act, fireEvent } from "@testing-library/react";
+import { describe, expect, test } from "vite-plus/test";
 import {
   forgetSentRequests,
   mockState,
@@ -18,11 +18,9 @@ import {
   waitFor,
   waitingWrites,
 } from "./support/dom.tsx";
-import { chosen, kind, openReportPage, send, writeWords } from "./support/feedback.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
-import { Button } from "~/shared/ui/index.ts";
 import { deviceOf, rowsInTable } from "./support/device-store.ts";
 
 useApp();
@@ -38,55 +36,7 @@ const pressTwice = (target: Element): void =>
 const writesTo = (path: RegExp): ReadonlyArray<string> =>
   requestsSent().filter((request) => !/^(GET|QUERY) /.test(request) && path.test(request));
 
-describe("the button of a press that is waited for", () => {
-  test("is off to the eye, busy to a reader, and takes no press while it is waited for", async () => {
-    const pressed = vi.fn();
-    const { rerender } = render(
-      <Button onClick={pressed} pending>
-        보내기
-      </Button>,
-    );
-    const waiting = screen.getByRole("button", { name: "보내기" });
-    expect(waiting.getAttribute("aria-busy")).toBe("true");
-    expect(waiting.getAttribute("aria-disabled")).toBe("true");
-    // the face of a wait: the fill and the label at 40% (a disabled button is at 50%), and a turning mark beside the label
-    expect(waiting.className).toContain("data-pending:opacity-40");
-    expect(waiting.className).toContain("disabled:opacity-50");
-    const mark = waiting.querySelector("[data-slot=spinner]");
-    expect(mark).not.toBeNull();
-    expect(mark?.getAttribute("class")).not.toContain("opacity-0");
-    fireEvent.click(waiting);
-    expect(pressed).not.toHaveBeenCalled();
-    // the wait is over: it is a button again, and its mark is kept in its place, unseen, so the label does not move
-    rerender(
-      <Button onClick={pressed} pending={false}>
-        보내기
-      </Button>,
-    );
-    const back = screen.getByRole("button", { name: "보내기" });
-    expect(back.getAttribute("aria-busy")).toBeNull();
-    expect(back.querySelector("[data-slot=spinner]")?.getAttribute("class")).toContain("opacity-0");
-    fireEvent.click(back);
-    expect(pressed).toHaveBeenCalledTimes(1);
-  });
-});
-
 describe("a press that is waited for goes to the server once", () => {
-  test("a report sent twice in one pass is one report, and the button is busy while it goes", async () => {
-    const { user } = await openApp("/growth");
-    await openReportPage(user);
-    await user.click(kind(m.feedback_kind_idea));
-    writeWords("두 번 눌러도 한 번만 가요");
-    expect(chosen(m.feedback_kind_idea)).toBeTruthy();
-    serverTakesTime(300);
-    forgetSentRequests();
-    const button = send();
-    pressTwice(button);
-    await waitFor(() => expect(send().getAttribute("aria-busy")).toBe("true"));
-    await waitFor(() => expect(mockState().feedback.length).toBeGreaterThan(0), { timeout: 4000 });
-    expect(writesTo(/\/v1\/feedback-reports$/)).toHaveLength(1);
-  });
-
   test("a key made twice in one pass (two Enters) is one key", async () => {
     const { user } = await openApp("/settings/tokens/new");
     const name = await screen.findByRole("textbox", { name: m.tokens_form_name() });

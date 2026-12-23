@@ -3,7 +3,7 @@ import { Result } from "effect";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { monthOf } from "./insight-support.ts";
-import { as, itemId, journalOf, person, TODAY, uuid7 } from "./support.ts";
+import { as, copyRows, itemId, journalOf, person, TODAY, uuid7 } from "./support.ts";
 
 let api: StartedApi;
 let boss: string;
@@ -164,8 +164,12 @@ describe("to-dos that hang on a plan or an event", () => {
   test("schedule.child.02: the fifty-first to-do on one plan is refused with its reason and the fifty stay", async () => {
     const p = await person(api, boss, "ch2");
     const event = await addPlan(p, "2026-12-20", "많은 준비", "anniversary");
-    for (let each = 1; each <= 50; each += 1)
-      expect((await hang(p, onItem(event), `준비 ${each}`)).status).toBe(200);
+    const first = itemId();
+    expect((await hang(p, onItem(event), "준비 1", {}, first)).status).toBe(200);
+    // the first 49 are the one hung and its copies; the 50th is hung and taken
+    const row = await api.db.prepare("SELECT * FROM plan_items WHERE id = ?").bind(first).first();
+    await copyRows(api, "plan_items", row, 48, () => ({ id: itemId() }));
+    expect((await hang(p, onItem(event), "준비 50")).status).toBe(200);
     const before = (await journalOf(api, p.id)).length;
     const over = await hang(p, onItem(event), "쉰한 번째");
     expect(over.status).toBe(400);

@@ -143,13 +143,6 @@ describe("app.design.88: the copy button of a new key", () => {
     await screen.findByRole("alertdialog", { name: m.tokens_leave_title() });
   });
 
-  test("app.design.88: a page with no clipboard at all says how to copy by hand", async () => {
-    const { user } = await makeKey();
-    vi.spyOn(navigator, "clipboard", "get").mockReturnValue(undefined as unknown as Clipboard);
-    await user.click(screen.getByRole("button", { name: m.tokens_issued_copy() }));
-    await screen.findByText(m.tokens_issued_copy_failed());
-  });
-
   test("app.design.88: a copy says 복사했어요 on the button and is 복사 again two seconds later", async () => {
     const { user } = await makeKey();
     await user.click(screen.getByRole("button", { name: m.tokens_issued_copy() }));

@@ -297,28 +297,24 @@ scenario("app.calendar.28", "머리 단추의 거리는 시트 첫 줄의 거리
   expect(first.textContent).toContain(m.calendar_upcoming_tomorrow());
 });
 
-for (const [path, name] of [
-  ["/someday/write/schedule", "일정 적기"],
-  ["/someday/write/event", "이벤트 적기"],
-  ["/routines/new", "루틴 만들기"],
-] as const)
-  scenario(
-    "app.calendar.31",
-    `${name}의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달`,
-    async () => {
-      serverIs({ empty: true });
-      device.viewport(390, 844);
-      await openApp(path);
-      expect(
-        (await screen.findAllByRole("button", { name: m.common_next_month() })).length,
-      ).toBeGreaterThan(0);
-      expect(screen.getAllByRole("button", { name: m.common_prev_month() }).length).toBeGreaterThan(
-        0,
-      );
-      // this month is shown: 오늘 is not offered, as in the tab
-      expect(screen.queryAllByRole("button", { name: m.common_today() })).toHaveLength(0);
-    },
-  );
+// one of the choosing calendars: it is the one `DayCalendar` wherever a day is chosen (D63)
+scenario(
+  "app.calendar.31",
+  "일정 적기의 달력에도 달력 탭과 같은 머리가 있다: 이전 달과 다음 달",
+  async () => {
+    serverIs({ empty: true });
+    device.viewport(390, 844);
+    await openApp("/someday/write/schedule");
+    expect(
+      (await screen.findAllByRole("button", { name: m.common_next_month() })).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: m.common_prev_month() }).length).toBeGreaterThan(
+      0,
+    );
+    // this month is shown: 오늘 is not offered, as in the tab
+    expect(screen.queryAllByRole("button", { name: m.common_today() })).toHaveLength(0);
+  },
+);
 
 test("a calendar that is chosen from says the month in its head once: that month's own line keeps its room and says nothing", async () => {
   serverIs({ empty: true });

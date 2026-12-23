@@ -311,44 +311,26 @@ describe("weather: rain notices", () => {
     });
   });
 
-  test("weather.rain.14: for a plan beyond the short-term forecast the afternoon of the day is read, a wet morning does not catch an afternoon plan", async () => {
+  test("weather.rain.14, weather.rain.15: for a plan beyond the short-term forecast the afternoon of the day is read; where no land forecast answers for the place only the short-term days are read", async () => {
     const me = await person(api, boss, "farplan");
-    kma.weather.midWet.add("6Pm");
-    await atKst(TODAY, "18:15", async () => {
-      await choose(me.cookie);
-      const afternoon = await addPlan(me.cookie, {
-        placement: { kind: "date", on: day(6) },
-        when: { kind: "timed", start: "15:00", end: "17:00" },
-      });
-      await addPlan(me.cookie, {
-        title: "아침 산책",
-        placement: { kind: "date", on: day(6) },
-        when: { kind: "timed", start: "08:00", end: "09:00" },
-      });
-      const notices = await noticesOf(me.cookie);
-      expect(
-        notices.map((each) => `${each.id === afternoon ? "afternoon" : each.title}:${each.source}`),
-      ).toEqual(["afternoon:mid"]);
-    });
-  });
-
-  test("weather.rain.15: where no land forecast answers for the place only the short-term days are read", async () => {
-    const me = await person(api, boss, "island");
     kma.weather.midWet.add("6Pm");
     kma.weather.rain.set(day(2), { from: 12, until: 18, pop: 70 });
     await atKst(TODAY, "18:15", async () => {
+      await choose(me.cookie);
+      const far = { placement: { kind: "date", on: day(6) } };
+      const mainland = await addPlan(me.cookie, far);
       const place = { text: "울릉도", region: ULLEUNG };
-      await addPlan(me.cookie, {
-        title: "섬 산책",
-        place,
-        placement: { kind: "date", on: day(6) },
-        when: { kind: "timed", start: "15:00", end: "17:00" },
-      });
+      await addPlan(me.cookie, { ...far, title: "섬 산책", place });
       const near = await addPlan(me.cookie, { title: "바닷가", place });
       await api.refreshWeather();
-      expect((await noticesOf(me.cookie)).map((each) => each.id)).toEqual([near]);
+      const notices = await noticesOf(me.cookie);
+      expect(Object.fromEntries(notices.map((each) => [each.id, each.source]))).toEqual({
+        [mainland]: "mid",
+        [near]: "short",
+      });
     });
   });
+
   test("weather.rain.16: a plan put on another day is judged for that day: the trace it leaves has no notice, a dry day has none, and putting it back on the rainy day brings it", async () => {
     const me = await person(api, boss, "putter");
     rainOnThird();

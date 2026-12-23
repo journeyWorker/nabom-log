@@ -69,14 +69,6 @@ describe("the someday list", () => {
     ]);
   });
 
-  test("schedule.someday.02: a blank title is refused and the list does not change", async () => {
-    const p = await person(api, boss, "sd2");
-    const refused = await addSomeday(p.cookie, "   ");
-    expect(refused.status).toBe(400);
-    expect(refused.body.error.code).toBe("INPUT_INVALID");
-    expect((await waiting(p.cookie)).items).toEqual([]);
-  });
-
   test("schedule.someday.03: postponing a plan to someday lists it with the day it came from", async () => {
     const p = await person(api, boss, "sd3");
     const first = await addSomeday(p.cookie, "먼저 적은 일");
@@ -139,26 +131,20 @@ describe("the someday list", () => {
     expect(toSomeday.status).toBe(400);
   });
 
-  test("schedule.someday.06: discarding takes the plan off the list and the journal keeps it", async () => {
+  test("schedule.someday.06, schedule.someday.07: discarding takes the plan off the list and the journal keeps it; discarding it again is 404", async () => {
     const p = await person(api, boss, "sd6");
     const id: string = (await addSomeday(p.cookie, "버릴 일")).body.data.id;
     const gone = await as(api, p.cookie).write("DELETE", `/v1/plan-items/${id}`);
     expect(gone.status).toBe(200);
     expect(gone.body.meta.scopes).toEqual(["schedule:someday"]);
     expect((await waiting(p.cookie)).items).toEqual([]);
+    const again = await as(api, p.cookie).write("DELETE", `/v1/plan-items/${id}`);
+    expect(again.status).toBe(404);
+    expect(again.body.error.code).toBe("PLAN_ITEM_NOT_FOUND");
     expect((await journalOf(api, p.id)).map((row) => row.type)).toEqual([
       "schedule/SomedayAdded",
       "schedule/ItemDiscarded",
     ]);
-  });
-
-  test("schedule.someday.07: discarding a plan again is 404", async () => {
-    const p = await person(api, boss, "sd7");
-    const id: string = (await addSomeday(p.cookie, "두 번")).body.data.id;
-    await as(api, p.cookie).write("DELETE", `/v1/plan-items/${id}`);
-    const again = await as(api, p.cookie).write("DELETE", `/v1/plan-items/${id}`);
-    expect(again.status).toBe(404);
-    expect(again.body.error.code).toBe("PLAN_ITEM_NOT_FOUND");
   });
 
   test("schedule.someday.08: plans on the someday list are not in a month", async () => {

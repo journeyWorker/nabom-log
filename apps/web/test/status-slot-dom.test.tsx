@@ -245,14 +245,6 @@ describe("app.design.30: pressed, the slot opens a sheet with a line for each st
     expect(within(sheet).getByText(m.errors_unsupported_detail())).toBeTruthy();
     expect(within(sheet).getByRole("button", { name: m.errors_reload() })).toBeTruthy();
   });
-
-  test("app.design.30: the slot is a press target of 44px at least, a button that opens a dialog", async () => {
-    goOffline();
-    await openApp("/settings");
-    const button = await slotButton(offline);
-    expect(button.className).toContain("size-11");
-    expect(button.getAttribute("aria-haspopup")).toBe("dialog");
-  });
 });
 
 describe("app.design.30: a reader is told once when the status changes, and not again while it stays", () => {

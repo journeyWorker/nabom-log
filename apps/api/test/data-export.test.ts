@@ -10,7 +10,16 @@ import {
 import { Result } from "effect";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { FIXED_NOW, signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
-import { clockAt, DAY_MS, exported, fileGet, requestExport, seed } from "./data-support.ts";
+import {
+  clockAt,
+  DAY_MS,
+  exported,
+  fileGet,
+  manyPlans,
+  requestExport,
+  seed,
+  type Who,
+} from "./data-support.ts";
 import { plan } from "./insight-support.ts";
 import { as, person } from "./support.ts";
 
@@ -74,10 +83,25 @@ const poison = async (owner: string): Promise<void> => {
 const sortBy = <V>(list: ReadonlyArray<V>, key: (value: V) => string): Array<V> =>
   list.toSorted((a, b) => (key(a) < key(b) ? -1 : 1));
 
+interface Sample {
+  readonly p: Who;
+  readonly made: Readonly<Record<"chain" | "moved" | "gone" | "photo", string>>;
+  readonly id: string;
+  readonly text: string;
+}
+
+/** One account with a history and the export made of it, made once for the two tests that read what an export holds. */
+const makeSample = async (): Promise<Sample> => {
+  const p = await person(api, boss, "de2");
+  const made = await seed(api, p);
+  return { p, made, ...(await exported(api, p)) };
+};
+let sample: Promise<Sample> | undefined;
+
 describe("an export", () => {
   test("data.export.01: asking makes a job that is pending until its steps are done, and asking again is the same job", async () => {
     const p = await person(api, boss, "de1");
-    await seed(api, p);
+    await plan(api, p, "2026-11-10");
     const first = await requestExport(api, p);
     expect(first.reply.status).toBe(200);
     expect(first.reply.body.data).toMatchObject({ id: first.id, state: "pending" });
@@ -99,9 +123,7 @@ describe("an export", () => {
   });
 
   test("data.export.02: the bundle holds every change and the state, folds to it, and names no email or name", async () => {
-    const p = await person(api, boss, "de2");
-    const made = await seed(api, p);
-    const { text } = await exported(api, p);
+    const { p, made, text } = await (sample ??= makeSample());
     const bundle: Bundle = JSON.parse(text);
     expect(bundle).toMatchObject({ format: "nabom-log/export/1", owner: p.id, zone: "Asia/Seoul" });
     expect(bundle.events).toHaveLength(await journalCount(p.id));
@@ -177,7 +199,7 @@ describe("an export", () => {
 
   test("data.export.02: a journal longer than one step is read in steps and still one bundle in order", async () => {
     const p = await person(api, boss, "de2b");
-    for (let n = 0; n < 230; n += 1) await plan(api, p, "2026-11-10", `일정 ${n}`);
+    await manyPlans(api, p, 230);
     const { id, text } = await exported(api, p);
     const bundle: Bundle = JSON.parse(text);
     expect(bundle.events).toHaveLength(230);
@@ -225,9 +247,7 @@ describe("an export that is not opened", () => {
 
 describe("the calendar files", () => {
   test("data.export.04: plans are to-dos, the 31st is the last day, not done is never cancelled, someday has no day", async () => {
-    const p = await person(api, boss, "de4");
-    const made = await seed(api, p);
-    const { id } = await exported(api, p);
+    const { p, made, id } = await (sample ??= makeSample());
     // a long line is folded onto the next with a space (RFC 5545 3.1): read unfolded
     const calendar = (
       await (await fileGet(api, p.cookie, `/v1/exports/${id}/calendar`)).text()

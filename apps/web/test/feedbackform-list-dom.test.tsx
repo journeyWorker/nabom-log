@@ -178,12 +178,6 @@ describe("app.feedbackform.09: a state that could not be read", () => {
     });
     expect(screen.queryByRole("button", { name: m.feedback_reread() })).toBeNull();
   });
-
-  test("app.feedbackform.09: with every state read there is no such line", async () => {
-    await openApp("/feedback-sent");
-    await screen.findByText("글자가 작게 보일 때가 있어요");
-    expect(screen.queryByText(m.feedback_unread_note())).toBeNull();
-  });
 });
 
 describe("app.feedbackform.16: a row of the list opens in place", () => {

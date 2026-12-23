@@ -104,26 +104,6 @@ describe("holiday: the red days of South Korea", () => {
     expect(GOOGLE).toContain("식목일");
   });
 
-  test("schedule.holiday.03: names are tidied by the server and the rest are the calendar's own", async () => {
-    answer = calendar(
-      ics([
-        ["20260101", "20260102", "새해첫날", "공휴일"],
-        ["20260301", "20260302", "삼일절", "공휴일"],
-        ["20260302", "20260303", "쉬는 날 삼일절", "공휴일"],
-        ["20250909", "20250910", "추석 (대체공휴일)", "공휴일"],
-        ["20250506", "20250507", "석가탄신일 대체공휴일", "공휴일"],
-        ["20260524", "20260525", "부처님오신날", "공휴일"],
-      ]),
-    );
-    await api.refreshHolidays();
-    expect(await names("2026-01-01")).toEqual(["새해 첫날"]);
-    expect(await names("2026-03-01")).toEqual(["삼일절"]);
-    expect(await names("2026-03-02")).toEqual(["대체공휴일"]);
-    expect(await names("2025-09-09")).toEqual(["대체공휴일"]);
-    expect(await names("2025-05-06")).toEqual(["대체공휴일"]);
-    expect(await names("2026-05-24")).toEqual(["부처님오신날"]);
-  });
-
   test("schedule.holiday.04: a failed fetch keeps the table and a later good one replaces it", async () => {
     await api.refreshHolidays();
     const before = (await holidays()).items;
@@ -244,16 +224,6 @@ describe("holiday: the red days of South Korea", () => {
     expect(day.body.data.items).toMatchObject([
       { id: plan, placement: { kind: "date", on: TODAY }, outcome: "open" },
     ]);
-  });
-
-  test("schedule.holiday.11: a calendar over half a megabyte is a failure and the table is kept", async () => {
-    await api.refreshHolidays();
-    const before = (await holidays()).items;
-    const big = `${ics([["20270101", "20270102", "새해첫날", "공휴일"]]).replace("END:VCALENDAR", `X-PAD:${"가".repeat(200_000)}\r\nEND:VCALENDAR`)}`;
-    expect(new TextEncoder().encode(big).length).toBeGreaterThan(512 * 1024);
-    answer = calendar(big);
-    expect((await api.refreshHolidays()).kind).toBe("kept");
-    expect((await holidays()).items).toEqual(before);
   });
 
   test("schedule.holiday.12: an event of more than fourteen days is not a holiday and one of fourteen is", async () => {

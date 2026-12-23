@@ -17,11 +17,9 @@ import {
   requestsSent,
   restoreConnection,
   screen,
-  serverBackToMock,
   serverCannotTakeWrites,
   serverDoes,
   serverIs,
-  serverSaysViewerIs,
   serverTakesTime,
   settle,
   useApp,
@@ -62,13 +60,6 @@ const writeOffline = async (title: string): Promise<void> => {
   await openToday(user);
   await addPlan(user, title);
   expect(await rowsInTable("outbox")).toHaveLength(1);
-};
-
-/** The menu, and 로그아웃 pressed. */
-const pressLogout = async () => {
-  const { user } = await openApp("/settings");
-  await user.click(await screen.findByRole("button", { name: m.auth_logout() }));
-  return user;
 };
 
 /** The question about what is left: how many, and that they go from this device with the sign-out. */
@@ -151,8 +142,8 @@ describe("app.logout.01: signing out with writes still to go and a connection", 
   });
 });
 
-describe("app.logout.02: signing out with writes that cannot go", () => {
-  test("app.logout.02: the question says how many are lost, and the answer takes everything off the device", async () => {
+describe("app.logout.02 .03: signing out with writes that cannot go", () => {
+  test("app.logout.02 app.logout.03: the question says how many are lost, 취소 takes nothing, and 지우고 로그아웃 takes everything off the device", async () => {
     await seenOnce();
     await writeOffline("거절될 일정");
     // the server takes the first back as refused: a record the server did not take, kept on the device
@@ -170,12 +161,23 @@ describe("app.logout.02: signing out with writes that cannot go", () => {
 
     await openApp("/settings");
     await user.click(await screen.findByRole("button", { name: m.auth_logout() }));
-    const asked = await screen.findByRole("alertdialog");
-    expectAsked(asked, 2);
-    // nothing is taken before the answer
+    const first = await screen.findByRole("alertdialog");
+    expectAsked(first, 2);
+
+    // app.logout.03: 취소 leaves the person signed in with everything on the device
+    await user.click(within(first).getByRole("button", { name: m.common_cancel() }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(screen.queryByRole("button", { name: m.auth_google() })).toBeNull();
     expect(await rowsInTable("outbox")).toHaveLength(1);
     expect(await rowsInTable("rejected")).toHaveLength(1);
+    expect(await rowsInTable("queryCache")).not.toHaveLength(0);
+    expect(localStorage.getItem("nabom.lastViewer")).not.toBeNull();
+    expect(mockState().session).toBe("user");
 
+    // app.logout.02: the answer takes everything
+    await user.click(screen.getByRole("button", { name: m.auth_logout() }));
+    const asked = await screen.findByRole("alertdialog");
+    expectAsked(asked, 2);
     await user.click(within(asked).getByRole("button", { name: m.auth_logout_clear() }));
     expect(await screen.findByRole("button", { name: m.auth_google() })).toBeTruthy();
     expectNothingSaid();
@@ -187,64 +189,20 @@ describe("app.logout.02: signing out with writes that cannot go", () => {
     await waitFor(() => expect(mockState().session).toBe("none"), { timeout: 4000 });
     expect(requestsSent()[0]).toBe("POST /api/auth/sign-out");
 
-    // what was lost does not come back for anybody: not for another person, not for the same one signing in again
-    serverIs({ empty: true });
-    serverSaysViewerIs({ id: "usr_other", name: "봄이" });
+    // what was lost does not come back when the same person signs in again
+    serverIs();
     await openApp("/calendar");
     await todayCell();
     await settle(1200);
     expectNothingSaid();
     slotIsEmpty();
-    serverBackToMock();
-    serverIs();
-    await openApp("/calendar");
-    await todayCell();
-    await settle(1200);
     expect(await rowsInTable("outbox")).toEqual([]);
     expect(await rowsInTable("rejected")).toEqual([]);
     expect(mockState().items.some((item) => item.title === "아직 못 올린 일정")).toBe(false);
   });
 });
 
-describe("app.logout.03: 취소 in the question", () => {
-  test("app.logout.03: nothing is taken off the device and the person is still signed in", async () => {
-    await seenOnce();
-    await writeOffline("지워지지 않을 일정");
-    const user = await pressLogout();
-    const asked = await screen.findByRole("alertdialog");
-    expectAsked(asked, 1);
-    await user.click(within(asked).getByRole("button", { name: m.common_cancel() }));
-    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
-
-    expect(screen.getByRole("button", { name: m.auth_logout() })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: m.auth_google() })).toBeNull();
-    expect(await rowsInTable("outbox")).toHaveLength(1);
-    expect(await rowsInTable("queryCache")).not.toHaveLength(0);
-    expect(localStorage.getItem("nabom.lastViewer")).not.toBeNull();
-    expect(mockState().session).toBe("user");
-  });
-});
-
 describe("app.logout.04: a connection that does not get the writes up", () => {
-  test("app.logout.04: a write the server refuses as it goes up is counted with the refused ones, and asked about", async () => {
-    await seenOnce();
-    await writeOffline("올라가다 거절될 일정");
-    await openApp("/settings");
-    serverDoes("reject");
-    goOnline();
-    await waitFor(async () => expect(await rowsInTable("rejected")).toHaveLength(1), {
-      timeout: 4000,
-    });
-    const files = cacheStorageHolding([PHOTO_FILE]);
-    const { user } = await openApp("/settings");
-    await user.click(await screen.findByRole("button", { name: m.auth_logout() }));
-    const asked = await screen.findByRole("alertdialog");
-    expectAsked(asked, 1);
-    await user.click(within(asked).getByRole("button", { name: m.auth_logout_clear() }));
-    await screen.findByRole("button", { name: m.auth_google() });
-    await expectDeviceEmpty(files);
-  });
-
   test("app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection", async () => {
     await seenOnce();
     await writeOffline("서버가 못 받는 일정");
@@ -296,6 +254,7 @@ describe("app.logout.05: the invite is withdrawn", () => {
 
     expect(await screen.findByText(m.auth_revoked_title())).toBeTruthy();
     expect(screen.queryByRole("alertdialog")).toBeNull();
+    expectNothingSaid();
     await expectDeviceEmpty(files);
     expect(localStorage.getItem("nabom.import.usr_seed001")).toBeNull();
   });
@@ -303,7 +262,6 @@ describe("app.logout.05: the invite is withdrawn", () => {
 
 describe("app.logout.13: another window of the device signed the person out", () => {
   test("app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own", async () => {
-    await seenOnce();
     await openApp("/calendar");
     await todayCell();
     const mark = localStorage.getItem("nabom.lastViewer");
@@ -324,7 +282,6 @@ describe("app.logout.13: another window of the device signed the person out", ()
   });
 
   test("app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too", async () => {
-    await seenOnce();
     await openApp("/calendar");
     await todayCell();
 

@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
-import { as, itemId, TODAY } from "./support.ts";
+import { context, feedbackId } from "./feedback-support.ts";
+import { as, itemId, TODAY, uuid7 } from "./support.ts";
 import { daysFrom, weatherOf } from "./weather-support.ts";
 
 let api: StartedApi;
@@ -45,5 +46,32 @@ describe("weather: a deployment with no keys", () => {
     const key = await as(api, boss).get("/v1/push-key");
     expect(key.status).toBe(200);
     expect(key.body.data).toEqual({});
+  });
+});
+
+// here and not beside the other reports: the app of this file is one with no credentials for GitHub
+describe("a server without GitHub", () => {
+  test("app.feedback.13: a server with no credentials for GitHub answers 503 with Retry-After and keeps nothing", async () => {
+    const response = await fetch(`${api.url}/v1/feedback-reports`, {
+      method: "POST",
+      headers: {
+        cookie: boss,
+        "content-type": "application/json",
+        "idempotency-key": uuid7(),
+      },
+      body: JSON.stringify({
+        id: feedbackId(),
+        kind: "idea",
+        text: "받을 수 없을 때",
+        context: context(),
+      }),
+    });
+    expect(response.status).toBe(503);
+    expect(response.headers.get("retry-after")).not.toBeNull();
+    expect(
+      (await response.json<{ error: { code: string; retryable: boolean } }>()).error,
+    ).toMatchObject({ code: "FEEDBACK_UNAVAILABLE", retryable: true });
+    const kept = await api.db.prepare("SELECT count(*) AS n FROM feedback").first<{ n: number }>();
+    expect(kept?.n).toBe(0);
   });
 });

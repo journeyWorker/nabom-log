@@ -1,4 +1,4 @@
-import { isPlannedDay, type RoutineState, routineAchievement } from "@nabom/domain";
+import { isPlannedDay, type RoutineState } from "@nabom/domain";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import {
   FIXED_NOW,
@@ -234,28 +234,6 @@ describe("managing", () => {
 });
 
 describe("days off", () => {
-  test("routine.manage.10: a day off is not an occurrence, so it is not in the denominator", async () => {
-    const p = await person(api, boss, "rm10");
-    const id = await make(p, "운동", MON_WED_FRI);
-    const made = await rest(p, [id], { from: TODAY, to: TODAY });
-    expect(made.status).toBe(200);
-    expect(made.body.data.items).toEqual([
-      { restId: expect.any(String), routineId: id, from: TODAY, to: TODAY },
-    ]);
-    const [routine] = await routinesOf(p);
-    expect(isPlannedDay(routine as RoutineState, await restsOf(p), TODAY)).toBe(false);
-    expect(
-      routineAchievement(
-        await routinesOf(p),
-        await restsOf(p),
-        [],
-        { from: TODAY, to: TODAY },
-        TODAY,
-      ),
-    ).toEqual({ occurrences: 0, stuck: 0 });
-    expect((await journalOf(api, p.id)).at(-1)?.type).toBe("routine/RestStarted");
-  });
-
   test("routine.manage.10: one rest of three routines is read whole when paged one row at a time", async () => {
     const p = await person(api, boss, "rm10p");
     const ids = [

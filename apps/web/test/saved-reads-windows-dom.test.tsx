@@ -181,34 +181,35 @@ describe("app.offline.32: windows of one device saving the reads", () => {
 });
 
 describe("app.offline.33: the app goes to the back or away", () => {
-  const goesToTheBack = (how: "pagehide" | "hidden"): void => {
-    if (how === "pagehide") {
-      window.dispatchEvent(new Event("pagehide"));
-      return;
-    }
-    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => how });
+  test("app.offline.33: a read that landed a moment after the last save is saved at once when the app is hidden and when the page goes, not a second later", async () => {
+    await seenOnce();
+    await openApp(DAY);
+    // dynamic on purpose, as `openApp`'s are: the query client is the open launch's own
+    const { queryClient } = await import("~/app/query-client.ts");
+    /** The last save has just been made (the wait before the next one has begun), a read lands, and the app `goes`. */
+    const savedAtOnce = async (n: number, goes: () => void): Promise<void> => {
+      queryClient.setQueryData(["stickers.list", { n }, {}], `before-${n}`);
+      await waitUntilSaved(`before-${n}`);
+      queryClient.setQueryData(["stickers.list", { n: n + 1 }, {}], `after-${n}`);
+      goes();
+      await waitFor(async () => expect(await savedText()).toContain(`after-${n}`), {
+        timeout: 500,
+      });
+    };
+
     onTestFinished(() => {
       Reflect.deleteProperty(document, "visibilityState");
     });
-    document.dispatchEvent(new Event("visibilitychange"));
-  };
-
-  test.each(["pagehide", "hidden"] as const)(
-    "app.offline.33: a read that landed a moment after the last save is saved at once when the app goes away (%s), not a second later",
-    async (how) => {
-      await seenOnce();
-      await openApp(DAY);
-      // dynamic on purpose, as `openApp`'s are: the query client is the open launch's own
-      const { queryClient } = await import("~/app/query-client.ts");
-      // the last save has just been made: the wait before the next one has begun
-      queryClient.setQueryData(["stickers.list", { n: 0 }, {}], "one");
-      await waitUntilSaved("one");
-      // a read lands now; the app goes away before the wait is over
-      queryClient.setQueryData(["stickers.list", { n: 1 }, {}], "two");
-      goesToTheBack(how);
-      await waitFor(async () => expect(await savedText()).toContain("two"), { timeout: 500 });
-    },
-  );
+    await savedAtOnce(0, () => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => "hidden",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    Reflect.deleteProperty(document, "visibilityState");
+    await savedAtOnce(2, () => window.dispatchEvent(new Event("pagehide")));
+  });
 
   test("app.offline.33: a calendar seen and left at once is on the device: the next open with no connection draws the month, not the reason it could not", async () => {
     await openApp("/calendar");

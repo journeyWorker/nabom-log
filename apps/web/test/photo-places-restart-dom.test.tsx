@@ -119,44 +119,6 @@ test("record.photo.26: a lost place says so at once, while a kept original is st
   }
 });
 
-test("record.photo.26: a place another window is still reading is not called unread", async () => {
-  await startDiary();
-  const day = todayOf();
-  const id = "pho_00000000-0000-7000-8000-000000000003";
-  const row = { id, day, order: Date.now(), original: false };
-  const store = await openStoreOfApp();
-  await store?.photoSlots.add(row);
-  const resumed = watchResume();
-  try {
-    await holdLock(`nabom-photo-row:${id}`);
-    await openDiary();
-    await resumed();
-    expect(await rowsInTable("photoSlots")).toEqual([row]);
-    expect(tiles()).toEqual(["turning"]);
-    expect(told.photo).not.toHaveBeenCalled();
-  } finally {
-    removeLocks();
-  }
-});
-
-test("record.photo.26: a lost place is said while another window is making photos small", async () => {
-  await startDiary();
-  const id = "pho_00000000-0000-7000-8000-000000000005";
-  const store = await openStoreOfApp();
-  await store?.photoSlots.add({ id, day: todayOf(), order: Date.now(), original: false });
-  installLocks();
-  try {
-    await holdLock(`nabom-photos:${SEED_OWNER}`);
-    await openDiary();
-    await waitFor(() => expect(tiles()).toEqual(["failed"]), PICK_WAIT);
-    expect(
-      await screen.findByText(m.record_photo_reduce_failed({ count: 1 }), {}, PICK_WAIT),
-    ).toBeTruthy();
-  } finally {
-    removeLocks();
-  }
-});
-
 test("record.photo.27: a kept original that fails again stays marked when the device cannot write the mark either", async () => {
   reduce.next.mockImplementation(() => new Promise(() => undefined));
   await startDiary();

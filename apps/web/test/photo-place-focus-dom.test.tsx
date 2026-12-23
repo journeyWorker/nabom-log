@@ -65,7 +65,7 @@ const erasePlace = async (user: UserEvent): Promise<void> => {
   await handedOn.promise;
 };
 
-test("닫기 on the strip of a place gives the focus to the place", async () => {
+test("닫기 on the strip of a place gives the focus to the place, and 지우기 of that last tile gives it to 사진 추가", async () => {
   reducing({ b: "size" });
   const user = await startDiary();
   takeUploads();
@@ -75,6 +75,12 @@ test("닫기 on the strip of a place gives the focus to the place", async () => 
   await onStripOfPlace(user, m.common_close());
   await stripGone();
   expect(document.activeElement).toBe(failedTiles()[0]);
+  await erasePlace(user);
+  await waitFor(() => expect(tiles()).toEqual(["a"]), PICK_WAIT);
+  await stripGone();
+  expect(document.activeElement).toBe(
+    within(diary()).getByRole("button", { name: m.record_photo_add() }),
+  );
 });
 
 test("다시 해보기 that sets the place turning keeps the focus on its tile, also when the photo stands in it", async () => {
@@ -160,21 +166,6 @@ test("지우기 passes over a next tile that is fading out", async () => {
         within(diary()).getByRole("button", { name: m.record_photo_add() }),
       ),
     PICK_WAIT,
-  );
-});
-
-test("지우기 of the last tile gives the focus to 사진 추가", async () => {
-  reducing({ b: "size" });
-  const user = await startDiary();
-  takeUploads();
-  pick("a", "b");
-  await strip(1);
-  await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
-  await erasePlace(user);
-  await waitFor(() => expect(tiles()).toEqual(["a"]), PICK_WAIT);
-  await stripGone();
-  expect(document.activeElement).toBe(
-    within(diary()).getByRole("button", { name: m.record_photo_add() }),
   );
 });
 

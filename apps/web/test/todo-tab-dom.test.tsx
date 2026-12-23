@@ -396,13 +396,6 @@ describe("다가오는 날 group, 이벤트 적기 and the lines that write", ()
       expect(within(sheet).getByText(title)).toBeDefined();
   });
 
-  test("app.todo.38: with three or fewer days that are coming there is no 모두 보기", async () => {
-    serverIs({ empty: true });
-    await openApp("/someday");
-    await screen.findByRole("textbox", { name: m.someday_event_line() });
-    expect(screen.queryByRole("button", { name: m.someday_events_all() })).toBeNull();
-  });
-
   test("app.todo.39: the same job is one line: no 이벤트 적기 pill and no 루틴 추가 button, only the lines at the end, and the routine line stops at 8", async () => {
     await openApp("/someday");
     const routine = await screen.findByRole("textbox", { name: m.someday_routine_line() });

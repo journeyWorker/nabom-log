@@ -2,7 +2,7 @@ import { monthlyRrule } from "@nabom/domain";
 import { FIXED_NOW, setNow, type StartedApi } from "../../../tools/test-support/api.ts";
 import { atDay, complete, plan, postpone } from "./insight-support.ts";
 import { cleanJpeg, photoId, upload } from "./record-support.ts";
-import { as, TODAY, uuid7 } from "./support.ts";
+import { as, copyRows, itemId, TODAY, uuid7 } from "./support.ts";
 
 export type Who = { readonly id: string; readonly cookie: string };
 
@@ -84,6 +84,24 @@ export const restored = async (api: StartedApi, p: Who, text: string, confirm = 
     throw new Error(`the restore failed: ${JSON.stringify(applied.body)}`);
   await api.advanceAll();
   return { id: preview.id, preview: preview.body.data, applied: applied.body.data };
+};
+
+/** An account with `count` plans on a day: one asked of the server, the rest copies of its event in the journal. */
+export const manyPlans = async (api: StartedApi, p: Who, count: number) => {
+  const first = await plan(api, p, "2026-11-10");
+  const row = await api.db
+    .prepare("SELECT * FROM journal WHERE owner = ? AND subject_id = ?")
+    .bind(p.id, first)
+    .first<Record<string, unknown> & { seq: number; payload: string }>();
+  await copyRows(api, "journal", row, count - 1, (n) => {
+    const id = itemId();
+    return {
+      seq: (row?.seq ?? 0) + n,
+      id: `evt_${uuid7()}`,
+      subject_id: id,
+      payload: row?.payload.replaceAll(first, id),
+    };
+  });
 };
 
 /** An account with a history: a plan done, one postponed and done, one discarded, a repeat, a routine with a sticker, the record of days, a photo. */

@@ -9,6 +9,7 @@ import { ReorderList, Segmented } from "~/shared/ui/index.ts";
 import { addDays, formatMonthTitle, monthOf, shiftMonth, todayOf } from "~/shared/lib/dates.ts";
 import {
   device,
+  goTo,
   mockState,
   openApp,
   screen,
@@ -85,8 +86,9 @@ scenario(
   "app.tabs.03",
   "the bar floats 12px from the sides and the foot as a white pill with a shadow, its tabs are 44px, and nothing is added from every screen",
   async () => {
+    await openApp("/calendar");
     for (const path of ["/calendar", "/day", "/someday", "/growth", "/album"]) {
-      await openApp(path);
+      await goTo(path);
       await screen.findByRole("navigation", { name: m.common_tab_bar() });
       const nav = bar();
       expect(nav.className).toContain("fixed");
@@ -270,17 +272,12 @@ scenario(
   "app.tabs.13",
   "an entered screen has the way back as an arrow at its left, never a chevron",
   async () => {
-    for (const path of ["/settings", "/routines", "/feedback-sent", "/rejected"]) {
-      await openApp(path);
-      const back = await screen.findByRole("button", { name: m.common_back() });
-      const shape = back.querySelector("path")?.getAttribute("d") ?? "";
-      expect(shape, path).toContain("M19 12H5");
-      expect(shape, path).not.toContain("M15 5L8 12L15 19");
-    }
-    // a tab's first screen has none
-    await openApp("/growth");
-    await screen.findByRole("link", { name: m.settings_title() });
-    expect(screen.queryByRole("button", { name: m.common_back() })).toBeNull();
+    // the way back is the one app bar's; which screen has one is asked of every screen in `design-screens-dom.test.tsx`
+    await openApp("/settings");
+    const back = await screen.findByRole("button", { name: m.common_back() });
+    const shape = back.querySelector("path")?.getAttribute("d") ?? "";
+    expect(shape).toContain("M19 12H5");
+    expect(shape).not.toContain("M15 5L8 12L15 19");
   },
 );
 

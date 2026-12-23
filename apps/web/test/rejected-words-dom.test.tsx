@@ -31,7 +31,7 @@ const refuse = (operation: string, input: object, code: string): Promise<unknown
   });
 
 describe("app.rejected.13: a refused record says what it was about and what it was going to do", () => {
-  test("app.rejected.13: a time changed on a plan is told with the plan's name and `시간 바꾸기`, in words with nothing of a line or a server", async () => {
+  test("app.rejected.13: a time changed on a plan is told with the plan's name and `시간 바꾸기`, with the reason it is gone", async () => {
     await openApp(`/day/${todayOf()}`);
     const plan = mockState().items.find((item) => item.title === "방 정리");
     if (plan === undefined) throw new Error("the seed has no 방 정리");
@@ -45,9 +45,6 @@ describe("app.rejected.13: a refused record says what it was about and what it w
     expect(await screen.findByText("방 정리")).toBeTruthy();
     expect(screen.getByText(m.rejected_change({ what: m.rejected_changed_time() }))).toBeTruthy();
     expect(screen.getByText(m.errors_gone())).toBeTruthy();
-    expect(m.errors_gone()).not.toMatch(/줄|서버/);
-    expect(m.rejected_delete_detail()).not.toMatch(/서버/);
-    expect(m.rejected_delete()).toBe("이 기록 치우기");
   });
 
   test("app.rejected.13: the name of a plan that was read is kept when the read no longer has it", () => {

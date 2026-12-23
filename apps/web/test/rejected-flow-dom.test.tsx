@@ -46,8 +46,8 @@ const cardOf = (text: string): HTMLElement => {
   return card;
 };
 
-describe("app.rejected.01: the records the server refused", () => {
-  test("app.rejected.01: two refused plans are counted, and the list says the kind, the day, the words and a reason with no code", async () => {
+describe("app.rejected.01 .09: writes the server refuses as they go up", () => {
+  test("app.rejected.01 app.rejected.09: the waiting section goes, and the refused ones are counted with the kind, the day, the words and a reason with no code", async () => {
     await openApp("/calendar");
     await todayCell();
     await waitUntilSaved("방 정리");
@@ -56,17 +56,24 @@ describe("app.rejected.01: the records the server refused", () => {
     await openToday(user);
     await addPlan(user, "거절될 일정 1");
     await addPlan(user, "거절될 일정 2");
+    await completePlan(user, "방 정리");
+    await goToList(user, m.sync_pending({ count: 3 }));
+    await screen.findByRole("heading", { name: m.rejected_pending_title({ count: 3 }) });
+
     // the connection is back and the server does not accept what was written
     serverDoes("reject");
     goOnline();
-    // the two writes go one after the other, each a round trip: wait for the device to hold both refusals, as the
-    // other tests of this file do, and only then for the line that says it
-    await waitFor(async () => expect(await refusedWrites()).toHaveLength(2), { timeout: 4000 });
-    await goToList(user, m.sync_rejected({ count: 2 }));
-
     expect(
-      await screen.findByRole("heading", { name: m.rejected_rejected_title({ count: 2 }) }),
+      await screen.findByRole(
+        "heading",
+        { name: m.rejected_rejected_title({ count: 3 }) },
+        { timeout: 4000 },
+      ),
     ).toBeTruthy();
+    // app.rejected.09
+    expect(screen.queryByRole("heading", { name: /아직 올리지 못한 기록/ })).toBeNull();
+    expect(screen.getAllByText(m.errors_item_conflict())).toHaveLength(3);
+    // app.rejected.01
     for (const title of ["거절될 일정 1", "거절될 일정 2"]) {
       const card = cardOf(title);
       expect(card.textContent).toContain(m.rejected_kind_plan_item_create());
@@ -76,7 +83,7 @@ describe("app.rejected.01: the records the server refused", () => {
     const page = screen.getByRole("main").textContent ?? "";
     expect(page).not.toMatch(/[A-Z]{3,}_[A-Z]|the server did not accept/);
     expect(await waitingWrites()).toHaveLength(0);
-    expect(await refusedWrites()).toHaveLength(2);
+    expect(await refusedWrites()).toHaveLength(3);
   });
 });
 
@@ -157,8 +164,8 @@ describe("app.rejected.04: the records that wait to go", () => {
   });
 });
 
-describe("app.rejected.05: a record kept too long", () => {
-  test("app.rejected.05: a write made 90 days ago is refused with a reason and 다시 보내기, and pressing it sends a new write", async () => {
+describe("app.rejected.05 .10: a record kept too long", () => {
+  test("app.rejected.05 app.rejected.10: a write made 90 days ago is refused and never sent again by itself, and 다시 보내기 sends a new write", async () => {
     await openApp("/calendar");
     await todayCell();
     await waitUntilSaved("방 정리");
@@ -173,11 +180,24 @@ describe("app.rejected.05: a record kept too long", () => {
     restoreConnection();
     await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 4000 });
 
-    await openApp("/rejected");
+    // app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent
+    forgetSentRequests();
+    const opened = await openApp("/rejected");
     await screen.findByText("오래 못 올린 일정");
+    cutConnection();
+    restoreConnection();
+    await settle(1500);
+    expect(
+      requestsSent().filter((sent) => !sent.startsWith("GET") && !sent.startsWith("QUERY")),
+    ).toEqual([]);
+    expect(screen.getByText("오래 못 올린 일정")).toBeTruthy();
+    expect(await refusedWrites()).toHaveLength(1);
+    expect(await waitingWrites()).toHaveLength(0);
+
+    // app.rejected.05
     const card = cardOf("오래 못 올린 일정");
     expect(card.textContent).toContain(m.rejected_expired());
-    await user.click(within(card).getByRole("button", { name: m.rejected_resend() }));
+    await opened.user.click(within(card).getByRole("button", { name: m.rejected_resend() }));
     await waitFor(() => expect(screen.queryByText("오래 못 올린 일정")).toBeNull());
     await waitFor(
       () => expect(mockState().items.map((item) => item.title)).toContain("오래 못 올린 일정"),
@@ -329,65 +349,6 @@ describe("app.rejected.08: 취소 in the question about deleting", () => {
     ).toBeTruthy();
     expect(screen.getByText(m.rejected_kind_complete())).toBeTruthy();
     expect(await refusedWrites()).toHaveLength(1);
-  });
-});
-
-describe("app.rejected.09: a write the server refuses as it goes up", () => {
-  test("app.rejected.09: the waiting section is gone and the refused ones show with their reason", async () => {
-    await openApp("/calendar");
-    await todayCell();
-    await waitUntilSaved("방 정리");
-    cutConnection();
-    const { user } = await openApp("/calendar");
-    await openToday(user);
-    await addPlan(user, "올라가다 거절될 일정 1");
-    await addPlan(user, "올라가다 거절될 일정 2");
-    await completePlan(user, "방 정리");
-    await goToList(user, m.sync_pending({ count: 3 }));
-    await screen.findByRole("heading", { name: m.rejected_pending_title({ count: 3 }) });
-
-    serverDoes("reject");
-    goOnline();
-    expect(
-      await screen.findByRole(
-        "heading",
-        { name: m.rejected_rejected_title({ count: 3 }) },
-        { timeout: 4000 },
-      ),
-    ).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: /아직 올리지 못한 기록/ })).toBeNull();
-    expect(screen.getAllByText(m.errors_item_conflict())).toHaveLength(3);
-    expect(await waitingWrites()).toHaveLength(0);
-  });
-});
-
-describe("app.rejected.10: the app does not send a refused record by itself", () => {
-  test("app.rejected.10: opened again, and the connection gone and back, the record stays and nothing is sent", async () => {
-    await openApp("/calendar");
-    await todayCell();
-    await waitUntilSaved("방 정리");
-    cutConnection();
-    const { user } = await openApp("/calendar");
-    await openToday(user);
-    await addPlan(user, "다시 보내지 않을 일정");
-    const [waiting] = await waitingWrites();
-    await deviceOf().outbox.update(waiting?.seq as number, { key: uuidv7(Date.now() - 90 * DAY) });
-    serverRefusesOldKeys();
-    restoreConnection();
-    await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 4000 });
-
-    forgetSentRequests();
-    await openApp("/rejected");
-    await screen.findByText("다시 보내지 않을 일정");
-    cutConnection();
-    restoreConnection();
-    await settle(1500);
-    expect(
-      requestsSent().filter((sent) => !sent.startsWith("GET") && !sent.startsWith("QUERY")),
-    ).toEqual([]);
-    expect(screen.getByText("다시 보내지 않을 일정")).toBeTruthy();
-    expect(await refusedWrites()).toHaveLength(1);
-    expect(await waitingWrites()).toHaveLength(0);
   });
 });
 

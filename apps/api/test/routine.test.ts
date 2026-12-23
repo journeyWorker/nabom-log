@@ -1,5 +1,6 @@
 import { isPlannedDay, routineAchievement, type StickerState } from "@nabom/domain";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import operations from "../../../docs/api/operations.json" with { type: "json" };
 import {
   FIXED_NOW,
   setNow,
@@ -80,29 +81,22 @@ describe("sticking", () => {
     expect(await stickersOf(p)).toHaveLength(1);
   });
 
-  test("routine.check.04: taking a sticker off removes it, and the journal keeps that it was stuck and taken off", async () => {
+  test("routine.check.04, routine.check.05: taking a sticker off removes it, the journal keeps that it was stuck and taken off, and taking it off again is 404", async () => {
     const p = await person(api, boss, "rc4");
     const id = await make(p, "운동", MON_WED_FRI);
     const sid: string = (await stick(p, id, TODAY)).body.data.id;
     const off = await as(api, p.cookie).write("DELETE", `/v1/stickers/${sid}`);
     expect(off.status).toBe(200);
     expect(await stickersOf(p)).toEqual([]);
+    const again = await as(api, p.cookie).write("DELETE", `/v1/stickers/${sid}`);
+    expect(again.status).toBe(404);
+    expect(again.body.error.code).toBe("STICKER_NOT_FOUND");
     expect(await journalOf(api, p.id)).toEqual([
       { type: "routine/RoutineAdded", cause: null },
       { type: "routine/StickerPlaced", cause: null },
       { type: "routine/StickerRemoved", cause: "correction" },
     ]);
     expect((await stick(p, id, TODAY)).status).toBe(200);
-  });
-
-  test("routine.check.05: taking off a sticker that is already off is 404", async () => {
-    const p = await person(api, boss, "rc5");
-    const id = await make(p, "운동", MON_WED_FRI);
-    const sid: string = (await stick(p, id, TODAY)).body.data.id;
-    await as(api, p.cookie).write("DELETE", `/v1/stickers/${sid}`);
-    const again = await as(api, p.cookie).write("DELETE", `/v1/stickers/${sid}`);
-    expect(again.status).toBe(404);
-    expect(again.body.error.code).toBe("STICKER_NOT_FOUND");
   });
 
   test("routine.check.06: a sticker for last Friday is that Friday's", async () => {
@@ -115,15 +109,6 @@ describe("sticking", () => {
       where: { on: { $gte: "2026-11-01", $lte: "2026-11-30" } },
     });
     expect(list.body.data.items.map((each: StickerState) => each.on)).toEqual(["2026-11-20"]);
-  });
-
-  test("routine.check.07: a day before the routine was made takes no sticker", async () => {
-    const p = await person(api, boss, "rc7");
-    const id = await make(p, "운동", MON_WED_FRI);
-    const before = await stick(p, id, "2026-11-24");
-    expect(before.status).toBe(400);
-    expect(before.body.error).toMatchObject({ code: "INPUT_INVALID", field: "/on" });
-    expect(await stickersOf(p)).toEqual([]);
   });
 
   test("routine.check.08: a month of stickers is read by QUERY, in day order, and no other month comes", async () => {
@@ -149,40 +134,31 @@ describe("sticking", () => {
 });
 
 describe("the days of a routine", () => {
-  test("routine.check.09: resting the Wednesday and sticking Monday and Friday is two over two", async () => {
+  test("routine.check.09, routine.check.10, routine.manage.10: resting the Wednesday and sticking Monday and Friday is two over two; a day off and a weekday that is not planned are not occurrences, and nothing counts a streak", async () => {
     const p = await person(api, boss, "rc9");
     const id = await make(p, "운동", MON_WED_FRI, 9);
     setNow(FIXED_NOW - 9 * DAY_MS);
     const day = "2026-11-18";
     expect((await rest(p, [id], { from: day, to: day, today: "2026-11-16" })).status).toBe(200);
     setNow(FIXED_NOW);
+    expect((await journalOf(api, p.id)).at(-1)?.type).toBe("routine/RestStarted");
     await stick(p, id, "2026-11-16");
     await stick(p, id, "2026-11-20");
-    const result = routineAchievement(
-      await routinesOf(p),
-      await restsOf(p),
-      await stickersOf(p),
-      { from: "2026-11-16", to: "2026-11-22" },
-      TODAY,
-    );
-    expect(result).toEqual({ occurrences: 2, stuck: 2 });
-  });
-
-  test("routine.check.10: a day off and a weekday that is not planned are not occurrences, and nothing counts a streak", async () => {
-    const p = await person(api, boss, "rc10");
-    const id = await make(p, "운동", MON_WED_FRI, 9);
-    setNow(FIXED_NOW - 9 * DAY_MS);
-    await rest(p, [id], { from: "2026-11-18", to: "2026-11-18", today: "2026-11-16" });
-    setNow(FIXED_NOW);
     const [routine] = await routinesOf(p);
     const rests = await restsOf(p);
     if (routine === undefined) throw new Error("no routine");
     expect(isPlannedDay(routine, rests, "2026-11-17")).toBe(false);
-    expect(isPlannedDay(routine, rests, "2026-11-18")).toBe(false);
+    expect(isPlannedDay(routine, rests, day)).toBe(false);
     expect(isPlannedDay(routine, rests, "2026-11-20")).toBe(true);
-    const operations = (
-      await import("../../../docs/api/operations.json", { with: { type: "json" } })
-    ).default;
+    expect(
+      routineAchievement(
+        [routine],
+        rests,
+        await stickersOf(p),
+        { from: "2026-11-16", to: "2026-11-22" },
+        TODAY,
+      ),
+    ).toEqual({ occurrences: 2, stuck: 2 });
     // the routines' own operations: the weather plugin does send notifications, but about rain
     const ofRoutine = operations.filter((operation) => operation.plugin === "routine");
     expect(ofRoutine.length).toBeGreaterThan(0);
@@ -225,7 +201,7 @@ describe("a routine with no weekday (D68)", () => {
     await expectFoldIsProjection(p);
   });
 
-  test("routine.anyday.03: a routine with weekdays is stuck only on its occurrences, and not before it was made", async () => {
+  test("routine.check.07, routine.anyday.03: a routine with weekdays is stuck only on its occurrences, and not before it was made", async () => {
     const p = await person(api, boss, "ra3");
     const id = await make(p, "운동", TUE_THU, 9);
     // Wednesday the 25th is not a day of a Tuesday-Thursday routine; the 24th (a Tuesday) is

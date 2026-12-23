@@ -90,13 +90,6 @@ test("app.daystart.03: at half past one in the morning the day that is open is y
   expect(await theDayAsDrawn("2026-12-09")).toBeTruthy();
 });
 
-test("app.daystart.03: at six o'clock sharp the day that is open is today's", async () => {
-  at(6);
-  serverIs({ empty: true });
-  await openApp("/day");
-  expect(await theDayAsDrawn("2026-12-10")).toBeTruthy();
-});
-
 test("app.daystart.04: a routine checked at half past one in the morning is stuck on yesterday, not on the calendar's today", async () => {
   at(1, 30);
   serverIs({

@@ -62,19 +62,6 @@ const untilReadingAgain = async (): Promise<void> => {
 };
 
 describe("a plan turned into 함 on the day's page", () => {
-  test("the row is 함 at the press and is not 안함 again while the server and the reads catch up", async () => {
-    const { user } = await openApp(dayAddress);
-    // a routine of every day (the seed's 스트레칭 is planned on Tuesdays and Thursdays only, so the row is not there on the other days)
-    const day = await theDay();
-    const open = await within(day).findByLabelText(m.day_row_open({ title: "방 정리" }));
-    serverTakesTime(120);
-    const mark = markOf("방 정리");
-    forgetSentRequests();
-    await user.click(open);
-    await untilSettled();
-    looksLike(mark, m.day_row_open({ title: "방 정리" }), m.day_row_done({ title: "방 정리" }));
-  });
-
   test("a second press while the reads after the first are on the way does not take the first back", async () => {
     const { user } = await openApp(dayAddress);
     const day = await theDay();

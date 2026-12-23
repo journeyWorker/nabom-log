@@ -76,28 +76,6 @@ describe("app.design.38: 저장 comes with the change on the pages that change w
   });
 });
 
-describe("app.design.38: 저장 is in view above the soft keyboard when it comes", () => {
-  test("typing the first letter brings the button into view (the keyboard covers the foot of the form), and nothing moves before", async () => {
-    const { user } = await openApp("/moods");
-    await user.click(
-      await screen.findByRole("button", { name: m.record_emotion_edit({ name: "여유로움" }) }),
-    );
-    const field = await screen.findByRole("textbox", { name: m.record_name_label() });
-    const scrolled: Array<Element> = [];
-    const spy = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(function (
-      this: Element,
-    ) {
-      scrolled.push(this);
-    });
-    onTestFinished(() => spy.mockRestore());
-    await user.click(field);
-    expect(scrolled).toEqual([]);
-    await user.type(field, "x");
-    await waitFor(() => expect(scrolled.length).toBeGreaterThan(0));
-    expect(spy).toHaveBeenCalledWith({ block: "nearest" });
-  });
-});
-
 /** The forms that have the room (a plan's and a to-do's own pages have a bar fixed at their foot instead: `schedule.time-web.13`), each opened on its first field. */
 const FORMS: ReadonlyArray<
   readonly [string, () => Promise<{ user: Opened["user"]; field: HTMLElement }>]
@@ -132,7 +110,7 @@ describe("app.design.41: the gap before 저장 opens with the button, inside the
     });
   }
 
-  test("app.design.41: the button is scrolled into view once, when the room has opened, and not again 350ms later", async () => {
+  test("app.design.41: the button is scrolled into view once, when the room has opened and nothing before, and not again 350ms later", async () => {
     const emotion = FORMS.find(([name]) => name === "an emotion");
     if (emotion === undefined) throw new Error("the forms have no emotion");
     const { user, field } = await emotion[1]();
@@ -144,11 +122,14 @@ describe("app.design.41: the gap before 저장 opens with the button, inside the
     });
     onTestFinished(() => spy.mockRestore());
     await user.click(field);
+    // nothing moves before a letter is typed; the keyboard covers the foot of the form, so the button is brought into view
+    expect(scrolled).toEqual([]);
     await user.type(field, "x");
     const form = field.closest("form") as HTMLFormElement;
     // the room is open to its whole height before the page is scrolled to it: measured at nothing, it would be in view
     await waitFor(() => expect((slotIn(form) as HTMLElement).style.height).toBe("auto"));
     await waitFor(() => expect(scrolled.length).toBe(1));
+    expect(spy).toHaveBeenCalledWith({ block: "nearest" });
     expect(scrolled[0]?.getAttribute("data-slot")).toBe("save-slot");
     await settle(600);
     expect(scrolled, "the page is scrolled to the button once").toHaveLength(1);

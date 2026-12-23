@@ -63,10 +63,22 @@ const withRecordOfFourDays = () =>
     },
   });
 
-describe("insight.moments.06: a photo that cannot be read", () => {
-  test("insight.moments.06: the place of that photo says why and the card stays, and the card still opens its day", async () => {
+describe("insight.moments.06 .08: the cards of a month", () => {
+  test("insight.moments.06 insight.moments.08: a day of only a feeling has no card, the place of an unreadable photo says why, and its card still opens the day", async () => {
     withRecordOfFourDays();
+    // insight.moments.08: the day that kept only a feeling has its place in the calendar
+    await openApp(`/calendar?m=${month}`);
+    expect(
+      await screen.findByRole("button", {
+        name: new RegExp(
+          `^${Number(month.slice(5))}월 16일.*${m.calendar_cell_mood({ name: "" }).trim()}`,
+        ),
+      }),
+    ).toBeTruthy();
     const { user } = await openApp(`/album?m=${month}`);
+    // and none among the cards
+    await screen.findByRole("button", { name: cardOf(PHOTOS_AND_DIARY) });
+    expect(screen.queryByRole("button", { name: cardOf(FEELING_ONLY) })).toBeNull();
     /* the photos are the day's pile, the words under it the press that opens the day */
     const pile = await screen.findByRole("button", {
       name: m.growth_moments_photos({ date: formatShortWeekday(PHOTOS_AND_DIARY) }),
@@ -132,22 +144,6 @@ describe("insight.moments.07: what is taken away from a day", () => {
       expect(screen.queryByRole("button", { name: cardOf(PHOTO_ONLY) })).toBeNull();
       expect(screen.queryByRole("button", { name: cardOf(DIARY_ONLY) })).toBeNull();
     });
-  });
-});
-
-describe("insight.moments.08: a day that kept only a feeling", () => {
-  test("insight.moments.08: it has a place in the calendar and none among the cards", async () => {
-    withRecordOfFourDays();
-    await openApp(`/calendar?m=${month}`);
-    const cell = await screen.findByRole("button", {
-      name: new RegExp(
-        `^${Number(month.slice(5))}월 16일.*${m.calendar_cell_mood({ name: "" }).trim()}`,
-      ),
-    });
-    expect(cell).toBeTruthy();
-    await openApp(`/album?m=${month}`);
-    await screen.findByRole("button", { name: cardOf(PHOTOS_AND_DIARY) });
-    expect(screen.queryByRole("button", { name: cardOf(FEELING_ONLY) })).toBeNull();
   });
 });
 

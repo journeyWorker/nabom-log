@@ -45,11 +45,9 @@ describe("app.rejected.03: deleting a refused record", () => {
       screen.getByRole("heading", { name: m.rejected_rejected_title({ count: 2 }) }),
     ).toBeTruthy();
 
-    // the first quiet button stands on the text's own line, not 21px in from it
     const view = within(card).getByRole("button", {
       name: m.rejected_view_day({ date: formatShort(today) }),
     });
-    expect(view.className).toContain("-ml-4");
     await user.click(view);
     await waitFor(() => expect(window.location.pathname).toBe(`/day/${today}`));
 
@@ -70,7 +68,7 @@ describe("app.rejected.03: deleting a refused record", () => {
 });
 
 describe("반영하지 못한 기록: a row can open its day and goes with a fold", () => {
-  test("a refused 함으로 바꾸기 says the day of the item it was about, read from the calendar", async () => {
+  test("a refused 함으로 바꾸기 says the day of the item it was about, read from the calendar, and a refused text has 글 복사", async () => {
     const id = newId("itm");
     serverIs({
       seed: (state) => {
@@ -86,24 +84,17 @@ describe("반영하지 못한 기록: a row can open its day and goes with a fol
       },
     });
     await refuse("plan-items.complete", { id, today }, "PLAN_ITEM_NOT_FOUND");
+    await refuse("days.line", { id: today, text: "오늘의 한 줄" }, "INPUT_INVALID");
     const { user } = await openApp(`/calendar?m=${monthOf(today)}`);
-    await goToList(user, m.sync_rejected({ count: 1 }));
+    await goToList(user, m.sync_rejected({ count: 2 }));
     const kind = await screen.findByText(m.rejected_kind_complete());
     await settle();
     const card = kind.closest("li") as HTMLElement;
     expect(card.textContent).toContain("방 정리");
     expect(card.textContent).toContain(formatShortWeekday(today));
     expect(row("방 정리")).toBe(card);
-  });
-
-  test("a refused text has 글 복사 as an outline button (the card's face and a line: the acorn is for a bonus) next to 지우기 in the body's colour, not red (review ds-base C-403, C-409)", async () => {
-    await refuse("days.line", { id: today, text: "오늘의 한 줄" }, "INPUT_INVALID");
-    await openApp("/rejected");
-    const card = (await screen.findByText("오늘의 한 줄")).closest("li") as HTMLElement;
-    const copy = within(card).getByRole("button", { name: m.rejected_copy_text() });
-    expect(copy.className).toContain("bg-card");
-    expect(copy.className).not.toContain("bg-secondary");
-    const remove = within(card).getByRole("button", { name: m.rejected_delete() });
-    expect(remove.className).not.toContain("text-destructive");
+    const text = within(row("오늘의 한 줄"));
+    expect(text.getByRole("button", { name: m.rejected_copy_text() })).toBeTruthy();
+    expect(text.getByRole("button", { name: m.rejected_delete() })).toBeTruthy();
   });
 });

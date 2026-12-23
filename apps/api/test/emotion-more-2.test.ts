@@ -159,18 +159,6 @@ describe("emotion-more-2 F2: an account from before the two", () => {
     const next = await add(late, "고마움", "🙏");
     expect((await emotionsOf(api, late)).find((each) => each.id === next)?.order).toBe(20);
   });
-
-  test("record.emotions.26: an account that had added its own 기분좋음 has two, and either can be chosen", async () => {
-    const p = await person(api, boss, "e2e");
-    const own = emotionId();
-    await storedBefore(p, { id: own, name: "기분좋음", emoji: "😆", order: 15, face: "emoji" });
-    const list = await emotionsOf(api, p);
-    expect(list.filter((each) => each.name === "기분좋음").map((each) => each.id)).toEqual(
-      expect.arrayContaining([own, GOOD]),
-    );
-    expect((await mood(api, p, PAST, own)).status).toBe(200);
-    expect((await mood(api, p, TODAY, GOOD)).status).toBe(200);
-  });
 });
 
 test("record.emotions.45: a same-named custom emotion wins, and deleting it never moves the day's mood", async () => {

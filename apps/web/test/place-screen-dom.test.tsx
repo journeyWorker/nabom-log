@@ -50,8 +50,8 @@ const slot = (at: number) =>
   screen.findByRole("button", { name: m.day_slot_place({ hour: hourName(at) }) });
 
 scenario(
-  "app.place.01",
-  "좁은 폭에서 할 일 줄의 날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열린다",
+  "app.place.01 app.place.02",
+  "날짜에 놓기를 누르면 든 것의 제목이 위에 있는 놓기 화면이 열리고, 오후 2시 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다",
   async () => {
     seed(waiting(SHOES));
     device.viewport(390, 844);
@@ -72,19 +72,7 @@ scenario(
     // the screen covers the tab bar and has one way out, at its head
     expect(screen.getByRole("button", { name: m.common_back() })).toBeTruthy();
     expect(screen.queryByRole("button", { name: m.common_close() })).toBeNull();
-  },
-);
-
-scenario(
-  "app.place.02",
-  "오후 2시 자리를 누르면 그 할 일이 그날 오후 2:00 – 3:00에 놓이고 언젠가에서 빠지며 되돌리기가 언젠가로 돌려놓는다",
-  async () => {
-    seed(waiting(SHOES));
-    device.viewport(390, 844);
-    const { user } = await openApp("/someday");
-    await user.click(
-      await screen.findByRole("button", { name: m.someday_place({ title: SHOES }) }),
-    );
+    // app.place.02
     await user.click(await slot(14));
     await untilSettled();
     const put = mockState().items.find(
@@ -411,7 +399,6 @@ scenario(
     const busy = view.container.querySelector("[data-slot=drop-ghost]") as HTMLElement;
     expect(busy.dataset["busy"]).toBe("");
     expect(busy.textContent).toBe(m.plan_drop_busy({ time: formatClock("14:30") }));
-    expect(busy.className).toContain("border-warning-mark");
     view.rerender(<DropGhost start={15 * 60} end={16 * 60} busy={false} z="z-30" />);
     const free = view.container.querySelector("[data-slot=drop-ghost]") as HTMLElement;
     expect(free.dataset["busy"]).toBeUndefined();

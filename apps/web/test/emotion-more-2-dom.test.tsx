@@ -4,34 +4,28 @@
  * faces like the fourteen; a deleted one leaves 감정 관리 and the choice, after a question, and the days given it keep it.
  */
 import { expect } from "vite-plus/test";
-import { http } from "msw";
 import type { EmotionState } from "@nabom/domain";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
-import { failure } from "../mocks/envelope.ts";
 import type { MockState } from "../mocks/store.ts";
 import { rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
 import {
   deviceStopsAnswering,
   mockState,
   openApp,
-  refusedWrites,
   screen,
   serverIs,
-  serverUses,
   useApp,
   waitFor,
   within,
 } from "./support/dom.tsx";
 import { scenario } from "./support/day-world.ts";
 import { todayCell } from "./support/flows.tsx";
-import { goToList } from "./support/status.ts";
 
 useApp();
 
 const today = todayOf();
 const builtin = (n: number): string => `emo_00000000-0000-7000-8000-${String(n).padStart(12, "0")}`;
-const GOOD = builtin(15);
 const SOSO = builtin(16);
 const SOFT = "emo_0193a000-0000-7000-8000-0000000000a1";
 const CAFE = "emo_0193a000-0000-7000-8000-0000000000a2";
@@ -67,60 +61,49 @@ const question = (name: string) =>
   screen.findByRole("alertdialog", { name: m.record_delete_title({ name }) });
 
 scenario(
-  "record.emotions.23",
-  "the choice shows 기분좋음 fifteenth and choosing it gives today's calendar cell its face",
+  "record.emotions.02 record.emotions.23 record.emotions.44",
+  "the choice has every drawn face, 즐거움 ninth and 기분좋음, 무기력, 답답함 in their places, and the chosen one has the same art in the calendar and management",
   async () => {
     serverIs({ empty: true });
     const { user } = await openApp(`/day/${today}/review`);
-    const radios = within(await faces()).getAllByRole("radio");
+    const group = within(await faces());
+    const radios = group.getAllByRole("radio");
     expect(radios).toHaveLength(18);
+    // every one of them is a drawn face, none an emoji in a circle
     for (const radio of radios) expect(radio.querySelector("img")).not.toBeNull();
-    const good = within(await faces()).getByRole("radio", {
-      name: m.record_face_option({ name: "기분좋음", total: 18, n: 15 }),
-    });
-    expect(good.querySelector("img")?.getAttribute("src")).toContain("emotion-15.");
-    expect(radios[15]?.querySelector("img")?.getAttribute("src")).toContain("emotion-16.");
-    await user.click(good);
-    await user.click(screen.getByRole("button", { name: m.record_choose() }));
-    await waitFor(() => expect(moodOf()).toBe(GOOD));
-    await openApp("/calendar");
-    const cell = await todayCell();
-    await waitFor(() =>
-      expect(cell.querySelector("img")?.getAttribute("src")).toContain("emotion-cell-15."),
-    );
-  },
-);
-
-for (const [name, n] of [
-  ["무기력", 17],
-  ["답답함", 18],
-] as const)
-  scenario(
-    "record.emotions.44",
-    `${name} follows the existing faces, can be chosen, and uses the same art in the calendar and management`,
-    async () => {
-      serverIs({ empty: true });
-      const { user } = await openApp(`/day/${today}/review`);
-      const group = within(await faces());
-      expect(group.queryByRole("radio", { name: /스트레스/ })).toBeNull();
+    expect(group.queryByRole("radio", { name: /스트레스/ })).toBeNull();
+    const named = [
+      ["즐거움", 9],
+      ["기분좋음", 15],
+      ["무기력", 17],
+      ["답답함", 18],
+    ] as const;
+    for (const [name, n] of named) {
       const choice = group.getByRole("radio", {
         name: m.record_face_option({ name, total: 18, n }),
       });
-      expect(choice.querySelector("img")?.getAttribute("src")).toContain(`emotion-${n}.`);
-      await user.click(choice);
-      await user.click(screen.getByRole("button", { name: m.record_choose() }));
-      await waitFor(() => expect(moodOf()).toBe(builtin(n)));
-      await openApp("/calendar");
-      const cell = await todayCell();
-      await waitFor(() =>
-        expect(cell.querySelector("img")?.getAttribute("src")).toContain(`emotion-cell-${n}.`),
-      );
-      await openApp("/moods");
-      expect((await rowOf(name)).querySelector("img")?.getAttribute("src")).toContain(
+      expect(choice.querySelector("img")?.getAttribute("src"), name).toContain(`emotion-${n}.`);
+    }
+    expect(radios[15]?.querySelector("img")?.getAttribute("src")).toContain("emotion-16.");
+    await user.click(
+      group.getByRole("radio", {
+        name: m.record_face_option({ name: "답답함", total: 18, n: 18 }),
+      }),
+    );
+    await user.click(screen.getByRole("button", { name: m.record_choose() }));
+    await waitFor(() => expect(moodOf()).toBe(builtin(18)));
+    await openApp("/calendar");
+    const cell = await todayCell();
+    await waitFor(() =>
+      expect(cell.querySelector("img")?.getAttribute("src")).toContain("emotion-cell-18."),
+    );
+    await openApp("/moods");
+    for (const [name, n] of named)
+      expect((await rowOf(name)).querySelector("img")?.getAttribute("src"), name).toContain(
         `emotion-cell-${n}.`,
       );
-    },
-  );
+  },
+);
 
 scenario(
   "record.emotions.45",
@@ -410,27 +393,5 @@ scenario(
     const days = mockState().record.days.length;
     expect(within(card as HTMLElement).getByText(m.growth_mood_days({ days }))).toBeTruthy();
     expect(within(card as HTMLElement).queryByRole("status")).toBeNull();
-  },
-);
-
-scenario(
-  "record.emotions.36",
-  "a copy that still lists 몽글몽글 chooses it, the server says it is not on the list, the day goes back and the reason is told",
-  async () => {
-    withOwn();
-    serverUses(
-      http.post(`*/v1/days/${today}/mood`, () =>
-        failure({ code: "EMOTION_NOT_FOUND", message: `you have no emotion ${SOFT}` }),
-      ),
-    );
-    const { user } = await openApp(`/day/${today}/review`);
-    await user.click(within(await faces()).getByRole("radio", { name: /몽글몽글/ }));
-    await user.click(screen.getByRole("button", { name: m.record_choose() }));
-    // the look back goes on a moment after the press, with a history entry of its own: a list opened before that is left again
-    await screen.findByRole("textbox", { name: m.record_line_label() });
-    await waitFor(async () => expect(await refusedWrites()).toHaveLength(1), { timeout: 4000 });
-    await goToList(user, m.sync_rejected({ count: 1 }));
-    expect(await screen.findByText(m.record_rejected_emotion_missing())).toBeTruthy();
-    expect(moodOf()).toBeUndefined();
   },
 );

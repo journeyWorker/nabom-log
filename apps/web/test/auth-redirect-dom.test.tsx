@@ -49,21 +49,16 @@ const pressSignIn = async (
 afterEach(() => vi.restoreAllMocks());
 
 describe("a protected address opened by someone who is not signed in", () => {
-  test.each([
-    ["/routines", "/routines"],
-    ["/feedback", "/feedback"],
-    ["/day/2026-11-26/items/itm_a", "/day/2026-11-26/items/itm_a"],
-    ["/routines?x=1", "/routines?x=1"],
-  ])(
+  test.each(["/day/2026-11-26/items/itm_a", "/routines?x=1"])(
     "%s goes to the login screen, and the sign-in sends Google back to it",
-    async (asked, expected) => {
+    async (asked) => {
       signedOut();
       const { user } = await openApp(asked);
       await screen.findByRole("button", { name: m.auth_google() });
       expect(window.location.pathname).toBe("/login");
-      expect(new URLSearchParams(window.location.search).get("redirect")).toBe(expected);
+      expect(new URLSearchParams(window.location.search).get("redirect")).toBe(asked);
       forgetSentRequests();
-      expect(callbackIs(await pressSignIn(user), expected)).toBe(true);
+      expect(callbackIs(await pressSignIn(user), asked)).toBe(true);
     },
   );
 
@@ -76,16 +71,14 @@ describe("a protected address opened by someone who is not signed in", () => {
     expect(callbackIs(await pressSignIn(user), "/")).toBe(true);
   });
 
-  test.each(["//evil.example", "https://evil.example/x", "/\\evil.example", "evil.example"])(
-    "a login address that asks for %s ends at /, never there",
-    async (bad) => {
-      signedOut();
-      const { user } = await openApp(`/login?redirect=${encodeURIComponent(bad)}`);
-      await screen.findByRole("button", { name: m.auth_google() });
-      forgetSentRequests();
-      expect(callbackIs(await pressSignIn(user), "/")).toBe(true);
-    },
-  );
+  // which addresses are another's is `safe-redirect.test.ts`; here, that the sign-in asks it
+  test("a login address that asks for //evil.example ends at /, never there", async () => {
+    signedOut();
+    const { user } = await openApp(`/login?redirect=${encodeURIComponent("//evil.example")}`);
+    await screen.findByRole("button", { name: m.auth_google() });
+    forgetSentRequests();
+    expect(callbackIs(await pressSignIn(user), "/")).toBe(true);
+  });
 
   test("the account the invite refuses lands on the denied screen with the same address, so the next try still goes there", async () => {
     signedOut();

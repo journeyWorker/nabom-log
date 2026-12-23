@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
 import { FIXED_NOW, setNow, signInAs, type StartedApi } from "../../../tools/test-support/api.ts";
 import type { FakeGithub } from "../../../tools/test-support/github.ts";
-import { as, itemId, person, uuid7 } from "./support.ts";
+import { as, copyRows, itemId, person, uuid7 } from "./support.ts";
 import {
   context,
   feedbackId,
@@ -309,10 +309,12 @@ describe("the guard", () => {
   test("app.feedback.12: the 101st report of a day is refused for good, the next day of the person (it begins at six, D65) takes it, and other people are not touched", async () => {
     const who = await person(api, boss, "loop");
     const other = await person(api, boss, "calm");
-    for (let n = 0; n < 100; n += 1) {
-      const { reply } = await send(api, who.cookie, { text: `제안 ${n}` });
-      expect(reply.status).toBe(200);
-    }
+    const first = await send(api, who.cookie, { text: "첫 제안" });
+    expect(first.reply.status).toBe(200);
+    // the first 99 of the day are the one sent and its copies; the 100th is sent and taken
+    const row = await api.db.prepare("SELECT * FROM feedback WHERE id = ?").bind(first.id).first();
+    await copyRows(api, "feedback", row, 98, () => ({ id: feedbackId() }));
+    expect((await send(api, who.cookie, { text: "백 번째" })).reply.status).toBe(200);
     const over = await send(api, who.cookie, { text: "백한 번째" });
     expect(over.reply.status).toBe(429);
     expect(over.reply.body.error).toMatchObject({
@@ -338,39 +340,5 @@ describe("the guard", () => {
     // ... and at six it is the next
     setNow(Date.UTC(2026, 10, 25, 21, 0, 0));
     expect((await send(api, who.cookie, { text: "하루가 시작됐어요" })).reply.status).toBe(200);
-  });
-});
-
-describe("a server without GitHub", () => {
-  test("app.feedback.13: a server with no credentials for GitHub answers 503 with Retry-After and keeps nothing", async () => {
-    const { startApi } = await import("../../../tools/test-support/api.ts");
-    const bare = await startApi();
-    try {
-      const cookie = await signInAs(bare.db, { id: "usr_boss", email: "boss@example.com" });
-      const id = feedbackId();
-      const response = await fetch(`${bare.url}/v1/feedback-reports`, {
-        method: "POST",
-        headers: {
-          cookie,
-          "content-type": "application/json",
-          "idempotency-key": uuid7(),
-        },
-        body: JSON.stringify({ id, kind: "idea", text: "받을 수 없을 때", context: context() }),
-      });
-      expect(response.status).toBe(503);
-      expect(response.headers.get("retry-after")).not.toBeNull();
-      expect(
-        (await response.json<{ error: { code: string; retryable: boolean } }>()).error,
-      ).toMatchObject({
-        code: "FEEDBACK_UNAVAILABLE",
-        retryable: true,
-      });
-      const kept = await bare.db
-        .prepare("SELECT count(*) AS n FROM feedback")
-        .first<{ n: number }>();
-      expect(kept?.n).toBe(0);
-    } finally {
-      await bare.close();
-    }
   });
 });

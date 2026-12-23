@@ -37,7 +37,7 @@ const asked = (): Promise<HTMLElement> =>
   screen.findByRole("alertdialog", { name: m.common_leave_title() });
 
 describe("a plan's page left with a change that was not saved", () => {
-  test("the head's back asks, and 돌아가기 keeps the page with the changed title and 저장 on", async () => {
+  test("the head's back asks: 돌아가기 keeps the changed title and 저장 on, and 나가기 leaves it as the page's draft", async () => {
     device.viewport(390, 844);
     const { user } = await openApp(detailAddress());
     const field = await titleField();
@@ -51,7 +51,19 @@ describe("a plan's page left with a change that was not saved", () => {
     expect((await titleField()).value).toBe("바꾼 제목");
     const save = screen.getByRole("button", { name: m.common_save() }) as HTMLButtonElement;
     expect(save.disabled).toBe(false);
+
+    // 나가기 leaves without saving, and what was typed is there when the page is opened again
+    await user.click(screen.getByRole("button", { name: m.common_back() }));
+    await asked();
+    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: m.day_title_label() })).toBeNull(),
+    );
     expect(mockState().items.some((each) => each.title === TITLE)).toBe(true);
+    await settle(700);
+    await openApp(detailAddress());
+    expect((await titleField()).value).toBe("바꾼 제목");
+    expect(await screen.findByText(m.common_draft_restored())).toBeTruthy();
   });
 
   test("the browser's back asks too, and 돌아가기 keeps the page", async () => {
@@ -67,24 +79,6 @@ describe("a plan's page left with a change that was not saved", () => {
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     await settle(300);
     expect((await titleField()).value).toBe(`${TITLE}!`);
-  });
-
-  test("나가기 leaves without saving, and what was typed is the page's draft when it is opened again", async () => {
-    device.viewport(390, 844);
-    const { user } = await openApp(detailAddress());
-    const field = await titleField();
-    await user.type(field, "!");
-    await user.click(screen.getByRole("button", { name: m.common_back() }));
-    await asked();
-    await user.click(screen.getByRole("button", { name: m.common_leave_go() }));
-    await waitFor(() =>
-      expect(screen.queryByRole("textbox", { name: m.day_title_label() })).toBeNull(),
-    );
-    expect(mockState().items.some((each) => each.title === TITLE)).toBe(true);
-    await settle(700);
-    await openApp(detailAddress());
-    expect((await titleField()).value).toBe(`${TITLE}!`);
-    expect(await screen.findByText(m.common_draft_restored())).toBeTruthy();
   });
 
   test("with nothing changed the way back asks nothing", async () => {

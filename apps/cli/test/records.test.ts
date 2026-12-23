@@ -311,37 +311,16 @@ describe("writing", () => {
 });
 
 describe("what cannot be undone", () => {
-  test("cli.records.07: a delete committed with the preview's digest discards the item and the journal has it", async () => {
-    const who = await person("cr07");
+  test("cli.records.07, cli.records.08: a delete only previews until it is committed with the preview's digest, a wrong digest or restore number is refused, and the journal has the delete", async () => {
+    const who = await person("cr08");
     const { id } = await write(who, "지울 것", "2026-12-11");
     const preview = await nabom(["plan-item", "delete", id, "--json"], who.env);
     expect(preview.code).toBe(0);
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const { planDigest } = dataOf(preview.stdout) as any;
-    const ran = await nabom(
-      ["plan-item", "delete", id, "--commit", "--plan-digest", planDigest, "--json"],
-      who.env,
-    );
-    expect(ran.code).toBe(0);
-    expect(envelopeOf(ran)).toMatchObject({ ok: true, data: { committed: true, planDigest } });
-    expect(await month(who)).toHaveLength(0);
-    const journal = await api.db
-      .prepare("SELECT type FROM journal WHERE owner = ? ORDER BY seq")
-      .bind(who.id)
-      .all<{ type: string }>();
-    expect(journal.results.map((row) => row.type)).toContain("schedule/ItemDiscarded");
-  });
-
-  test("cli.records.08: a delete without --commit only previews, a wrong digest is refused, and a wrong restore number is refused", async () => {
-    const who = await person("cr08");
-    const { id } = await write(who, "그대로", "2026-12-12");
-    const ran = await nabom(["plan-item", "delete", id, "--json"], who.env);
-    expect(ran.code).toBe(0);
-    expect(envelopeOf(ran)).toMatchObject({
+    expect(envelopeOf(preview)).toMatchObject({
       ok: true,
       data: { committed: false, effects: [{ target: id }] },
     });
-    expect(metaOf(ran).next[0].argv).toContain("--commit");
+    expect(metaOf(preview).next[0].argv).toContain("--commit");
     expect(await month(who)).toHaveLength(1);
     const stale = await nabom(
       [
@@ -360,6 +339,24 @@ describe("what cannot be undone", () => {
     const bare = await nabom(["plan-item", "delete", id, "--commit", "--json"], who.env);
     expect(bare.code).toBe(2);
     expect(await month(who)).toHaveLength(1);
+    // the server's own schema checks the answer: the test reads only the number it sends back
+    const deletion = dataOf(preview.stdout) as { readonly planDigest: string };
+    const digest = deletion.planDigest;
+    const ran = await nabom(
+      ["plan-item", "delete", id, "--commit", "--plan-digest", digest, "--json"],
+      who.env,
+    );
+    expect(ran.code).toBe(0);
+    expect(envelopeOf(ran)).toMatchObject({
+      ok: true,
+      data: { committed: true, planDigest: digest },
+    });
+    expect(await month(who)).toHaveLength(0);
+    const journal = await api.db
+      .prepare("SELECT type FROM journal WHERE owner = ? ORDER BY seq")
+      .bind(who.id)
+      .all<{ type: string }>();
+    expect(journal.results.map((row) => row.type)).toContain("schedule/ItemDiscarded");
     // a file of this account, previewed in the app: the command only applies it with the number the preview gave
     const made = await nabom(["export", "create", "--json"], who.env);
     expect(made.code).toBe(0);

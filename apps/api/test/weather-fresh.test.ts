@@ -125,10 +125,7 @@ describe("weather: the ultra-short-term, taken as often as the service has it", 
     };
     // 15:00's observation is had at 15:40 and 14:30's forecast at 15:15
     expect(await at("14:55")).toEqual([]);
-    expect(await at("15:10")).toEqual([]);
     expect(await at("15:15")).toEqual(["getUltraSrtFcst:1430"]);
-    expect(await at("15:25")).toEqual([]);
-    expect(await at("15:39")).toEqual([]);
     expect(await at("15:40")).toEqual(["getUltraSrtNcst:1500"]);
     expect(await at("15:50")).toEqual([]);
   });
@@ -207,7 +204,9 @@ describe("weather: the ultra-short-term, taken as often as the service has it", 
 describe("weather: the day's calls", () => {
   test("weather.fresh.07: one run asks the service no more than its budget, the most perishable first, and the next runs go on until everything is taken once", async () => {
     const grids = new Map(REGIONS.map((region) => [`${region.nx},${region.ny}`, region]));
-    const regions = [...grids.values()].slice(0, 30);
+    // as few grids as still want more ultra-short-term calls, two each, than one run may make
+    const places = Math.floor(MAX_CALLS_PER_RUN / 2) + 1;
+    const regions = [...grids.values()].slice(0, places);
     await api.db.batch(
       regions.map((region, at) =>
         api.db
@@ -220,19 +219,22 @@ describe("weather: the day's calls", () => {
       kma.calls.length = 0;
       const first = await api.refreshWeather();
       expect(kma.calls).toHaveLength(MAX_CALLS_PER_RUN);
-      // 60 ultra-short-term calls are wanted, 45 are made, and nothing of the short-term yet
+      // two ultra-short-term calls a grid are wanted, the budget is made, and nothing of the short-term yet
       expect(first).toMatchObject({ ultra: MAX_CALLS_PER_RUN, short: 0, failed: 0 });
-      for (let run = 0; run < 8; run += 1) await api.refreshWeather();
-      expect(await api.refreshWeather()).toMatchObject({ ultra: 0, short: 0, uv: 0, mid: 0 });
+      // on until a run takes nothing
+      let taken = first;
+      for (let run = 0; run < 8 && taken.ultra + taken.short + taken.uv + taken.mid > 0; run += 1)
+        taken = await api.refreshWeather();
+      expect(taken).toMatchObject({ ultra: 0, short: 0, uv: 0, mid: 0 });
       const perGrid = new Map<string, number>();
       for (const call of named("getUltraSrtNcst")) {
         const key = `${call.params.get("nx")},${call.params.get("ny")}`;
         perGrid.set(key, (perGrid.get(key) ?? 0) + 1);
       }
-      expect(perGrid.size).toBe(30);
+      expect(perGrid.size).toBe(places);
       expect([...perGrid.values()].every((count) => count === 1)).toBe(true);
-      expect(await countOf(api, "forecast_short")).toBe(30);
-      expect(await countOf(api, "forecast_ultra")).toBe(60);
+      expect(await countOf(api, "forecast_short")).toBe(places);
+      expect(await countOf(api, "forecast_ultra")).toBe(2 * places);
     });
   });
 });

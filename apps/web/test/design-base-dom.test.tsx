@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /**
  * What a person does on the parts does not change when the library under them does (briefs ds-base F6 and
- * avara-redesign F12): three operations done by presses on the opened app: the check of a plan's row, a sheet that
- * opens and closes, and a question that is answered.
+ * avara-redesign F12): operations done by presses on the opened app: a sheet that opens and closes, and a question that
+ * is answered (the check of a plan's row is asked by many screens' own tests).
  */
 import { describe, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -23,17 +23,6 @@ useApp();
 const dayAddress = (): string => `/day/${todayOf()}`;
 
 describe("app.design.12: what a person did before the new parts is done with them", () => {
-  test("app.design.12: the row of a plan is checked from the day and the server has it done", async () => {
-    const { user } = await openApp(dayAddress());
-    const day = await theDay();
-    await user.click(
-      await within(day).findByRole("button", { name: m.day_row_open({ title: "방 정리" }) }),
-    );
-    await within(day).findByRole("button", { name: m.day_row_done({ title: "방 정리" }) });
-    await untilSettled();
-    expect(mockState().items.find((item) => item.title === "방 정리")?.outcome).toBe("done");
-  });
-
   test("app.design.12: the sheet of 미루기 opens from a plan's detail and closes with Esc without moving the plan, and 내일 moves it", async () => {
     const placed = (): unknown =>
       mockState().items.find((item) => item.title === "엄마랑 통화")?.placement;

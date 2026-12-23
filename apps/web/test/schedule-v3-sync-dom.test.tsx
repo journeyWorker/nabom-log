@@ -229,8 +229,11 @@ function Probe({
 /** The probe inside the app's sync, for the person the mock server says is signed in. */
 const open = async (planKey = "", plans: ReadonlyArray<string> = []): Promise<Opened> => {
   openDeviceStore(SEED_OWNER);
+  const viewer = { id: SEED_OWNER, name: "또뚱", operator: false };
+  // as on every page of the app that draws a person, the device's mark names them: their writes go only while it does
+  localStorage.setItem("nabom.lastViewer", JSON.stringify(viewer));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  client.setQueryData(viewerQuery.queryKey, { id: SEED_OWNER, name: "또뚱", operator: false });
+  client.setQueryData(viewerQuery.queryKey, viewer);
   const looks = new Map<string, Array<string>>();
   render(
     <QueryClientProvider client={client}>

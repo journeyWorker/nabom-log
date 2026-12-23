@@ -428,8 +428,19 @@ test("record.photo.26: a closed window's place is judged while another window go
     await startDiary();
     const closed = await holdLock(`nabom-photo-row:${FIRST}`);
     await holdLock(`nabom-photo-row:${SECOND}`);
-    await addPlace(FIRST);
-    await addPlace(SECOND);
+    // both in one write, so one look finds the two held and waits on them together
+    const store = await openStoreOfApp();
+    const resumed = watchResume();
+    await store?.photoSlots.bulkAdd(
+      [FIRST, SECOND].map((id, at) => ({
+        id,
+        day: todayOf(),
+        order: Date.now() + at,
+        original: false,
+      })),
+    );
+    // that look has found both held before the first is let go
+    await resumed();
     await waitFor(() => expect(tiles()).toEqual(["turning", "turning"]), PICK_WAIT);
     await act(async () => closed.release());
     await waitFor(() => expect(tiles()).toEqual(["failed", "turning"]), PICK_WAIT);

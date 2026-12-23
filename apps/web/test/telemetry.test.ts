@@ -6,7 +6,12 @@ import { PhotoUnreadable } from "~/shared/lib/image/jpeg.ts";
 import { clientHeaders, noteSession, screenClass } from "~/shared/telemetry/client-tag.ts";
 import { Event, type EventName } from "~/shared/telemetry/events.ts";
 import { reportPhotoFailure } from "~/shared/telemetry/failures.ts";
-import { configureTelemetry, createTelemetry, telemetry } from "~/shared/telemetry/telemetry.ts";
+import {
+  configureTelemetry,
+  createTelemetry,
+  hearUncaught,
+  telemetry,
+} from "~/shared/telemetry/telemetry.ts";
 import { handlersOf } from "~/shared/telemetry/write-events.ts";
 
 /** The PostHog the app loads, whose part that hears errors cannot be had (a blocker that knows its name). */
@@ -16,6 +21,7 @@ const sdk = vi.hoisted(() => ({
   get_session_id: () => "",
   onSessionId: vi.fn(),
   capture: vi.fn(),
+  captureException: vi.fn(),
 }));
 vi.mock("posthog-js", () => ({ default: sdk }));
 vi.mock("posthog-js/dist/exception-autocapture", () => {
@@ -257,10 +263,16 @@ describe("what the app tells PostHog", () => {
       key: "phc_test",
       apiHost: "https://track.invalid",
     });
+    hearUncaught();
     telemetry.start();
     telemetry.track(Event.AppOpened, { is_installed: true });
     await vi.waitFor(() => expect(sdk.capture).toHaveBeenCalled());
     expect(sdk.init.mock.calls[0]?.[1]).toMatchObject({ capture_exceptions: false });
+    const error = new Error("nobody caught this");
+    window.dispatchEvent(new ErrorEvent("error", { error }));
+    await vi.waitFor(() =>
+      expect(sdk.captureException).toHaveBeenCalledWith(error, { failure: "uncaught" }),
+    );
     vi.restoreAllMocks();
   });
 });

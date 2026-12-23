@@ -7,6 +7,7 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type TouchEvent,
 } from "react";
 import { m } from "../i18n/index.ts";
 import { MINUTE_STEP, partsOfTime, timeOfParts, type ClockTime } from "../lib/clock.ts";
@@ -35,9 +36,10 @@ export interface TimeOption<Value extends string> {
  * sees what it is on; the choice is taken only when the roll stops, because a chosen line is rolled to the middle (and
  * the minute column drops a minute between two steps once another is chosen), which would pull the column under the
  * finger. That it has stopped is seen in the frames, never by a timer: on a page that is busy a timer comes due before
- * the page has heard how far the column has rolled, and would take a line it was only passing. A chosen line is rolled
- * to by the app's own move (`moveScroll`): nothing on its way is chosen, and a finger that rolls the column or a wheel
- * ends it. The keyboard and a screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys
+ * the page has heard how far the column has rolled, and would take a line it was only passing. A finger on the column has
+ * not let it stop: nothing is chosen or moved until it is lifted. A chosen line is rolled to by the app's own move
+ * (`moveScroll`): nothing on its way is chosen, and a finger put on the column or a wheel ends it. The keyboard and a
+ * screen reader choose on it too (D80, D99): the column takes the focus once, the arrow keys
  * go to the line before and after, Home and End to the first and the last, the digits to the line of that number, and
  * the chosen line is the active one a reader reads (`aria-activedescendant`, the WAI-ARIA listbox). A press on a line
  * chooses it. A drag on a column rolls it and does not drag the sheet it is in. `autoFocus`: the column takes the focus
@@ -63,6 +65,8 @@ export function TimeColumn<Value extends string>({
   /* the watch for the column to stand, after it has scrolled, and a move to the chosen line that is on its way */
   const watching = useRef(0);
   const moving = useRef<(() => void) | undefined>(undefined);
+  /* a finger is on the column */
+  const held = useRef(false);
   const typed = useRef({ text: "", at: 0 });
   const at = Math.max(
     0,
@@ -94,7 +98,8 @@ export function TimeColumn<Value extends string>({
       const element = list.current;
       if (element === null) return;
       setMiddle(lineInMiddle(element));
-      if (element.scrollTop === top) stood += 1;
+      /* under a finger it has not stopped, however long it rests: it is counted from when the finger is gone */
+      if (!held.current && element.scrollTop === top) stood += 1;
       else {
         top = element.scrollTop;
         since = now;
@@ -108,6 +113,15 @@ export function TimeColumn<Value extends string>({
       watching.current = requestAnimationFrame(look);
     };
     watching.current = requestAnimationFrame(look);
+  };
+  /* the person has the column: a move on its way ends where it is, and where the column comes to stand is watched */
+  const take = (): void => {
+    if (moving.current === undefined) return;
+    halt();
+    if (watching.current === 0) watch();
+  };
+  const lift = (event: TouchEvent): void => {
+    if (event.targetTouches.length === 0) held.current = false;
   };
 
   /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */
@@ -179,9 +193,13 @@ export function TimeColumn<Value extends string>({
       aria-activedescendant={`${id}-${at}`}
       {...{ [SHEET_NO_DRAG]: "" }}
       onKeyDown={key}
-      onWheel={halt}
-      /* the browser rolls the column with the finger from here on */
-      onPointerCancel={halt}
+      onWheel={take}
+      onTouchStart={() => {
+        held.current = true;
+        take();
+      }}
+      onTouchEnd={lift}
+      onTouchCancel={lift}
       onScroll={() => {
         const element = list.current;
         if (element === null) return;

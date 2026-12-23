@@ -146,10 +146,9 @@ scenario(
     const { user } = await openApp(review);
     await toReviewStep(user, "line");
     cutConnection();
-    await user.type(
-      await screen.findByRole("textbox", { name: m.record_line_label() }),
-      "바로 적기",
-    );
+    await user.click(await screen.findByRole("textbox", { name: m.record_line_label() }));
+    // in one go: typed key by key, a slow machine rests longer than the 1.5s after which it is written anyway
+    await user.paste("바로 적기");
     expect(await waitingWrites()).toHaveLength(0);
     await user.tab();
     await waitFor(async () => expect(await waitingWrites()).toHaveLength(1), { timeout: 1200 });

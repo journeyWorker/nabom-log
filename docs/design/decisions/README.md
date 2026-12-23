@@ -4,7 +4,7 @@
 
 ## 갱신 절차
 
-새 결정은 `decisions.json`에 추가한다. `bunx @kantoregion/pack-docs@3.2.0 render`로 [결정 표](decisions.gen.md)를 다시 만든다. 사용자 시험에서 뒤집힌 결정은 남겨 두고 새 결정에서 대체 대상을 적는다.
+새 결정은 `decisions.json`에 추가한다. `bunx @kantoregion/pack-docs@<판> render`(판은 `.agent-packs.yaml`의 `packs.docs.version`)로 [결정 표](decisions.gen.md)를 다시 만든다. 사용자 시험에서 뒤집힌 결정은 남겨 두고 새 결정에서 대체 대상을 적는다.
 
 ## 주요 항목
 

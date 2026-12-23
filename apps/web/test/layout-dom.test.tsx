@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, render } from "@testing-library/react";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { placeBeside, type Box } from "~/shared/lib/window/index.ts";
@@ -168,15 +168,26 @@ scenario(
     await screen.findByRole("navigation", { name: m.common_tab_bar() });
     expect(litTabs()).toEqual([m.common_tab_todo()]);
     expect(nav().style.opacity).toBe("1");
-    // watched from before the turn: a starved process can be past the 200ms by the time it is asked how clear the bar is
+    // the clock the fade reads moves only as its frames are waited for: however slow the process, its 200ms are walked
+    // in steps and never jumped over, so a fade of no length is the only one with nothing between clear and not
+    let clock = performance.now();
+    const stopped = vi.spyOn(performance, "now").mockImplementation(() => clock);
+    onTestFinished(() => stopped.mockRestore());
     const bar = watchPlace(
       () => document.querySelector("nav:not([data-side-nav])"),
       (element) => (element as HTMLElement).style.opacity,
     );
     await act(async () => device.viewport(768, 1024));
     expect(nav().className).toContain("fixed inset-x-0 bottom-0");
-    await waitFor(() => expect(nav().style.opacity).toBe("1"));
+    for (let frame = 0; frame < 60 && nav().style.opacity !== "1"; frame += 1) {
+      clock += 16;
+      const { promise: drawn, resolve } = Promise.withResolvers<number>();
+      requestAnimationFrame(resolve);
+      await act(() => drawn);
+    }
+    expect(nav().style.opacity).toBe("1");
     expect(bar.looks().slice(0, 2)).toEqual([null, "0"]);
+    expect(bar.looks().filter((look) => Number(look) > 0 && Number(look) < 1)).not.toEqual([]);
     expect(litTabs()).toEqual([m.common_tab_todo()]);
     expect(window.location.pathname).toBe("/someday");
   },

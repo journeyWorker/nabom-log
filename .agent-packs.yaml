@@ -2,7 +2,7 @@ schema: agent-packs/1
 harnesses: []
 packs:
   docs:
-    version: 3.2.0
+    version: 3.11.2
     config:
       exclude:
         - "docs/design/schemas/**"

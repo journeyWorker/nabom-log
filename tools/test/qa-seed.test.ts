@@ -167,13 +167,13 @@ test("account.qa-run.02 — the seed requires a run id before connecting", async
   expect(ran.stderr).toContain("--run");
 });
 
-// the person's day changes at six, not at midnight (D65): a seed run between them wrote for a day the server said had not come
-test.each([
+// the person's day changes at six, not at midnight (D65): a seed run between them wrote for a day the server said had not
+// come. Both ends of those six hours, the change itself, noon and a new month; each run has its own id and people, so
+// they go side by side.
+test.concurrent.each([
   ["00:00", "2026-11-30T00:00:00+09:00"],
-  ["00:30", "2026-11-30T00:30:00+09:00"],
   ["05:59", "2026-11-30T05:59:00+09:00"],
   ["06:00", "2026-11-30T06:00:00+09:00"],
-  ["06:00:30", "2026-11-30T06:00:30+09:00"],
   ["12:00", "2026-11-30T12:00:00+09:00"],
   ["the first of the month 00:00", "2026-12-01T00:00:00+09:00"],
 ])(

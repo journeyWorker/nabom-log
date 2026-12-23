@@ -111,19 +111,23 @@ jobs:
         run: bun audit --audit-level=high
       - if: matrix.shard == 1
         run: bun run check
-      # Each job writes the list it split and its junit (the reporters named here are the ones vitest takes on a runner
-      # by itself, so the log reads the same). The related tests take a worker for each of the runner's 4 threads (vitest
-      # leaves one of them to its own process, which has next to nothing to do once the files are transformed). Not more
-      # than the threads: the screen tests work rather than wait, and a starved one misses its `findBy`. A run of every
-      # test keeps vitest's own number: beside the screens it has the tests that start compilers and local servers.
+      # Each job writes the list it split and its junit. A failure is annotated and written into the job's summary the
+      # moment it happens (tools/ci-failures.ts, in place of vitest's `github-actions` reporter, which speaks when the
+      # whole run is over), and the step ends before the job's limit: a run out of time is then a failed job that still
+      # uploads, not a cancelled one that says nothing (issue 147). The related tests take a worker for each of the
+      # runner's 4 threads (vitest leaves one of them to its own process, which has next to nothing to do once the files
+      # are transformed). Not more than the threads: the screen tests work rather than wait, and a starved one misses its
+      # `findBy`. A run of every test keeps vitest's own number: beside the screens it has the tests that start compilers
+      # and local servers.
       - name: Test
         if: steps.change.outputs.text != 'true'
+        timeout-minutes: 25
         env:
           NABOM_SHARD_PLAN: test-results/shard.json
         run: |
           set -euo pipefail
           run=(--exclude tools/test/real-tree.test.ts --shard=${{ matrix.shard }}/${{ strategy.job-total }} --passWithNoTests
-            --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=test-results/unit-junit.xml)
+            --reporter=default --reporter=./tools/ci-failures.ts --reporter=junit --outputFile.junit=test-results/unit-junit.xml)
           if [ "$FULL" = true ]; then
             bun run test "${run[@]}"
           else
@@ -211,7 +215,9 @@ jobs:
       - *cache-dependencies
       - *report-cache
       - run: bun install --frozen-lockfile
-      - run: bun run test -- apps/web/test
+      - name: Test
+        timeout-minutes: 25
+        run: bun run test apps/web/test --reporter=default --reporter=./tools/ci-failures.ts
 
   # The tests that start a real Chrome (`*-browser.test.ts`: several windows of one device, the service worker offline, the
   # app bar and the save slot as a browser lays them out). `bun run test` leaves them out: they are the longest files of
@@ -239,11 +245,12 @@ jobs:
       # time in a job: a Chrome with its windows takes both cores of the runner, and a second one beside it starves the
       # first (the tests wait for the page, and a page that is drawn late past their timeout is a failure that is not one)
       - name: Test
+        timeout-minutes: 25
         env:
           NABOM_SHARD_PLAN: test-results/shard.json
         run: >-
           bun run test:e2e --maxWorkers=1 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
-          --reporter=default --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
+          --reporter=default --reporter=./tools/ci-failures.ts --reporter=junit --outputFile.junit=test-results/e2e-junit.xml
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:

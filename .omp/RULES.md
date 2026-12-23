@@ -1,10 +1,10 @@
 # nabom-log 규칙
 
-나봄로그는 두 사람이 쓰는 라이프로그 PWA다. 사용자는 또뚱이(다람쥐, Android Chrome), 승상은 똥구리(레서판다, iOS Safari), 테마는 초록("초록해")이다. 제품 결정은 `docs/design/decisions.md`에 있다.
+나봄로그는 두 사람이 쓰는 라이프로그 PWA다. 기준 기기는 Android Chrome과 iOS Safari이고 테마는 초록이다. 제품 결정은 `docs/design/decisions.md`에 있다.
 
 ## 최상단 규칙
 
-- 또뚱이의 요청이 가장 앞선다. 이전 결정(`docs/design/decisions/decisions.json`, 승인된 brief)이 또뚱이의 요청과 부딪히면 또뚱이가 옳다. 그 결정은 또뚱이의 요청대로 고치고, 고친 결정 행에 요청 원문을 적는다.
+- 사용자의 요청이 가장 앞선다. 이전 결정(`docs/design/decisions/decisions.json`, 승인된 brief)이 사용자의 요청과 부딪히면 요청이 옳다. 그 결정은 요청대로 고치고, 고친 결정 행에 요청의 뜻을 적고 원문은 비공개 자료에 둔다.
 
 ## 제품·QA
 

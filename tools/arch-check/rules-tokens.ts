@@ -104,11 +104,18 @@ const TEXT_PAIRS: ReadonlyArray<Pair> = [
   ["--selected-foreground", "--selected", 4.5],
   ["--secondary-foreground", "--secondary", 4.5],
   ["--success-foreground", "--success", 4.5],
+  // `올렸어요` in words on the page, on a card and on its pressed face
+  ["--success-foreground", "--background", 4.5],
+  ["--success-foreground", "--card", 4.5],
+  ["--success-foreground", "--accent", 4.5],
   ["--warning-foreground", "--warning", 4.5],
   ["--error-foreground", "--error", 4.5],
   ["--notice-foreground", "--notice", 4.5],
   ["--highlight-foreground", "--highlight", 4.5],
   ["--destructive", "--background", 4.5],
+  // an error said in words on a card and on its pressed face
+  ["--destructive", "--card", 4.5],
+  ["--destructive", "--accent", 4.5],
   // the text of the destructive button is `text-background`
   ["--background", "--destructive", 4.5],
   ["--holiday", "--background", 4.5],

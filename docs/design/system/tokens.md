@@ -135,11 +135,13 @@ product.css   스티커, 일정 블록, 도토리                    제품 역�
 | `selected-foreground` / `selected` | 4.5 | 9.90 | 9.26 |
 | `secondary-foreground` / `secondary` | 4.5 | 10.96 | 8.37 |
 | `success-foreground` / `success` | 4.5 | 7.97 | 9.26 |
+| `success-foreground` / `background`, `card`, `accent` | 4.5 | 8.84, 9.10, 7.39 | 13.88, 12.03, 9.54 |
 | `warning-foreground` / `warning` | 4.5 | 9.79 | 8.65 |
 | `error-foreground` / `error` | 4.5 | 7.88 | 8.72 |
 | `notice-foreground` / `notice` | 4.5 | 8.17 | 9.24 |
 | `highlight-foreground` / `highlight` | 4.5 | 11.93 | 12.06 |
 | `destructive` / `background` | 4.5 | 6.58 | 6.95 |
+| `destructive` / `card`, `accent` | 4.5 | 6.77, 5.51 | 6.03, 4.78 |
 | `background` / `destructive`(삭제 버튼의 글자) | 4.5 | 6.58 | 6.95 |
 | `holiday` / `background`, `card`, `muted` | 4.5 | 6.58, 6.77, 5.18 | 6.95, 6.03, 4.78 |
 | `saturday` / `background`, `muted` | 4.5 | 6.62, 5.21 | 7.78, 5.35 |

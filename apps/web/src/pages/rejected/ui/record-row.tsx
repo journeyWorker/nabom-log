@@ -123,7 +123,7 @@ export function PhotoRecordRow({
                       className={cx(
                         "tabular flex items-center gap-0.5 text-label whitespace-nowrap",
                         state.kind === "sent"
-                          ? "font-bold text-primary-text"
+                          ? "font-bold text-success-foreground"
                           : "text-muted-foreground",
                       )}
                     >

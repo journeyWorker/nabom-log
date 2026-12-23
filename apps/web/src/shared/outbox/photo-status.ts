@@ -87,8 +87,11 @@ export interface PhotoFailureAt {
  * (`useAddPhotos().pick` with a `PhotoReplace`).
  */
 export interface PhotoActions {
-  /** The cell's `다시 해보기`: every photo of the day another try may help. */
-  readonly retryDay: (date: LocalDate) => void;
+  /**
+   * The cell's `다시 해보기`: every photo of the day another try may help. Resolves once the ones made again from their
+   * originals are over, on the line or not; at once when there are none to make.
+   */
+  readonly retryDay: (date: LocalDate) => Promise<void>;
   /** The sheet's `다시 해보기`: this photo alone. */
   readonly retry: (id: string) => void;
   /** `다시 보내기` of a photo refused as too old. */

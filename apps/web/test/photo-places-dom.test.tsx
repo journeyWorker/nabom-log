@@ -14,6 +14,7 @@ import { eraseFromSheet, sheet, sheetGone } from "./support/photo-pick.ts";
 import {
   cellSays,
   chooseFor,
+  diary,
   failedTiles,
   made,
   onServer,
@@ -188,7 +189,7 @@ test("record.photo.25 record.photo-status.10: only 지우기 with its question a
   pick("a", "b");
   await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
 
-  press(await openSheet(), m.routine_offplan_erase());
+  press(await openSheet(), m.record_photo_erase());
   const question = await screen.findByRole("alertdialog");
   await user.click(within(question).getByRole("button", { name: m.common_cancel() }));
   // the sheet is there again, and nothing was taken away
@@ -234,7 +235,7 @@ test("record.photo-status.34: another photo that cannot be read or kept is said,
     chooseFor(open, "lost");
     expect(await screen.findByText(m.record_photo_why_read(), {}, PICK_WAIT)).toBeTruthy();
     const another = within(open).getByRole("button", { name: m.record_photo_choose_other() });
-    await waitFor(() => expect(another).toHaveProperty("disabled", false), PICK_WAIT);
+    await waitFor(() => expect(another.getAttribute("aria-disabled")).toBeNull(), PICK_WAIT);
     chooseFor(open, "again");
     expect(await screen.findByText(m.errors_device_full(), {}, PICK_WAIT)).toBeTruthy();
     expect(open.isConnected).toBe(true);
@@ -246,4 +247,24 @@ test("record.photo-status.34: another photo that cannot be read or kept is said,
   await openDiary();
   await waitFor(() => expect(tiles()).toEqual(["a", "failed"]), PICK_WAIT);
   expect(onServer()).toEqual(["a"]);
+});
+
+test("record.photo-status.06: a photo the device still does not take on 다시 해보기 is told, the button takes another press, and it goes up once the device takes it", async () => {
+  await startDiary();
+  takeUploads();
+  const full = refuseNew(["photoIntake"]);
+  try {
+    // the pick is the first save that fails, the press the second
+    pick("a");
+    await cellSays(1);
+    await retryAll();
+    expect(await screen.findByText(m.errors_device_full(), {}, PICK_WAIT)).toBeTruthy();
+    const button = within(diary()).getByRole("button", { name: m.record_photo_retry() });
+    await waitFor(() => expect(button.getAttribute("aria-disabled")).toBeNull(), PICK_WAIT);
+    expect(onServer()).toEqual([]);
+  } finally {
+    full.mockRestore();
+  }
+  await retryAll();
+  await waitFor(() => expect(onServer()).toEqual(["a"]), PICK_WAIT);
 });

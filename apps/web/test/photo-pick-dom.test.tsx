@@ -163,7 +163,7 @@ test("app.photo.03 record.photo-status.08: a photo that takes too long is offere
   expect(open.textContent).toContain(m.record_photo_why_size());
   expect(within(open).queryByRole("button", { name: m.record_photo_retry() })).toBeNull();
   expect(within(open).getByRole("button", { name: m.record_photo_choose_other() })).toBeTruthy();
-  expect(within(open).getByRole("button", { name: m.routine_offplan_erase() })).toBeTruthy();
+  expect(within(open).getByRole("button", { name: m.record_photo_erase() })).toBeTruthy();
   expect(reduce.next).toHaveBeenCalledTimes(2);
 });
 

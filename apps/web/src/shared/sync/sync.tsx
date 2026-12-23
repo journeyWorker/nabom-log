@@ -443,12 +443,17 @@ export function SyncProvider({
     },
     [onWrite, sendKept],
   );
-  const pickPhotos = useCallback<Sync["pickPhotos"]>(
-    (day, files, replace) => {
+  /* resolves once the pick is over: every photo of it is on the line, or is not and says so */
+  const takePhotos = useCallback(
+    (
+      day: LocalDate,
+      files: ReadonlyArray<File | PhotoRetry>,
+      replace?: PhotoReplace,
+    ): Promise<void> => {
       const signal = photoScope.current?.signal;
       if (owner === undefined || signal === undefined) {
         replace?.done("unchanged");
-        return;
+        return Promise.resolve();
       }
       tellPersonMove();
       let told = false;
@@ -459,7 +464,7 @@ export function SyncProvider({
       };
       const known = knownOrders(client, owner, day);
       const pick = { date: { day, today: todayOf() }, files, known, replace };
-      void holdWhile(
+      return holdWhile(
         afterPhotos(signal, (onLine) =>
           pickPhotoIntake(owner, pick, STORE_ANSWER_MS, signal, {
             onLine,
@@ -471,12 +476,16 @@ export function SyncProvider({
     },
     [owner, client, afterPhotos, tellUnkept, send],
   );
+  const pickPhotos = useCallback<Sync["pickPhotos"]>(
+    (day, files, replace) => void takePhotos(day, files, replace),
+    [takePhotos],
+  );
   const photoActions = usePhotoActionsOf({
     owner,
     keep,
     send,
     write,
-    makeAgain: pickPhotos,
+    makeAgain: takePhotos,
     within: STORE_ANSWER_MS,
   });
   const sendNow = useCallback(() => void run(), [run]);

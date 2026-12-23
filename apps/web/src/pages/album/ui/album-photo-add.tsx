@@ -6,7 +6,6 @@ import {
   useLargeText,
 } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShortWeekday, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useDayPhotoStatus } from "~/shared/outbox/index.ts";
 import { BottomSheet, Button, DrawerTitle, IconButton } from "~/shared/ui/index.ts";
@@ -69,7 +68,7 @@ const inSight = (day: LocalDate): boolean => {
  * line's end says what becomes of its photos when no card does: a day with a card is spoken of there. Who speaks is
  * settled once, as photos are picked here (a card out of sight leaves it to this line), and no scrolling moves it; the
  * claim lasts until the day has nothing to say, or another day is chosen. The cell's room is there whether it speaks or
- * not; with large letters it is a line of its own.
+ * not; it is a line of its own with large letters, and wherever the three do not fit on one.
  */
 export function AlbumPhotoAdd({
   initialDay,
@@ -118,10 +117,7 @@ export function AlbumPhotoAdd({
   }, [claimed, day, summary, onClaim]);
 
   return (
-    <div
-      data-slot="album-photo-add"
-      className={cx("flex items-center gap-2 px-margin", large && "flex-wrap")}
-    >
+    <div data-slot="album-photo-add" className="flex flex-wrap items-center gap-2 px-margin">
       <Button
         variant="ghost"
         size="touch"

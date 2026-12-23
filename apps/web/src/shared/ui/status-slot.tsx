@@ -256,7 +256,8 @@ export function StatusSlot() {
             aria-label={summary.label}
             aria-haspopup={view?.go === undefined ? "dialog" : undefined}
             onClick={view?.go ?? (() => setOpen(true))}
-            className="group/slot relative"
+            /* 44px at any text size, as its place is: `size-11` grows with the text and pushes the circle off it */
+            className="group/slot relative size-target"
           >
             <span
               aria-hidden

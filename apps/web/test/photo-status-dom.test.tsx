@@ -189,8 +189,12 @@ test("record.photo-status.13: a photo that goes up while its sheet is open keeps
   await says(m.record_photo_status_sent({ count: 1 }));
   expect(onServer()).toEqual(["a"]);
   expect(open.isConnected).toBe(true);
-  await user.click(within(open).getByRole("button", { name: m.routine_offplan_erase() }));
-  await sheetGone();
+  // the sheet says it went up, and no longer that it did not
+  expect(open.textContent).toContain(m.record_photo_status_sent({ count: 1 }));
+  expect(open.textContent).not.toContain(m.record_photo_sheet_title());
+  await user.click(within(open).getByRole("button", { name: m.record_photo_erase() }));
+  // by any name: its title is no longer the one `sheetGone` looks for
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), PICK_WAIT);
   expect(screen.queryByRole("alertdialog")).toBeNull();
   expect(onServer()).toEqual(["a"]);
 }, 30_000);

@@ -58,9 +58,9 @@ const onSheetOfPlace = async (user: UserEvent, name: string): Promise<void> => {
 };
 
 const erasePlace = async (user: UserEvent): Promise<void> => {
-  await onSheetOfPlace(user, m.routine_offplan_erase());
+  await onSheetOfPlace(user, m.record_photo_erase());
   const question = await screen.findByRole("alertdialog");
-  await user.click(within(question).getByRole("button", { name: m.routine_offplan_erase() }));
+  await user.click(within(question).getByRole("button", { name: m.record_photo_erase() }));
   await sheetGone();
 };
 

@@ -110,10 +110,12 @@ export function PhotoDiary({
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3 pt-8">
-      <div className="flex items-center gap-3">
+      <div className={cx("flex items-center gap-3", large && "flex-wrap gap-y-0")}>
         <SectionTitle id={headingId}>{m.record_section_diary()}</SectionTitle>
-        {/* 44px on a line of 24: it stands 10px over and under it, and the line is as tall as it was */}
-        <div className={cx("-my-[10px]", large ? "min-w-0 flex-1" : "ml-auto w-30 shrink-0")}>
+        {/* 44px on a line of 24: it stands 10px over and under it, and the line is as tall as it was. With large letters
+            it has the rest of the title's line, or a line of its own where that rest is under 9rem: the width and the
+            text decide it, never what the cell says */}
+        <div className={large ? "min-w-[9rem] flex-1" : "-my-[10px] ml-auto w-30 shrink-0"}>
           <PhotoStatusCell
             date={date}
             place="title"

@@ -58,7 +58,10 @@ export interface PhotoPick {
 export interface PhotoIntakeHooks {
   /** A photo is on the line. */
   readonly onLine: (input: PhotoAttachInput) => void;
-  /** A photo picked for the place of another could not be read (`PhotoUnreadable`) or kept: the other one stands. */
+  /**
+   * A photo picked for the place of another could not be read (`PhotoUnreadable`) or kept: the other one stands. Also a
+   * photo asked for again that the device still did not keep: its place says so as before, and the press is answered.
+   */
   readonly unkept: (error: unknown) => void;
   /** The server may have the photo another took the place of: its detach is on the line. */
   readonly detached: () => void;
@@ -135,6 +138,7 @@ async function stageAgain(
   date: DateFields,
   id: string,
   owned: Promise<void>,
+  unkept: PhotoIntakeHooks["unkept"],
 ): Promise<string | undefined> {
   const { store, owner, within } = stage;
   await owned;
@@ -176,6 +180,7 @@ async function stageAgain(
     reportDeviceWriteFailure("photos.attach", error);
     await markPlace(store, owner, id, "storage", within);
     endMaking(date.day, id, "failed");
+    unkept(error);
     return undefined;
   }
 }
@@ -219,6 +224,8 @@ async function finish(
   stage: Stage,
   id: string,
   onLine: PhotoIntakeHooks["onLine"],
+  /* given for a photo the person asked for again: one the device does not keep is told */
+  unkept?: PhotoIntakeHooks["unkept"],
 ): Promise<"line" | "failed" | "gone"> {
   const { store, owner, within, signal } = stage;
   try {
@@ -251,6 +258,7 @@ async function finish(
     if (!current(stage)) return "gone";
     reportDeviceWriteFailure("photos.attach", error);
     await markPlace(store, owner, id, "storage", within);
+    unkept?.(error);
     return "failed";
   }
 }
@@ -443,6 +451,9 @@ export async function pickPhotoIntake(
     return { id, source, owned: rows.own(id) };
   });
   const ids = items.map((item) => item.id);
+  const askedAgain = new Set(
+    files.flatMap((source) => (source instanceof File ? [] : [source.id])),
+  );
   beginMaking(day, ids, true);
   try {
     const picked = items.flatMap((item) => (item.source instanceof File ? [item.id] : []));
@@ -461,7 +472,7 @@ export async function pickPhotoIntake(
     for (const { id, source, owned } of items)
       if (source instanceof File)
         reads.push({ id, source, owned, reading: readPicked(source, until) });
-      else again.push(stageAgain(stage, date, id, owned));
+      else again.push(stageAgain(stage, date, id, owned, unkept));
     const replaced = replaceInTurn(
       stage,
       date,
@@ -496,7 +507,8 @@ export async function pickPhotoIntake(
       await inTurn(stage, async () => {
         for (const id of staged) {
           if (!current(stage)) return;
-          endMaking(day, id, await finish(stage, id, onLine));
+          const told = askedAgain.has(id) ? unkept : undefined;
+          endMaking(day, id, await finish(stage, id, onLine, told));
         }
       });
     } catch (error) {

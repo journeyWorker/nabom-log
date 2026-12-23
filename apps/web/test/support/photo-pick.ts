@@ -26,9 +26,9 @@ export const chooseOther = (open: HTMLElement, files: ReadonlyArray<File>): void
 
 /** `지우기` of the open sheet, with its question answered. */
 export const eraseFromSheet = async (open: HTMLElement): Promise<void> => {
-  fireEvent.click(within(open).getByRole("button", { name: m.routine_offplan_erase() }));
+  fireEvent.click(within(open).getByRole("button", { name: m.record_photo_erase() }));
   const question = await screen.findByRole("alertdialog");
-  fireEvent.click(within(question).getByRole("button", { name: m.routine_offplan_erase() }));
+  fireEvent.click(within(question).getByRole("button", { name: m.record_photo_erase() }));
 };
 
 export const picture = (name: string): File =>

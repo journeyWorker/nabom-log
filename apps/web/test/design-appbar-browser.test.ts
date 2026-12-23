@@ -227,6 +227,22 @@ test("record.photo-status.14: with the text at 150% the mark of a failure is as 
   expect(await sizes()).toEqual({ ...mark, count: [20, 20] });
   await tab.evaluate(`(() => { document.documentElement.style.fontSize = "24px"; })()`);
   expect(await sizes()).toEqual({ ...mark, count: [24, 24] });
+  // the circle stands in the middle of its place, and the press takes nothing of what is beside it
+  const stands = await tab.evaluate<{
+    readonly off: ReadonlyArray<number>;
+    readonly press: ReadonlyArray<number>;
+  }>(`(() => {
+    const slot = document.querySelector("[data-slot=app-bar] [data-slot=status-slot]");
+    const at = slot.getBoundingClientRect();
+    const pill = slot.querySelector("[data-slot=status-pill]").getBoundingClientRect();
+    const press = slot.querySelector("button").getBoundingClientRect();
+    const whole = (px) => Math.round(px);
+    return {
+      off: [whole(pill.left + pill.width / 2 - at.left - at.width / 2), whole(pill.top + pill.height / 2 - at.top - at.height / 2)],
+      press: [whole(press.left - at.left), whole(press.top - at.top), whole(press.width), whole(press.height)],
+    };
+  })()`);
+  expect(stands).toEqual({ off: [0, 0], press: [0, 0, 44, 44] });
 }, 30_000);
 
 /** A box as the page measures it. */

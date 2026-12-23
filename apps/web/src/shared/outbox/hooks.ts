@@ -125,7 +125,7 @@ export const noteLeft = (row: OutboxRow): void =>
 /**
  * How many records the writes are: the text of one field written again and again is one record (a row that is being sent
  * and the newer one behind it are the same line of the same day), every other write is one. A detach that is for the
- * server alone is none of the person's.
+ * server alone is not among the records the screens say (`countLeftOnDevice` counts it: it would be lost with the store).
  */
 export const recordsOf = (
   rows: ReadonlyArray<Pick<OutboxRow, "key" | "operation" | "input" | "ignoreMissing">>,
@@ -192,7 +192,9 @@ const readLists = (owner: string) => {
 
 /**
  * How many records this person would lose with the store. Count each photo once whether it still has original bytes
- * or is ready to attach. Drafts are not records.
+ * or is ready to attach. A detach for the server alone counts too: its photo was erased or replaced here and the server
+ * may still have it, so without the row it is back at the next sign-in. It is the only row its photo has left (what puts
+ * it takes the others, and `되돌리기` takes it). Drafts are not records.
  */
 export const countLeftOnDevice = async (owner: string): Promise<number> => {
   const store = deviceStore(owner);
@@ -208,7 +210,9 @@ export const countLeftOnDevice = async (owner: string): Promise<number> => {
         store.photoIntake.count(),
       ]),
   );
-  return recordsOf(mergeDetached(pending)) + rejected + originals;
+  const line = mergeDetached(pending);
+  const forServer = line.filter((row) => row.ignoreMissing === true).length;
+  return recordsOf(line) + forServer + rejected + originals;
 };
 
 /**

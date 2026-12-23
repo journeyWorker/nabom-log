@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
 import {
   useDayPhotoStatus,
@@ -16,6 +17,7 @@ import {
   FilePick,
   Pressable,
 } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 import { useAddPhotos } from "../../model/use-add-photos.ts";
 import { useDayPhotos } from "../../model/use-reads.ts";
 import { PhotoThumb } from "../photo-thumb.tsx";
@@ -168,6 +170,10 @@ export function PhotoSheet({
   if (now !== undefined && JSON.stringify(now) !== JSON.stringify(held)) setHeld(now);
   const shown = now ?? (held?.id === openId ? held : undefined);
   const stale = status === undefined || status.kind === "sent";
+  /* it has gone up meanwhile, and the sheet stops saying it did not (one taken off in another window has no tile) */
+  const up =
+    tile !== undefined &&
+    (status?.kind === "sent" || (status === undefined && tile.photo?.waiting !== true));
   if (openId === undefined && asking) setAsking(false);
   const open = openId !== undefined && shown !== undefined && !asking;
 
@@ -248,29 +254,35 @@ export function PhotoSheet({
       <div className="flex flex-col gap-5">
         <Gone drawn={there} run={gone} />
         <div className="flex items-start gap-4">
-          <span className="relative flex size-22 shrink-0 items-center justify-center overflow-hidden rounded-control bg-muted text-muted-foreground">
-            <IconPhoto size={28} />
-            {/* a photo the device has no file of (never read, never made small) leaves the mark of a picture */}
-            <span className="absolute inset-0">
-              <PhotoThumb
-                key={shown.id}
-                photoId={shown.id}
-                size="fill"
-                waiting={tile?.photo === undefined || tile.photo.waiting === true}
-                className="rounded-none bg-transparent"
-              />
+          <Fade face={shown.id} className="size-22 shrink-0">
+            <span className="relative flex size-22 items-center justify-center overflow-hidden rounded-chip bg-muted text-muted-foreground">
+              <IconPhoto size={28} />
+              {/* a photo the device has no file of (never read, never made small) leaves the mark of a picture */}
+              <span className="absolute inset-0">
+                <PhotoThumb
+                  photoId={shown.id}
+                  size="fill"
+                  waiting={tile?.photo === undefined || tile.photo.waiting === true}
+                  className="rounded-none bg-transparent"
+                />
+              </span>
             </span>
-          </span>
+          </Fade>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <DrawerTitle className="text-title font-bold break-keep">
-              {m.record_photo_sheet_title()}
+              {up ? m.record_photo_status_sent({ count: 1 }) : m.record_photo_sheet_title()}
             </DrawerTitle>
-            <SheetPlace date={formatFullDate(date)} n={shown.n} known={known} />
-            <p className="text-body break-keep">
-              {shown.why === "refused" && shown.reason !== undefined
-                ? shown.reason
-                : WHY[shown.why]()}
-            </p>
+            <Fade face={shown.id}>
+              <div className="flex flex-col gap-1">
+                <SheetPlace date={formatFullDate(date)} n={shown.n} known={known} />
+                {/* the reason keeps its room once the photo is up: nothing moves that the person did not move */}
+                <p className={cx("text-body break-keep", up && "invisible")}>
+                  {shown.why === "refused" && shown.reason !== undefined
+                    ? shown.reason
+                    : WHY[shown.why]()}
+                </p>
+              </div>
+            </Fade>
           </div>
         </div>
         <div className="flex flex-col gap-2">
@@ -284,6 +296,7 @@ export function PhotoSheet({
               {again === "retry" ? m.record_photo_retry() : m.rejected_resend()}
             </Button>
           )}
+          {/* the one press that is waited for: it turns while the picked photo is read and kept */}
           <FilePick
             accept={["image/*"]}
             multiple
@@ -296,7 +309,7 @@ export function PhotoSheet({
                 variant={main ? "default" : "outline"}
                 size={main ? "primary" : "touch"}
                 className="w-full"
-                disabled={busy}
+                pending={busy}
                 onClick={(event) => {
                   if (!stale) return;
                   event.preventDefault();
@@ -318,7 +331,7 @@ export function PhotoSheet({
               setAsking(true);
             }}
           >
-            {m.routine_offplan_erase()}
+            {m.record_photo_erase()}
           </Button>
         </div>
         {/* the sheet stands on its foot and its height goes with the reason: this is its last line, so a second press lands on it again */}
@@ -363,7 +376,7 @@ export function PhotoSheet({
         }}
         actions={[
           {
-            label: m.routine_offplan_erase(),
+            label: m.record_photo_erase(),
             pending: erasing,
             onClick: () => {
               if (shown !== undefined) erase(shown);

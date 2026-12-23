@@ -8,6 +8,7 @@ import { act } from "@testing-library/react";
 import { describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
+import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import {
   cutConnection,
   forgetSentRequests,
@@ -82,6 +83,24 @@ const expectDeviceEmpty = async (files: {
   expect(await files.kept()).toEqual([]);
   expect(localStorage.getItem("nabom.lastViewer")).toBeNull();
 };
+
+test("app.logout.01: a detach that is for the server alone is asked about, though no screen counts it: without it the erased photo is back", async () => {
+  await seenOnce();
+  cutConnection();
+  await deviceOf().outbox.add({
+    key: uuidv7(),
+    owner: "usr_seed001",
+    operation: "photos.detach",
+    input: { id: newId("pho"), today },
+    createdAt: Date.now(),
+    ignoreMissing: true,
+  });
+  const { user } = await openApp("/settings");
+  // the app says the connection alone: no record waits, as far as a screen goes
+  await slotButton(said(m.sync_offline()));
+  await user.click(await screen.findByRole("button", { name: m.auth_logout() }));
+  expectAsked(await screen.findByRole("alertdialog"), 1);
+});
 
 describe("app.logout.01: signing out with writes still to go and a connection", () => {
   test("app.logout.01: the writes go up first, nothing is asked, and the device keeps nothing", async () => {

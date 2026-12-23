@@ -11,9 +11,9 @@ const badgeVariants = cva(
         default: "bg-brand text-primary-foreground",
         secondary: "bg-tile text-foreground",
         outline: "border border-border text-foreground",
-        /* what did not work: on the error face, or in its ink on the page */
+        /* what did not work: on the error face, or in the error ink of the page */
         error: "bg-error text-error-foreground",
-        "error-text": "px-0 text-error-foreground",
+        "error-text": "px-0 text-destructive",
       },
     },
     defaultVariants: { variant: "default" },

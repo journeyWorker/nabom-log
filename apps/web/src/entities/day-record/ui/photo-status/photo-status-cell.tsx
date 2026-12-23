@@ -125,10 +125,8 @@ export function PhotoStatusCell({
   const plain = said !== undefined && !("first" in said) ? said : undefined;
   const words = plain === undefined ? "" : plainWords(plain);
   const card = place === "card";
-  /* `다시 해보기` takes no second press until what the cell says has changed */
-  const now = failure === undefined ? "" : `${date} ${failure.kind} ${failure.count}`;
-  const [asked, setAsked] = useState<string>();
-  if (asked !== undefined && asked !== now) setAsked(undefined);
+  /* `다시 해보기` takes no second press while what it asked for is under way: the day it was pressed on */
+  const [asked, setAsked] = useState<LocalDate>();
   return (
     <div data-slot="photo-status" className={cx("h-target w-full", card && "pointer-events-none")}>
       <span role="status" className="sr-only">
@@ -151,10 +149,10 @@ export function PhotoStatusCell({
             <Button
               variant="outline"
               size="touch"
-              pending={asked === now}
+              pending={asked === date}
               onClick={() => {
-                setAsked(now);
-                actions.retryDay(date);
+                setAsked(date);
+                void actions.retryDay(date).finally(() => setAsked(undefined));
                 onRetry(failure.first);
               }}
               /* the pill is 36px and its press 44px: the 4px over and under it are the button's own */
@@ -180,7 +178,7 @@ export function PhotoStatusCell({
                       large ? "px-1.5" : "px-2",
                     )
                   : "h-full text-muted-foreground",
-                plain.kind === "sent" && "font-bold text-primary-text",
+                plain.kind === "sent" && "font-bold text-success-foreground",
               )}
             >
               {plain.kind === "sent" && !(card && large) && (

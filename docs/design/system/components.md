@@ -250,6 +250,8 @@ shadcn에 같은 부품이 없거나 우리 모양이 달라서 만든 것만 �
 | `RoundCheck` | 둥근 체크. dark에서 `Checkbox`의 `dark:bg-input/30`이 꺼진 칸처럼 보이는 것을 덮는다 | 호출 쪽에서 덮는다. `checked`, `onCheckedChange` |
 | `RoundAction` | 원 64 + 라벨 | 미룸 시트의 큰 선택지. shadcn에 없다 |
 | `DayCalendar` | `widgets/day-calendar`. 달은 위아래로 이어 붙은 한 줄(오늘 앞뒤 100년)이고 창 가까운 달만 그린다. 달 이름 줄(32px) + 그 달의 주 + 아래 8px가 한 달의 높이라 스크롤 높이를 그리기 전에 안다 | 칸은 `DayCell`이라 달력 탭과 같은 내용(일정·이벤트·루틴 점·감정·사진·공휴일·비)이 보인다. `LocalDate` 문자열만 쓴다 |
+| `PhotoStatusCell`·`PhotoStatusMark`(`entities/day-record/ui/photo-status`) | 사진 곁의 상태 칸(그날의 말 하나, `다시 해보기`)과 사진 한 장 위의 표시(고리, 체크, 연결 끊김, 빨간 `!`). 칸은 하루의 사진 줄, 돌아보기 제목 옆, 사진첩 카드, 사진첩과 `이 달의 한 장`의 윗줄에, 표시는 하루의 44px 사진, 돌아보기의 격자, `반영하지 못한 기록`의 줄에 쓴다 | 같은 사진의 상태를 자리마다 같은 말과 모양으로 말한다(D88). 새 화면도 이 둘을 쓴다 |
+| `PhotoSheet`(같은 폴더) | 못 올린 사진 한 장의 시트: 이유, `다시 해보기`·`다시 보내기`, `다른 사진 고르기`, `지우기`, `다음 사진`. 하루의 사진 줄, 돌아보기, 사진첩, `이 달의 한 장`, `반영하지 못한 기록`이 연다 | 실패를 말하고 고치는 곳이 화면마다 따로 생기지 않게 한다 |
 | `FilePick` | `render`로 받은 요소가 트리거인 파일 고르기. 숨은 `<input type="file">`를 스스로 둔다. `accept`는 배열, 결과는 `onFilesChange(files: File[])` | 화면에 생 `<input>`을 두지 않고 비활성 트리거는 아무것도 열지 않는다 |
 | `Progress`(받은 것) 사용 | `pages/backup/ui/progress-line.tsx`가 라벨과 `done/total`을 붙인다. 퍼센트 글자는 쓰지 않는다 | |
 | `TimePicker`, `TimePickerSheet` | Avara `time-picker`의 칸을 `scroll-snap` 44px 줄로 고친 것. 시트가 `BottomSheet`에 담는다 | 시각을 세 칸으로 굴려 고른다. 칸이 `listbox`이고 고른 줄이 `aria-activedescendant`라 키보드와 낭독기가 같은 칸에서 고른다(D80, D99). 휠 패키지는 지웠다(TalkBack·VoiceOver 실기기는 확인하지 못했다) |

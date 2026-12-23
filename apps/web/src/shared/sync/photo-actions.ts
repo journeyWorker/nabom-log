@@ -39,8 +39,8 @@ export interface PhotoLine {
       readonly order?: number;
     },
   ) => Promise<boolean>;
-  /** Makes photos again from the originals that are kept. */
-  readonly makeAgain: (day: LocalDate, photos: ReadonlyArray<PhotoRetry>) => void;
+  /** Makes photos again from the originals that are kept; resolves once they are over. */
+  readonly makeAgain: (day: LocalDate, photos: ReadonlyArray<PhotoRetry>) => Promise<void>;
   readonly within: number;
 }
 
@@ -54,8 +54,8 @@ export const usePhotoActionsOf = ({
 }: PhotoLine): PhotoActions =>
   useMemo(() => {
     /** The photos of `day`, or `only` one of them, that another try may help are tried again. */
-    const again = (day: LocalDate, only?: string): void => {
-      if (owner === undefined) return;
+    const again = (day: LocalDate, only?: string): Promise<void> => {
+      if (owner === undefined) return Promise.resolve();
       const toSend: string[] = [];
       const toMake: PhotoRetry[] = [];
       for (const { id, status } of placesOfDay(photoFactsOf(owner), day)) {
@@ -69,7 +69,7 @@ export const usePhotoActionsOf = ({
         goTogether(day, toSend);
         send("photos.attach");
       }
-      if (toMake.length > 0) makeAgain(day, toMake);
+      return toMake.length > 0 ? makeAgain(day, toMake) : Promise.resolve();
     };
     return {
       retryDay: (date) => again(date),
@@ -80,7 +80,7 @@ export const usePhotoActionsOf = ({
         const day =
           slots.find((slot) => slot.id === id)?.day ??
           (attach === undefined ? undefined : placeOfAttach(attach)?.day);
-        if (day !== undefined) again(day, id);
+        if (day !== undefined) void again(day, id);
       },
       resend: (id) => {
         const row =

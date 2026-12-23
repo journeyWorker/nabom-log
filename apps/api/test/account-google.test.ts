@@ -286,6 +286,21 @@ describe("a login that goes on being used", () => {
     expect(await ask(undefined, "/v1/whoami")).toEqual({ status: 401, cookies: [] });
   });
 
+  test("POST /api/auth/revoke-other-sessions ends the person's other logins: the next request with one is 401, the one that asked stays", async () => {
+    const here = await signedIn("two-devices");
+    // the same Google account again: a second device of the same person
+    const there = (await signInWithGoogle()).cookie;
+    expect((await ask(there, "/v1/whoami")).status).toBe(200);
+    const revoked = await ask(here.cookie, "/api/auth/revoke-other-sessions", {
+      method: "POST",
+      headers: { origin: ORIGIN, "content-type": "application/json" },
+      body: "{}",
+    });
+    expect(revoked.status).toBe(200);
+    expect((await ask(there, "/v1/whoami")).status).toBe(401);
+    expect((await ask(here.cookie, "/v1/whoami")).status).toBe(200);
+  });
+
   test("account.login.19: the log line of a 401 says its code and whether a session cookie came, never its value", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const gone = "better-auth.session_token=gone.signature";

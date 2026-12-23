@@ -6,7 +6,6 @@
  * the one delay the screen itself waits for; no fake clock reaches the app's own timers across the device's store.
  */
 import { expect, onTestFinished, vi } from "vite-plus/test";
-import { SAVE_AFTER_MS } from "~/entities/day-record/model/use-autosave.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
@@ -149,6 +148,8 @@ scenario(
     cutConnection();
     await user.click(await screen.findByRole("textbox", { name: m.record_line_label() }));
     // the typing never comes to rest here, however slow the machine: what writes the line is the focus leaving it
+    // read here, as at the head of the file it would open the device's store before the harness has one
+    const { SAVE_AFTER_MS } = await import("~/entities/day-record/model/use-autosave.ts");
     const realTimeout = window.setTimeout.bind(window);
     vi.spyOn(window, "setTimeout").mockImplementation(((run: TimerHandler, ms?: number) =>
       ms === SAVE_AFTER_MS ? 0 : realTimeout(run, ms)) as typeof window.setTimeout);

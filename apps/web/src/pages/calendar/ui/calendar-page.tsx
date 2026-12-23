@@ -1,4 +1,4 @@
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   monthOf,
@@ -10,7 +10,7 @@ import {
 } from "~/shared/lib/dates.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { onPhotoPlaceAsked, openDayAnew } from "~/shared/lib/day-place.ts";
-import { useAskedMonth } from "~/shared/lib/history/index.ts";
+import { monthAskedBy, useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
@@ -38,6 +38,7 @@ import { MonthPicker } from "./month-picker.tsx";
 export function CalendarPage() {
   const search = useSearch({ from: "/_app/calendar" });
   const navigate = useNavigate();
+  const router = useRouter();
   const actions = useScheduleActions();
   const remember = useRememberOpener();
   const askedMonth = useAskedMonth();
@@ -53,7 +54,8 @@ export function CalendarPage() {
   const [shown, setShown] = useState<YearMonth>(month);
   const [opensAt] = useState<YearMonth>(month);
   const calendar = useRef<CalendarMoves>(null);
-  /* the month this screen last put in the address: the calendar went there first, and may have gone on since */
+  /* the month of the address as the history last told it, and the one this screen last put there: the calendar went to that one first, and may have gone on since */
+  const address = useRef<YearMonth>(month);
   const wrote = useRef<YearMonth | undefined>(undefined);
 
   const chosen: LocalDate = search.d ?? todayOf();
@@ -70,13 +72,20 @@ export function CalendarPage() {
       replace,
     });
   };
-  /* a month the address came to by itself (a back, a link, the tab pressed again): the calendar goes there. One written here is where the calendar is, or was a moment ago: it is not taken back */
-  const addressCame = useEffectEvent((): void => {
-    if (askedMonth() === wrote.current) return;
-    wrote.current = undefined;
-    calendar.current?.show(month);
-  });
-  useEffect(() => addressCame(), [month]);
+  /* a month the address came to by itself (a back, a link, the tab pressed again): the calendar goes there. The history tells it, not a render: a back right after a press is over before the press is drawn */
+  useEffect(
+    () =>
+      router.history.subscribe(({ location }) => {
+        if (location.pathname !== "/calendar") return;
+        const asked = monthAskedBy(router.parseLocation(location));
+        if (asked === address.current) return;
+        address.current = asked;
+        if (asked === wrote.current) return;
+        wrote.current = undefined;
+        calendar.current?.show(asked);
+      }),
+    [router],
+  );
   /* the address follows the month the person scrolled to once it stays the one named: a month that went by is not kept. An address that is on its way is waited for */
   const follow = useEffectEvent((): void => {
     if (askedMonth() === month) goMonth(shown, true);

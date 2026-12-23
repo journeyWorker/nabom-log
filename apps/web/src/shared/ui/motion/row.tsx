@@ -19,8 +19,13 @@ export function MotionRow({
   slides = 0.15,
   moves,
   ref,
+  tabIndex,
+  data,
 }: {
   readonly ref?: Ref<HTMLLIElement> | undefined;
+  readonly tabIndex?: number;
+  /** The row's own `data-*` attributes. */
+  readonly data?: Readonly<Record<`data-${string}`, string | number | undefined>>;
   readonly children: ReactNode;
   readonly className?: string;
   /** The length of the slide in seconds (the day's rows: 180ms when one is added, 250ms when one goes to its new time). */
@@ -32,7 +37,9 @@ export function MotionRow({
   const present = useIsPresent();
   return (
     <motion.li
+      {...data}
       ref={ref}
+      tabIndex={tabIndex}
       inert={!present}
       aria-hidden={!present || undefined}
       initial={{ opacity: 0 }}

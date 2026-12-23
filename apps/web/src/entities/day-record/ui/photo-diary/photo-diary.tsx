@@ -15,7 +15,7 @@ import {
 } from "~/shared/outbox/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { ConfirmDialog, SectionTitle, Skeleton, showToast } from "~/shared/ui/index.ts";
-import { Collapse, Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
+import { Collapse, DURATIONS, Fade, Follow, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useAddPhotos, type AddPhotos } from "../../model/use-add-photos.ts";
 import { DiaryField } from "./diary-field.tsx";
 import {
@@ -27,6 +27,7 @@ import {
 import { PhotoGrid } from "./photo-grid.tsx";
 import { PhotoViewer } from "./photo-viewer.tsx";
 import { useTileFocus } from "./tile-focus.ts";
+import { useTileTurn } from "./tile-turn.ts";
 
 /** The places of the photos and of the diary while they are read, the height they will have. */
 function Skeletons() {
@@ -111,6 +112,7 @@ export function PhotoDiary({
   const places = onDay.filter((slot) => !attached.has(slot.id));
   const add = useAddPhotos(date, places);
   const tileFocus = useTileFocus();
+  const turn = useTileTurn([...attached, ...places.map((place) => place.id)]);
   const opened = places.find((slot) => slot.id === openPlaceId && slot.failed !== undefined);
   // a place beside its own photo is left over (another version of the app put the photo on the day)
   const leftOver = onDay
@@ -170,6 +172,7 @@ export function PhotoDiary({
                 done={add.done}
                 total={add.total}
                 earlier={add.earlier}
+                turn={turn}
                 onOpen={(photo) => setOpenId(photo.id)}
                 onOpenPlace={(place) => {
                   // one strip at a time, and this one speaks of this place alone
@@ -207,19 +210,26 @@ export function PhotoDiary({
                   )}
                 </Fade>
               </div>
-              <Collapse show={upload.count > 0} duration="base">
-                <div className="pt-3">
-                  <PhotoFailure
-                    message={m.record_photo_upload_failed({ count: upload.count })}
-                    why={m.record_photo_why_upload()}
-                    onRetry={upload.retry}
-                    onClose={upload.dismiss}
-                  />
-                </div>
-              </Collapse>
+              <Follow slides={DURATIONS.base} turn={turn}>
+                <Collapse show={upload.count > 0} duration="base">
+                  <div className="pt-3">
+                    <PhotoFailure
+                      message={m.record_photo_upload_failed({ count: upload.count })}
+                      why={m.record_photo_why_upload()}
+                      onRetry={upload.retry}
+                      onClose={upload.dismiss}
+                    />
+                  </div>
+                </Collapse>
+              </Follow>
             </div>
-            <RefusalLines messages={reasons} />
-            <DiaryField key={date} date={date} held={day.record.diary} online={online} />
+            {/* what stands under the photos is carried to its new place when a row of them comes or goes by the person */}
+            <Follow slides={DURATIONS.base} turn={turn}>
+              <div className="flex flex-col gap-3">
+                <RefusalLines messages={reasons} />
+                <DiaryField key={date} date={date} held={day.record.diary} online={online} />
+              </div>
+            </Follow>
           </>
         )}
       </Fade>

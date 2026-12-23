@@ -74,6 +74,7 @@ describe("app.design.82: a photo going up shows how far it has gone", () => {
           done={0}
           total={0}
           earlier={new Set()}
+          turn={0}
           onOpen={() => undefined}
           onOpenPlace={() => undefined}
           onPick={() => undefined}
@@ -107,6 +108,7 @@ describe("app.design.82: a photo going up shows how far it has gone", () => {
           done={0}
           total={0}
           earlier={new Set()}
+          turn={0}
           onOpen={() => undefined}
           onOpenPlace={() => undefined}
           onPick={() => undefined}

@@ -142,13 +142,16 @@ export const diary = () => screen.getByRole("region", { name: m.record_section_d
 /** The tiles of the diary's grid as a person sees them, `사진 추가` left out. */
 export const tiles = (): string[] => {
   const grid = diary().querySelector("ul:not([inert] *)");
-  return [...(grid?.children ?? [])].slice(0, -1).map((tile) => {
-    const place = tile.querySelector("[data-slot=photo-place]");
-    if (place !== null) return place.tagName === "BUTTON" ? "failed" : "turning";
-    const src = tile.querySelector("img")?.getAttribute("src") ?? "";
-    const id = /photos\/(pho_[^/]+)\//.exec(src)?.[1];
-    return id === undefined ? "photo" : (tagOfId.get(id) ?? "photo");
-  });
+  // a tile that is fading out is not seen as one
+  return [...(grid?.querySelectorAll(":scope > li:not([inert])") ?? [])]
+    .slice(0, -1)
+    .map((tile) => {
+      const place = tile.querySelector("[data-slot=photo-place]");
+      if (place !== null) return place.tagName === "BUTTON" ? "failed" : "turning";
+      const src = tile.querySelector("img")?.getAttribute("src") ?? "";
+      const id = /photos\/(pho_[^/]+)\//.exec(src)?.[1];
+      return id === undefined ? "photo" : (tagOfId.get(id) ?? "photo");
+    });
 };
 
 export const openDiary = async () => {

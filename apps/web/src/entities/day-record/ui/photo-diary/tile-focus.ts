@@ -12,8 +12,9 @@ type Held =
   /** This tile is being erased: once it has gone, the focus goes to what stood after it. */
   | { readonly erased: string; readonly next: Element | null };
 
+/* a tile that is fading out is not one any more: it takes no press and no focus (`MotionRow` makes it `inert`) */
 const tileOf = (list: Element, id: string): Element | null =>
-  list.querySelector(`:scope > [data-tile="${id}"]`);
+  list.querySelector(`:scope > [data-tile="${id}"]:not([inert])`);
 
 /** The tile's button; its list item while it has none that takes a press (a turning place, a waiting `사진 추가`). */
 const give = (tile: Element | null): void =>
@@ -43,9 +44,16 @@ export function useTileFocus() {
       if (tileOf(grid, at.erased) !== null) return;
       held.current = undefined;
       give(at.next?.isConnected === true ? at.next : grid.lastElementChild);
-    } else if (document.activeElement === document.body) {
+    } else {
+      const active = document.activeElement;
+      // a tile that is fading out still has the focus until the browser's next frame takes it away
+      const fading = grid.contains(active) && active?.closest("li[inert]") !== null;
       // what had the focus was drawn away: the same tile, or the one that took its place
-      give(tileOf(grid, at.id) ?? grid.querySelector(`:scope > [data-order="${at.order}"]`));
+      if (active === document.body || fading)
+        give(
+          tileOf(grid, at.id) ??
+            grid.querySelector(`:scope > [data-order="${at.order}"]:not([inert])`),
+        );
     }
   });
   return {

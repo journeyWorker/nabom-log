@@ -8,7 +8,7 @@ import { usePhotoProgress, useUploadsFailing, type PhotoSlotRow } from "~/shared
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { IconAlert, IconWifiOff } from "~/shared/ui/art/index.ts";
 import { Pressable, ProgressRing, Spinner } from "~/shared/ui/index.ts";
-import { Fade } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, Fade, MotionRow, MotionRows } from "~/shared/ui/motion/index.ts";
 import { PhotoAddTile } from "./photo-add-tile.tsx";
 
 const TILE = "relative aspect-square w-full overflow-hidden rounded-chip";
@@ -117,7 +117,8 @@ function Place({
 
 /**
  * The photos of the day and the places of the picked photos that are not on it yet, three to a row, in the order they
- * were picked, then `사진 추가`. A photo that has not gone up yet shows a small ring on it.
+ * were picked, then `사진 추가`. A photo that has not gone up yet shows a small ring on it. When the person adds or takes
+ * away a tile (`turn` goes up), the others slide to their new places (D40).
  */
 export function PhotoGrid({
   listRef,
@@ -127,6 +128,7 @@ export function PhotoGrid({
   done,
   total,
   earlier,
+  turn,
   onOpen,
   onOpenPlace,
   onPick,
@@ -143,6 +145,8 @@ export function PhotoGrid({
   readonly total: number;
   /** Places that are not of the last pick: its `n/m` is not put on them. */
   readonly earlier: ReadonlySet<string>;
+  /** Goes up when the person changed which tiles there are (`useTileTurn`). */
+  readonly turn: number;
   readonly onOpen: (photo: DayPhoto) => void;
   readonly onOpenPlace: (place: PhotoSlotRow) => void;
   readonly onPick: AddPhotos["pick"];
@@ -171,36 +175,45 @@ export function PhotoGrid({
   );
   return (
     <ul ref={listRef} className="grid grid-cols-3 gap-2">
-      {tiles.map(({ id, order, n, photo, place }, index) => (
-        // the item stays while its place turns and becomes the photo, so it can hold the focus its button had
-        <li key={id} data-tile={id} data-order={order} tabIndex={-1} className={ITEM}>
-          {photo === undefined ? (
-            <Place
-              place={place}
-              at={index + 1}
-              total={tiles.length}
-              progress={
-                id === first?.id && total > 1 && done < total
-                  ? m.record_photo_progress({ done: Math.min(done + 1, total), total })
-                  : undefined
-              }
-              onOpen={() => onOpenPlace(place)}
-            />
-          ) : (
-            <Pressable
-              aria-label={m.record_photo_open({ n })}
-              onClick={() => onOpen(photo)}
-              className={`${TILE} block`}
-            >
-              <PhotoThumb photoId={photo.id} size="fill" waiting={photo.waiting === true} />
-              {photo.waiting === true && <Sending id={photo.id} />}
-            </Pressable>
-          )}
-        </li>
-      ))}
-      <li tabIndex={-1} className={ITEM}>
-        <PhotoAddTile onPick={onPick} onPress={onPress} pickerRef={pickerRef} pending={pending} />
-      </li>
+      <MotionRows>
+        {tiles.map(({ id, order, n, photo, place }, index) => (
+          // the item stays while its place turns and becomes the photo, so it can hold the focus its button had
+          <MotionRow
+            key={id}
+            moves={turn}
+            slides={DURATIONS.base}
+            tabIndex={-1}
+            className={ITEM}
+            data={{ "data-tile": id, "data-order": order }}
+          >
+            {photo === undefined ? (
+              <Place
+                place={place}
+                at={index + 1}
+                total={tiles.length}
+                progress={
+                  id === first?.id && total > 1 && done < total
+                    ? m.record_photo_progress({ done: Math.min(done + 1, total), total })
+                    : undefined
+                }
+                onOpen={() => onOpenPlace(place)}
+              />
+            ) : (
+              <Pressable
+                aria-label={m.record_photo_open({ n })}
+                onClick={() => onOpen(photo)}
+                className={`${TILE} block`}
+              >
+                <PhotoThumb photoId={photo.id} size="fill" waiting={photo.waiting === true} />
+                {photo.waiting === true && <Sending id={photo.id} />}
+              </Pressable>
+            )}
+          </MotionRow>
+        ))}
+        <MotionRow key="add" moves={turn} slides={DURATIONS.base} tabIndex={-1} className={ITEM}>
+          <PhotoAddTile onPick={onPick} onPress={onPress} pickerRef={pickerRef} pending={pending} />
+        </MotionRow>
+      </MotionRows>
     </ul>
   );
 }

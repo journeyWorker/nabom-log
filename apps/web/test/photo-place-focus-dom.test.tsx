@@ -45,7 +45,7 @@ beforeEach(() => {
 
 /** The list item of the diary's grid at `index`. */
 const item = (index: number): HTMLElement =>
-  diary().querySelector("ul:not([inert] *)")?.children[index] as HTMLElement;
+  diary().querySelectorAll("ul:not([inert] *) > li:not([inert])")[index] as HTMLElement;
 
 /** Presses the failed place, and then the button named `name` on its strip. */
 const onStripOfPlace = async (user: UserEvent, name: string): Promise<void> => {

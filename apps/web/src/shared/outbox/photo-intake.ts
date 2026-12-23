@@ -300,9 +300,10 @@ const leftToPage = (store: NabomDb, id: string): boolean => {
 };
 
 /**
- * What a launch, or a window coming to the front, finds of the places an earlier launch or a closed window left. A place whose photo is already on its way, or whose original
- * another version of the app took care of, is done with. A place that was never filled, held by no pick, is one the app
- * closed on before it kept the file: it says so. Each row is judged under its own lock, so this waits for no reducer.
+ * What a launch, or a window coming to the front, finds of the places an earlier launch or a closed window left. A place
+ * whose photo is already on its way, or whose original another version of the app took care of, is done with. A place that
+ * was never filled, held by no pick, is one the app closed on before it kept the file: it says so. Each row is judged
+ * under its own lock, so this waits for no reducer.
  */
 async function judgePlaces(stage: Stage, outcome: Outcome): Promise<void> {
   const { store, owner, signal } = stage;

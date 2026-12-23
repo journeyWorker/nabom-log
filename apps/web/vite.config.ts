@@ -193,8 +193,20 @@ const sheetAfterPaper = (): Plugin => ({
   },
 });
 
+/**
+ * The inner packages only define things as they are read, so the bundler leaves out a module of theirs that nothing is
+ * taken from. Without this, the one number the app takes from `@nabom/contract` brought every schema of the contract into
+ * the first load. It is said here and not in their `package.json`, which the Worker's build reads too.
+ */
+const INNER_PACKAGES = /\/packages\/(contract|domain|kernel)\/src\//;
+
 export default defineConfig({
   worker: { format: "es" },
+  build: {
+    rolldownOptions: {
+      treeshake: { moduleSideEffects: [{ test: INNER_PACKAGES, sideEffects: false }] },
+    },
+  },
   // The dev scanner skips workers and lazy chunks. Resolve these before a running page needs them.
   optimizeDeps: {
     include: [

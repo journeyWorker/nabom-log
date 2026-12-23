@@ -3,7 +3,8 @@ import { format } from "date-fns";
 import { DEFAULT_ZONE, type ExportSnapshot } from "./bundle.ts";
 import { Result } from "effect";
 import { previousDay } from "./calendar.ts";
-import { expandRrule, formatRrule, parseRrule } from "./schedule/recurrence.ts";
+import { expandRrule } from "./schedule/expand.ts";
+import { formatRrule, parseRrule } from "./schedule/recurrence.ts";
 import { parentKey } from "./schedule/values.ts";
 import {
   faceOf,

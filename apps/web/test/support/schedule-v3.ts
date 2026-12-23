@@ -7,10 +7,14 @@ import type { Outcome } from "../../mocks/outcome.ts";
 import { itemView } from "../../mocks/schedule.ts";
 import { resetState, type MockState } from "../../mocks/store.ts";
 import { applyPending } from "~/entities/plan-item/model/overlay.ts";
+import { loadRepeatDays } from "~/entities/plan-item/model/repeat-days.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
 import type { Occurrence, PlanItem } from "~/shared/api/index.ts";
 import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
+
+/* as the app has it once its first screen is drawn */
+await loadRepeatDays();
 
 export const today = todayOf();
 export const tomorrow = addDays(today, 1);

@@ -1,6 +1,6 @@
 import { compareDays } from "../calendar.ts";
 import { hasOccurrence, isKept } from "./occurrence-rules.ts";
-import { expandRrule } from "./recurrence.ts";
+import { expandRrule } from "./expand.ts";
 import {
   faceOf,
   type OverrideState,

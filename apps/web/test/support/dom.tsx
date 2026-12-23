@@ -25,6 +25,7 @@ import {
 import type { FailureCode } from "@nabom/contract";
 import { failure, ok } from "../../mocks/envelope.ts";
 import type { OutboxRow, RejectedRow } from "~/shared/outbox/db.ts";
+import { loadRepeatDays } from "~/entities/plan-item/model/repeat-days.ts";
 import { forgetLineDraftsAhead } from "~/shared/outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "~/shared/outbox/settling.ts";
 import { deviceOf, deviceTables, emptyDevice, rowsInTable } from "./device-store.ts";
@@ -389,6 +390,8 @@ export const lastOpenedDaysAgo = async (days: number): Promise<void> => {
  * clean-up after it.
  */
 export const useApp = (): void => {
+  /* the app loads it once its first screen is drawn (`main.tsx`, which these tests do not run) */
+  beforeAll(loadRepeatDays);
   beforeAll(() => {
     server.listen();
     const patched = globalThis.fetch;

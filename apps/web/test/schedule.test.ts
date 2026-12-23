@@ -1,12 +1,16 @@
 import { monthlyRrule } from "@nabom/domain";
-import { describe, expect, test } from "vite-plus/test";
+import { beforeAll, describe, expect, test } from "vite-plus/test";
 import { applyPending } from "~/entities/plan-item/model/overlay.ts";
 import { chainEndOf } from "~/entities/plan-item/model/chain.ts";
 import { datedEntries, summarize, bonusOn } from "~/entities/plan-item/model/entry.ts";
+import { loadRepeatDays } from "~/entities/plan-item/model/repeat-days.ts";
 import type { Snapshot } from "~/entities/plan-item/model/snapshot.ts";
 import { entryAt, entryIdOf } from "~/pages/calendar/model/address.ts";
 import type { PlanItem } from "~/shared/api/index.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
+
+/* as the app has it once its first screen is drawn */
+beforeAll(loadRepeatDays);
 
 const row = (operation: string, input: object): OutboxRow => ({
   key: "k",

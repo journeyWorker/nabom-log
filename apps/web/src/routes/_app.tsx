@@ -1,7 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { safeRedirect, viewerQuery } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/index.ts";
-import { warmDeviceRows } from "~/shared/outbox/index.ts";
+import { repeatDaysFor } from "~/entities/plan-item/index.ts";
+import { waitingRowsOf, warmDeviceRows } from "~/shared/outbox/index.ts";
 import { AppShell } from "~/widgets/app-shell/index.ts";
 import { AppPending } from "./-app-pending.tsx";
 
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/_app")({
     }
     /* the writes that wait on the device are read before the first screen is drawn: a screen drawn without them shows a row a frame after the page */
     await warmDeviceRows(owner).catch(() => undefined); // failure-policy: a store that does not answer leaves the screens to draw without them until it does
+    /* a repeat among them is drawn with all its days from the first screen on */
+    await repeatDaysFor(waitingRowsOf(owner)).catch(() => undefined); // failure-policy: without the library the repeat is drawn on its first day, and the server's answer brings the others
   },
   /* while the person is being read, `AppPending` draws their frame when the device knows who they are, and the bare paper when it does not: it is drawn from the first moment (a wait with nothing on the paper is not a place to put the frame of a screen) */
   pendingMs: 0,

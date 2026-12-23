@@ -31,6 +31,7 @@ export {
 } from "./model/list-order.ts";
 export { applyPending, type OverlayContext } from "./model/overlay.ts";
 export { WAITING_INPUT } from "./model/queries.ts";
+export { loadRepeatDays, repeatDaysFor } from "./model/repeat-days.ts";
 export { EMPTY_SNAPSHOT, type Snapshot } from "./model/snapshot.ts";
 export { usePlanSnapshot, type SnapshotResult } from "./model/use-snapshot.ts";
 export { useUnplaced, type UnplacedGroup } from "./model/use-unplaced.ts";

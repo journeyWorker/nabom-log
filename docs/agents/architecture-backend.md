@@ -21,7 +21,7 @@ tools/                검사 장치(arch-check, check, check-workerd), CI의 시
 | ID | 규칙 | 검사 |
 |---|---|---|
 | BE-1 | kernel은 자기 자신과 `effect`의 stable module만 import한다. 엔진과 Node 내장 모듈은 안 된다 | `layer-imports-kernel`, `kernel-only-stable-effect` |
-| BE-2 | domain은 kernel, 자기 자신, Effect, 날짜·반복 규칙 라이브러리만 import한다. `temporal-polyfill`은 `schedule/recurrence.ts`에서만 쓰고 Effect 엔진은 쓰지 않는다 | `layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules` |
+| BE-2 | domain은 kernel, 자기 자신, Effect, 날짜·반복 규칙 라이브러리만 import한다. `temporal-polyfill`은 `schedule/expand.ts`에서만 쓰고 Effect 엔진은 쓰지 않는다 | `layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules` |
 | BE-3 | contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다. `@journeykit/atip/validate`는 테스트 전용이다 | `layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only` |
 | BE-4 | application에서는 adapter, apps, 플랫폼 패키지, Node 내장 모듈, `bun:`, `cloudflare:`를 import하지 않는다 | `layer-imports-application`, `application-no-platform`, `application-no-builtins` |
 | BE-5 | adapter 모듈은 서로 import하지 않는다. 공유 코드는 `adapters/src/shared`에 두고 앱을 import하지 않는다 | `adapters-do-not-import-each-other`, `layer-imports-adapters` |

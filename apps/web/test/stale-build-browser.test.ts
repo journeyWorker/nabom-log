@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import type { ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -226,6 +227,100 @@ describe("app.pwa.20: a worker of a build whose file is gone is not installed", 
       ).toBe(false);
       const kept = await tab.evaluate<ReadonlyArray<readonly [string, string]>>(KEPT_SCRIPTS);
       expect(kept.filter(([, type]) => !type.includes("javascript"))).toEqual([]);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+});
+
+/** A file of the build the page does not name: it is asked for after the first load. */
+const laterScript = (name: string): string => {
+  const page = readFileSync(join(dist, "index.html"), "utf8");
+  const found = precached().filter(
+    (path) => path.startsWith(`/assets/${name}-`) && path.endsWith(".js") && !page.includes(path),
+  );
+  const [script] = found;
+  if (script === undefined || found.length > 1)
+    throw new Error(`the build should have one later script ${name}, not ${found.length}`);
+  return script;
+};
+
+describe("what the app loads ahead, after its first screen, is gone from the server", () => {
+  /* the build with no worker, so each file is asked of the server when the page wants it */
+  const serveWithout = (answer: (path: string, response: ServerResponse) => boolean) =>
+    serveBuild(dist, 0, (request, response) => {
+      const path = (request.url ?? "").split("?")[0] ?? "";
+      if (path !== "/sw.js") return answer(path, response);
+      response.writeHead(404).end();
+      return true;
+    });
+
+  test("the page the person looks at is not drawn again", async () => {
+    const ahead = laterScript("expand");
+    let asked = 0;
+    const server = await serveWithout((path, response) => {
+      if (path !== ahead) return false;
+      asked += 1;
+      response.writeHead(404).end();
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.goto(`${server.origin}/login`);
+      await until(tab, APP_DRAWN, "the app drawn");
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      const deadline = Date.now() + 20_000;
+      while (asked === 0 && Date.now() < deadline)
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(asked).toBe(1);
+      // nothing to wait on says the page was left alone: the browser's own time is given to it (two seconds)
+      await new Promise((resolve) => setTimeout(resolve, 2_000));
+      expect(await tab.evaluate<number>("performance.timeOrigin")).toBe(shown);
+      expect(await tab.evaluate<boolean>(APP_DRAWN)).toBe(true);
+    } finally {
+      await browser.quit();
+      await server.stop();
+    }
+  }, 60_000);
+
+  test("a screen the person opens in the meantime, whose own file is gone, draws the page again from the newer build", async () => {
+    const ahead = laterScript("expand");
+    const screen = laterScript("login.denied");
+    let held = false;
+    let gone = 0;
+    const server = await serveWithout((path, response) => {
+      // the load ahead is on its way for as long as the test runs
+      if (path === ahead) {
+        held = true;
+        return true;
+      }
+      if (path !== screen || gone > 0) return false;
+      gone += 1;
+      response.writeHead(404).end();
+      return true;
+    });
+    const browser = await launchBrowser();
+    try {
+      const tab = await browser.newTab();
+      await tab.goto(`${server.origin}/login`);
+      await until(tab, APP_DRAWN, "the app drawn");
+      const deadline = Date.now() + 20_000;
+      while (!held && Date.now() < deadline)
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(held).toBe(true);
+      const shown = await tab.evaluate<number>("performance.timeOrigin");
+      await tab.evaluate(
+        "history.pushState(null, '', '/login/denied'); window.dispatchEvent(new PopStateEvent('popstate'))",
+      );
+      await until(tab, `performance.timeOrigin !== ${shown}`, "the page drawn again");
+      await until(
+        tab,
+        `document.body.textContent.includes(${JSON.stringify(m.auth_denied_title())})`,
+        "the screen the person opened",
+      );
+      expect(gone).toBe(1);
     } finally {
       await browser.quit();
       await server.stop();

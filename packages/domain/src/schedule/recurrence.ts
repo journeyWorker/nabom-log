@@ -1,12 +1,9 @@
 import { Result, Schema } from "effect";
-import { RRuleTemporal } from "rrule-temporal";
-import { Temporal } from "temporal-polyfill";
-import { install } from "temporal-polyfill/shim";
-import { addDaysTo, compareDays, isCalendarDate } from "../calendar.ts";
+import { isCalendarDate } from "../calendar.ts";
 
 /**
- * How a repeat is written and expanded. The rule is an iCalendar `RRULE` (RFC 5545 3.3.10), kept as its text and
- * expanded each time it is read: the occurrences are never stored. Only the rules the app makes are read, so what is
+ * How a repeat is written; `expand.ts` makes its days. The rule is an iCalendar `RRULE` (RFC 5545 3.3.10), kept as its
+ * text and expanded each time it is read: the occurrences are never stored. Only the rules the app makes are read, so what is
  * stored is what the editor can show again:
  *
  * - `FREQ=DAILY[;INTERVAL=n]`
@@ -19,12 +16,8 @@ import { addDaysTo, compareDays, isCalendarDate } from "../calendar.ts";
  * - each with an end: none, `UNTIL=YYYYMMDD` or `COUNT=n` (not both)
  *
  * The first day is not in the rule: it is the day of the plan the repeat starts from. The occurrences are the days the
- * rule makes on and after it (a rule counts from there); the editor makes the rule from that day, so it is the first. The library behind `expand` is
- * `rrule-temporal` (Temporal, so the polyfill where the runtime has none: workerd has none).
+ * rule makes on and after it (a rule counts from there); the editor makes the rule from that day, so it is the first.
  */
-// the library reads the global `Temporal` inside; workerd has none, so it is put there when the runtime lacks it
-install();
-
 export const WEEKDAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"] as const;
 export type WeekdayCode = (typeof WEEKDAYS)[number];
 
@@ -259,37 +252,3 @@ export const monthlyRrule = (byMonthDay: number): string =>
   byMonthDay >= 29 && byMonthDay <= 31
     ? `FREQ=MONTHLY;BYMONTHDAY=${byMonthDay},-1;BYSETPOS=1`
     : `FREQ=MONTHLY;BYMONTHDAY=${byMonthDay}`;
-
-const basic = (day: string): string => day.replaceAll("-", "");
-
-const dayOfTemporal = (at: {
-  readonly year: number;
-  readonly month: number;
-  readonly day: number;
-}): string =>
-  `${String(at.year).padStart(4, "0")}-${String(at.month).padStart(2, "0")}-${String(at.day).padStart(2, "0")}`;
-
-/** A day as the instant its UTC midnight (a date-only rule is read in UTC). */
-const utcMidnight = (day: string) => Temporal.ZonedDateTime.from(`${day}T00:00:00+00:00[UTC]`);
-
-/**
- * The days a rule makes between `from` and `to`, both included, counting from `start` (a `COUNT` counts from there and
- * nothing is made before it). The rule's own `UNTIL` ends it. Nothing is stored: a month's days are expanded each time.
- */
-export const expandRrule = (
-  rrule: string,
-  start: string,
-  from: string,
-  to: string,
-): ReadonlyArray<string> => {
-  const first = compareDays(from, start) < 0 ? start : from;
-  if (compareDays(first, to) > 0) return [];
-  const made = new RRuleTemporal({
-    rruleString: `DTSTART;VALUE=DATE:${basic(start)}\nRRULE:${rrule}`,
-    temporal: Temporal,
-  });
-  return made
-    .between(utcMidnight(first), utcMidnight(addDaysTo(to, 1)), true)
-    .map(dayOfTemporal)
-    .filter((day) => compareDays(day, first) >= 0 && compareDays(day, to) <= 0);
-};

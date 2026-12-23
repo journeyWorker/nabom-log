@@ -40,6 +40,7 @@ export * from "./schedule/decide-series.ts";
 export * from "./schedule/decide.ts";
 export * from "./schedule/events.ts";
 export * from "./schedule/evolve.ts";
+export * from "./schedule/expand.ts";
 export * from "./schedule/list-order.ts";
 export * from "./schedule/metrics.ts";
 export * from "./schedule/occurrence-rules.ts";

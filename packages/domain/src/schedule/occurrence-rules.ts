@@ -1,5 +1,5 @@
 import { compareDays } from "../calendar.ts";
-import { expandRrule } from "./recurrence.ts";
+import { expandRrule } from "./expand.ts";
 import { type OverrideState, segmentAt, type SeriesState } from "./state.ts";
 
 /**

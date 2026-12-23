@@ -6,7 +6,7 @@ import { Miniflare } from "miniflare";
 import { expect, test } from "vite-plus/test";
 
 const ENTRY = `import { expandRrule } from ${JSON.stringify(
-  join(import.meta.dirname, "../../../packages/domain/src/schedule/recurrence.ts"),
+  join(import.meta.dirname, "../../../packages/domain/src/schedule/expand.ts"),
 )};
 export default {
   fetch(): Response {

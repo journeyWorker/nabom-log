@@ -1,13 +1,13 @@
 /**
  * What the screen shows is the server's answer with the writes that have not gone yet applied on top, by the same
- * rules in the same order (the rules are `@nabom/domain`'s: `doneOnOf`, `expandRrule`; a chain is given back whole).
+ * rules in the same order (the rules are `@nabom/domain`'s: `doneOnOf`, and `expandRrule` through `repeat-days.ts`; a
+ * chain is given back whole).
  * A write the server refuses leaves the outbox and the view returns to the server's answer; a closed app draws its
  * waiting writes again from the outbox.
  */
 import {
   actualOf,
   doneOnOf,
-  expandRrule,
   lastDayOf,
   parentKey,
   parentOfKey,
@@ -20,6 +20,7 @@ import {
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 import type { Occurrence, PlanItem, PlanSeries, Placement } from "~/shared/api/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
+import { repeatDays } from "./repeat-days.ts";
 import type { Snapshot } from "./snapshot.ts";
 
 export interface OverlayContext {
@@ -373,7 +374,7 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         ...(origin.memo === undefined ? {} : { memo: origin.memo }),
         ...placeAndOutdoor(origin, {}),
       };
-      const days = expandRrule(made.rrule, made.start, context.from, context.to).filter(
+      const days = repeatDays(made.rrule, made.start, context.from, context.to).filter(
         (date) =>
           !occurrences.some((each) => each.seriesId === made.id && each.originalDate === date),
       );
@@ -421,7 +422,7 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         ...(memo === undefined ? {} : { memo }),
         ...placeAndOutdoor({}, input),
       };
-      const made = expandRrule(created.rrule, created.start, context.from, context.to)
+      const made = repeatDays(created.rrule, created.start, context.from, context.to)
         .filter(
           (date) =>
             !occurrences.some((each) => each.seriesId === created.id && each.originalDate === date),

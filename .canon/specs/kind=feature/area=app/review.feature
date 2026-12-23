@@ -327,10 +327,10 @@ Feature: app review
   @case:happy
   @flow:evening-review.F3
   @app.review.31
-  Scenario: 감정을 빠르게 이어 누르면 마지막에 누른 감정이 골라진다
+  Scenario: 같은 감정을 빠르게 이어 눌러도 두 번 다 눌린다
     Given 돌아보기의 감정 단계를 열었다
-    When 감정 하나를 누르고 0.12초 뒤 다른 감정을 누른다
-    Then 마지막에 누른 감정이 골라져 있다
+    When 고르지 않은 감정 하나를 손가락으로 0.12초 간격으로 두 번 누른다
+    Then 두 누름이 모두 그 감정에 닿고 그 감정이 골라져 있다
 
   # canon: {"schema":1,"at":"2026-12-23T04:25:20Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
   @subject:app
@@ -353,3 +353,14 @@ Feature: app review
     Given 돌아보기를 열어 머리에 ×가 있다
     When ×를 손가락으로 누르고 0.12초 뒤 새 화면의 다른 자리에 있는 날짜를 누른다
     Then 전환 중에도 바로 눌려 그 날짜가 열린다
+
+  # canon: {"schema":1,"at":"2026-12-23T05:18:00Z","actor":{"agent_id":"SecondPress","role":"implementer","session_id":"second-press"}}
+  @subject:app
+  @lane:behavior
+  @case:failure
+  @flow:evening-review.F3
+  @app.review.34
+  Scenario: 감정 고치기의 ← 를 빠르게 두 번 눌러도 감정 관리에 머문다
+    Given 감정 관리에서 감정 하나의 고치기를 열었다
+    When 머리의 ← 를 손가락으로 0.12초 간격으로 두 번 눌러 둘째 누름이 감정 관리의 ← 자리에 닿는다
+    Then 방문 기록을 새로 쓰지 않은 채 감정 관리에 머문다

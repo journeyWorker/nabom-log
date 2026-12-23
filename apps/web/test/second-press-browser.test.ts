@@ -158,26 +158,22 @@ test("app.review.30: a circle pressed twice in a row is checked and unchecked", 
   await untilTrue(tab, under(spot, unchecked));
 }, 120_000);
 
-test("app.review.31: emotions pressed one after another leave the last one chosen", async () => {
+test("app.review.31: the same emotion pressed twice in a row is given both presses", async () => {
   const tab = await openMood();
-  const others = `[...document.querySelectorAll('${PAGE} [data-slot=choice-card][aria-checked=false]')]`;
-  const names = await tab.evaluate<ReadonlyArray<string>>(
-    `${others}.slice(0, 2).map((each) => each.getAttribute("aria-label"))`,
+  const name = await tab.evaluate<string>(
+    `document.querySelector('${PAGE} [data-slot=choice-card][aria-checked=false]').getAttribute("aria-label")`,
   );
-  const [one, two] = names.map(
-    (name) => `document.querySelector(${JSON.stringify(`[aria-label="${name}"]`)})`,
-  ) as [string, string];
-  const [first, second] = [await centre(tab, one), await centre(tab, two)];
+  const card = `document.querySelector(${JSON.stringify(`[aria-label="${name}"]`)})`;
+  const spot = await centre(tab, card);
+  // what reaches the document is what was not refused: a refused click goes no further than the window
+  await tab.evaluate(
+    `window.__given = 0; document.addEventListener("click", (event) => { if (event.target.closest("button") === ${card}) window.__given += 1; })`,
+  );
   const at = machineNow();
-  await tap(tab, first, at);
-  await tap(tab, second, at + GAP);
-  await tap(tab, first, at + 2 * GAP);
-  await tap(tab, second, at + 3 * GAP);
-  await untilTrue(
-    tab,
-    `window.__presses.filter((each) => each.type === "click" && each.on === ${JSON.stringify(names[1])}).length === 2`,
-  );
-  await untilTrue(tab, `${two}.getAttribute("aria-checked") === "true"`);
+  await tap(tab, spot, at);
+  await tap(tab, spot, at + GAP);
+  await untilTrue(tab, `window.__given === 2`);
+  await untilTrue(tab, `${card}.getAttribute("aria-checked") === "true"`);
 }, 120_000);
 
 describe("app.review.32: the keyboard's and a screen reader's press on `다음 주` right after × are not refused", () => {
@@ -218,4 +214,31 @@ test("app.review.33: another spot of the new screen is pressed while the transit
   );
   await tap(tab, spot, at + GAP);
   await untilTrue(tab, `location.pathname === "/day/2026-12-21"`);
+}, 120_000);
+
+/* the emotion's form is a view the page swaps by itself: its `←` leaves with no entry of the history written */
+test("app.review.34: `←` of an emotion's form pressed twice by a finger stays on the emotions", async () => {
+  const back = `button[aria-label="${m.common_back()}"]`;
+  const tab = await open(
+    "/moods",
+    `document.querySelector("[data-slot=item][aria-label]") !== null`,
+  );
+  await tab.evaluate(`document.querySelector("[data-slot=item][aria-label]").click()`);
+  const formBack = `document.querySelector(${JSON.stringify(`${PAGE} ${back}`)})`;
+  await untilTrue(tab, `${formBack} !== null`);
+  await settled(tab);
+  const spot = await centre(tab, formBack);
+  await tab.evaluate("window.__entry = history.state; window.__presses.length = 0");
+  const at = machineNow();
+  await tap(tab, spot, at);
+  // the list's own `←` is under the finger now, and nothing was written to the history: only the form's `←` went
+  await untilTrue(
+    tab,
+    `${under(spot, m.common_back())} && document.elementFromPoint(${spot.x}, ${spot.y}).closest(${JSON.stringify(PAGE)}) === null`,
+  );
+  expect(await tab.evaluate<boolean>("history.state === window.__entry")).toBe(true);
+  await tap(tab, spot, at + GAP);
+  await untilTrue(tab, `window.__presses.filter((each) => each.type === "click").length === 2`);
+  await settled(tab);
+  expect(await path(tab)).toBe("/moods");
 }, 120_000);

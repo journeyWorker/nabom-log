@@ -8,9 +8,9 @@
  *   mouse's (Chromium `simulated_event_util.cc`, WebKit `SimulatedClick.cpp`), so neither is ever refused;
  * - it follows the one before within `FOLLOWS_MS`, within `SPOT_PX` of it;
  * - the one before was a press (the finger was let go where it went down; a swipe, a drag or a scroll is none), and it
- *   moved the screen: an entry of the history was written (a screen, a page, a layer opened or left), or
- *   what was pressed is gone or inert (a view a part swaps by itself). What moves only inside a screen (a row that takes
- *   another's place) is not that;
+ *   moved the screen: an entry of the history was written (a screen, a page, a layer opened or left), or what was
+ *   pressed is gone or inert (a view a part swaps by itself). A move inside a screen that leaves what was pressed there
+ *   (a row that takes another row's place) is not that;
  * - what it lands on was not there, around that spot, when the one before went down. `다음 주` pressed again is the same
  *   button, and so is a tab.
  *

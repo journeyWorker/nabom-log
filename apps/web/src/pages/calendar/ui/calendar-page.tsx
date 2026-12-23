@@ -2,7 +2,6 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   monthOf,
-  shiftMonth,
   todayOf,
   isOtherYear,
   formatMonthTitle,
@@ -15,7 +14,7 @@ import { useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Button, Columns, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
-import { DayCalendar } from "~/widgets/day-calendar/index.ts";
+import { DayCalendar, type CalendarMoves } from "~/widgets/day-calendar/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
 import { SuggestCard } from "./suggest-card.tsx";
 import {
@@ -52,11 +51,15 @@ export function CalendarPage() {
   const month: YearMonth = search.m ?? thisMonth;
   /* the title is the month that has most of the window, and it changes as the window moves */
   const [shown, setShown] = useState<YearMonth>(month);
-  const settle = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(settle.current), []);
+  const [opensAt] = useState<YearMonth>(month);
+  const calendar = useRef<CalendarMoves>(null);
+  /* the month this screen last put in the address: the calendar went there first, and may have gone on since */
+  const wrote = useRef<YearMonth | undefined>(undefined);
 
   const chosen: LocalDate = search.d ?? todayOf();
-  const goMonth = (target: YearMonth, replace = false) =>
+  const goMonth = (target: YearMonth, replace = false) => {
+    wrote.current = target;
+    if (target === askedMonth()) return;
     void navigate({
       to: "/calendar",
       search: {
@@ -66,15 +69,32 @@ export function CalendarPage() {
       },
       replace,
     });
-  /* the address follows the window once it stops moving: a month the person passed on the way is not kept */
-  const seen = (next: YearMonth): void => {
-    setShown(next);
-    window.clearTimeout(settle.current);
-    settle.current = window.setTimeout(() => {
-      if (next !== month) goMonth(next, true);
-    }, 200);
   };
-  const step = (by: number) => goMonth(shiftMonth(askedMonth(), by));
+  /* a month the address came to by itself (a back, a link, the tab pressed again): the calendar goes there. One written here is where the calendar is, or was a moment ago: it is not taken back */
+  const addressCame = useEffectEvent((): void => {
+    if (askedMonth() === wrote.current) return;
+    wrote.current = undefined;
+    calendar.current?.show(month);
+  });
+  useEffect(() => addressCame(), [month]);
+  /* the address follows the month the person scrolled to once it stays the one named: a month that went by is not kept. An address that is on its way is waited for */
+  const follow = useEffectEvent((): void => {
+    if (askedMonth() === month) goMonth(shown, true);
+  });
+  useEffect(() => {
+    if (shown === month) return undefined;
+    const settled = window.setTimeout(() => follow(), 200);
+    return () => window.clearTimeout(settled);
+  }, [shown, month]);
+  /* a press moves the calendar, which counts from the month it is on its way to, and the address is told */
+  const step = (by: number): void => {
+    const target = calendar.current?.step(by);
+    if (target !== undefined) goMonth(target);
+  };
+  const go = (target: YearMonth): void => {
+    calendar.current?.show(target);
+    goMonth(target);
+  };
   /* the day is a screen of the day tab: the cell that opened it is named first, so the focus is back on it when the person is */
   const openDay = (date: LocalDate) => {
     remember(`day:${date}`);
@@ -170,11 +190,7 @@ export function CalendarPage() {
                   {nearest === undefined ? null : awayText(nearest.away)}
                 </span>
               </Button>
-              <MonthSteps
-                away={shown !== thisMonth}
-                onStep={step}
-                onToday={() => goMonth(thisMonth)}
-              />
+              <MonthSteps away={shown !== thisMonth} onStep={step} onToday={() => go(thisMonth)} />
             </div>
           }
         />
@@ -184,10 +200,11 @@ export function CalendarPage() {
           <DayCalendar
             mode="day"
             fill
-            month={month}
+            ref={calendar}
+            month={opensAt}
             selected={beside ? chosen : undefined}
             onSelect={pressDay}
-            onVisibleMonth={seen}
+            onVisibleMonth={setShown}
           />
         </div>
         <UpcomingSheet
@@ -203,7 +220,7 @@ export function CalendarPage() {
           onClose={() => setPicking(false)}
           onPick={(target) => {
             setPicking(false);
-            goMonth(target);
+            go(target);
           }}
         />
       </main>

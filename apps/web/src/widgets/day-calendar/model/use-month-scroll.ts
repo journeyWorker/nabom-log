@@ -7,7 +7,9 @@ import {
   useState,
   type PointerEvent,
   type RefObject,
+  type WheelEvent,
 } from "react";
+import { cubicBezier } from "motion/react";
 import { monthOf, todayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
 import { TILE_GAP } from "~/shared/ui/index.ts";
 import {
@@ -23,7 +25,7 @@ import {
   visibleIndex,
   type Strip,
 } from "./months.ts";
-import { useReducedMotion } from "~/shared/ui/motion/index.ts";
+import { DURATIONS, EASES, useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** A day tile in the calendar tab is never lower than this: when the window is shorter the calendar is scrolled (D58). */
 export const TILE_FLOOR = 96;
@@ -38,6 +40,12 @@ export const PICK_WINDOW = 380;
 const SETTLED_MS = 160;
 /** A horizontal move past this many px turns the month. */
 const SWIPE = 56;
+/** A month this near to the one in the window is slid to; one that is farther is gone to at once. */
+const NEAR = 2;
+const SLIDE_MS = DURATIONS.base * 1000;
+const slide = cubicBezier(...EASES.enter);
+/** The frames a window that does not stay at its month is put back there for: one with no height of its own yet has one within these. */
+const HOLD_FRAMES = 60;
 
 export interface MonthScroll {
   readonly scroller: RefObject<HTMLDivElement | null>;
@@ -51,15 +59,20 @@ export interface MonthScroll {
   /** The month that has the most of the window. */
   readonly visible: YearMonth;
   readonly onScroll: () => void;
-  readonly swipe: {
+  /** The person's hand on the window: it ends a move that is on its way, and a swipe across turns the month. */
+  readonly hand: {
+    readonly onWheel: (event: WheelEvent) => void;
     readonly onPointerDown: (event: PointerEvent) => void;
     readonly onPointerUp: (event: PointerEvent) => void;
     readonly onPointerCancel: () => void;
     readonly onClickCapture: (event: { stopPropagation: () => void }) => void;
   };
-  /** A month on (`1`) or back (`-1`) from the one in the window: it moves there, softly for a step. */
-  readonly step: (by: number) => void;
-  /** This month: soft when it is near, at once when it is far. */
+  /** The person scrolls the window by a key: a move that is on its way ends where it is. */
+  readonly takeOver: () => void;
+  /** A month on (`1`) or back (`-1`) from the one named (the one a move is on its way to), and the month that is. */
+  readonly step: (by: number) => YearMonth;
+  /** The month asked for, unless it is the one named. */
+  readonly show: (month: YearMonth) => void;
   readonly today: () => void;
   /** Scrolls so that the day's row is in the window (draws the months around it first). */
   readonly reveal: (date: LocalDate) => void;
@@ -70,6 +83,12 @@ export interface MonthScroll {
  * Where the months stand in the scroll: the months are one tall strip, only the ones near the window are drawn, the month
  * with most of the window is the one the head names, a month asked for is scrolled to, and a swipe across turns one.
  * In `fill` the tile is the height that puts five weeks in the window (96px at the least).
+ *
+ * A move to a month is the app's own, frame by frame, and never `scrollTo({ behavior: "smooth" })`. Chrome runs that one
+ * off the main thread: a page that is busy hears nothing of it for a while, cannot tell whether it has ended, and what it
+ * writes to `scrollTop` meanwhile has the part it has not heard of added to it, so the window goes past the month. Until
+ * the window stands at its month the move is not over and the months that go by are not named; the person's hand (a
+ * finger, the wheel, a key) ends it where it is, and another month asked for goes on from there.
  *
  * A calendar that is chosen from (`openDay`) opens with the week of that day at the top of the window, so the weeks
  * after it are in sight: on the last days of a month the next month's first week is there, not a month of days that
@@ -109,26 +128,36 @@ export function useMonthScroll({
   stripRef.current = strip;
   const heightRef = useRef(viewHeight);
   heightRef.current = viewHeight;
+  const reduceRef = useRef(reduce);
+  reduceRef.current = reduce;
   const buffer = viewHeight / 2;
 
   const [start] = useState(() => indexOfMonth(strip, month ?? monthOf(openDay ?? todayOf())));
   const [openTop] = useState(() =>
     openDay === undefined ? monthTop(strip, start) : rowOffset(strip, openDay),
   );
-  /* where the window was opened, while it has not been moved from there: the head keeps the opened day's month */
+  /* where the window was opened, or a finger stopped it, while it has not been moved from there: the head keeps the month it names */
   const opened = useRef<number | undefined>(openDay === undefined ? undefined : openTop);
   const [span, setSpan] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const [reading, setReading] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const readingRef = useRef(reading);
   readingRef.current = reading;
   const settling = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(settling.current), []);
+  /* a move to a month that is on its way, as what ends it where it is */
+  const moving = useRef<(() => void) | undefined>(undefined);
+  useEffect(
+    () => () => {
+      window.clearTimeout(settling.current);
+      moving.current?.();
+    },
+    [],
+  );
   /* the months drawn when the scroll has not moved for a moment are the months that are read: a fling that crosses a year asks for the months it ends on, and one that is scrolled slowly finds the next month read already */
   const settle = useCallback((): void => {
     window.clearTimeout(settling.current);
     settling.current = window.setTimeout(() => {
       const element = scroller.current;
-      if (element === null) return;
+      if (element === null || moving.current !== undefined) return;
       const next = rangeAt(
         stripRef.current,
         element.scrollTop,
@@ -141,18 +170,67 @@ export function useMonthScroll({
   }, []);
   const [visible, setVisible] = useState(start);
   const visibleRef = useRef(start);
-  /* where a scroll that was asked for is going: a scroll that is stopped on its way (the address changing under it, a new frame) is taken the rest of the way */
-  const goingTo = useRef<number | undefined>(undefined);
   const spanRef = useRef(span);
   spanRef.current = span;
 
-  const draw = useCallback((top: number): void => {
-    const next = rangeAt(stripRef.current, top, heightRef.current, heightRef.current / 2);
-    if (next.first !== spanRef.current.first || next.last !== spanRef.current.last) {
-      spanRef.current = next;
-      setSpan(next);
-    }
+  const drawRange = useCallback((first: number, last: number): void => {
+    if (first === spanRef.current.first && last === spanRef.current.last) return;
+    spanRef.current = { first, last };
+    setSpan(spanRef.current);
   }, []);
+  const draw = useCallback(
+    (top: number): void => {
+      const { first, last } = rangeAt(
+        stripRef.current,
+        top,
+        heightRef.current,
+        heightRef.current / 2,
+      );
+      drawRange(first, last);
+    },
+    [drawRange],
+  );
+
+  /* takes the window to `top`, slid or at once. It is there when a frame finds it where the frame before put it: a scroll the browser had not told of yet (the wheel's, a fling's) can still take it away, and it is put back */
+  const moveTo = useCallback(
+    (top: number, slides: boolean): void => {
+      const element = scroller.current;
+      if (element === null) return;
+      moving.current?.();
+      window.clearTimeout(settling.current);
+      const from = element.scrollTop;
+      const there = rangeAt(stripRef.current, top, heightRef.current, heightRef.current / 2);
+      if (slides) {
+        /* every month on the way is drawn once, before it moves */
+        const here = rangeAt(stripRef.current, from, heightRef.current, heightRef.current / 2);
+        drawRange(Math.min(here.first, there.first), Math.max(here.last, there.last));
+      } else {
+        drawRange(there.first, there.last);
+        element.scrollTop = top;
+      }
+      let begun: number | undefined;
+      let held = slides ? 0 : 1;
+      const next = (now: number): void => {
+        if (held > 0 && (Math.abs(element.scrollTop - top) <= 1 || held > HOLD_FRAMES)) {
+          moving.current = undefined;
+          draw(element.scrollTop);
+          settle();
+          return;
+        }
+        begun ??= now;
+        const gone = slides ? Math.min(1, (now - begun) / SLIDE_MS) : 1;
+        if (gone === 1) held += 1;
+        element.scrollTop = gone === 1 ? top : from + (top - from) * slide(gone);
+        frame = requestAnimationFrame(next);
+      };
+      let frame = requestAnimationFrame(next);
+      moving.current = () => {
+        cancelAnimationFrame(frame);
+        moving.current = undefined;
+      };
+    },
+    [draw, drawRange, settle],
+  );
 
   useLayoutEffect(() => {
     const element = scroller.current;
@@ -168,122 +246,121 @@ export function useMonthScroll({
     return () => watch.disconnect();
   }, []);
 
-  /* a new tile moves every month: the month that was in the window is put back at its top (or the window stands where it was opened). A scroller that is not laid out yet (it has no height of its own for a frame or two, and the browser keeps a scroll to what there is) takes it at the next frame, until it stands there */
+  /* a new tile moves every month: the month that was in the window is put back at its top (or the window stands where it was opened) */
   useLayoutEffect(() => {
-    const element = scroller.current;
-    if (element === null) return undefined;
-    const top = opened.current ?? monthTop(strip, visibleRef.current);
-    element.scrollTop = top;
-    draw(element.scrollTop);
-    settle();
-    if (Math.abs(element.scrollTop - top) <= 1) return undefined;
-    let frames = 0;
-    let frame = 0;
-    const again = (): void => {
-      element.scrollTop = top;
-      draw(element.scrollTop);
-      frames += 1;
-      if (Math.abs(element.scrollTop - top) > 1 && frames < 60)
-        frame = requestAnimationFrame(again);
-    };
-    frame = requestAnimationFrame(again);
-    return () => cancelAnimationFrame(frame);
-  }, [strip, draw, settle]);
+    moveTo(opened.current ?? monthTop(strip, visibleRef.current), false);
+  }, [strip, moveTo]);
 
   useEffect(() => {
     const element = scroller.current;
-    if (element !== null) draw(element.scrollTop);
+    if (element !== null && moving.current === undefined) draw(element.scrollTop);
     settle();
   }, [viewHeight, draw, settle]);
 
-  const scrollToTop = useCallback(
-    (top: number, smooth: boolean): void => {
-      const element = scroller.current;
-      if (element === null) return;
-      draw(top);
-      if (typeof element.scrollTo === "function")
-        element.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "auto" });
-      else element.scrollTop = top;
-    },
-    [reduce, draw],
-  );
-
-  /* a month that was asked for is the month in the window at once, though the scroll to it takes a moment: the months it passes are not named */
-  const moving = useRef(0);
-  const stopped = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(stopped.current), []);
-  const goTo = useCallback(
-    (index: number, smooth: boolean): void => {
-      const target = Math.min(stripRef.current.weeks.length - 1, Math.max(0, index));
-      opened.current = undefined;
-      if (target !== visibleRef.current) {
-        visibleRef.current = target;
-        setVisible(target);
-        named.current?.(monthAt(stripRef.current, target));
-      }
-      moving.current = Date.now() + (smooth ? 500 : 50);
-      goingTo.current = monthTop(stripRef.current, target);
-      scrollToTop(goingTo.current, smooth);
-      settle();
-    },
-    [scrollToTop, settle],
-  );
-
-  const onScroll = useCallback((): void => {
-    const element = scroller.current;
-    if (element === null) return;
-    draw(element.scrollTop);
-    settle();
-    if (goingTo.current !== undefined) {
-      window.clearTimeout(stopped.current);
-      stopped.current = window.setTimeout(() => {
-        const target = goingTo.current;
-        goingTo.current = undefined;
-        const now = scroller.current;
-        if (target !== undefined && now !== null && Math.abs(now.scrollTop - target) > 1)
-          now.scrollTop = target;
-      }, 120);
-    }
-    if (Date.now() < moving.current) return;
-    /* the window still stands where it was opened: the opened day's month is the one named */
-    if (opened.current !== undefined && Math.abs(element.scrollTop - opened.current) <= 1) return;
-    opened.current = undefined;
-    const index = visibleIndex(stripRef.current, element.scrollTop, heightRef.current);
+  const name = useCallback((index: number): void => {
     if (index === visibleRef.current) return;
     visibleRef.current = index;
     setVisible(index);
     named.current?.(monthAt(stripRef.current, index));
-  }, [draw, settle]);
+  }, []);
 
-  /* a month that is asked for (a button, the month picker, an address) is scrolled to; the month the person scrolled to is not asked again */
+  /* a finger stopped a move, and has not said yet what it came for: the month named is kept until it has, so a swipe counts from it */
+  const stopped = useRef(false);
+  /* a month that was asked for is the month named at once, though the window takes a moment to get there */
+  const goTo = useCallback(
+    (index: number): void => {
+      const target = Math.min(stripRef.current.weeks.length - 1, Math.max(0, index));
+      opened.current = undefined;
+      stopped.current = false;
+      name(target);
+      const from = visibleIndex(
+        stripRef.current,
+        scroller.current?.scrollTop ?? 0,
+        heightRef.current,
+      );
+      moveTo(
+        monthTop(stripRef.current, target),
+        !reduceRef.current && Math.abs(target - from) <= NEAR,
+      );
+    },
+    [moveTo, name],
+  );
+
+  /* where the person has the window: the months drawn there, the one named, and (once it rests) the ones read */
+  const follow = useCallback((): void => {
+    const element = scroller.current;
+    if (element === null) return;
+    draw(element.scrollTop);
+    settle();
+    /* the window still stands where it was opened: the month named is kept */
+    if (opened.current !== undefined && Math.abs(element.scrollTop - opened.current) <= 1) return;
+    opened.current = undefined;
+    name(visibleIndex(stripRef.current, element.scrollTop, heightRef.current));
+  }, [draw, settle, name]);
+
+  const onScroll = useCallback((): void => {
+    if (moving.current === undefined) follow();
+  }, [follow]);
+
+  const takeOver = useCallback((): void => {
+    if (moving.current === undefined) return;
+    moving.current();
+    follow();
+  }, [follow]);
+
+  const show = useCallback(
+    (asked: YearMonth): void => {
+      const index = indexOfMonth(stripRef.current, asked);
+      if (index !== visibleRef.current) goTo(index);
+    },
+    [goTo],
+  );
+  /* the month the calendar is given is gone to when it changes */
   useEffect(() => {
-    if (month === undefined) return;
-    const index = indexOfMonth(stripRef.current, month);
-    if (index === visibleRef.current) return;
-    goTo(index, Math.abs(index - visibleRef.current) <= 2);
-  }, [month, goTo]);
+    if (month !== undefined) show(month);
+  }, [month, show]);
 
   const origin = useRef<{ x: number; y: number } | undefined>(undefined);
   const swiped = useRef(false);
-  const swipe = {
+  const letGo = (): void => {
+    origin.current = undefined;
+    if (!stopped.current) return;
+    stopped.current = false;
+    opened.current = undefined;
+    follow();
+  };
+  const hand = {
+    /* a wheel turned across, or a pinch, scrolls no month */
+    onWheel: (event: WheelEvent): void => {
+      if (event.deltaY !== 0 && !event.ctrlKey) takeOver();
+    },
     onPointerDown: (event: PointerEvent): void => {
-      origin.current =
-        event.pointerType === "mouse" ? undefined : { x: event.clientX, y: event.clientY };
       swiped.current = false;
+      if (event.pointerType === "mouse") {
+        origin.current = undefined;
+        takeOver();
+        return;
+      }
+      origin.current = { x: event.clientX, y: event.clientY };
+      if (moving.current === undefined) return;
+      moving.current();
+      stopped.current = true;
+      opened.current = scroller.current?.scrollTop;
     },
     onPointerUp: (event: PointerEvent): void => {
       const from = origin.current;
+      const across = from === undefined ? 0 : event.clientX - from.x;
+      const down = from === undefined ? 0 : event.clientY - from.y;
+      if (Math.abs(across) < SWIPE || Math.abs(across) <= Math.abs(down)) {
+        letGo();
+        return;
+      }
       origin.current = undefined;
-      if (from === undefined) return;
-      const across = event.clientX - from.x;
-      const down = event.clientY - from.y;
-      if (Math.abs(across) < SWIPE || Math.abs(across) <= Math.abs(down)) return;
       swiped.current = true;
-      goTo(visibleRef.current + (across < 0 ? 1 : -1), true);
+      goTo(visibleRef.current + (across < 0 ? 1 : -1));
     },
-    onPointerCancel: (): void => {
-      origin.current = undefined;
-    },
+    /* the browser scrolls with the finger from here on */
+    onPointerCancel: letGo,
     /* the finger that turned a month did not press the day it ended on */
     onClickCapture: (event: { stopPropagation: () => void }): void => {
       if (!swiped.current) return;
@@ -296,22 +373,28 @@ export function useMonthScroll({
     (date: LocalDate): void => {
       const element = scroller.current;
       if (element === null) return;
+      moving.current?.();
       const top = rowOffset(stripRef.current, date);
       const bottom = top + stripRef.current.tile;
       if (top < element.scrollTop) element.scrollTop = top - LABEL_PX;
       else if (bottom > element.scrollTop + heightRef.current)
         element.scrollTop = bottom - heightRef.current;
-      draw(element.scrollTop);
-      settle();
+      follow();
     },
-    [draw, settle],
+    [follow],
   );
 
-  const step = useCallback((by: number): void => goTo(visibleRef.current + by, true), [goTo]);
-  const today = useCallback((): void => {
-    const index = indexOfMonth(stripRef.current, monthOf(todayOf()));
-    goTo(index, Math.abs(index - visibleRef.current) <= 2);
-  }, [goTo]);
+  const step = useCallback(
+    (by: number): YearMonth => {
+      goTo(visibleRef.current + by);
+      return monthAt(stripRef.current, visibleRef.current);
+    },
+    [goTo],
+  );
+  const today = useCallback(
+    (): void => goTo(indexOfMonth(stripRef.current, monthOf(todayOf()))),
+    [goTo],
+  );
 
   const isDrawn = (date: LocalDate): boolean => {
     const index = indexOfMonth(strip, monthOf(date));
@@ -328,8 +411,10 @@ export function useMonthScroll({
     reading,
     visible: monthAt(strip, visible),
     onScroll,
-    swipe,
+    hand,
+    takeOver,
     step,
+    show,
     today,
     reveal,
     isDrawn,

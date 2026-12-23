@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 
 /**
- * The hours of another day are not shown until they are read and in their place, and the week's days scroll with them on a
- * phone: a browser takes the focus off what it hides, so whoever pressed a day by a key or a reader would be at the top of
- * the page. The focus that was in the `box` as it was hidden goes to the day that is open, once it is there.
+ * The hours of another day are not shown until they are read and in their place: a browser takes the focus off what it
+ * hides, so whoever pressed something in them by a key or a reader (`다음 날 보기`) would be at the top of the page.
+ * The focus that was in the `box` as it was hidden goes to the day that is open, once it is there.
  */
 export function useFocusKept(box: RefObject<HTMLElement | null>, hidden: boolean): void {
   const lost = useRef(false);

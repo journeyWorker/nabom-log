@@ -3,6 +3,7 @@
  * what the head says of it. jsdom has no layout, so where things are is asked here.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vite-plus/test";
+import type { Tab } from "./support/browser.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import {
   DAY,
@@ -19,6 +20,7 @@ import {
   settled,
   TODAY,
   TOMORROW,
+  VIEW,
 } from "./support/day-scroll.ts";
 import { raiseKeyboard } from "./support/evening.ts";
 import { boxOf, centre, hold, keep, rest, titles, wait } from "./support/list-order.ts";
@@ -227,6 +229,10 @@ const WATCH = `(() => {
   const look = () => {
     window.__frames.push({
       name: document.querySelector("main h2")?.textContent ?? null,
+      title: document.querySelector("main h1")?.textContent ?? null,
+      chosen: document.querySelector("main [role=group] [aria-current=date]")?.getAttribute("aria-label") ?? null,
+      line: at("[data-slot=band-line]"),
+      passed: at("[data-slot=passed-line] button"),
       week: at("main [role=group][aria-label='이번 주']"),
       date: at("main h2"),
       choice: at("[role=radiogroup]"),
@@ -276,18 +282,96 @@ describe("schedule.day-scroll.20: reads that are late move nothing that is seen"
         ({ name }) => typeof name === "string" && name.startsWith("12월 1일"),
       );
       expect(frames.length).toBeGreaterThan(30);
-      if (view === "list") {
-        for (const what of ["week", "date", "choice", "row", "write"])
-          expect(placesOf(frames, what), what).toHaveLength(1);
-      } else {
-        /* a day with a plan at a time opens past its head: no week is drawn at the top first, to be scrolled away */
-        expect(placesOf(frames, "axis")).toHaveLength(1);
-        const { view: room } = await seen(tab);
-        for (const at of placesOf(frames, "week")) expect(at).toBeLessThan(room.top - 90);
-      }
+      const drawn = view === "list" ? ["row", "write"] : ["line", "axis"];
+      for (const what of ["week", "date", "choice", ...drawn])
+        expect(placesOf(frames, what), what).toHaveLength(1);
       await tab.close();
     }, 120_000);
   }
+});
+
+describe("schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is", () => {
+  /** Every frame from the press on in which `day` is named. */
+  const framesOf = async (tab: Tab, day: string): Promise<ReadonlyArray<Frame>> => {
+    const frames = (await tab.evaluate<ReadonlyArray<Frame>>("window.__frames")).filter(
+      ({ name }) => typeof name === "string" && name.startsWith(day),
+    );
+    expect(frames.length).toBeGreaterThan(30);
+    return frames;
+  };
+  const watch = (tab: Tab): Promise<unknown> => tab.evaluate(`window.__late = 1500; ${WATCH}`);
+  const stand = (frames: ReadonlyArray<Frame>, what: string, at: number): void => {
+    for (const frame of frames) expect(frame[what], what).toBeCloseTo(at, 0);
+  };
+
+  for (const by of [0, 30]) {
+    test(`schedule.day-scroll.32: with ${by}px of the head gone by, the week and the date stand at every frame and say the new day, and the hours come once under them`, async () => {
+      const tab = await openTimetable(lab!, 384, 778, `${dayWorld()}${LATE}`);
+      await scrollTo(tab, by);
+      const before = await seen(tab);
+      await watch(tab);
+      await pressAt(tab, DAY(TOMORROW));
+      await wait(700);
+      await keep(tab, `day-384-unread-head-${by}`);
+      await dayShown(tab, TOMORROW);
+      await keep(tab, `day-384-read-head-${by}`);
+      const frames = await framesOf(tab, "12월 1일");
+      stand(frames, "week", before.week);
+      stand(frames, "date", before.date);
+      stand(frames, "choice", before.choice);
+      for (const { chosen } of frames) expect(chosen).toMatch(/^12월 1일/);
+      expect(frames.filter(({ axis }) => axis === null).length).toBeGreaterThan(30);
+      expect(placesOf(frames, "axis")).toHaveLength(1);
+      expect(placesOf(frames, "line")).toHaveLength(1);
+      await tab.close();
+    }, 120_000);
+  }
+
+  test("schedule.day-scroll.32: with the band folded, the head and its line stand at every frame, through a second day pressed before the first is read", async () => {
+    const tab = await openList(lab!, 384, 778, `${dayWorld()}${LATE}`);
+    await pressAt(tab, VIEW("시간표"));
+    await settled(tab);
+    const before = await seen(tab);
+    expect(before.line).not.toBeNull();
+    await watch(tab);
+    await pressAt(tab, DAY("2026-12-02"));
+    await wait(700);
+    await pressAt(tab, DAY(TOMORROW));
+    await wait(700);
+    await keep(tab, "day-384-unread-folded");
+    await dayShown(tab, TOMORROW);
+    const passing = await framesOf(tab, "12월 2일");
+    const frames = await framesOf(tab, "12월 1일");
+    for (const each of [passing, frames]) {
+      stand(each, "week", before.week);
+      stand(each, "date", before.date);
+      stand(each, "choice", before.choice);
+      expect(each.every(({ line }) => line !== null)).toBe(true);
+      expect(placesOf(each, "line")).toHaveLength(1);
+    }
+    for (const { chosen } of passing) expect(chosen).toMatch(/^12월 2일/);
+    for (const { chosen } of frames) expect(chosen).toMatch(/^12월 1일/);
+    expect(placesOf(passing, "axis")).toHaveLength(0);
+    expect(placesOf(frames, "axis")).toHaveLength(1);
+    await tab.close();
+  }, 120_000);
+
+  test("schedule.day-scroll.32: with the head gone by, its name says the new day and the line over the hours stands at every frame, and nothing of the head comes in", async () => {
+    const tab = await openTimetable(lab!, 384, 778, `${dayWorld()}${LATE}`);
+    const before = await seen(tab);
+    if (before.passed === null) throw new Error("the line over the hours");
+    await watch(tab);
+    await tab.evaluate(`${DAY(TOMORROW)}.click()`);
+    await wait(700);
+    await keep(tab, "day-384-unread-gone-by");
+    await dayShown(tab, TOMORROW);
+    const frames = await framesOf(tab, "12월 1일");
+    stand(frames, "passed", before.passed.top);
+    for (const { title } of frames) expect(title).toBe("첫째 주 · 1일 화");
+    for (const at of placesOf(frames, "choice")) expect(at).toBeLessThan(before.view.top - 40);
+    expect(placesOf(frames, "axis")).toHaveLength(1);
+    await tab.close();
+  }, 120_000);
 });
 
 describe("schedule.day-scroll.21: with no connection and nothing kept of the day, the week, the date and one error", () => {

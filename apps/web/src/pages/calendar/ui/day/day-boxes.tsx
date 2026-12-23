@@ -68,7 +68,7 @@ export function DayBoxes({
   readonly name: string;
   /** The day is read and in its place. */
   readonly visible: boolean;
-  /** Until then the head is not shown either: it is not known whether the day opens past it. */
+  /** Until then the head is not shown either: nothing of it was seen yet, and it is not known whether the day opens past it. */
   readonly blank: boolean;
   /** A row is carried over the day: its own rows take no hover. */
   readonly receiving: boolean;

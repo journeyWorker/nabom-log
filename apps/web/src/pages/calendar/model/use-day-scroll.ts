@@ -51,7 +51,7 @@ export interface DayScroll {
   readonly above: number;
   /** How far the top of the scroll is covered while it is folded: what takes the focus is brought clear of it. */
   readonly covered: number;
-  /** The view was changed by a press on this day before it was read: its head is on the screen and stays. */
+  /** The head was on the screen before this day was: it was opened from another day here, or its view was pressed before it was read. It stays, and says this day while the day is read. */
   readonly headStands: boolean;
   readonly onScroll: () => void;
   /** Tells the hook that the person is at the scroll (handlers of pointer, touch, wheel and key on it). */
@@ -95,9 +95,10 @@ const STANDS_MS = 120;
  *
  * Where the head scrolls with the day (`phone`, `wide`), the other view pressed in it leaves it where it was pressed: the
  * timetable of a day with a plan at a time has its band folded to a line under the head and the first sight under that
- * (`fold`), and only what is under the head changes. What is wholly over the top and grows or shrinks there (the routines
- * come after the plans) is taken off the scroll, so nothing that is seen moves. A window that is folded or unfolded has
- * another box scroll: what stood first stands first in it.
+ * (`fold`), and only what is under the head changes. Another day opened from the timetable does the same with what is seen
+ * of the head (the day that was pressed is in it); gone by, it stays gone, and the day opens past its own. What is wholly
+ * over the top and grows or shrinks there (the routines come after the plans) is taken off the scroll, so nothing that is
+ * seen moves. A window that is folded or unfolded has another box scroll: what stood first stands first in it.
  */
 export function useDayScroll({
   date,
@@ -146,13 +147,24 @@ export function useDayScroll({
   const pressed = useRef<number | undefined>(undefined);
   const [pressedOn, setPressedOn] = useState<LocalDate>();
   if (pressedOn !== undefined && pressedOn !== date) setPressedOn(undefined);
+  /* another day is opened in the same page: what stood of the head stands on */
+  const [shown, setShown] = useState({ date, turned: false });
+  if (shown.date !== date) setShown({ date, turned: true });
+  const turned = shown.turned && view === "timetable" && arrangement !== "asIs";
   const [above, setAbove] = useState(0);
   const [covered, setCovered] = useState(0);
   const [placing, setPlacing] = useState<Placing>({ fold: undefined });
   const { fold } = placing;
   const reduce = useReducedMotion();
 
-  const gone = useGoneBy({ box, dateLine, band: currentBand, hours: view === "timetable", fold });
+  const gone = useGoneBy({
+    box,
+    dateLine,
+    over,
+    band: currentBand,
+    hours: view === "timetable",
+    fold,
+  });
   const leave = (element: HTMLElement): void => {
     const holds = (room.current?.offsetHeight ?? 0) > 0;
     const place = { top: element.scrollTop, fold, holds, within: arrangement, over: above };
@@ -196,6 +208,7 @@ export function useDayScroll({
     return { fold: hours, top: by + (hours ?? 0), holds: true };
   };
   const aboveIn = (): number => (arrangement === "phone" ? (wide.current?.offsetTop ?? 0) : 0);
+  const headEnd = (): number => aboveIn() + (over.current?.offsetHeight ?? 0);
 
   /* how tall what is seen of the day is, for the room kept under its last hour */
   useLayoutEffect(() => {
@@ -239,22 +252,32 @@ export function useDayScroll({
     const saved = placeOfDay(at);
     if (pressedOn !== date) pressed.current = undefined;
     if (!ready) {
-      /* a day opened anew as its list has its head on the screen while it is read */
-      if (seen.current !== at && head && saved === undefined && pressed.current === undefined) {
-        element.scrollTop = 0;
-        gone.none();
+      if (seen.current !== at && saved === undefined && pressed.current === undefined) {
+        if (turned) {
+          /* the head had gone by: one that is taller on this day does not come in under the bar */
+          if (gone.headPassed.current)
+            element.scrollTop = Math.max(element.scrollTop, headEnd() + (fold ?? 0));
+        } else if (head) {
+          /* a day opened anew as its list has its head on the screen while it is read */
+          element.scrollTop = 0;
+          gone.none();
+        }
       }
       seen.current = at;
       return;
     }
     placed.current = at;
     seen.current = at;
-    opensAtBand.current = head || (pressed.current !== undefined && filling);
+    const stays = turned && saved === undefined && !gone.headPassed.current;
+    const by =
+      pressed.current ??
+      (stays ? Math.min(Math.max(0, element.scrollTop - (fold ?? 0)), headEnd()) : undefined);
+    opensAtBand.current = head || (by !== undefined && filling);
     touched.current = false;
     setAbove(aboveIn());
     const axis = element.querySelector<HTMLElement>(`[data-fade-active] ${AXIS}`);
-    if (pressed.current !== undefined) {
-      setPlacing(under(pressed.current, head || filling));
+    if (by !== undefined) {
+      setPlacing(under(by, opensAtBand.current));
       return;
     }
     if (saved !== undefined) setPlacing(comeBack(saved));
@@ -393,13 +416,13 @@ export function useDayScroll({
     fold,
     above,
     covered,
-    headStands: pressedOn === date,
+    headStands: shown.turned || pressedOn === date,
     onScroll: () => {
       const element = box.current;
-      if (element === null || placed.current !== at) return;
+      if (element === null || (placed.current !== at && !turned)) return;
       gone.look(element);
       gone.lookAtDate(element);
-      leave(element);
+      if (placed.current === at) leave(element);
     },
     gesture: () => {
       touched.current = true;

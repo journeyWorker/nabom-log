@@ -63,6 +63,13 @@ const atHour = async (tab: Tab, hour: number): Promise<void> => {
   expect((await hourLine(tab, hour)) - (passed?.bottom ?? 0)).toBeCloseTo(18, 0);
 };
 
+/** The same place under a head that was seen as the day was opened: the head whole, and `hour` under the line the band is folded to. */
+const atHourUnderHead = async (tab: Tab, hour: number): Promise<void> => {
+  const { week, bar, line } = await seen(tab);
+  expect(week).toBeCloseTo(bar, 0);
+  expect((await hourLine(tab, hour)) - (line?.bottom ?? 0)).toBeCloseTo(18, 0);
+};
+
 const goTo = async (tab: Tab, name: string, ready: string): Promise<void> => {
   await pressAt(tab, TAB(name));
   await untilTrue(tab, ready);
@@ -101,7 +108,7 @@ describe("schedule.day-scroll.05: every way that opens a day anew opens it at it
     await tab.close();
   }, 120_000);
 
-  test("schedule.day-scroll.05: the hours open an hour before now on today, an hour before the first plan on another day, at the top on a day with none at a time, by the week's days, `다음 날 보기` and `오늘`", async () => {
+  test("schedule.day-scroll.05: the hours open an hour before now on today, an hour before the first plan on another day, at the top on a day with none at a time, by the week's days, `다음 날 보기` and `오늘`; under the head when it was seen", async () => {
     const tab = await openDay("timetable");
     await atHour(tab, 13);
     await scrollTo(tab, 100_000);
@@ -119,7 +126,7 @@ describe("schedule.day-scroll.05: every way that opens a day anew opens it at it
       `[...document.querySelectorAll("main [data-slot=app-bar] button")].find((each) => each.textContent.trim() === "오늘").click()`,
     );
     await dayShown(tab, TODAY);
-    await atHour(tab, 13);
+    await atHourUnderHead(tab, 13);
     await tab.close();
   }, 120_000);
 
@@ -247,7 +254,7 @@ describe("schedule.day-scroll.31: a day pressed in the week's days that scroll w
     await tab.evaluate(`${DAY(TOMORROW)}.focus({ preventScroll: true })`);
     await tab.key("Enter");
     await dayShown(tab, TOMORROW);
-    await atHour(tab, 8);
+    await atHourUnderHead(tab, 8);
     expect(await focus()).toMatchObject({ chosen: true });
     await scrollTo(tab, 100_000);
     await tab.evaluate(
@@ -259,7 +266,7 @@ describe("schedule.day-scroll.31: a day pressed in the week's days that scroll w
     await scrollTo(tab, 0);
     await pressAt(tab, DAY(TODAY));
     await dayShown(tab, TODAY);
-    await atHour(tab, 13);
+    await atHourUnderHead(tab, 13);
     expect(await focus()).toMatchObject({ ring: false });
     await tab.close();
   }, 120_000);

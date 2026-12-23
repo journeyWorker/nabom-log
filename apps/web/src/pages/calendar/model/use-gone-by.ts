@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 type Box = RefObject<HTMLDivElement | null>;
 
@@ -6,6 +6,7 @@ type Box = RefObject<HTMLDivElement | null>;
 export function useGoneBy({
   box,
   dateLine,
+  over,
   band,
   hours,
   fold,
@@ -13,6 +14,8 @@ export function useGoneBy({
   /** The box that scrolls. */
   readonly box: Box;
   readonly dateLine: Box;
+  /** All of the head that scrolls, to its last line. */
+  readonly over: Box;
   readonly band: Box;
   /** The day is shown as its hours. */
   readonly hours: boolean;
@@ -21,6 +24,7 @@ export function useGoneBy({
   const [passed, setPassed] = useState(false);
   const [datePassed, setDatePassed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headPassed = useRef(false);
 
   const look = (element: HTMLElement): void => {
     const top = element.getBoundingClientRect().top;
@@ -32,6 +36,8 @@ export function useGoneBy({
           : band.current !== null && band.current.getBoundingClientRect().bottom <= top),
     );
     setScrolled(element.scrollTop > (fold ?? 0));
+    headPassed.current =
+      over.current !== null && over.current.getBoundingClientRect().bottom <= top + 0.5;
   };
   const lookAtDate = (element: HTMLElement): void => {
     const line = dateLine.current?.getBoundingClientRect();
@@ -59,6 +65,7 @@ export function useGoneBy({
   const none = (): void => {
     setDatePassed(false);
     setScrolled(false);
+    headPassed.current = false;
   };
-  return { passed, datePassed, scrolled, look, lookAtDate, none };
+  return { passed, datePassed, scrolled, headPassed, look, lookAtDate, none };
 }

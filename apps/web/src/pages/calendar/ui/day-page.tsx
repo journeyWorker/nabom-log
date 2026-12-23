@@ -149,9 +149,10 @@ export function DayPage({
     beside: embedded,
     filling: placing.coming,
   });
-  const blank = view === "timetable" && !scroll.headStands;
-  useFocusKept(scroll.boxes[arrangement], blank && !visible);
-  const standing = useStandingFace(!visible && (turning || blank));
+  const hours = view === "timetable";
+  const blank = hours && !scroll.headStands;
+  useFocusKept(scroll.boxes[blank ? arrangement : "asIs"], hours && !visible);
+  const standing = useStandingFace(!visible && (turning || hours));
   const early = (entry: Entry): boolean => bonus.includes(entry) && entry.lastOn !== date;
   const defer = (entry: Entry): void => setDeferKey(entry.key);
 
@@ -194,6 +195,7 @@ export function DayPage({
   const bandLine = {
     date,
     routines,
+    known: drawn,
     rows: bandRows.filter((entry) => !bonus.includes(entry)),
     onPress: scroll.toBand,
   };
@@ -313,7 +315,7 @@ export function DayPage({
           }
           line={scroll.fold !== undefined && <FoldedLine {...bandLine} />}
         >
-          {view === "timetable" && scroll.passed && <PassedLine {...bandLine} />}
+          {hours && scroll.passed && <PassedLine {...bandLine} stands={arrangement !== "asIs"} />}
           <StandingFace {...standing}>
             <Fade
               face={turning ? false : `${date}:${unreachable ? "error" : view}`}
@@ -349,7 +351,7 @@ export function DayPage({
           </StandingFace>
           <DayTail
             date={date}
-            hours={view === "timetable" && !unreachable}
+            hours={hours && !unreachable}
             reaches={arrangement !== "asIs"}
             fades={fuller && !unreachable}
             room={scroll.room}

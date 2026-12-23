@@ -9,8 +9,10 @@ import {
   type RoutineDataResult,
 } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { Pressable } from "~/shared/ui/index.ts";
+import { Fade } from "~/shared/ui/motion/index.ts";
 
 /** The small circle of a routine still to do, beside its name in the line. */
 const CIRCLE = 14;
@@ -25,9 +27,15 @@ const CIRCLE = 14;
  * takes the scroll back to the band when it is pressed. It stands over the axis at its one height and takes no room of
  * its own, so the day does not move when it comes or goes, or when what it says changes.
  */
-export function PassedLine(props: BandLineProps) {
+export function PassedLine({
+  stands,
+  ...props
+}: BandLineProps & {
+  /** It is a part of the head that is there while another day is read. */
+  readonly stands: boolean;
+}) {
   return (
-    <div data-slot="passed-line" className="sticky top-0 z-30 h-0">
+    <div data-slot="passed-line" className={cx("sticky top-0 z-30 h-0", stands && "visible")}>
       <div data-day-cover>
         <BandLine {...props} />
       </div>
@@ -39,7 +47,9 @@ export function PassedLine(props: BandLineProps) {
 export function FoldedLine(props: BandLineProps) {
   return (
     <div data-slot="band-line">
-      <BandLine {...props} />
+      <Fade face="line" appear>
+        <BandLine {...props} />
+      </Fade>
     </div>
   );
 }
@@ -47,13 +57,15 @@ export function FoldedLine(props: BandLineProps) {
 interface BandLineProps {
   readonly date: LocalDate;
   readonly routines: RoutineDataResult;
+  /** The day is read. Until then the line holds its place and says nothing of it. */
+  readonly known: boolean;
   /** The day's plans with no time, but for the bonus stickers. */
   readonly rows: ReadonlyArray<Entry>;
   readonly onPress: () => void;
 }
 
 /** The line itself: over the axis once the band has gone by, and under the head of the day while the band is folded to it. */
-function BandLine({ date, routines, rows, onPress }: BandLineProps) {
+function BandLine({ date, routines, known, rows, onPress }: BandLineProps) {
   const read = routines.status === "success";
   const routinesLeft = read
     ? stripLines(routines.data, date).filter(
@@ -89,27 +101,30 @@ function BandLine({ date, routines, rows, onPress }: BandLineProps) {
   return (
     <Pressable
       onClick={onPress}
+      inert={!known}
       style={{ height: PASSED_LINE_PX }}
       className="tabular flex w-full items-center justify-between gap-3 rounded-none border-b border-border bg-tile px-margin text-left text-label font-medium text-foreground active:bg-tile-pressed"
     >
       <span className="min-w-0 truncate">
-        {left.length > 0
-          ? [
-              <Fragment key="name">
-                {(plansLeft.length > 0 ? m.day_fold_left : m.day_fold_left_routines)({
-                  count: left.length,
-                })}
-              </Fragment>,
-              ...left.map(({ key, part }) => (
-                <Fragment key={key}>
-                  {" · "}
-                  {part}
-                </Fragment>
-              )),
-            ]
-          : said.length > 0
-            ? said.join(" · ")
-            : m.day_fold_empty()}
+        {!known
+          ? null
+          : left.length > 0
+            ? [
+                <Fragment key="name">
+                  {(plansLeft.length > 0 ? m.day_fold_left : m.day_fold_left_routines)({
+                    count: left.length,
+                  })}
+                </Fragment>,
+                ...left.map(({ key, part }) => (
+                  <Fragment key={key}>
+                    {" · "}
+                    {part}
+                  </Fragment>
+                )),
+              ]
+            : said.length > 0
+              ? said.join(" · ")
+              : m.day_fold_empty()}
       </span>{" "}
       <span className="shrink-0 font-bold">{m.day_fold_expand()}</span>
     </Pressable>

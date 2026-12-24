@@ -2,7 +2,7 @@ import { contractOperations, parseQuery, RecordSpec } from "@nabom/contract";
 import { DEFAULT_EMOTIONS, recordedDays, type DayState, type PhotoState } from "@nabom/domain";
 import { Result } from "effect";
 import { describe, expect, test } from "vite-plus/test";
-import { clampText, wouldChange } from "~/entities/day-record/model/use-autosave.ts";
+import { keepWithin, wouldChange } from "~/entities/day-record/model/use-autosave.ts";
 import { emotionErrors } from "~/entities/day-record/model/emotion-validate.ts";
 import {
   applyPending,
@@ -185,9 +185,10 @@ describe("what a writer sees before the server has it", () => {
 
 describe("a text that saves itself", () => {
   test("a hundred characters, without half of a pair", () => {
-    expect(clampText("가".repeat(105), 100)).toBe("가".repeat(100));
-    expect(clampText("짧은 글", 100)).toBe("짧은 글");
-    expect(clampText(`${"a".repeat(99)}😀`, 100)).toBe("a".repeat(99));
+    expect(keepWithin("가".repeat(105), 100).text).toBe("가".repeat(100));
+    expect(keepWithin("짧은 글", 100).text).toBe("짧은 글");
+    expect(keepWithin(`${"a".repeat(99)}😀`, 100).text).toBe("a".repeat(99));
+    expect(keepWithin("앞쓴말뒤", 3, 3)).toEqual({ text: "앞쓴뒤", caret: 2 });
   });
 
   test("blanks are the same as nothing, and the same text is not saved again", () => {

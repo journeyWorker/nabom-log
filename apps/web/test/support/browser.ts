@@ -119,6 +119,8 @@ export interface Tab {
   readonly reload: () => Promise<void>;
   /** Text typed into what has the focus, as a keyboard's composed text arrives (`input` events, no key presses). */
   readonly type: (text: string) => Promise<void>;
+  /** A syllable put together by the keyboard, step by step (`ㄱ`, `가`), and done with the last of `steps`. */
+  readonly compose: (...steps: ReadonlyArray<string>) => Promise<void>;
   /**
    * The service workers of `origin` in this tab's browser context are let go of, registrations and all, as clearing the
    * site's data lets go of them (`Storage.clearDataForOrigin`); the rest of what the site keeps stays. It returns once
@@ -545,6 +547,15 @@ export const launchBrowser = async (): Promise<Browser> => {
         },
         type: async (text) => {
           await send("Input.insertText", { text }, sessionId);
+        },
+        compose: async (...steps) => {
+          for (const text of steps)
+            await send(
+              "Input.imeSetComposition",
+              { text, selectionStart: text.length, selectionEnd: text.length },
+              sessionId,
+            );
+          await send("Input.insertText", { text: steps.at(-1) ?? "" }, sessionId);
         },
         forgetServiceWorkers: async (origin) => {
           await send(

@@ -119,3 +119,34 @@ test("record.memo.09: in the timetable of a day with no plan at a time the hours
     release();
   }
 }, 120_000);
+
+test("record.memo.13: a syllable put together in the middle of a full memo goes in no further than there is room, and neither the words after it nor the caret are moved by it", async () => {
+  const state = seedState(TODAY);
+  const full = `${"가운데 글 ".repeat(400).slice(0, 1994)}맨끝표시끝!`;
+  state.record.days = [{ day: TODAY, memo: full.slice(1) }];
+  const release = holdPagesAt(`${TODAY}T14:20:00+09:00`);
+  try {
+    const FIELD = "document.querySelector('[data-slot=day-memo] textarea')";
+    const tab = await lab.openWhen(
+      "/day",
+      384,
+      778,
+      `${FIELD}?.value.length === 1999`,
+      `if (sessionStorage.getItem('seeded') === null) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('nabom.mock.db.v3', ${JSON.stringify(JSON.stringify(state))}); }`,
+    );
+    const now = () =>
+      tab.evaluate<readonly [string, number]>(`[${FIELD}.value, ${FIELD}.selectionEnd]`);
+    await tab.evaluate(`(${FIELD}.focus(), ${FIELD}.setSelectionRange(1000, 1000))`);
+    const [before] = await now();
+    const room = `${before.slice(0, 1000)}한${before.slice(1000)}`;
+    await tab.compose("ㅎ", "하", "한");
+    expect(await now()).toEqual([room, 1001]);
+    await tab.compose("ㄱ", "그", "글");
+    expect(await now()).toEqual([room, 1001]);
+    await tab.type("a");
+    expect(await now()).toEqual([room, 1001]);
+    await tab.close();
+  } finally {
+    release();
+  }
+}, 120_000);

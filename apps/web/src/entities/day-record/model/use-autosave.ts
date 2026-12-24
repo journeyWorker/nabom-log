@@ -14,6 +14,8 @@
 import {
   useCallback,
   useEffect,
+  useEffectEvent,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -75,12 +77,21 @@ const draftQueue = (owner: string, key: string) => {
   return { queue, flush };
 };
 
-/** The text cut to `max` UTF-16 units (the rule's length) without leaving half of a surrogate pair. */
-export const clampText = (text: string, max: number): string => {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  const last = cut.charCodeAt(max - 1);
-  return last >= 0xd800 && last <= 0xdbff ? cut.slice(0, -1) : cut;
+/**
+ * The text in `max` UTF-16 units (the rule's length), and where the caret stands in it then. What is over goes from before
+ * the caret, where it was just written, and never from the words after it; no half of a surrogate pair is left.
+ */
+export const keepWithin = (
+  text: string,
+  max: number,
+  caret = text.length,
+): { readonly text: string; readonly caret: number } => {
+  const over = text.length - max;
+  if (over <= 0) return { text, caret };
+  const end = Math.max(caret, over);
+  const last = text.charCodeAt(end - over - 1);
+  const start = end - over - (last >= 0xd800 && last <= 0xdbff ? 1 : 0);
+  return { text: text.slice(0, start) + text.slice(end), caret: start };
 };
 
 /** Whether saving `next` over what is held would change the day: blanks only are the same as nothing. */
@@ -125,6 +136,9 @@ export const useAutosavedText = ({
   const [typing, setTyping] = useState(false);
   const [ready, setReady] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
+  /* a syllable is being put together in the field (the keyboard's own composition) */
+  const composing = useRef(false);
+  const [caret, setCaret] = useState<{ readonly at: number } | undefined>(undefined);
   /* the person has typed here, or a draft of theirs was put back: from then on the text is theirs */
   const own = useRef(false);
   const latest = useRef({ text, held, save });
@@ -252,15 +266,44 @@ export const useAutosavedText = ({
     if (follows && !own.current) take(latest.current.held);
   };
 
+  const control = (): HTMLInputElement | HTMLTextAreaElement | null | undefined =>
+    frame.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+
   const onChange = (next: string): void => {
+    const typed = singleLine ? next.replaceAll(/[\r\n]+/g, " ") : next;
+    const field = control();
+    const at = field?.value === next ? field.selectionEnd : null;
+    const kept = keepWithin(typed, max, at ?? undefined);
+    /* the field written over while a syllable is put together breaks it off: what is over stands until it is done, and is never saved */
+    setText(composing.current ? typed : kept.text);
+    if (!composing.current && kept.text !== typed) setCaret({ at: kept.caret });
+    if (kept.text === latest.current.text) return;
     own.current = true;
-    const kept = clampText(singleLine ? next.replaceAll(/[\r\n]+/g, " ") : next, max);
-    if (kept === latest.current.text) return;
-    setText(kept);
-    latest.current.text = kept;
-    draftQueueForField?.queue(kept);
+    latest.current.text = kept.text;
+    draftQueueForField?.queue(kept.text);
     arm();
   };
+
+  /* the text drawn again without what was over leaves the caret where the person was writing */
+  useLayoutEffect(() => {
+    if (caret !== undefined) control()?.setSelectionRange(caret.at, caret.at);
+  }, [caret]);
+
+  const composed = useEffectEvent((event: CompositionEvent): void => {
+    const field = control();
+    if (field == null || event.target !== field) return;
+    composing.current = event.type === "compositionstart";
+    if (!composing.current && field.value.length > max) onChange(field.value);
+  });
+  useEffect(() => {
+    const listener = (event: CompositionEvent): void => composed(event);
+    document.addEventListener("compositionstart", listener);
+    document.addEventListener("compositionend", listener);
+    return () => {
+      document.removeEventListener("compositionstart", listener);
+      document.removeEventListener("compositionend", listener);
+    };
+  }, []);
 
   return { text, ready: ready || owner === undefined, typing, frame, onChange, onBlur };
 };

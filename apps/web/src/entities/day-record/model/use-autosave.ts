@@ -281,7 +281,8 @@ export const useAutosavedText = ({
     /* the field written over while a syllable is put together breaks it off: what is over stands until it is done, and is never saved */
     setText(composing.current ? typed : kept.text);
     const by = typed.length - kept.text.length;
-    over.current = composing.current && by > 0 ? { at: kept.caret, by } : undefined;
+    /* Chrome ends a composition by taking out what is over itself, with one more input: the place is kept until the end */
+    if (composing.current && by > 0) over.current = { at: kept.caret, by };
     if (!composing.current && by > 0) setCaret({ at: kept.caret, text: kept.text });
     if (kept.text === latest.current.text) return;
     own.current = true;
@@ -312,10 +313,11 @@ export const useAutosavedText = ({
     const field = control();
     if (field == null || event.target !== field) return;
     composing.current = event.type === "compositionstart";
-    if (composing.current || over.current === undefined) return;
-    /* what was over is known from when it was written: a press elsewhere in the field ends the composition with the caret there */
-    const { at, by } = over.current;
+    const was = over.current;
     over.current = undefined;
+    if (composing.current || was === undefined) return;
+    /* what was over is known from when it was written: a press elsewhere in the field ends the composition with the caret there */
+    const { at, by } = was;
     const stands = field.selectionEnd ?? at;
     const { text: kept } = latest.current;
     setText(kept);

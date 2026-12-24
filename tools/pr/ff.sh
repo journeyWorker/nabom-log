@@ -80,12 +80,13 @@ if [ "$check_passed" = true ] && [ "$atip_passed" = true ] && [ "$failed" = fals
   # very commit: one that already ended in success on it (the branch's) is that run, and its address is printed. With
   # none, or when the list cannot be read, they run on main now, by hand, as the nightly would.
   # `main-failed` skips on every PR (it only reports a run on main) and says nothing about what ran.
+  dispatched=0
   if [ "$dispatch" = true ]; then
     full=$(gh run list -R "$repo" --workflow CI --commit "$sha" --event workflow_dispatch --status success --limit 1 --json url --jq '.[0].url // empty') || full=
     if [ -n "$full" ]; then
       echo "MAIN-CI-ALREADY-PASSED: $full"
     else
-      gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
+      gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1" || dispatched=1
     fi
   fi
   # The commit is main's now, so the branch goes. Not before GitHub says the PR is merged (a head deleted earlier closes
@@ -98,11 +99,15 @@ if [ "$check_passed" = true ] && [ "$atip_passed" = true ] && [ "$failed" = fals
     sleep 10
   done
   onto=$(gh pr list -R "$repo" --base "$b" --state open --json number --jq length) || onto=
-  if [ "$state" = MERGED ] && [ "$onto" = 0 ] && git push -q --force-with-lease="refs/heads/$b:$sha" public ":refs/heads/$b"; then
+  if [ "$state" != MERGED ] || [ "$onto" != 0 ]; then
+    echo "BRANCH-KEPT: $b (PR #$pr is ${state:-unread}, open PRs onto it: ${onto:-unread})"
+  elif git push -q --force-with-lease="refs/heads/$b:$sha" public ":refs/heads/$b"; then
     echo "BRANCH-DELETED: $b"
   else
-    echo "BRANCH-KEPT: $b (PR #$pr is ${state:-unread}, open PRs onto it: ${onto:-unread})"
+    echo "BRANCH-KEPT: $b (it is no longer at $sha, or the push was refused)"
   fi
+  # main has the commit either way; a full run that did not start is still the caller's to know
+  exit "$dispatched"
 else
   echo NOT-MERGED
   exit 1

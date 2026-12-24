@@ -44,6 +44,8 @@ interface World {
   readonly runs?: ReadonlyArray<Run>;
   /** GitHub has not yet noticed that main holds the PR's commit. */
   readonly mergeUnseen?: boolean;
+  /** GitHub refuses to start the workflow by hand. */
+  readonly dispatchFails?: boolean;
 }
 
 /**
@@ -70,7 +72,7 @@ const byBranch = (head) => {
 };
 const pick = (arg) => (/^[0-9]+$/.test(arg) ? world.prs.find((pr) => pr.number === Number(arg)) : byBranch(arg));
 const [group, verb] = args;
-if (group === "workflow") process.exit(0);
+if (group === "workflow") process.exit(world.dispatchFails ? 1 : 0);
 if (group === "run") {
   if (world.runs === undefined) { console.error("HTTP 502"); process.exit(1); }
   const asked = world.runs.filter(
@@ -164,7 +166,7 @@ const stubbed = (world: World, sha: string) => {
   return {
     run: (script: string, ...args: ReadonlyArray<string>) => {
       const done = spawnSync("bash", [join(tools, script), ...args], { env, encoding: "utf8" });
-      return `${done.stdout}${done.stderr}`;
+      return `${done.stdout}${done.stderr}exit ${done.status}\n`;
     },
     /** What `main` was pushed to, `undefined` when it was not. */
     main: (): string | undefined => {
@@ -462,4 +464,12 @@ test.each([
   const gh = stubbed(SKIPPED_E2E(runs), LANDED);
   expect(gh.run("ff.sh", "emotions", LANDED)).toContain("MAIN-CI-DISPATCHED");
   expect(gh.calls()).toContain(DISPATCH);
+});
+
+test("ff.sh ends in failure when the run on main was refused, with main and the branch done", () => {
+  const gh = stubbed({ ...SKIPPED_E2E([]), dispatchFails: true }, LANDED);
+  const said = gh.run("ff.sh", "emotions", LANDED);
+  expect(said).toContain("exit 1");
+  expect(said).toContain("BRANCH-DELETED: land/emotions");
+  expect(gh.main()).toBe(LANDED);
 });

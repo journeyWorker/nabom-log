@@ -140,7 +140,9 @@ export const useAutosavedText = ({
   const composing = useRef(false);
   /* what the field shows of it over the limit: how much, and where it was taken out of the text */
   const over = useRef<{ readonly at: number; readonly by: number } | undefined>(undefined);
-  const [caret, setCaret] = useState<{ readonly at: number } | undefined>(undefined);
+  const [caret, setCaret] = useState<{ readonly at: number; readonly text: string } | undefined>(
+    undefined,
+  );
   /* the person has typed here, or a draft of theirs was put back: from then on the text is theirs */
   const own = useRef(false);
   const latest = useRef({ text, held, save });
@@ -280,7 +282,7 @@ export const useAutosavedText = ({
     setText(composing.current ? typed : kept.text);
     const by = typed.length - kept.text.length;
     over.current = composing.current && by > 0 ? { at: kept.caret, by } : undefined;
-    if (!composing.current && by > 0) setCaret({ at: kept.caret });
+    if (!composing.current && by > 0) setCaret({ at: kept.caret, text: kept.text });
     if (kept.text === latest.current.text) return;
     own.current = true;
     latest.current.text = kept.text;
@@ -288,9 +290,22 @@ export const useAutosavedText = ({
     arm();
   };
 
-  /* the text drawn again without what was over leaves the caret where the person was writing */
+  /*
+   * The text drawn again without what was over leaves the caret where the person was writing. Chrome moves the caret past the
+   * syllable once more when the composition's events are over, as if it had gone in: it is put back after that.
+   */
   useLayoutEffect(() => {
-    if (caret !== undefined) control()?.setSelectionRange(caret.at, caret.at);
+    if (caret === undefined) return;
+    const place = (): void => {
+      const field = control();
+      if (field == null || field !== document.activeElement || field.value !== caret.text) return;
+      field.setSelectionRange(caret.at, caret.at);
+    };
+    place();
+    const timer = window.setTimeout(() => {
+      if (!composing.current) place();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [caret]);
 
   const composed = useEffectEvent((event: CompositionEvent): void => {
@@ -302,8 +317,9 @@ export const useAutosavedText = ({
     const { at, by } = over.current;
     over.current = undefined;
     const stands = field.selectionEnd ?? at;
-    setText(latest.current.text);
-    setCaret({ at: stands <= at ? stands : Math.max(at, stands - by) });
+    const { text: kept } = latest.current;
+    setText(kept);
+    setCaret({ at: stands <= at ? stands : Math.max(at, stands - by), text: kept });
   });
   useEffect(() => {
     const listener = (event: CompositionEvent): void => composed(event);

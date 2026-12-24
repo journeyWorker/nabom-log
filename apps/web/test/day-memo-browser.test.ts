@@ -139,8 +139,11 @@ test("record.memo.13: a syllable put together in the middle of a full memo goes 
       `${FIELD}?.value.length === 1999`,
       `if (sessionStorage.getItem('seeded') === null) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('nabom.mock.db.v3', ${JSON.stringify(JSON.stringify(state))}); }`,
     );
+    // once Chrome has done what it does after the last event
     const now = () =>
-      tab.evaluate<readonly [string, number]>(`[${FIELD}.value, ${FIELD}.selectionEnd]`);
+      tab.evaluate<readonly [string, number]>(
+        `new Promise((done) => setTimeout(() => done([${FIELD}.value, ${FIELD}.selectionEnd]), 100))`,
+      );
     await tab.evaluate(`(${FIELD}.focus(), ${FIELD}.setSelectionRange(1000, 1000))`);
     const [before] = await now();
     const room = `${before.slice(0, 1000)}한${before.slice(1000)}`;

@@ -138,6 +138,8 @@ export const useAutosavedText = ({
   const frame = useRef<HTMLDivElement>(null);
   /* a syllable is being put together in the field (the keyboard's own composition) */
   const composing = useRef(false);
+  /* what the field shows of it over the limit: how much, and where it was taken out of the text */
+  const over = useRef<{ readonly at: number; readonly by: number } | undefined>(undefined);
   const [caret, setCaret] = useState<{ readonly at: number } | undefined>(undefined);
   /* the person has typed here, or a draft of theirs was put back: from then on the text is theirs */
   const own = useRef(false);
@@ -276,7 +278,9 @@ export const useAutosavedText = ({
     const kept = keepWithin(typed, max, at ?? undefined);
     /* the field written over while a syllable is put together breaks it off: what is over stands until it is done, and is never saved */
     setText(composing.current ? typed : kept.text);
-    if (!composing.current && kept.text !== typed) setCaret({ at: kept.caret });
+    const by = typed.length - kept.text.length;
+    over.current = composing.current && by > 0 ? { at: kept.caret, by } : undefined;
+    if (!composing.current && by > 0) setCaret({ at: kept.caret });
     if (kept.text === latest.current.text) return;
     own.current = true;
     latest.current.text = kept.text;
@@ -293,7 +297,13 @@ export const useAutosavedText = ({
     const field = control();
     if (field == null || event.target !== field) return;
     composing.current = event.type === "compositionstart";
-    if (!composing.current && field.value.length > max) onChange(field.value);
+    if (composing.current || over.current === undefined) return;
+    /* what was over is known from when it was written: a press elsewhere in the field ends the composition with the caret there */
+    const { at, by } = over.current;
+    over.current = undefined;
+    const stands = field.selectionEnd ?? at;
+    setText(latest.current.text);
+    setCaret({ at: stands <= at ? stands : Math.max(at, stands - by) });
   });
   useEffect(() => {
     const listener = (event: CompositionEvent): void => composed(event);

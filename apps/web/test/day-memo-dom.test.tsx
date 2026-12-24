@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 /** The memo of the day: written where it stands, on a day ahead too, given back once emptied, and never written over when it could not be read. */
+import { fireEvent } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { expect } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
@@ -137,5 +138,31 @@ scenario(
     await queryClient.invalidateQueries({ queryKey: ["days.get"], refetchType: "none" });
     await goTo(`/day/${today}`);
     await waitFor(async () => expect((await field(today)).value).toBe("다른 기기에서 고친 글"));
+  },
+);
+
+scenario(
+  "record.memo.14",
+  "a press elsewhere in a full memo while a syllable is put together takes out that syllable and no letter that was there",
+  async () => {
+    const full = `${"가".repeat(1000)}${"나".repeat(1000)}`;
+    todayHas(full);
+    await openApp(`/day/${today}`);
+    await waitFor(async () => expect((await field(today)).value).toBe(full));
+    const memo = await field(today);
+    memo.focus();
+    fireEvent.compositionStart(memo);
+    // the browser's own way past `maxLength`: the value and the caret are there before the event
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(
+      memo,
+      `${full.slice(0, 1000)}한${full.slice(1000)}`,
+    );
+    memo.setSelectionRange(1001, 1001);
+    fireEvent.input(memo);
+    expect(memo.value).toHaveLength(2001);
+    memo.setSelectionRange(1501, 1501);
+    fireEvent.compositionEnd(memo);
+    await waitFor(() => expect(memo.value).toBe(full));
+    expect(memo.selectionEnd).toBe(1500);
   },
 );

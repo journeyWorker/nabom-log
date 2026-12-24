@@ -121,8 +121,13 @@ test("record.memo.09: in the timetable of a day with no plan at a time the hours
 }, 120_000);
 
 test("record.memo.13: a syllable put together in the middle of a full memo goes in no further than there is room, and neither the words after it nor the caret are moved by it", async () => {
+  // the device keeps the day as the test before read it, and the clock stands still, so it would not be read again
+  await lab.fresh();
   const state = seedState(TODAY);
   const full = `${"가운데 글 ".repeat(400).slice(0, 1994)}맨끝표시끝!`;
+  state.items = [];
+  state.series = [];
+  state.record.photos = [];
   state.record.days = [{ day: TODAY, memo: full.slice(1) }];
   const release = holdPagesAt(`${TODAY}T14:20:00+09:00`);
   try {

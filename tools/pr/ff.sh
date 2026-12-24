@@ -88,6 +88,21 @@ if [ "$check_passed" = true ] && [ "$atip_passed" = true ] && [ "$failed" = fals
       gh workflow run CI -R "$repo" --ref main && echo "MAIN-CI-DISPATCHED: gh run list -R $repo --event workflow_dispatch --limit 1"
     fi
   fi
+  # The commit is main's now, so the branch goes. Not before GitHub says the PR is merged (a head deleted earlier closes
+  # the PR instead), not while an open PR is to be merged into it (GitHub closes that one with its base), and not when it
+  # has moved on since. A branch that stays is named with why.
+  state=
+  for _ in 1 2 3 4 5 6; do
+    state=$(gh pr view "$pr" -R "$repo" --json state --jq .state) || state=
+    [ "$state" = MERGED ] && break
+    sleep 10
+  done
+  onto=$(gh pr list -R "$repo" --base "$b" --state open --json number --jq length) || onto=
+  if [ "$state" = MERGED ] && [ "$onto" = 0 ] && git push -q --force-with-lease="refs/heads/$b:$sha" public ":refs/heads/$b"; then
+    echo "BRANCH-DELETED: $b"
+  else
+    echo "BRANCH-KEPT: $b (PR #$pr is ${state:-unread}, open PRs onto it: ${onto:-unread})"
+  fi
 else
   echo NOT-MERGED
   exit 1

@@ -25,6 +25,8 @@ interface Pr {
   readonly oid: string;
   /** A PR from a fork of the repository: `--head` names its branch too, as GitHub has no owner in it there. */
   readonly fork?: boolean;
+  /** The branch it is to be merged into, `main` when not said. */
+  readonly base?: string;
 }
 /** A run of the workflow, as far as `gh run list` is asked about it. */
 interface Run {
@@ -40,6 +42,8 @@ interface World {
   readonly checkDelay?: number;
   /** The workflow's runs; `gh run list` fails when the world names none. */
   readonly runs?: ReadonlyArray<Run>;
+  /** GitHub has not yet noticed that main holds the PR's commit. */
+  readonly mergeUnseen?: boolean;
 }
 
 /**
@@ -77,12 +81,18 @@ if (group === "run") {
   process.exit(0);
 }
 if (group !== "pr") process.exit(2);
-if (verb === "view") process.exit(pick(positional) === undefined ? 1 : 0);
+if (verb === "view") {
+  const pr = pick(positional);
+  if (pr === undefined) process.exit(1);
+  process.stdout.write(spawnSync("jq", ["-r", flag("--jq")], { input: JSON.stringify({ state: pr.state }), encoding: "utf8" }).stdout);
+  process.exit(0);
+}
 if (verb === "list") {
   const state = (flag("--state") ?? "open").toUpperCase();
   const fields = { number: (pr) => pr.number, headRefOid: (pr) => pr.oid, isCrossRepository: (pr) => pr.fork === true };
   const listed = world.prs
-    .filter((pr) => pr.head === flag("--head") && (state === "ALL" || pr.state === state))
+    .filter((pr) => pr.head === (flag("--head") ?? pr.head) && (pr.base ?? "main") === (flag("--base") ?? pr.base ?? "main"))
+    .filter((pr) => state === "ALL" || pr.state === state)
     .map((pr) => Object.fromEntries(flag("--json").split(",").map((field) => [field, fields[field](pr)])));
   const jq = flag("--jq");
   if (jq === undefined) console.log(JSON.stringify(listed));
@@ -128,6 +138,8 @@ if (verb === "push") {
   const [from, to] = args[args.length - 1].split(":");
   const world = JSON.parse(readFileSync(dir + "/world.json", "utf8"));
   world.pushed[to.replace("refs/heads/", "")] = from === "HEAD" ? ${JSON.stringify("__SHA__")} : from;
+  if (to === "refs/heads/main" && !world.mergeUnseen)
+    for (const pr of world.prs) if (pr.state === "OPEN" && pr.oid === from) pr.state = "MERGED";
   writeFileSync(dir + "/world.json", JSON.stringify(world));
 }
 `;
@@ -225,6 +237,41 @@ test("ff.sh fast-forwards main to the pushed commit once every check of its open
   );
   expect(gh.run("ff.sh", "emotions", LANDED)).toContain("FF-PUSHED");
   expect(gh.main()).toBe(LANDED);
+});
+
+const DELETE = `git push -q --force-with-lease=refs/heads/land/emotions:${LANDED} public :refs/heads/land/emotions`;
+
+test("ff.sh deletes the branch it landed, at the commit it landed", () => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }],
+      checks: { [LANDED]: PASSED },
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("BRANCH-DELETED: land/emotions");
+  expect(gh.calls()).toContain(DELETE);
+});
+
+test.each([
+  ["GitHub has not said the PR is merged", { mergeUnseen: true }, []],
+  [
+    "an open PR is to be merged into it",
+    {},
+    [{ number: 82, head: "land/next", state: "OPEN", oid: OLD, base: "land/emotions" }],
+  ],
+] as const)("ff.sh keeps the branch it landed while %s", (_reason, over, others) => {
+  const gh = stubbed(
+    {
+      prs: [{ number: 81, head: "land/emotions", state: "OPEN", oid: LANDED }, ...others],
+      checks: { [LANDED]: PASSED },
+      ...over,
+    },
+    LANDED,
+  );
+  expect(gh.run("ff.sh", "emotions", LANDED)).toContain("BRANCH-KEPT: land/emotions");
+  expect(gh.main()).toBe(LANDED);
+  expect(gh.calls()).not.toContain(DELETE);
 });
 
 test("ff.sh does not fast-forward when all checks skipped", () => {

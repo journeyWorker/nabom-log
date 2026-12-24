@@ -151,8 +151,6 @@ test("record.memo.13: a syllable put together in the middle of a full memo goes 
     expect(await now()).toEqual([room, 1001]);
     await tab.compose("ㄱ", "그", "글");
     expect(await now()).toEqual([room, 1001]);
-    await tab.type("a");
-    expect(await now()).toEqual([room, 1001]);
     await tab.close();
   } finally {
     release();

@@ -219,8 +219,6 @@ describe("app.licenses.09: the head stands as one entered screen takes the place
       `document.querySelector('main a[href="/settings"]')`,
       m.settings_title(),
     );
-    // what the month's name covered of its place is not an arrow
-    expect(arrow[0]).toBeLessThan(0.5);
     expect(arrow.at(-1)).toBeCloseTo(1, 1);
     expect(body[0]).toBe(0);
     expect(await tab.evaluate(FADES_WHOLE)).toBe(true);

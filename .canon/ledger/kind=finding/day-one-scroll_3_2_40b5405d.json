@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefDayScroll",
+    "role": "reviewer",
+    "session_id": "01a2ac23-841b-753c-9dbf-6b7246fe380a"
+  },
+  "at": "2026-12-25T07:41:23.962892Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:1b79d5248785c5c4a884848e957b626dc0562c3ffa56aaf3203d4763f80e05ed",
+  "disposition": "fixed",
+  "introduced_by": "7f5722fb48199d5d606cb4f6aad8fb368949bce0",
+  "kind": "finding",
+  "resolution_code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "resolution_sha": "44395f50141fa9b729fcbe9903ac3a7efcb9bcba",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAP28T6K2845T179DKRMV066",
+  "reviewed_sha": "d2cc1de1da46cdf0c631d4c1a557939718860be1",
+  "reviewer": "BriefDayScroll",
+  "round": 3,
+  "schema": 3,
+  "seq": 2,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "[P2] F9 '읽기가 늦음, 시간표': 접힌 한 줄이 '바로 새 날을 말한다'고 적지만 만든 것은 읽기 전까지 그 줄의 자리와 흐린 '보기'만 있고 글은 비어 있다(passed-line.tsx BandLine, known=false, 7f5722fb와 HEAD 모두). D147의 '머리와 접힌 한 줄은 새 날을 말하며 서 있다'도 같은 말이다. 머리가 지나갔을 때 축 위에 붙는 줄도 같다. 고칠 문장: '접힌 한 줄은 제자리를 지키고 글은 그날이 읽힌 뒤에 적는다'(D147도 함께). 검사 day-scroll.32는 줄의 자리만 보고 글은 보지 않는다.",
+  "worktree_dirty": false
+}

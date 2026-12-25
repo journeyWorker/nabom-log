@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefDayScroll",
+    "role": "reviewer",
+    "session_id": "01a2ac23-841b-753c-9dbf-6b7246fe380a"
+  },
+  "at": "2026-12-25T07:41:21.575042Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:605690de40b175c8be63307ad492b7984e6c720c170054af83d44d4ebd51a228",
+  "disposition": "fixed",
+  "introduced_by": "7f5722fb48199d5d606cb4f6aad8fb368949bce0",
+  "kind": "finding",
+  "resolution_code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "resolution_sha": "44395f50141fa9b729fcbe9903ac3a7efcb9bcba",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAP28T6K2845T179DKRMV066",
+  "reviewed_sha": "d2cc1de1da46cdf0c631d4c1a557939718860be1",
+  "reviewer": "BriefDayScroll",
+  "round": 3,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "[P1] F3 '여는 자리'가 D147과 어긋난다. F3은 주 띠·쓸기·‹ ›·다음 날 보기로 날을 바꾸면 시간표가 '축 자리'에서 열리고 축 자리는 '머리 부분이 지나간 채'라고 적는다. D147(7f5722fb에서 더함)과 이 브리프의 F9 시간표 행, 만든 것은 머리가 보이고 있었으면 머리는 그 자리에 있고 시각만 그 아래에서 열린다. F3대로 확인하면 만든 화면이 실패한다. 고칠 문장(F3 표 아래): '날을 바꿀 때 머리가 보이고 있었으면 머리는 그 자리에 있고 같은 시각이 접힌 한 줄(없으면 날짜 줄) 아래에서 열린다.'",
+  "worktree_dirty": false
+}

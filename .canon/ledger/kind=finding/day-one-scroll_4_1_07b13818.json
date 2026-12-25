@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefDayScroll",
+    "role": "reviewer",
+    "session_id": "01a2ac23-841b-753c-9dbf-6b7246fe380a"
+  },
+  "at": "2026-12-25T07:41:15.923516Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:707e268ae89167c86f3b396bd8d0d95cf2e25bd8d5a8e10a0142154a1d924728",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MAP2AZ0Y5DY066JFN0Q0343E",
+  "reviewed_sha": "44395f50141fa9b729fcbe9903ac3a7efcb9bcba",
+  "reviewer": "BriefDayScroll",
+  "round": 4,
+  "schema": 3,
+  "seq": 1,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] D147의 '읽는 동안에도 머리와 접힌 한 줄은 새 날을 말하며 서 있다'가 브리프 F9와 만든 것보다 넓다. 접힌 한 줄은 읽기 전까지 자리와 '보기'만 있고 글은 그날이 읽힌 뒤에 적는다(passed-line.tsx BandLine, known=false). docs/design/decisions의 D147 행을 그렇게 고친다. 코드는 바꾸지 않는다.",
+  "worktree_dirty": false
+}

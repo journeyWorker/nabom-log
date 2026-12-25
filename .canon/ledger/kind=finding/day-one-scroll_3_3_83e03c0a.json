@@ -1,0 +1,29 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefDayScroll",
+    "role": "reviewer",
+    "session_id": "01a2ac23-841b-753c-9dbf-6b7246fe380a"
+  },
+  "at": "2026-12-25T07:41:26.077990Z",
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "change_id": "day-one-scroll",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:ec79f4032cc023fa53bbf29296521ed7f3e4bce0f6c21fb3e8d29f5c3952948c",
+  "disposition": "fixed",
+  "introduced_by": "7f5722fb48199d5d606cb4f6aad8fb368949bce0",
+  "kind": "finding",
+  "resolution_code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "resolution_sha": "44395f50141fa9b729fcbe9903ac3a7efcb9bcba",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MAP28T6K2845T179DKRMV066",
+  "reviewed_sha": "d2cc1de1da46cdf0c631d4c1a557939718860be1",
+  "reviewer": "BriefDayScroll",
+  "round": 3,
+  "schema": 3,
+  "seq": 3,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "[P3] F9 '읽기가 늦음, 시간표': '날을 바꿈'과 '앱을 켜서 처음'만 적었다. 달력이나 다른 화면에서 날을 눌러 아직 안 읽은 시간표를 여는 길은 코드상 앱을 켤 때처럼 비워 둔다(shown.turned=false; 화면에서 재지는 않음). 또 840px 이상에서는 주 띠가 고정(D148)이라 '앱 바 아래를 비워 둔다'는 날짜 줄부터다.",
+  "worktree_dirty": false
+}

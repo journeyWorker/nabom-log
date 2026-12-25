@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.02: the soft keyboard folds nothing of the one scroll and the line that is written stays in sight > schedule.day-scroll.02: at 384x778 the keyboard comes up (373px are left) and goes; the head, the week and the photos keep their heights and the writing line is whole over the keyboard",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-phone-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.02"
+    },
+    {
+      "case": "schedule.day-scroll.02: the soft keyboard folds nothing of the one scroll and the line that is written stays in sight > schedule.day-scroll.02: a row carried from the end of the list to the top edge brings the head back in and is put where it is let go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-phone-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.02"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:d8eac4186552e5f72b781b37483dcf23a4c9621c8f6468e2e0be933b6b8e5b0c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 2,
+  "scenario_id": "schedule.day-scroll.02",
+  "schema": 3,
+  "staging_id": "97da33a4",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

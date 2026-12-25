@@ -1,0 +1,94 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: at 384x778, the day scrolled 0px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: at 384x778, the day scrolled 70px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: at 859x898, the day scrolled 0px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: a day shorter than the screen is no exception: back in its list the head is where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: up, the head stays and the hours before come out under it; down, it goes by and the line stands under the app's head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: `보기` opens the band where its line is, and pressed over the hours goes to the band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    },
+    {
+      "case": "schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it > schedule.day-scroll.08: an hour under the head that takes the focus is brought out from under it, and a block carried to the edge under the head scrolls the hours",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-fold-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.08"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:cc1927f1b6c82df918cbb9143976f644cb0d69657e7922de383e219f6469b282",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 8,
+  "scenario_id": "schedule.day-scroll.08",
+  "schema": 3,
+  "staging_id": "0f0c5431",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

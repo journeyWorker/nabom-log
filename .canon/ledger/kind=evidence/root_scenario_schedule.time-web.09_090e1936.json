@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.09: an address in a memo is pressed to open > schedule.time-web.09: an http(s) address is a link to a new tab that cannot reach the app, and a text that is not one is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-form-dom.test.tsx",
+      "test_symbol": "schedule.time-web.09"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: http and https addresses are links, their sentence's punctuation is not, and each is one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.09"
+    },
+    {
+      "case": "schedule.time-web.09: the addresses of a memo > schedule.time-web.09: a text that is not an http(s) address is not a link",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.09"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:ee83f674cb0dc65965c7bbb556a74849d1de1650dd29d471e55f91b7db59806c",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 232,
+  "scenario_id": "schedule.time-web.09",
+  "schema": 3,
+  "staging_id": "d469b9b9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

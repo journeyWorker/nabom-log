@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.day.19: a drag of the strip turns the week only when it is long and sideways > app.day.19: 30px springs back, 60px turns, and a drag that is more up and down than sideways springs back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/day-axis.test.ts",
+      "test_symbol": "app.day.19"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:e0b126be028699db8b1e72f83a72fdd24d3acfb452bbc221917a625bb727dc3f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 475,
+  "scenario_id": "app.day.19",
+  "schema": 3,
+  "staging_id": "be6cb4be",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.64: a sheet stands on the soft keyboard > app.design.64: with the keyboard up over 300px the sheet is lifted by 300px and is at most 90% of what is left; down again, it is on the foot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/avara-shell-dom.test.tsx",
+      "test_symbol": "app.design.64"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:10f99f47a4ad357cb7dd6dc0d38612f10cc1ce428364a52a38dc70705e2f2694",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 905,
+  "scenario_id": "app.design.64",
+  "schema": 3,
+  "staging_id": "7474a52e",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

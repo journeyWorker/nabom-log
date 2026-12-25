@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 한 번 머묾에 한 시간만 가며 떼면 멈춘다 > app.place.11: 끌고 가는 것이 축의 가장자리에서 잠깐 머물러야 스크롤되고 한 번 머묾에 한 시간만 가며 떼면 멈춘다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/place-edge-scroll.test.ts",
+      "test_symbol": "app.place.11"
+    },
+    {
+      "case": "app.place.11: a row carried to the bottom edge of the hours > app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/drag-edge-browser.test.ts",
+      "test_symbol": "app.place.11"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:e5da37085c21dfdf8565803a44260d6bedfb7425f4afb61c56acc097044a7bc5",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 131,
+  "scenario_id": "app.place.11",
+  "schema": 3,
+  "staging_id": "03e048bb",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

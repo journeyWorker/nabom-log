@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: a time changed on a plan is told with the plan's name and `시간 바꾸기`, with the reason it is gone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/rejected-words-dom.test.tsx",
+      "test_symbol": "app.rejected.13"
+    },
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: the name of a plan that was read is kept when the read no longer has it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/rejected-words-dom.test.tsx",
+      "test_symbol": "app.rejected.13"
+    },
+    {
+      "case": "app.rejected.13: a refused record says what it was about and what it was going to do > app.rejected.13: what a change was going to change is said by its members, and a write that is no change says nothing",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/rejected-words-dom.test.tsx",
+      "test_symbol": "app.rejected.13"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:3dcd39eb4980ce4ab26fadbb3c45aa499c496d2c82e1a6bc4e8a0389412e5e97",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 121,
+  "scenario_id": "app.rejected.13",
+  "schema": 3,
+  "staging_id": "5b771e73",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.75: the evening word is the squirrel's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n > app.design.75: the evening word is the squirrel's card with 적기 and ×, the plans past the third open and fold under 2개 더, and the days to come are a line of days with D-n",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/avara-day-dom.test.tsx",
+      "test_symbol": "app.design.75"
+    },
+    {
+      "case": "app.design.75: the days to come open from the calendar's head as the lines of the 할 일 tab's card: each day's title over its weekday, and D-n at the end (C-7) > app.design.75: the days to come open from the calendar's head as the lines of the 할 일 tab's card: each day's title over its weekday, and D-n at the end (C-7)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/avara-day-dom.test.tsx",
+      "test_symbol": "app.design.75"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:aeab5a26bb179d7fb7596c04e24e8ff9fa5507bc84e4e2b4e8ad2129104d9984",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 915,
+  "scenario_id": "app.design.75",
+  "schema": 3,
+  "staging_id": "d3ebba88",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

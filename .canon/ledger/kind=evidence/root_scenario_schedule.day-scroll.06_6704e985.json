@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.06: a day that is come back to stands as it was left > schedule.day-scroll.06: the list is where it was once a plan or the look back is closed, and when another tab was looked at",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.06"
+    },
+    {
+      "case": "schedule.day-scroll.06: a day that is come back to stands as it was left > schedule.day-scroll.06: the timetable is where it was once a plan or the look back is closed, and when another tab was looked at",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.06"
+    },
+    {
+      "case": "schedule.day-scroll.06: a day that is come back to stands as it was left > schedule.day-scroll.06: a day that ends sooner than its head was held keeps the room under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.06"
+    },
+    {
+      "case": "schedule.day-scroll.06: a day that is come back to stands as it was left > schedule.day-scroll.06: the band folded by a press, and opened from its line, is folded or open as it was left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.06"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:f154cf480e8dd178346d9e19041385727b97c42fa825e4c06b79017ebfcf23d1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 6,
+  "scenario_id": "schedule.day-scroll.06",
+  "schema": 3,
+  "staging_id": "b329d2d1",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

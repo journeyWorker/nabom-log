@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.25: the lit `하루` pressed again > schedule.day-scroll.25: pressed where today stands at its top already, folded, a plan opened and closed and another tab looked at come back to the same place",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.25"
+    },
+    {
+      "case": "schedule.day-scroll.25: the lit `하루` pressed again > schedule.day-scroll.25: today at the address of its date, scrolled, goes to its top and stays there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.25"
+    },
+    {
+      "case": "schedule.day-scroll.25: the lit `하루` pressed again > schedule.day-scroll.25: from another day it opens today anew in the list, and today goes back to its top",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.25"
+    },
+    {
+      "case": "schedule.day-scroll.25: the lit `하루` pressed again > schedule.day-scroll.25: from another day it opens today anew in the timetable, and today goes back to its top",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.25"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:3e8259708314e4d588e67e8ea6583484c7a4659afa2de384fcc745408954a783",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 25,
+  "scenario_id": "schedule.day-scroll.25",
+  "schema": 3,
+  "staging_id": "6785d46d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.offline.21: a request that is never answered > app.offline.21: the flush ends as unreachable at the limit, keeps the row, and the next try sends a new request with the same key",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/request-timeout-dom.test.tsx",
+      "test_symbol": "app.offline.21"
+    },
+    {
+      "case": "app.offline.21: a request that is never answered > app.offline.21: a read ends as a NetworkError at the limit, or at once when the caller stops it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/request-timeout-dom.test.tsx",
+      "test_symbol": "app.offline.21"
+    },
+    {
+      "case": "app.offline.21: a request that is never answered > app.offline.21: a photo's files have longer than any other request",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/request-timeout-dom.test.tsx",
+      "test_symbol": "app.offline.21"
+    },
+    {
+      "case": "app.offline.21: a request that is never answered > app.offline.21: a sign-out the server does not answer is still waiting after the limit and does not hold the next try",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/request-timeout-dom.test.tsx",
+      "test_symbol": "app.offline.21"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:e9eb87f088e14dc2630265d250713f0e7b2a16cb847c14e3735ae11257d2680b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 429,
+  "scenario_id": "app.offline.21",
+  "schema": 3,
+  "staging_id": "525984cf",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

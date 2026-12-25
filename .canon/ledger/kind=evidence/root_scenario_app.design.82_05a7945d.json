@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, one that failed says it did not go up, and the ring is the same value",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-sending-dom.test.tsx",
+      "test_symbol": "app.design.82: a photo being sent says the percent it has, one waiting its turn says it waits, one that failed says it did not go up, and the ring is the same value"
+    },
+    {
+      "case": "app.design.82: the album's wall reads its days along the rows, the latest first, and a photo going up shows how far it has gone > app.design.82: the bricks are in the order of the days in a grid placed along its rows, not columns that run down",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/avara-stage3-dom.test.tsx",
+      "test_symbol": "app.design.82"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:c27113bffa75a76789ff838f8e93893564693831b9d665021cd5981f3dcbbb84",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 922,
+  "scenario_id": "app.design.82",
+  "schema": 3,
+  "staging_id": "c6626c58",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.33: C-419: the status slot looks pressable and the moment the connection goes says one line over the head > app.design.33: the disc has an edge and is pressed down; the bubble is out of the flow, takes no press, is a status and goes after 3s",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.33"
+    },
+    {
+      "case": "app.design.33: C-419: the status slot looks pressable and the moment the connection goes says one line over the head > app.design.33: an app opened with no connection says nothing at the moment: the bubble is for the change",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/calendar-status-feedback-dom.test.tsx",
+      "test_symbol": "app.design.33"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:2dc07b8de5d181af3d6c92d3c339fec123f18e72746c275e03e9721f9ca07827",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 874,
+  "scenario_id": "app.design.33",
+  "schema": 3,
+  "staging_id": "74fd16ed",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

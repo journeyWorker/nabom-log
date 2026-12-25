@@ -1,0 +1,112 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: the window that still draws them lets go of them and opens the login, with no press and no request of its own",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed the person out > app.logout.13: a window woken in front after the mark went, which was sent no storage event, opens the login too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: the window that still draws the first sends none of their writes as the other when the connection comes back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: the window that still draws the first sends none of their writes as the other when it comes to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: the window that still draws the first sends none of their writes as the other when it comes back from the back/forward cache",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: 로그아웃 pressed in that window asks the server nothing, leaves no sign-out waiting and opens the app anew",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: with the mark taken and nothing heard of it, the send that runs sends nothing and the write waits",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: a refusal that comes late to the first account's window takes nothing of the other's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    },
+    {
+      "case": "app.logout.13: another window of the device signed another account in > app.logout.13: a sign-out in that window takes the first account's store and keys, and nothing of the other's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/other-account-dom.test.tsx",
+      "test_symbol": "app.logout.13"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:d648926c570204fd06395489b0d694a3a2bbbbbb6f90b5a88df1572e2f74d7f2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 163,
+  "scenario_id": "app.logout.13",
+  "schema": 3,
+  "staging_id": "b81a61aa",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

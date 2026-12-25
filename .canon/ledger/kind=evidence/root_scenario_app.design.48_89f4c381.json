@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.48: 루틴 고치기의 저장은 다른 양식처럼 한 줄 전체 길이의 단추다 > app.design.48: 루틴 고치기의 저장은 다른 양식처럼 한 줄 전체 길이의 단추다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/plan-and-day-interactions-dom.test.tsx",
+      "test_symbol": "app.design.48"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:56764cf9396d92730524cd99ff9cd8e5ee8548b6a7e1dcd0df92289daf9e7de7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 889,
+  "scenario_id": "app.design.48",
+  "schema": 3,
+  "staging_id": "df74f18e",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

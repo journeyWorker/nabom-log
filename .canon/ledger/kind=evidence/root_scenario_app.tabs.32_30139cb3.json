@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.tabs.32: the bar's slide moves the translate property it is drawn with, the progress line of the growth is on the card's face, and what shuts an open group says 접기 (the group's own mark is the turning chevron of the Accordion) > app.tabs.32: the bar's slide moves the translate property it is drawn with, the progress line of the growth is on the card's face, and what shuts an open group says 접기 (the group's own mark is the turning chevron of the Accordion)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/tabs-back-dom.test.tsx",
+      "test_symbol": "app.tabs.32"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:443b6d5bb9acb24ae1115f1cfeb00ce6232f6b6b3e15b71ed8f0cb1592d6ef9f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 397,
+  "scenario_id": "app.tabs.32",
+  "schema": 3,
+  "staging_id": "e0fc720c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.rejected.06: another account > app.rejected.06: signing out asks, then the first account's records are off the device, so the second never sees them and the first does not get them back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/rejected-flow-dom.test.tsx",
+      "test_symbol": "app.rejected.06"
+    },
+    {
+      "case": "app.rejected.06: another account > app.rejected.06: when the login lapses the first account's records stay in its own store, the second never sees them, and they are back when the first signs in again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/rejected-flow-dom.test.tsx",
+      "test_symbol": "app.rejected.06"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:1d2030ac9af4fcbf859f72c48d8a9c2e5a88adea9ae5b82f2394e0a3e02573a0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 116,
+  "scenario_id": "app.rejected.06",
+  "schema": 3,
+  "staging_id": "12218977",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

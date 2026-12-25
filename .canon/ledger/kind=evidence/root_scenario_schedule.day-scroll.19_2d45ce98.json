@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first > schedule.day-scroll.19: the first row of the list stays the first through 384, 859, 617 and 384px",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.19"
+    },
+    {
+      "case": "schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first > schedule.day-scroll.19: at the day's top it stays at the top, and the hour under the line stays under it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.19"
+    },
+    {
+      "case": "schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first > schedule.day-scroll.19: the band folded under the head: from a phone to 859px and back the head, the line and the hour under it stand; at 617px the hours are open at that hour",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.19"
+    },
+    {
+      "case": "schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first > schedule.day-scroll.19: a plan that is open with words typed in it, and words on the day's line, are there at every width",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.19"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:86ca7da0fe8e9e8bbc3d4b081fb3eb02707238c281bf34ff9f5bb4ed12fe53a8",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 19,
+  "scenario_id": "schedule.day-scroll.19",
+  "schema": 3,
+  "staging_id": "284ac68e",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

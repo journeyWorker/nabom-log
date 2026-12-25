@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.05: an end that is not after the start is not saved > schedule.time-web.05: the sentence is under the end, 저장 is off, and nothing is written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-form-dom.test.tsx",
+      "test_symbol": "schedule.time-web.05"
+    },
+    {
+      "case": "schedule.time-web.05: the fields of the page and what the rule would refuse > schedule.time-web.05: an end that is not after the start, and a last day that is not after the first, are problems; an empty end is none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.05"
+    },
+    {
+      "case": "schedule.time-web.05: the fields of the page and what the rule would refuse > schedule.time-web.05: the fields say a time, several days or all day, and a change says only what was changed",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-rules.test.ts",
+      "test_symbol": "schedule.time-web.05"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:3101c2db3491a10b44397994e18c9f448dbd61ff29d6ec08233ad47db4e536ef",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 228,
+  "scenario_id": "schedule.time-web.05",
+  "schema": 3,
+  "staging_id": "ff9fbb9a",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

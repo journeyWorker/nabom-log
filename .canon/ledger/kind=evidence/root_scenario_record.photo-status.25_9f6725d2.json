@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "record.photo-status.25: closing the sheet gives the focus to the place, and 지우기 of the last tile gives it to the one before",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-place-focus-dom.test.tsx",
+      "test_symbol": "record.photo-status.25: closing the sheet gives the focus to the place, and 지우기 of the last tile gives it to the one before"
+    },
+    {
+      "case": "record.photo-status.25: 다시 해보기 on the sheet keeps the focus on the photo's tile, also when the photo stands in it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-place-focus-dom.test.tsx",
+      "test_symbol": "record.photo-status.25: 다시 해보기 on the sheet keeps the focus on the photo's tile, also when the photo stands in it"
+    },
+    {
+      "case": "record.photo-status.25: another photo chosen on the sheet takes the focus with it into the same place",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-place-focus-dom.test.tsx",
+      "test_symbol": "record.photo-status.25: another photo chosen on the sheet takes the focus with it into the same place"
+    },
+    {
+      "case": "record.photo-status.25: 지우기 gives the focus to the tile after the erased one, passing over one that is fading out",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-place-focus-dom.test.tsx",
+      "test_symbol": "record.photo-status.25: 지우기 gives the focus to the tile after the erased one, passing over one that is fading out"
+    },
+    {
+      "case": "record.photo-status.25 record.photo-status.39: 떼기 gives the focus to the photo beside it and 되돌리기 to the one that comes back, a failed one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-status-dom.test.tsx",
+      "test_symbol": "record.photo-status.25 record.photo-status.39: 떼기 gives the focus to the photo beside it and 되돌리기 to the one that comes back, a failed one too"
+    },
+    {
+      "case": "record.photo-status.25: another photo chosen from a card's sheet leaves the focus on the card's 사진 추가, which takes no press while the photo is made small",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-status-dom.test.tsx",
+      "test_symbol": "record.photo-status.25: another photo chosen from a card's sheet leaves the focus on the card's 사진 추가, which takes no press while the photo is made small"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:5396e843f5c4c26933056abf3a7c1362be47e5eec99631bb7e51d6b11031f2af",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 18,
+  "scenario_id": "record.photo-status.25",
+  "schema": 3,
+  "staging_id": "d77d8e0b",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.design.74: with reduced motion the shell's loops are not drawn and a group opens at once > app.design.74: reduced motion: no ring on the pill of writes going up, no light on the skeleton, and the line under a group is at its new place from the first frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/shell-browser.test.ts",
+      "test_symbol": "app.design.74"
+    },
+    {
+      "case": "app.design.74: with reduced motion the shell's loops are not drawn and a group opens at once > app.design.74: without it, the skeleton's light crosses it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/shell-browser.test.ts",
+      "test_symbol": "app.design.74"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:d8e788ed9e13d85210d088e0da65e8df577f9a42ab5558233634ed77b24f1b20",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 914,
+  "scenario_id": "app.design.74",
+  "schema": 3,
+  "staging_id": "5b974f78",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.daystart.03: at half past one in the morning the day that is open is yesterday's",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/daystart-dom.test.tsx",
+      "test_symbol": "app.daystart.03: at half past one in the morning the day that is open is yesterday's"
+    },
+    {
+      "case": "app.daystart.03: today is the day the person is in > app.daystart.03: before six it is yesterday's, at six it is today's, and the calendar date of a moment does not move",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/daystart-axis.test.ts",
+      "test_symbol": "app.daystart.03"
+    },
+    {
+      "case": "app.daystart.03: today is the day the person is in > app.daystart.03: the day changes at the hour the next begins",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/daystart-axis.test.ts",
+      "test_symbol": "app.daystart.03"
+    },
+    {
+      "case": "app.daystart.03: today is the day the person is in > app.daystart.03: the line of now counts from the midnight that began the day, past 1440 in the small hours",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/daystart-axis.test.ts",
+      "test_symbol": "app.daystart.03"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:271a411d251ca4520aea3bddb6bdabe5f872999cd6b080e039cd09de3b436930",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 103,
+  "scenario_id": "app.daystart.03",
+  "schema": 3,
+  "staging_id": "538c5ba0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

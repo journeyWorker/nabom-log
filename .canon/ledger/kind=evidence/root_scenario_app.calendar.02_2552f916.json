@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: under 600px it opens the day tab on that day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/calendar-month-dom.test.tsx",
+      "test_symbol": "app.calendar.02"
+    },
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: from 600 to 839px the calendar has the whole width and a press opens the day tab",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/calendar-month-dom.test.tsx",
+      "test_symbol": "app.calendar.02"
+    },
+    {
+      "case": "app.calendar.02: a press on a day > app.calendar.02: from 840px it chooses the day for the column beside the calendar, and the calendar tab stays",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/calendar-month-dom.test.tsx",
+      "test_symbol": "app.calendar.02"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:6aa1f7fc071defde7a7f8905b4988c9882f498ee0704a14b90e469ad8b4f5504",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 371,
+  "scenario_id": "app.calendar.02",
+  "schema": 3,
+  "staging_id": "bf4837ca",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

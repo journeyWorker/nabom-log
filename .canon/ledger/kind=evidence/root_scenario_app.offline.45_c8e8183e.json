@@ -1,0 +1,94 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.offline.45: a press of 사진 받기 that is stopped > app.offline.45: the fetch in flight ends, the status is idle, and the next press goes on and saves one zip of both",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/use-photo-pack-cancel.test.tsx",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: a zip of photos goes on from the photo that failed > app.offline.45: the photo that cannot be fetched stops the zip with what was fetched kept, and the next try ends it with all five",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pack-resume.test.tsx",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: a press that is being made can be stopped > app.offline.45: while the zip is made there is 그만두기, and pressing it says so",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pack-resume.test.tsx",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: a press that is being made can be stopped > app.offline.45: when nothing is being made there is none",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pack-resume.test.tsx",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: the photos of a pack that go up > app.offline.45: the person's signal is given to each upload",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/restore-photos-stop.test.ts",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: the photos of a pack that go up > app.offline.45: an answer that says to try again leaves that photo and the ones after it for another try, not refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/restore-photos-stop.test.ts",
+      "test_symbol": "app.offline.45"
+    },
+    {
+      "case": "app.offline.45: the photos of a pack that go up > app.offline.45: a lost connection is the same",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/restore-photos-stop.test.ts",
+      "test_symbol": "app.offline.45"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:5829257ac325cf61af6c81e316c55c34279bf33a4b90ad5d290e1f738844f26a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 453,
+  "scenario_id": "app.offline.45",
+  "schema": 3,
+  "staging_id": "a54f0a53",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

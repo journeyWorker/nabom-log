@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.05: every way that opens a day anew opens it at its own place > schedule.day-scroll.05: the list opens at the day's top: the app, a day of the week, `‹ ›`, `오늘`, a day of the calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.05"
+    },
+    {
+      "case": "schedule.day-scroll.05: every way that opens a day anew opens it at its own place > schedule.day-scroll.05: the hours open an hour before now on today, an hour before the first plan on another day, at the top on a day with none at a time, by the week's days, `다음 날 보기` and `오늘`; under the head when it was seen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.05"
+    },
+    {
+      "case": "schedule.day-scroll.05: every way that opens a day anew opens it at its own place > schedule.day-scroll.05: the app opened again (a reload) is an opening, not a coming back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-opens-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.05"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:8220af4b7709ae18e090c3c5149171701ef28140e6eef8ba2a9befbb27a78453",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 5,
+  "scenario_id": "schedule.day-scroll.05",
+  "schema": 3,
+  "staging_id": "d2373a44",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:05:40.204192Z",
+  "attachments": [
+    {
+      "case": "app.pwa.16: a window that heard nothing of the update is drawn again from the newer build > app.pwa.18: the worker of a page changes under it because another window took the newer build over: the page is drawn again once the field is left",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/auto-update-browser.test.ts",
+      "test_symbol": "app.pwa.18"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:0ccc01605bcc57001245629c72aa6ba267f3176fa049384bc461bfa34cbc6a63",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 262,
+  "scenario_id": "app.pwa.18",
+  "schema": 3,
+  "staging_id": "ac24c809",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

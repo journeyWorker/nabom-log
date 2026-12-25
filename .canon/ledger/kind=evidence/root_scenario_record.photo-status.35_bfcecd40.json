@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "record.photo-status.35: a photo that cannot go now holds up only itself > record.photo-status.35: a detach the server cannot take is passed over, and the attach of the same photo behind it waits",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-line-rules-dom.test.tsx",
+      "test_symbol": "record.photo-status.35"
+    },
+    {
+      "case": "record.photo-status.35: a photo that cannot go now holds up only itself > record.photo-status.35: with a diary waiting between, the failed photo is said to have failed and the one never tried is not",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-line-rules-dom.test.tsx",
+      "test_symbol": "record.photo-status.35"
+    },
+    {
+      "case": "record.photo-status.35: a photo that cannot go now holds up only itself > record.photo-status.35: with twenty waiting and a server that is down, a try sends the files of three, each try others, and all are on the day in order once it is back",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-line-rules-dom.test.tsx",
+      "test_symbol": "record.photo-status.35"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:9decf9855dca634924386758af3377cc3ff406a498990a871d2a1132881a74b0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 26,
+  "scenario_id": "record.photo-status.35",
+  "schema": 3,
+  "staging_id": "8c5eda6c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,112 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "record.photo.26 record.photo-status.23: photos the app closed on before they were read come back as places the cell counts",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-restart-dom.test.tsx",
+      "test_symbol": "record.photo.26 record.photo-status.23: photos the app closed on before they were read come back as places the cell counts"
+    },
+    {
+      "case": "record.photo.26: a lost place says so at once, while a kept original is still being made small again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-restart-dom.test.tsx",
+      "test_symbol": "record.photo.26: a lost place says so at once, while a kept original is still being made small again"
+    },
+    {
+      "case": "record.photo.26: places another window closed on while reading are called unread once its locks go, when this one came to the front before that, and once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: places another window closed on while reading are called unread once its locks go, when this one came to the front before that, and once"
+    },
+    {
+      "case": "record.photo.26: a place a window beside this one closed on is called unread, with this one never brought to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a place a window beside this one closed on is called unread, with this one never brought to the front"
+    },
+    {
+      "case": "record.photo.26: a window behind another when the lock goes says nothing until it comes to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a window behind another when the lock goes says nothing until it comes to the front"
+    },
+    {
+      "case": "record.photo.26: a place with nothing to judge takes no lock, so another window is not turned away from its original",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a place with nothing to judge takes no lock, so another window is not turned away from its original"
+    },
+    {
+      "case": "record.photo.26: a photo this window said was not kept is not called unread as it comes to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a photo this window said was not kept is not called unread as it comes to the front"
+    },
+    {
+      "case": "record.photo.26: a judging the store never answers does not stop the next one",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a judging the store never answers does not stop the next one"
+    },
+    {
+      "case": "record.photo.26: a closed window's place is judged while another window goes on picking",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.26: a closed window's place is judged while another window goes on picking"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:d06fea9c7fb8e18f1beb5df8eb63b491ce3b4b9ba56c38f77f6cfb9a7382fccd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 179,
+  "scenario_id": "record.photo.26",
+  "schema": 3,
+  "staging_id": "eb7fd660",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

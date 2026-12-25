@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.offline.39: the files of a photo wait for the attach > app.offline.39: a waiting photo keeps the bytes and MIME types of both files on the device",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/outbox-audit-dom.test.tsx",
+      "test_symbol": "app.offline.39"
+    },
+    {
+      "case": "app.offline.39: the files of a photo wait for the attach > app.offline.39: an upload that went up and an attach that did not reach the server leave the files on the device, and the next try attaches and lets them go",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/outbox-audit-dom.test.tsx",
+      "test_symbol": "app.offline.39"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:0a7edd0fa35d0fa9e01338ac4765d927f25c216f6e13c09495a3648ec92be280",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 447,
+  "scenario_id": "app.offline.39",
+  "schema": 3,
+  "staging_id": "e50f5c76",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,76 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with the lock, one window sends, the other waits its turn, and every write goes once in the order written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/windows-dom.test.tsx",
+      "test_symbol": "app.offline.22"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: with no lock (a browser without it) every window sends, and every write still reaches the server and none is refused",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/windows-dom.test.tsx",
+      "test_symbol": "app.offline.22"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a window that never finishes loses the lock to the one that takes it, which sends the same key",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/windows-dom.test.tsx",
+      "test_symbol": "app.offline.22"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: a write the server refuses is kept as refused once, though two windows sent it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/windows-dom.test.tsx",
+      "test_symbol": "app.offline.22"
+    },
+    {
+      "case": "app.offline.22: writes sent from several windows > app.offline.22: the window that does not send hears what the other sent: its waiting rows empty, and it is told which were applied",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/windows-dom.test.tsx",
+      "test_symbol": "app.offline.22"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:c267717381d262a3369021561539f0ae37ce03396d55f4bca2dc1c6a4b9a9dda",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 430,
+  "scenario_id": "app.offline.22",
+  "schema": 3,
+  "staging_id": "5dbbd6bd",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

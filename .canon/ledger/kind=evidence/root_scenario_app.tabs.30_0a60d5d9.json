@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from > app.tabs.30: the routines opened by their address go back to the tab that stands, the day; from 840px the gear is lit alone and back goes to the tab it was opened from",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/tabs-back-dom.test.tsx",
+      "test_symbol": "app.tabs.30"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:e7dfaf712c21bf1925bb27ed0175fe37cce0446fd3c4eb53a48743cea1e3d21b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 395,
+  "scenario_id": "app.tabs.30",
+  "schema": 3,
+  "staging_id": "f79e65f0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

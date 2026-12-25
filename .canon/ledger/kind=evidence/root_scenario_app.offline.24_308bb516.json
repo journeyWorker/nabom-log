@@ -1,0 +1,67 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.offline.24: the calendar when the connection comes back > app.offline.24: the status that says it is the last seen one is gone within seconds, though each read is lost the first two times",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/reread-dom.test.tsx",
+      "test_symbol": "app.offline.24"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: now, then after 2s, 4s and so on while they still fail, and no more when one is answered",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/reread.test.ts",
+      "test_symbol": "app.offline.24"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: the waits double up to 30 seconds and stay there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/reread.test.ts",
+      "test_symbol": "app.offline.24"
+    },
+    {
+      "case": "app.offline.24: reads that failed for want of a connection are read again > app.offline.24: it goes on only while the device is online and until it is stopped, and a refusal of the server is not read again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/reread.test.ts",
+      "test_symbol": "app.offline.24"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:6fd4480a0214f4a89c607b963d72a75709f25846d5c24877420f2067f4ee534e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 432,
+  "scenario_id": "app.offline.24",
+  "schema": 3,
+  "staging_id": "56f65321",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

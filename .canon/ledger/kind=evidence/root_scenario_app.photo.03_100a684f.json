@@ -1,0 +1,76 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.photo.03 record.photo-status.40: when the device cannot keep a photo, the cell counts it and the sheet lets the person try again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pick-dom.test.tsx",
+      "test_symbol": "app.photo.03 record.photo-status.40: when the device cannot keep a photo, the cell counts it and the sheet lets the person try again"
+    },
+    {
+      "case": "app.photo.03 record.photo-status.08: a photo that takes too long is offered another one or 지우기 and no second try, and the photos that are fine go on",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pick-dom.test.tsx",
+      "test_symbol": "app.photo.03 record.photo-status.08: a photo that takes too long is offered another one or 지우기 and no second try, and the photos that are fine go on"
+    },
+    {
+      "case": "app.photo.03 app.photo.09: a photo the server could not take says why, leaves its peers attached, and only it is sent again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/photo-pick-dom.test.tsx",
+      "test_symbol": "app.photo.03 app.photo.09: a photo the server could not take says why, leaves its peers attached, and only it is sent again"
+    },
+    {
+      "case": "app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/update-guard-dom.test.tsx",
+      "test_symbol": "app.photo.03: photos that failed on one day are not made again on another day, and nothing of them is put on it"
+    },
+    {
+      "case": "app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/photo-strip-browser.test.ts",
+      "test_symbol": "app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:288356b821670a501a7c22e78bac35a324278b91acb1907d1921710f4c83c58d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 95,
+  "scenario_id": "app.photo.03",
+  "schema": 3,
+  "staging_id": "a5151589",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

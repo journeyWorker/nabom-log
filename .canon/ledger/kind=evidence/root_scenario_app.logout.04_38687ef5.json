@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that cannot take writes now leaves them to be asked about, with a connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.04"
+    },
+    {
+      "case": "app.logout.04: a connection that does not get the writes up > app.logout.04: a server that does not answer in time leaves the writes to be asked about once the wait is over",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/logout-dom.test.tsx",
+      "test_symbol": "app.logout.04"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:44164bbdc7cec7ba40f0bfa7fa8af24dd8bd597929d424c505da5c2e14ef9dc9",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 154,
+  "scenario_id": "app.logout.04",
+  "schema": 3,
+  "staging_id": "fe41ab06",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.todo-web.03: the day's numbers do not hold a to-do that was checked > schedule.todo-web.03: it is in no day: the day's total, done and bonus leave it out and it is not on the day's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.todo-web.03"
+    },
+    {
+      "case": "schedule.todo-web.03: the day's numbers do not hold a to-do that was checked > schedule.todo-web.03: a plan done before its day is still a bonus on the day it was done, and in its own day's plan",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-v3-todo-rules.test.ts",
+      "test_symbol": "schedule.todo-web.03"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:ea891ab6a118931a0c1a965b7df8b6a9bf1ce271e8fd59c34f782969419c56b1",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 48,
+  "scenario_id": "schedule.todo-web.03",
+  "schema": 3,
+  "staging_id": "f85d4cab",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

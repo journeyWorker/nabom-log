@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: the page has 종일 first; 시간 지정 opens 시작 and 끝, the end is empty until it is chosen, and the day shows the head",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-form-dom.test.tsx",
+      "test_symbol": "schedule.time-web.06"
+    },
+    {
+      "case": "schedule.time-web.06: 오후 7:30 to 9:30 is chosen on the sheet and is the head of the line on the day > schedule.time-web.06: a 7 typed on the hour column is 오전 7 until 오후 is chosen, and 오후 7 is saved as 19:00, not 7:00",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/schedule-time-form-dom.test.tsx",
+      "test_symbol": "schedule.time-web.06"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:07e677fddf49d354e2fb57229ce712e74478895f1ac2db9cf59152525269d58e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 229,
+  "scenario_id": "schedule.time-web.06",
+  "schema": 3,
+  "staging_id": "51db9bc2",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

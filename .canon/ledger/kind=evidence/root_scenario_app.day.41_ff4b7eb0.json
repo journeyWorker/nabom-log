@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "app.day.41: 열두 일정이 있는 하루를 열어도 딸린 할 일을 읽는 요청은 일정마다가 아니라 한 번이다 > app.day.41: 열두 일정이 있는 하루를 열어도 딸린 할 일을 읽는 요청은 일정마다가 아니라 한 번이다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "7d9f62460701eefdd9766a3081aece1adf991e967d7eb56629e23c09c22c1bb0",
+      "test_file": "apps/web/test/children-batch-dom.test.tsx",
+      "test_symbol": "app.day.41"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:4a19b5c9f516864b632bacb64f4c1a31882b62b024eebcaa23afcd38cd56a573",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 497,
+  "scenario_id": "app.day.41",
+  "schema": 3,
+  "staging_id": "e82ea2ab",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

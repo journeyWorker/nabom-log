@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:03:11.945818Z",
+  "attachments": [
+    {
+      "case": "schedule.day-scroll.18: from 600 to 839px the day is as it was > schedule.day-scroll.18: at 617x960 the install guide, the week and the date line stand over a list that scrolls alone, with nothing of the one scroll in it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.18"
+    },
+    {
+      "case": "schedule.day-scroll.18: late in the evening the hours open at now, whatever is under the last one > schedule.day-scroll.18: at ten in the evening at 617x960 the hour before now is under the line, and the day ends at `다음 날 보기`, as it did",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.18"
+    },
+    {
+      "case": "schedule.day-scroll.18: late in the evening the hours open at now, whatever is under the last one > schedule.day-scroll.18: at ten in the evening at 859x898 the hour before now is under the line, and the day goes on until its last hour is there",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "c306654692a7c031f146f23006f9420d7a7becf4ebd44b05ff44f20ec60773bd",
+      "test_file": "apps/web/test/day-scroll-wide-browser.test.ts",
+      "test_symbol": "schedule.day-scroll.18"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:44f884eb9d7ba5b03a5810e8823b8d14638e0e5f9f3a7dc9c559fa2d3e5165da",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 18,
+  "scenario_id": "schedule.day-scroll.18",
+  "schema": 3,
+  "staging_id": "ab9c22e0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { EmotionState } from "@nabom/domain";
 import { useEmotions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { AppBar, ErrorState, PageShell, Skeleton } from "~/shared/ui/index.ts";
+import { AppBar, ReadError, PageShell, Skeleton } from "~/shared/ui/index.ts";
 import { EmotionForm } from "./emotion-form.tsx";
 import { ADD_LINE, EmotionList, type ListFocus } from "./emotion-list.tsx";
 
@@ -68,13 +68,7 @@ export function MoodsPage() {
             className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
           >
             {status === "pending" && <Skeleton className="h-40 w-full" />}
-            {status === "error" && (
-              <ErrorState
-                title={m.errors_load_title()}
-                detail={m.errors_load_detail()}
-                onRetry={refetch}
-              />
-            )}
+            {status === "error" && <ReadError onRetry={refetch} />}
             {status === "success" && (
               <EmotionList
                 focus={focus}

@@ -16,6 +16,7 @@ import {
   ConfirmDialog,
   ErrorState,
   LocalWait,
+  ReadError,
   showToast,
   Skeleton,
   useLeaveAsk,
@@ -49,13 +50,7 @@ export function RoutineEditPanel({
   return (
     <Fade face={shown !== undefined ? "routine" : status}>
       {status === "pending" && shown === undefined && <Skeleton className="h-40 w-full" />}
-      {status === "error" && shown === undefined && (
-        <ErrorState
-          title={m.errors_load_title()}
-          detail={m.errors_load_detail()}
-          onRetry={refetch}
-        />
-      )}
+      {status === "error" && shown === undefined && <ReadError onRetry={refetch} />}
       {status === "success" && shown === undefined && (
         <ErrorState
           title={m.routine_gone()}

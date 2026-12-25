@@ -16,7 +16,7 @@ import { formatShort, monthOf, todayOf, type LocalDate } from "~/shared/lib/date
 import { openDayAnew } from "~/shared/lib/day-place.ts";
 import {
   Button,
-  ErrorState,
+  ReadError,
   Field,
   FieldError,
   FieldLabel,
@@ -194,13 +194,7 @@ function RestForm() {
     <>
       <Fade face={status} fit>
         {status === "pending" && <Skeleton className="h-24 w-full" />}
-        {status === "error" && (
-          <ErrorState
-            title={m.errors_load_title()}
-            detail={m.errors_load_detail()}
-            onRetry={refetch}
-          />
-        )}
+        {status === "error" && <ReadError onRetry={refetch} />}
         {status === "success" && (
           <form
             id={formId}

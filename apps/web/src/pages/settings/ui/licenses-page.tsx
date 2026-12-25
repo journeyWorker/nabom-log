@@ -2,7 +2,7 @@ import { useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { useBackTo } from "~/shared/lib/history/index.ts";
 import { IconArrowRight } from "~/shared/ui/art/index.ts";
-import { AppBar, ErrorState, Item, Skeleton } from "~/shared/ui/index.ts";
+import { AppBar, ReadError, Item, Skeleton } from "~/shared/ui/index.ts";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { factsOf, keyOf, type NoticeGroup } from "../model/notices.ts";
 import { useNotices } from "../model/use-notices.ts";
@@ -26,13 +26,7 @@ export function LicensesPage() {
           {groups === undefined && !isError && (
             <Skeleton aria-label={m.common_loading()} className="h-24" />
           )}
-          {groups === undefined && isError && (
-            <ErrorState
-              title={m.errors_load_title()}
-              detail={m.errors_load_detail()}
-              onRetry={retry}
-            />
-          )}
+          {groups === undefined && isError && <ReadError onRetry={retry} />}
           {groups !== undefined && (
             <SettingsGroup>
               {groups.map((group) => (

@@ -4,7 +4,7 @@ import { useLineDraft } from "~/shared/outbox/index.ts";
 import { useState } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { AddLine, AppBar, Button, Card, ErrorState, Item, Skeleton } from "~/shared/ui/index.ts";
+import { AddLine, AppBar, Button, Card, ReadError, Item, Skeleton } from "~/shared/ui/index.ts";
 import { useInvites } from "../model/use-invites.ts";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,13 +52,7 @@ export function InvitesPage() {
           className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
         >
           {invites === undefined && !isError && <Skeleton className="h-16" />}
-          {invites === undefined && isError && (
-            <ErrorState
-              title={m.errors_load_title()}
-              detail={m.errors_load_detail()}
-              onRetry={retry}
-            />
-          )}
+          {invites === undefined && isError && <ReadError onRetry={retry} />}
           {invites !== undefined && (
             <Card className="p-1.5">
               <ul className="flex flex-col gap-0.5">

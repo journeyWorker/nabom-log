@@ -21,7 +21,7 @@ import {
   AppBar,
   BottomSheet,
   DrawerTitle,
-  ErrorState,
+  ReadError,
   Item,
   ReorderList,
   SectionTitle,
@@ -115,13 +115,7 @@ export function RoutinesPage() {
       <div data-arrive>
         <Fade face={status} fit className="px-margin pt-4 [&>div]:flex [&>div]:flex-col">
           {status === "pending" && <Skeleton className="h-24 w-full" />}
-          {status === "error" && (
-            <ErrorState
-              title={m.errors_load_title()}
-              detail={m.errors_load_detail()}
-              onRetry={refetch}
-            />
-          )}
+          {status === "error" && <ReadError onRetry={refetch} />}
           {status === "success" && (
             <>
               {listed.length > 0 && (

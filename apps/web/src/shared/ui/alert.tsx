@@ -136,7 +136,7 @@ export function Alert({
 }
 
 /** The one way out of a failed read: try it again (`onRetry`, `다시 시도`), or go where it was (`exit`, a short verb). */
-type Way =
+export type Way =
   | { readonly onRetry: () => void; readonly exit?: undefined }
   | {
       readonly exit: { readonly label: string; readonly onClick: () => void };

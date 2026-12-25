@@ -4,7 +4,7 @@ import { InstallGuide } from "~/features/install-guide/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
-import { ErrorState } from "~/shared/ui/index.ts";
+import { ReadError } from "~/shared/ui/index.ts";
 import { NextDay } from "./next-day.tsx";
 
 /**
@@ -64,11 +64,7 @@ export function DayTail({
 export function DayUnread({ onReload }: { readonly onReload: () => void }) {
   return (
     <div className="px-margin">
-      <ErrorState
-        title={m.errors_load_title()}
-        detail={m.errors_load_detail()}
-        exit={{ label: m.day_reload(), onClick: onReload }}
-      />
+      <ReadError exit={{ label: m.day_reload(), onClick: onReload }} />
     </div>
   );
 }

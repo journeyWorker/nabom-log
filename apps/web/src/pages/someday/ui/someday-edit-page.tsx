@@ -12,6 +12,7 @@ import {
   DraftNote,
   ErrorState,
   LocalWait,
+  ReadError,
   MissingLine,
   PageFoot,
   PageShell,
@@ -69,7 +70,7 @@ function ItemLoader({ id }: { readonly id: string }) {
         />
       );
     return isError ? (
-      <ErrorState title={m.someday_load_title()} detail={m.errors_load_detail()} onRetry={retry} />
+      <ReadError title={m.someday_load_title()} onRetry={retry} />
     ) : (
       <Skeleton className="h-40 w-full" />
     );

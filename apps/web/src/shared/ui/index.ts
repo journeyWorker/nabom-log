@@ -1,6 +1,7 @@
 /* shadcn components: the source of each is its own file here, written by `shadcn add` or `bun run ui:add` */
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion.tsx";
 export { Alert, ErrorState, type AlertTone } from "./alert.tsx";
+export { ReadError } from "./read-error.tsx";
 export { Avatar } from "./avatar.tsx";
 export { Badge } from "./badge.tsx";
 export { Button } from "./waiting-button.tsx";

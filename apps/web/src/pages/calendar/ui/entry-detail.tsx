@@ -21,6 +21,7 @@ import {
   Button,
   ErrorState,
   PageShell,
+  ReadError,
   Skeleton,
   useStaleMark,
   usePageBack,
@@ -101,13 +102,7 @@ function EntryLoader({
               : "entry"
       }
     >
-      {plan.unreachable && (
-        <ErrorState
-          title={m.errors_load_title()}
-          detail={m.errors_load_detail()}
-          onRetry={plan.refetch}
-        />
-      )}
+      {plan.unreachable && <ReadError onRetry={plan.refetch} />}
       {result.status === "pending" && !plan.unreachable && <Skeleton className="h-40 w-full" />}
       {result.status === "success" &&
         (shown === undefined ? (

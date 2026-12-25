@@ -21,7 +21,7 @@ afterAll(async () => {
   await lab?.quit();
 });
 
-/** From before the app's own scripts: once `window.__stops` is set, the fades of a page's move are stopped at their first moment (`window.__fades`). */
+/** From before the app's own scripts: once `window.__stops` is set, all that moves by itself as a page's move begins to fade (its fades, and what a page of its own plays as it comes) is stopped at its first moment (`window.__fades`). */
 const STOPS_FADES = `(() => {
   const start = Document.prototype.startViewTransition;
   Document.prototype.startViewTransition = function (asked) {
@@ -35,7 +35,7 @@ const STOPS_FADES = `(() => {
         const look = () => {
           frame += 1;
           if (frame < 3) return requestAnimationFrame(look);
-          const fades = document.getAnimations().filter((each) => each.animationName?.startsWith("nabom-page"));
+          const fades = document.getAnimations();
           for (const each of fades) { each.pause(); each.currentTime = 0; }
           window.__fades = fades;
         };
@@ -49,6 +49,10 @@ const STILL = `!document.documentElement.matches(":active-view-transition")`;
 const HEAD = `[...document.querySelectorAll("#root [data-slot=app-bar]")].at(-1)`;
 const BACK = `${HEAD}.querySelector("button[aria-label='${m.common_back()}']")`;
 const NAME = `${HEAD}.querySelector("h1").textContent`;
+/** The last move faded the whole of the screen entered in, its head too. */
+const FADES_WHOLE = `window.__fades.some((each) => each.animationName === "nabom-page-in" && each.effect.target.id === "root")`;
+/** What a page plays as it comes has ended. */
+const SETTLED = `Promise.allSettled(document.getAnimations().filter((each) => each.effect.getComputedTiming().endTime !== Infinity).map((each) => each.finished)).then(() => true)`;
 /** What shows of the entered screen's body, 0 to 1. */
 const BODY = `(() => {
   let seen = 1;
@@ -127,7 +131,10 @@ const move = async (tab: Tab, door: string, arrives: string): Promise<Move> => {
     );
     frames.push({ head: await headOf(tab), body: await tab.evaluate<number>(BODY) });
   }
-  await tab.evaluate("for (const each of window.__fades) each.finish()");
+  // one that goes round for ever has no end to be put at
+  await tab.evaluate(
+    "for (const each of window.__fades) if (each.effect.getComputedTiming().endTime === Infinity) each.play(); else each.finish()",
+  );
   await untilTrue(tab, STILL);
   const after = await headOf(tab);
   const paper = Array.from({ length: after.arrow.length }, (_, at) => after.paper[at % 3] ?? 0);
@@ -157,13 +164,16 @@ const expectStands = (read: Move): void => {
   expect(read.body.filter((seen) => seen > 0 && seen < 1).length, said).toBeGreaterThan(5);
 };
 
-const openAt = async (path: string, width: number, height: number): Promise<Tab> => {
+/** The settings and the growth, which has the way to them. */
+const LINKS = `document.querySelector("main:not([aria-busy]) a[href^='/settings']") !== null`;
+
+const openAt = async (path: string, width: number, height: number, ready = LINKS): Promise<Tab> => {
   if (lab === undefined) throw new Error("the lab did not start");
   const tab = await lab.openWhen(
     path,
     width,
     height,
-    `document.querySelector("main:not([aria-busy]) a[href^='/settings']") !== null && document.querySelector("[data-arriving]") === null`,
+    `${ready} && document.querySelector("[data-arriving]") === null`,
     STOPS_FADES,
   );
   await untilTrue(tab, STILL);
@@ -212,6 +222,32 @@ describe("app.licenses.09: the head stands as one entered screen takes the place
     // what the month's name covered of its place is not an arrow
     expect(arrow[0]).toBeLessThan(0.5);
     expect(arrow.at(-1)).toBeCloseTo(1, 1);
+    expect(body[0]).toBe(0);
+    expect(await tab.evaluate(FADES_WHOLE)).toBe(true);
+  }, 120_000);
+
+  test("app.licenses.09: from a to-do to the place of its day, both in the column that is the whole phone", async () => {
+    const row = `document.querySelector("[data-slot=someday-rows] [data-opener]")`;
+    const tab = await openAt("/someday", 384, 778, `${row} !== null`);
+    // the list has no way back in its head
+    const opened = await move(tab, row, m.common_tab_todo());
+    expect(await tab.evaluate(FADES_WHOLE)).toBe(true);
+    expect(opened.body[0]).toBe(0);
+    const door = `[...document.querySelectorAll("#root button")].find((each) => each.textContent.trim() === ${JSON.stringify(m.someday_promote())})`;
+    await untilTrue(tab, `${door} !== undefined && ${BACK} !== null && ${STILL}`);
+    await tab.evaluate(SETTLED);
+    expectStands(await move(tab, door, m.plan_sheet_title()));
+  }, 120_000);
+
+  test("app.licenses.09: a page whose head is in another place fades whole", async () => {
+    // from 600px the settings' dialog hangs from the top and a page of its own stands in the middle
+    const tab = await openAt("/settings", 1280, 800);
+    const { body } = await move(
+      tab,
+      `document.querySelector('main a[href="/settings/export"]')`,
+      m.backup_export_title(),
+    );
+    expect(await tab.evaluate(FADES_WHOLE)).toBe(true);
     expect(body[0]).toBe(0);
   }, 120_000);
 });

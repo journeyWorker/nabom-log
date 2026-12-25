@@ -205,15 +205,18 @@
 
 /* Keep the arrival live for input; only the outgoing page is captured. The whole arrival fades in, over a paper that
    goes with the old picture. `data-page-head`: both screens have the head of an entered screen in one place
-   (`router.tsx`). Then only what is under the new head (`data-arrive`) fades in, and there is no paper between: the old
-   picture goes over a head that is whole, so what is the same in both (the bar, the arrow) is whole in every frame and
-   the names cross. */
+   (`router.tsx`). Then only what is under the new head fades in: `data-arrive`, but not one that holds the head too (the
+   side column of `Columns`). A page over the window is whole from its first moment (`PageShell` fades its own layer in
+   otherwise), and there is no paper between: the old picture goes over a head that is whole, so what is the same in both
+   (the bar, the arrow) is whole in every frame and the names cross. */
 :root:not([data-page-capture]) {
   view-transition-name: none;
 }
 :root:active-view-transition-type(page):not([data-page-capture], [data-page-head]) #root,
 :root[data-page-head]:active-view-transition-type(page):not([data-page-capture])
-  [data-arrive]:not([data-arrive] [data-arrive]) {
+  [data-arrive]:not(:has([data-slot="app-bar"])):not(
+    [data-arrive]:not(:has([data-slot="app-bar"])) [data-arrive]
+  ) {
   animation: var(--motion-enter) var(--ease-enter) both nabom-page-in;
   @media (prefers-reduced-motion: reduce) {
     animation-duration: var(--motion-fade) !important;
@@ -230,6 +233,9 @@
   background: var(--color-background);
   animation: var(--motion-enter) var(--ease-enter) both nabom-page-out;
 }
+:root[data-page-head]:active-view-transition-type(page) [data-scroll-restoration-id="page"] {
+  opacity: 1 !important;
+}
 :root[data-page-head]::view-transition-group(root) {
   background: none;
 }
@@ -240,7 +246,9 @@
 /* all three stand at their first moment until the new screen's first picture is out, then start together (`holdFades`) */
 :root[data-page-held]:active-view-transition-type(page):not([data-page-capture]) #root,
 :root[data-page-held][data-page-head]:active-view-transition-type(page):not([data-page-capture])
-  [data-arrive]:not([data-arrive] [data-arrive]) {
+  [data-arrive]:not(:has([data-slot="app-bar"])):not(
+    [data-arrive]:not(:has([data-slot="app-bar"])) [data-arrive]
+  ) {
   animation-play-state: paused;
 }
 :root[data-page-held]::view-transition-group(root),

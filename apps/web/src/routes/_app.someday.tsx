@@ -10,7 +10,10 @@ import { paneOf, TodoPage } from "~/pages/someday/index.ts";
  */
 export const Route = createFileRoute("/_app/someday")({
   component: function TodoRoute() {
-    const pathname = useRouterState({ select: (state) => state.location.pathname });
+    /* the address that is drawn, not the one the app is on its way to: a page let go before the move draws the next one would leave the list as the picture the move goes from */
+    const pathname = useRouterState({
+      select: (state) => state.matches.at(-1)?.pathname ?? "/someday",
+    });
     return (
       <>
         <TodoPage pane={paneOf(pathname)} />

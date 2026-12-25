@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다 > schedule.list-order.58: 시트가 열려 있으면 포커스가 시트 밖(본문)에 있어도 Esc는 시트의 것이고 손에 든 할 일은 그대로다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/day-held-escape-dom.test.tsx",
+      "test_symbol": "schedule.list-order.58"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:de36a33472917fa9d683492425e32137486ea7a7bb2a040a6928e2ccb079340b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 431,
+  "scenario_id": "schedule.list-order.58",
+  "schema": 3,
+  "staging_id": "e122abf3",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

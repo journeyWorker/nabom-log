@@ -1,0 +1,139 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.40: C-426: the line of the moment the connection goes is in the head that is on top, left of the status slot > app.design.40: on the month the line is in the month's head; with a day open it is in the day's head only, once, right before the slot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/offline-status-dom.test.tsx",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head of this year (10월, 오늘, the step and the settings gear) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head of another year (the long name and all the controls) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the day's page (the way back and a whole date) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: an entered screen at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head over its first frame, with the tab bar at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head of this year (10월, 오늘, the step and the settings gear) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head of another year (the long name and all the controls) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the day's page (the way back and a whole date) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: an entered screen at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the month's head over its first frame, with the tab bar at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    },
+    {
+      "case": "app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing > app.design.40: the check can fail: a line put over the name is a box that covers it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-appbar-browser.test.ts",
+      "test_symbol": "app.design.40"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:c540b037b9533063ec8743a7de0b52ba1eb2aa8b497573b2b7cb84563d2da26a",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 792,
+  "scenario_id": "app.design.40",
+  "schema": 3,
+  "staging_id": "f4bba5ec",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

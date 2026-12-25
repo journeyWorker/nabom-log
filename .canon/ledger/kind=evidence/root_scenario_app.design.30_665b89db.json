@@ -1,0 +1,139 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: no connection and waiting records: the sentence has both, the mark has the count of the records, in the colour of no connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: a refused record is the most important: error colour, its own count, and a dot that says there is more",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: waiting records alone with a connection are the info colour, and one status alone has no dot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: with a connection a write that goes up as it is pressed never makes a status",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: the status slot says the most important status, with its sentence for a name > app.design.30: the place is there and holds nothing when there is no status, and the connection coming back takes the status away",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: the sheet has the connection, the waiting records and the refused ones, and the two counts lead to the list",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a screen that draws what was last seen says it in the sheet, once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a sign-out the server has not heard is a line with 다시 시도, and it is gone when the server has heard it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: a sign-out the server is hearing is not said to wait: with a connection nothing of it is drawn while the answer is on its way",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: pressed, the slot opens a sheet with a line for each status > app.design.30: an app out of date is a line with 새로 열기",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: a reader is told once when the status changes, and not again while it stays > app.design.30: no connection is said politely once, more waiting records are not said again, a refused one is an alert",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/status-slot-dom.test.tsx",
+      "test_symbol": "app.design.30"
+    },
+    {
+      "case": "app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/update-guard-dom.test.tsx",
+      "test_symbol": "app.design.30: the server turns a build away on a read, and the page was drawn again a moment ago: the line says the app is out of date"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:bebef5c0e061a1fafcffba6aad5bb1567670f1a6db77ad1e40a126ce9f0d3073",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 782,
+  "scenario_id": "app.design.30",
+  "schema": 3,
+  "staging_id": "af15d76d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

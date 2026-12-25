@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1280×744 with the default emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/emotion-manage-browser.test.ts",
+      "test_symbol": "record.emotions.41"
+    },
+    {
+      "case": "record.emotions.41: in a wide and low window the big face stands left of the faces > record.emotions.41: at 1440×900 with the default emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/emotion-manage-browser.test.ts",
+      "test_symbol": "record.emotions.41"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:2cda43e5bcc2d7cc499e11e32017aebbc8bb222d3af73341490bf63d708dc1e0",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 245,
+  "scenario_id": "record.emotions.41",
+  "schema": 3,
+  "staging_id": "5a04a597",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

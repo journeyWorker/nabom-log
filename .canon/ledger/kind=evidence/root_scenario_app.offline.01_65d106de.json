@@ -1,0 +1,40 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.offline.01 .02 .04: a calendar seen once, then writes with no connection, then the connection back > app.offline.01 app.offline.02 app.offline.04: the last seen calendar opens with the status, two plans and a 함 wait through a reopen, and go up in the order written",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/offline-cache-dom.test.tsx",
+      "test_symbol": "app.offline.01"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:9368e31d516817eef02b9a9effcaf7da9c170054bc735ff26066afe18fdbf3e7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 374,
+  "scenario_id": "app.offline.01",
+  "schema": 3,
+  "staging_id": "d7a8f5d7",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

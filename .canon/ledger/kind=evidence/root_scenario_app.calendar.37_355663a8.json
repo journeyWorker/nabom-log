@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.calendar.37: a narrow tile in a week with a band > app.calendar.37: whatever a 72px tile holds, nothing it draws runs past its foot",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-month-dom.test.tsx",
+      "test_symbol": "app.calendar.37"
+    },
+    {
+      "case": "app.calendar.37: a narrow tile in a month with a band draws only what fits in it > app.calendar.37: at 384×854, where the face stands under the number, a month with a two-day appointment keeps a lane in every tile and today's emotion and plans stay inside its tile",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-small-tile-browser.test.ts",
+      "test_symbol": "app.calendar.37"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:2550f01bd84c439504ec324d86916ada2a4dfd575228381bfa26a6428de3b8ed",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 364,
+  "scenario_id": "app.calendar.37",
+  "schema": 3,
+  "staging_id": "b0089802",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

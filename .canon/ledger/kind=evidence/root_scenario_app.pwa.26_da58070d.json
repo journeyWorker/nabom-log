@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: a screen opened by a browser that does not say it navigates, and takes HTML, is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.26"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: HEAD of a screen is the app's page, with no body, whether or not the browser says it navigates",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.26"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.26: with nothing said of navigating, a file or what does not take HTML is still 404, and so is HTML asked by a script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.26"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:ecf9e0a9721141bb436343ea22c271188a49a32cd1796c585987c82ed3270e80",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 225,
+  "scenario_id": "app.pwa.26",
+  "schema": 3,
+  "staging_id": "e7881b3d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

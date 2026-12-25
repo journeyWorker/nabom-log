@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 1440×900 the weeks drawn while the answers are held are where the calendar puts them, the day's column beside them held from the first frame",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-open-frame-browser.test.ts",
+      "test_symbol": "app.calendar.36"
+    },
+    {
+      "case": "app.calendar.36: the calendar keeps its width and place while the app opens > app.calendar.36: at 700×900 the weeks drawn while the answers are held are where the calendar puts them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-open-frame-browser.test.ts",
+      "test_symbol": "app.calendar.36"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:09f2b5b8554f34dfce490485e1cbb73cb8b30377f8d795abf16dcb4eaa6681ce",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 363,
+  "scenario_id": "app.calendar.36",
+  "schema": 3,
+  "staging_id": "e47a1eca",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

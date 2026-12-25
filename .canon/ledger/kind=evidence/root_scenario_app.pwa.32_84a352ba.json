@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a read the waiting write does not touch, saved, does not read the device's saved reads again",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/applied-device-head.test.ts",
+      "test_symbol": "app.pwa.32"
+    },
+    {
+      "case": "app.pwa.32: the applied writes the device keeps cost what they change, and not for ever > app.pwa.32: (code review arch-043-02) a write the device kept longer than its reads are kept goes as the page opens, and is not drawn",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/applied-device-head.test.ts",
+      "test_symbol": "app.pwa.32"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:b5dfd02db18840d58f0b2be37927296fe036df2c4a2aacc3cadc2c64c64e82fd",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 231,
+  "scenario_id": "app.pwa.32",
+  "schema": 3,
+  "staging_id": "35efbc54",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

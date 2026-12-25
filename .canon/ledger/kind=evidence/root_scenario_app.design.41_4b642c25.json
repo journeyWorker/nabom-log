@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: an emotion: with nothing changed there is no room (so no gap) in the form; with a change the room cancels the form's gap and holds it inside",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/save-slot-dom.test.tsx",
+      "test_symbol": "app.design.41"
+    },
+    {
+      "case": "app.design.41: the gap before 저장 opens with the button, inside the room, and the button is brought into view once, after the room is open > app.design.41: the button is scrolled into view once, when the room has opened and nothing before, and not again 350ms later",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/save-slot-dom.test.tsx",
+      "test_symbol": "app.design.41"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-save-slot-browser.test.ts",
+      "test_symbol": "app.design.41"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length > app.design.41: gap 16px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-save-slot-browser.test.ts",
+      "test_symbol": "app.design.41"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-save-slot-browser.test.ts",
+      "test_symbol": "app.design.41"
+    },
+    {
+      "case": "app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length > app.design.41: gap 20px: closing, the line under it only moves up, and the slot leaves where the line already is",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/design-save-slot-browser.test.ts",
+      "test_symbol": "app.design.41"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:dce9f544724d4f247b70956640afe5e200b3881e43bf0da0a578ba2f9544161f",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 793,
+  "scenario_id": "app.design.41",
+  "schema": 3,
+  "staging_id": "b917ec8c",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

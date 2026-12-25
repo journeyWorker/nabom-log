@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /calendar for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /growth for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 360px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    },
+    {
+      "case": "app.calendar.42: a month of another year is named as large as this year's, its year small beside it > app.calendar.42: at 390px the head of /album for 2027-12 names the month at the display size, the year small and quiet, on one line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/month-head-browser.test.ts",
+      "test_symbol": "app.calendar.42"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:95be177cc451a4b36749decac6bc755c8f6ffef6faf9c0573c9f0031db8158f2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 369,
+  "scenario_id": "app.calendar.42",
+  "schema": 3,
+  "staging_id": "05803309",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

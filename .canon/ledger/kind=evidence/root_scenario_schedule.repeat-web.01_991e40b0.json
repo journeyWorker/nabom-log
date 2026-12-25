@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: an open plan at a time, with its note and place, is gone and its words are the days of the repeat, the same as the server makes them",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/schedule-repeat-rules.test.ts",
+      "test_symbol": "schedule.repeat-web.01"
+    },
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: an all-day plan has all-day days, and a plan that was done stays done on its own day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/schedule-repeat-rules.test.ts",
+      "test_symbol": "schedule.repeat-web.01"
+    },
+    {
+      "case": "schedule.repeat-web.01: a plan becomes the first of a repeat before the server has it > schedule.repeat-web.01: a plan done early stays done early on its day",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/schedule-repeat-rules.test.ts",
+      "test_symbol": "schedule.repeat-web.01"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:1b1faf5a66f4090e27ad8e40a6fc7f81448e8650802f0c61fc75adbd163616b6",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 13,
+  "scenario_id": "schedule.repeat-web.01",
+  "schema": 3,
+  "staging_id": "3c887256",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

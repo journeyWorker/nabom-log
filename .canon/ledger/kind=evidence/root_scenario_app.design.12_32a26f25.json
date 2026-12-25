@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.12: what a person did before the new parts is done with them > app.design.12: the sheet of 미루기 opens from a plan's detail and closes with Esc without moving the plan, and 내일 moves it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/design-base-dom.test.tsx",
+      "test_symbol": "app.design.12"
+    },
+    {
+      "case": "app.design.12: what a person did before the new parts is done with them > app.design.12: the question before a deletion is answered with 취소 (nothing is deleted) and then with 삭제 (the plan is gone)",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/design-base-dom.test.tsx",
+      "test_symbol": "app.design.12"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:bf12483520953f4408f77e75154fe94ea26fca4a41214b7c50c95791c7960440",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 764,
+  "scenario_id": "app.design.12",
+  "schema": 3,
+  "staging_id": "92a19cef",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

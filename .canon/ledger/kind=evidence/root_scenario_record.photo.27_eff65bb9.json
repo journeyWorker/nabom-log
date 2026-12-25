@@ -1,0 +1,121 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "record.photo.27 record.photo-status.40: an original left by the version before places, not made small after a restart, is a failure with another try",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-original-dom.test.tsx",
+      "test_symbol": "record.photo.27"
+    },
+    {
+      "case": "record.photo.27 record.photo-status.40: an original of a pick whose place the device did not take, not made small after a restart, is a failure with another try",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-original-dom.test.tsx",
+      "test_symbol": "record.photo.27"
+    },
+    {
+      "case": "record.photo.27: a kept original that fails again stays marked when the device cannot write the mark either",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-restart-dom.test.tsx",
+      "test_symbol": "record.photo.27: a kept original that fails again stays marked when the device cannot write the mark either"
+    },
+    {
+      "case": "record.photo.27: a photo whose original is kept is made again after a restart, in its place, without a new choice",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-restart-dom.test.tsx",
+      "test_symbol": "record.photo.27: a photo whose original is kept is made again after a restart, in its place, without a new choice"
+    },
+    {
+      "case": "record.photo.27: a place another window marked and then makes again is looked at anew, and made once that window closes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: a place another window marked and then makes again is looked at anew, and made once that window closes"
+    },
+    {
+      "case": "record.photo.27: without Web Locks, coming to the front takes nothing up, so a pick still being made small is not made twice",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: without Web Locks, coming to the front takes nothing up, so a pick still being made small is not made twice"
+    },
+    {
+      "case": "record.photo.27: a photo this window said did not get on, with no mark of it on the device, is not tried again as it comes to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: a photo this window said did not get on, with no mark of it on the device, is not tried again as it comes to the front"
+    },
+    {
+      "case": "record.photo.27: a photo kept without a place that did not get on is not tried again as the window comes to the front",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: a photo kept without a place that did not get on is not tried again as the window comes to the front"
+    },
+    {
+      "case": "record.photo.27: an original is made small by the look whose judging the store did not answer",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: an original is made small by the look whose judging the store did not answer"
+    },
+    {
+      "case": "record.photo.27: a place this window picked, tried again in another window that closes, is made here",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-places-windows-dom.test.tsx",
+      "test_symbol": "record.photo.27: a place this window picked, tried again in another window that closes, is made here"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:b330a1097e4a72c545e047fc1af9833f95d1238aca09e46ec6af4c3d9d2d4777",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 147,
+  "scenario_id": "record.photo.27",
+  "schema": 3,
+  "staging_id": "85fb3e22",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

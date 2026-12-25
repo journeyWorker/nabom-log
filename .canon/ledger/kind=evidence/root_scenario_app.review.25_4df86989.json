@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.review.25: a busy phone starts the new face's fade after the face before would have gone > app.review.25: at 390×844 the face before stays until the new one is seen, the tile never empty",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/emotion-big-face-browser.test.ts",
+      "test_symbol": "app.review.25"
+    },
+    {
+      "case": "app.review.25: a busy phone starts the new face's fade after the face before would have gone > app.review.25: back to the face before the new one is seen, that face stays whole and alone",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/emotion-big-face-browser.test.ts",
+      "test_symbol": "app.review.25"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:270f1bcb10c585c504cfb8b80d33363d5c596e93e06a0a179d8a31bb5ec26316",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 127,
+  "scenario_id": "app.review.25",
+  "schema": 3,
+  "staging_id": "1bc1dc1b",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

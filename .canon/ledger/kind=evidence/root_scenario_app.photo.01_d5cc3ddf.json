@@ -1,0 +1,103 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.photo.01 app.photo.03: the picker accepts a camera image outside the old MIME allowlist, and the words of its making and going up are on the tile",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-pick-dom.test.tsx",
+      "test_symbol": "app.photo.01 app.photo.03: the picker accepts a camera image outside the old MIME allowlist, and the words of its making and going up are on the tile"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.01: the worker uses libheif for HEIF brands but not AVIF",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_module) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.03: a missing decoder asset (codec_wasm) can be retried",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    },
+    {
+      "case": "app.photo.01: a photo is made small on a phone's browser, whatever its size > app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.01"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:5a4fdbc11cbf956c8c1da640e7a6a2c23572b7b413a0209825069ca7dd6917f7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 83,
+  "scenario_id": "app.photo.01",
+  "schema": 3,
+  "staging_id": "cf5ebaea",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

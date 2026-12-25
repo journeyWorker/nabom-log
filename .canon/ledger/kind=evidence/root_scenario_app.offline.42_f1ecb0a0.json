@@ -1,0 +1,121 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: no connection: the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the store is busy (503): the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the store failed (500): the last person",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the login ran out (401): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: no login (401): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: the invite was withdrawn (403): nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: who the device opens for > app.offline.42: another refusal: nobody, the error is the login's to hear",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/viewer-fallback.test.ts",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: STORE_UNAVAILABLE keeps the last person's calendar",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/whoami-5xx-dom.test.tsx",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: the end of the login that comes late (the calendar has settled on its month by then) still opens the login screen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/whoami-5xx-dom.test.tsx",
+      "test_symbol": "app.offline.42"
+    },
+    {
+      "case": "app.offline.42: a server that cannot answer who is signed in does not send the person to the login > app.offline.42: MEMBER_DENIED (the invite was withdrawn) opens the screen that says so, not the calendar that was seen",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/whoami-5xx-dom.test.tsx",
+      "test_symbol": "app.offline.42"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:3856c9143be618c5c729efbab0588641b515a466f683ce8f4b441d1227618b2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 409,
+  "scenario_id": "app.offline.42",
+  "schema": 3,
+  "staging_id": "9659d5e9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

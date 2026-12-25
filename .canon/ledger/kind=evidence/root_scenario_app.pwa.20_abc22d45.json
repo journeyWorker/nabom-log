@@ -1,0 +1,85 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script of the build is the script",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.20"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a script the build does not have is 404 and never the app's page, for a page or a service worker that loads it",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.20"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a file that is not a screen and not in the build is 404",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.20"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: a screen opened by its address is the app's page",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.20"
+    },
+    {
+      "case": "the production Worker: the build's files, the app's page and the server's paths > app.pwa.20: the server's paths are the server's, a navigation to one too",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/api/test/assets-routing.test.ts",
+      "test_symbol": "app.pwa.20"
+    },
+    {
+      "case": "app.pwa.20: a worker of a build whose file is gone is not installed > app.pwa.20: the worker's cache is not filled with the app's page under the name of a script the server does not have",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/stale-build-browser.test.ts",
+      "test_symbol": "app.pwa.20"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:37aa2a76f982a7a2bde0d664f49741f96e3d8be097b9fcf856cb24c9b22ddb2e",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 219,
+  "scenario_id": "app.pwa.20",
+  "schema": 3,
+  "staging_id": "97e03fc0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

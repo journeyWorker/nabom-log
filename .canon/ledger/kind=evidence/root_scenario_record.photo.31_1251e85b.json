@@ -1,0 +1,58 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "record.photo.31: the database with the places of picked photos, and the build before it > record.photo.31: a database of the build before opens with its originals, and takes places",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/store-version-dom.test.ts",
+      "test_symbol": "record.photo.31"
+    },
+    {
+      "case": "record.photo.31: the database with the places of picked photos, and the build before it > record.photo.31: the build before opens the newer database, reads and writes it, and leaves the places",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/store-version-dom.test.ts",
+      "test_symbol": "record.photo.31"
+    },
+    {
+      "case": "record.photo.31: the database with the places of picked photos, and the build before it > record.photo.31: a window of the build before that stayed open lets go for the upgrade and goes on working",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/store-version-dom.test.ts",
+      "test_symbol": "record.photo.31"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:b3fda8659664d8e265a17549140ad76795de19e3d2d9dd6e88b35c26a2d1972d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 151,
+  "scenario_id": "record.photo.31",
+  "schema": 3,
+  "staging_id": "e7fff548",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,76 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.calendar.35: the marks a small tile holds > app.calendar.35: a 72px tile draws its number, one line of places and the marks that still fit, the dots before the pen arrow before the photo; a narrow one counts the face's line",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-month-dom.test.tsx",
+      "test_symbol": "app.calendar.35"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-small-tile-browser.test.ts",
+      "test_symbol": "app.calendar.35"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-small-tile-browser.test.ts",
+      "test_symbol": "app.calendar.35"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 384×854, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-small-tile-browser.test.ts",
+      "test_symbol": "app.calendar.35"
+    },
+    {
+      "case": "app.calendar.35: a tile of the small month draws only what fits in it > app.calendar.35: on the screen of its own at 411×866, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/calendar-small-tile-browser.test.ts",
+      "test_symbol": "app.calendar.35"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:4c19db51dffa618f1d85fa54782cf1b4f5a1887082f98442d3ea13337ac4ac9b",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 362,
+  "scenario_id": "app.calendar.35",
+  "schema": 3,
+  "staging_id": "d45b3f89",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

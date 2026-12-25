@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "schedule.month.12: the titles and the bands > schedule.month.12: a wide cell writes the appointment's title alone, and only the appointment over two days has a band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-hide-todo-dom.test.tsx",
+      "test_symbol": "schedule.month.12"
+    },
+    {
+      "case": "schedule.month.12: the titles and the bands > schedule.month.12: a month whose only plan over two days is a to-do has no line of bands, so its cells keep their room",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-hide-todo-dom.test.tsx",
+      "test_symbol": "schedule.month.12"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:a2c7c3cee5ef895a56a17a0bb5dba565c96f6dad982addcd8fa680d14372dfb2",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 128,
+  "scenario_id": "schedule.month.12",
+  "schema": 3,
+  "staging_id": "a7d78cb8",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

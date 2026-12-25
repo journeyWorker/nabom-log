@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.photo.04: 올라간 사진의 타일은 서버의 그림이 올 때까지 보이던 그림을 그대로 보이고, 다른 사진의 타일이 되면 옛 그림을 남기지 않는다 > app.photo.04: 올라간 사진의 타일은 서버의 그림이 올 때까지 보이던 그림을 그대로 보이고, 다른 사진의 타일이 되면 옛 그림을 남기지 않는다",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/photo-tiles-dom.test.tsx",
+      "test_symbol": "app.photo.04"
+    },
+    {
+      "case": "app.photo.04: how much of a photo has gone up > app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server's answer ends the upload",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/e2e-junit.xml",
+      "sha256": "5dbfc613ee0474653a42c74141c87d701f20048606093c40a567dc714fcf4f61",
+      "test_file": "apps/web/test/photo-reduce-browser.test.ts",
+      "test_symbol": "app.photo.04"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:5fcf923883e8778638210806f897737da013ef951024b2e261b02abd1d6ab5e3",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 85,
+  "scenario_id": "app.photo.04",
+  "schema": 3,
+  "staging_id": "1dd8337d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

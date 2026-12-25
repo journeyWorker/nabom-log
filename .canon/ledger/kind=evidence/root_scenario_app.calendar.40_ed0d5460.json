@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a 72px tile with a face under its number and a band's lane draws a line of places first, then the dots in the room left; the face's line does not fit",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-cell-words-dom.test.tsx",
+      "test_symbol": "app.calendar.40"
+    },
+    {
+      "case": "app.calendar.40: a narrow tile gives its room to the plans before the routines > app.calendar.40: a week whose days no band crosses keeps no lane, though the month has a band",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/calendar-cell-words-dom.test.tsx",
+      "test_symbol": "app.calendar.40"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:f116d9e04fcaa73e2c81e29c8cc33b31afda652bc99dd571996c3b821b04edb7",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 367,
+  "scenario_id": "app.calendar.40",
+  "schema": 3,
+  "staging_id": "cc621831",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

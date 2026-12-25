@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.39: C-425: no connection is said only when the server could not be reached > app.design.39: the growth tab opened again with its months kept on the device asks the first page with no cursor and says nothing of the connection",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/offline-status-dom.test.tsx",
+      "test_symbol": "app.design.39"
+    },
+    {
+      "case": "app.design.39: C-425: no connection is said only when the server could not be reached > app.design.39: a read the server answers with a refusal (422) is not a missing connection: the slot is empty and the line does not come",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/offline-status-dom.test.tsx",
+      "test_symbol": "app.design.39"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:a67bf854f1fe8b72e63ca3932b80097cf9ad5c0edbb8530f45da7a877c90f13d",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 791,
+  "scenario_id": "app.design.39",
+  "schema": 3,
+  "staging_id": "b8af18c9",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

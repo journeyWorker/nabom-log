@@ -1,0 +1,49 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T07:31:58.403068Z",
+  "attachments": [
+    {
+      "case": "app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it > app.design.27: the day's page opened by its address has the date's heading, which can be focused and draws no ring",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.27"
+    },
+    {
+      "case": "app.design.27: C-416: a screen starts with its title in focus and no ring; Tab goes on from it > app.design.27: a page of the forms (쉬기) starts with its title in focus",
+      "format": "junit",
+      "outcome": "passed",
+      "path": "test-results/unit-junit.xml",
+      "sha256": "720a6bd8e49d276b74a40d86a60709f6ca819d172979fd3d8c28d1f2901ea633",
+      "test_file": "apps/web/test/screen-controls-dom.test.tsx",
+      "test_symbol": "app.design.27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:ecb0057d2284c49769511517249384b70a671c909247432f6197ec3eaaddb509",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51745912015"
+  },
+  "evidence_note": {
+    "summary": "passed in the full CI run"
+  },
+  "evidence_sha": "a938f7a73dfbc7cfc620ca4be2ba831c8e16423d",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 779,
+  "scenario_id": "app.design.27",
+  "schema": 3,
+  "staging_id": "ec1ff60d",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

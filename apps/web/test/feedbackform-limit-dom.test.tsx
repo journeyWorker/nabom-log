@@ -61,11 +61,10 @@ describe("app.feedbackform.10: only what this person sent is on the list", () =>
         });
       },
     });
-    const { user } = await openApp("/feedback-sent");
+    await openApp("/feedback-sent");
     expect(await screen.findByText(m.feedback_sent_empty())).toBeTruthy();
     expect(screen.queryByText("다른 사람이 보낸 불편")).toBeNull();
     expect(screen.queryAllByRole("listitem")).toEqual([]);
-    void user;
   });
 });
 
@@ -323,6 +322,5 @@ describe("app.feedbackform.21: the card of a report the day's limit turned away"
       false,
     );
     expect(later.queryByText(m.rejected_resend_tomorrow())).toBeNull();
-    void user;
   });
 });

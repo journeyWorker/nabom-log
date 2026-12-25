@@ -488,7 +488,6 @@ describe("app.feedbackform.14: the send is under the words and what goes along i
     expect(
       within(send().parentElement as HTMLElement).getByText(m.feedback_need_kind()),
     ).toBeTruthy();
-    void user;
   });
 });
 
@@ -513,7 +512,6 @@ describe("app.feedbackform.15: the words field and its count", () => {
     expect(field().getAttribute("maxlength")).toBe("4000");
     expect(field().style.maxHeight).toBe("calc(8lh + 1.5rem)");
     expect(field().style.overflowY).toBe("auto");
-    void user;
   });
 });
 

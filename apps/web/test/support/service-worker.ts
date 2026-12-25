@@ -231,8 +231,12 @@ export const startWorker = async (dist: string): Promise<Worker> => {
   };
 
   return {
-    install: async () => void (await dispatch("install", {})),
-    activate: async () => void (await dispatch("activate", {})),
+    install: async () => {
+      await dispatch("install", {});
+    },
+    activate: async () => {
+      await dispatch("activate", {});
+    },
     message: (data) => {
       listeners.get("message")?.forEach((listener) => listener({ data }));
     },

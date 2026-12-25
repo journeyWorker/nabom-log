@@ -64,7 +64,9 @@ describe("app.offline.45: a press of 사진 받기 that is stopped", () => {
     expect(api.saved).not.toHaveBeenCalled();
 
     hang = false;
-    await act(async () => void (await result.current.press()));
+    await act(async () => {
+      await result.current.press();
+    });
     expect(api.saved).toHaveBeenCalledTimes(1);
     expect(result.current.status).toEqual({ kind: "done", count: 2, missing: 0 });
   });

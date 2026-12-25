@@ -100,7 +100,7 @@ export function GlideMark({
       return;
     // where it is seen now, with no transition; then the transition runs from there to its own place
     element.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
-    void element.offsetWidth;
+    element.getBoundingClientRect();
     element.style.transition = "";
     element.style.transform = "none";
   };

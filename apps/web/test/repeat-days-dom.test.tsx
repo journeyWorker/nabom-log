@@ -41,7 +41,9 @@ const EVERY_DAY = {
 const writeRepeat = async (): Promise<void> => {
   // dynamic on purpose, as `openApp`'s are: the store is the open launch's own
   const { enqueue } = await import("~/shared/outbox/index.ts");
-  await act(async () => void (await enqueue(SEED_OWNER, "plan-series.create", EVERY_DAY)));
+  await act(async () => {
+    await enqueue(SEED_OWNER, "plan-series.create", EVERY_DAY);
+  });
 };
 
 describe("a repeat that waits on the device", () => {

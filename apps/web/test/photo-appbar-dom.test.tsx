@@ -137,7 +137,9 @@ describe("record.photo-status.38: what is for the server alone", () => {
     await slotButton(said(m.sync_offline(), m.sync_pending({ count: 1 })));
     // dynamic on purpose: the open launch's own module
     const { erasePhoto } = await import("~/shared/outbox/index.ts");
-    await act(async () => void (await erasePhoto(OWNER, id, 5000)));
+    await act(async () => {
+      await erasePhoto(OWNER, id, 5000);
+    });
     expect(await deviceOf().outbox.count()).toBe(1);
     await slotButton(m.sync_offline());
   });

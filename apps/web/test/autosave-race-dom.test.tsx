@@ -53,10 +53,14 @@ test.each(["line", "diary"])("%s: fast typing only writes the last draft", async
       draftKey: `${kind}:2026-11-29`,
     }),
   );
-  await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(0);
+  });
   for (let length = 1; length <= 32; length++)
     act(() => result.current.onChange("글".repeat(length)));
-  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(500);
+  });
   expect(drafts.save).toHaveBeenCalledTimes(1);
   expect(drafts.save).toHaveBeenLastCalledWith("usr_a", `${kind}:2026-11-29`, "글".repeat(32));
 });
@@ -66,11 +70,17 @@ test("a slow draft write is followed by only the latest waiting text", async () 
   drafts.save.mockImplementationOnce(() => promise);
   const { result } = field(async () => false);
   act(() => result.current.onChange("A"));
-  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(500);
+  });
   act(() => result.current.onChange("AB"));
-  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(500);
+  });
   act(() => result.current.onChange("ABC"));
-  await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(500);
+  });
   expect(drafts.save).toHaveBeenCalledTimes(1);
   await act(async () => resolve(undefined));
   expect(drafts.save).toHaveBeenCalledTimes(2);
@@ -82,13 +92,19 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     const { promise: kept, resolve } = Promise.withResolvers<boolean>();
     const save = vi.fn((text: string) => (text === "A" ? kept : Promise.resolve(true)));
     const { result } = field(save);
-    await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
     act(() => result.current.onChange("A"));
-    await act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS)));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS);
+    });
     expect(save).toHaveBeenCalledWith("A");
     // B's draft is kept after the shorter draft delay, before its outbox save starts.
     act(() => result.current.onChange("AB"));
-    await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
     expect(drafts.save).toHaveBeenLastCalledWith("usr_a", "line:2026-11-29", "AB");
     drafts.clear.mockClear();
     await act(async () => {
@@ -101,7 +117,9 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
   test("app.offline.47: leaving immediately keeps the draft even when the outbox cannot keep the write", async () => {
     const save = vi.fn(async () => false);
     const { result, unmount } = field(save);
-    await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
     act(() => result.current.onChange("남은 글"));
     unmount();
     expect(drafts.save).toHaveBeenCalledWith("usr_a", "line:2026-11-29", "남은 글");
@@ -117,7 +135,10 @@ test("record.memo.11: a memo this device has sent, or typed and took back, gives
     ({ held }: { readonly held: string }) => useAutosavedText({ ...memo, held }),
     { initialProps: { held: "처음" } },
   );
-  const rest = () => act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS)));
+  const rest = () =>
+    act(async () => {
+      await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS);
+    });
   await rest();
   act(() => result.current.onChange("처음 글"));
   rerender({ held: "아직 모르는 글" });

@@ -47,7 +47,9 @@ test("app.pwa.13: a newer build that is ready while a restore's photos go up wai
   await vi.waitFor(() => expect(restore.upload).toHaveBeenCalledTimes(1));
 
   const build = await aNewBuildIsReady();
-  await act(async () => void (await new Promise((resolve) => setTimeout(resolve, 50))));
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  });
   expect(build.tookOver()).toBe(false);
 
   await act(async () => sent.resolve(tally));

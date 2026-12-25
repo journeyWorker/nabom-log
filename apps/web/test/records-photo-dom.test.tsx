@@ -137,7 +137,9 @@ const eraseElsewhere = async (line: HTMLElement): Promise<void> => {
   );
   // dynamic on purpose, as `openApp`'s are: the store is the open launch's own
   const { deleteRejected } = await import("~/shared/outbox/index.ts");
-  await act(async () => void (await deleteRejected(row?.owner ?? "", row?.id ?? 0)));
+  await act(async () => {
+    await deleteRejected(row?.owner ?? "", row?.id ?? 0);
+  });
 };
 
 describe("record.photo-status.19 .20: a photo the server refused", () => {

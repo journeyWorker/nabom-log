@@ -14,7 +14,7 @@ waive:
 
 # 하루 화면을 앱 바 아래 한 스크롤로
 
-Source: `.canon/changes/day-one-scroll/design.md`
+Source: `docs/design/decisions/decisions.gen.md#decision-d145`, `docs/design/decisions/decisions.gen.md#decision-d146`, `docs/design/decisions/decisions.gen.md#decision-d147`, `docs/design/decisions/decisions.gen.md#decision-d148`, `.canon/changes/day-one-scroll/design.md`
 
 ## Intent
 

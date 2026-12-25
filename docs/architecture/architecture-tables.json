@@ -2265,26 +2265,26 @@
     {
       "id": "r01",
       "item": "TypeScript",
-      "pinned": "7.1.0-beta",
-      "rationale": "dependency-cruiser 18.8+, `@effect/tsgo` 0.73.4, vite-plus 1.8.0이 모두 이 버전을 지원한다. latest인 7.0.2에서는 dependency-cruiser가 native compiler를 쓰지 못한다"
+      "pinned": "7.1.2",
+      "rationale": "dependency-cruiser 18.8+, `@effect/tsgo` 0.79.0, vite-plus 1.11.1이 모두 이 버전을 지원한다. 7.0.x에서는 dependency-cruiser가 native compiler를 쓰지 못한다"
     },
     {
       "id": "r02",
       "item": "effect와 `@effect/*`",
-      "pinned": "4.1.5",
+      "pinned": "4.2.2",
       "rationale": "함께 올린다"
     },
     {
       "id": "r03",
       "item": "`@effect/tsgo`",
-      "pinned": "0.73.4",
-      "rationale": "TypeScript 7.1.0-beta와 Oxlint 1.94까지 지원한다"
+      "pinned": "0.79.0",
+      "rationale": "`prepare`의 `effect-tsgo patch --typescript --oxlint --tsrs`가 `tsc`, oxlint, tsrs를 함께 고친다. `--tsrs`가 없으면 `vp lint`는 Effect 규칙을 하나도 보지 않고 통과한다. 고치는 package는 `trustedDependencies`에 적는다. 그래야 bun의 globalStore를 켠 곳에서 다른 checkout의 파일이 바뀌지 않는다"
     },
     {
       "id": "r04",
       "item": "vite-plus",
-      "pinned": "1.8.0",
-      "rationale": "oxlint 1.94.0, oxfmt 0.79.0, vitest 5.1.1을 pin한다. 이 셋을 따로 올리지 않는다"
+      "pinned": "1.11.1",
+      "rationale": "oxlint 1.98.0, oxfmt 0.83.0, tsrs 7.1.0-rc.5, vitest 5.1.2를 pin한다. 이 넷을 따로 올리지 않는다"
     },
     {
       "id": "r05",

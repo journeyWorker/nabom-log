@@ -565,10 +565,10 @@
 
 | 무엇 | 고정 | 이유 |
 | --- | --- | --- |
-| <a id="toolchain-r01"></a>TypeScript | 7.1.0-beta | dependency-cruiser 18.8+, `@effect/tsgo` 0.73.4, vite-plus 1.8.0이 모두 이 버전을 지원한다. latest인 7.0.2에서는 dependency-cruiser가 native compiler를 쓰지 못한다 |
-| <a id="toolchain-r02"></a>effect와 `@effect/*` | 4.1.5 | 함께 올린다 |
-| <a id="toolchain-r03"></a>`@effect/tsgo` | 0.73.4 | TypeScript 7.1.0-beta와 Oxlint 1.94까지 지원한다 |
-| <a id="toolchain-r04"></a>vite-plus | 1.8.0 | oxlint 1.94.0, oxfmt 0.79.0, vitest 5.1.1을 pin한다. 이 셋을 따로 올리지 않는다 |
+| <a id="toolchain-r01"></a>TypeScript | 7.1.2 | dependency-cruiser 18.8+, `@effect/tsgo` 0.79.0, vite-plus 1.11.1이 모두 이 버전을 지원한다. 7.0.x에서는 dependency-cruiser가 native compiler를 쓰지 못한다 |
+| <a id="toolchain-r02"></a>effect와 `@effect/*` | 4.2.2 | 함께 올린다 |
+| <a id="toolchain-r03"></a>`@effect/tsgo` | 0.79.0 | `prepare`의 `effect-tsgo patch --typescript --oxlint --tsrs`가 `tsc`, oxlint, tsrs를 함께 고친다. `--tsrs`가 없으면 `vp lint`는 Effect 규칙을 하나도 보지 않고 통과한다. 고치는 package는 `trustedDependencies`에 적는다. 그래야 bun의 globalStore를 켠 곳에서 다른 checkout의 파일이 바뀌지 않는다 |
+| <a id="toolchain-r04"></a>vite-plus | 1.11.1 | oxlint 1.98.0, oxfmt 0.83.0, tsrs 7.1.0-rc.5, vitest 5.1.2를 pin한다. 이 넷을 따로 올리지 않는다 |
 | <a id="toolchain-r05"></a>dependency-cruiser | 18.9.0 | 위 |
 | <a id="toolchain-r06"></a>drizzle-orm, drizzle-kit | 1.0.0-rc.6 | latest인 0.45.4에는 Effect driver가 없다 |
 | <a id="toolchain-r07"></a>better-auth, `@better-auth/drizzle-adapter` | 1.7.28 | drizzle rc를 peer로 받는다 |

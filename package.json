@@ -35,7 +35,7 @@
     "deploy:track": "bun tools/deploy-track.ts",
     "setup:posthog-logs": "bun tools/setup-posthog-logs.ts",
     "ui:add": "bun tools/ui-add.ts",
-    "prepare": "effect-tsgo patch --typescript --oxlint && bun run i18n:compile"
+    "prepare": "effect-tsgo patch --typescript --oxlint --tsrs && bun run i18n:compile"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
@@ -70,12 +70,12 @@
   },
   "packageManager": "bun@1.5.0",
   "catalog": {
-    "typescript": "^7.1.0-beta",
-    "effect": "^4.1.5",
-    "@effect/sql-d1": "^4.1.5",
-    "@effect/vitest": "^4.1.5",
-    "@effect/platform-browser": "^4.1.5",
-    "@effect/tsgo": "^0.73.4",
+    "typescript": "^7.1.2",
+    "effect": "^4.2.2",
+    "@effect/sql-d1": "^4.2.2",
+    "@effect/vitest": "^4.2.2",
+    "@effect/platform-browser": "^4.2.2",
+    "@effect/tsgo": "^0.79.0",
     "@effect/language-service": "^0.87.5",
     "dependency-cruiser": "^18.9.0",
     "ajv": "^8.20.0",
@@ -89,8 +89,8 @@
     "exifreader": "^4.57.0",
     "libheif-js": "^1.23.7",
     "@date-fns/tz": "^1.5.0",
-    "vite-plus": "^1.8.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.3.8001",
+    "vite-plus": "^1.11.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001",
     "drizzle-orm": "^1.0.0-rc.6",
     "drizzle-kit": "^1.0.0-rc.6",
     "better-auth": "^1.7.28",
@@ -103,12 +103,12 @@
     "@cloudflare/workers-types": "^5.20261125.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/router-plugin": "^1.169.0",
-    "@tanstack/react-query": "^5.108.4",
-    "@tanstack/react-query-persist-client": "^5.108.4",
-    "@tanstack/query-async-storage-persister": "^5.108.4",
-    "zustand": "^5.1.0",
+    "@tanstack/react-router": "^1.172.0",
+    "@tanstack/router-plugin": "^1.170.2",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-query-persist-client": "^5.108.9",
+    "@tanstack/query-async-storage-persister": "^5.108.9",
+    "zustand": "^5.1.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "tw-animate-css": "^1.4.0",
@@ -142,5 +142,15 @@
     "fake-indexeddb": "^6.2.8",
     "@inlang/paraglide-js": "^3.2.2",
     "@inlang/plugin-message-format": "^4.6.2"
-  }
+  },
+  "trustedDependencies": [
+    "@oxlint/binding-darwin-arm64",
+    "@oxlint/binding-linux-x64-gnu",
+    "@tsrs/darwin-arm64",
+    "@tsrs/linux-x64-gnu",
+    "@typescript/typescript-darwin-arm64",
+    "@typescript/typescript-linux-x64",
+    "oxlint",
+    "workerd"
+  ]
 }

@@ -342,4 +342,4 @@ Source: `docs/design/decisions/decisions.gen.md#decision-d150`
 - 하루 화면의 배치와 달력 칸.
 - 창끼리 진행과 실패를 알리는 것. 올리는 중과 보내기 실패는 보낸 창만 알고, 다른 창에는 올리는 중으로 보인다.
 
-Approved: journey 2026-12-23T10:01:42Z (approval) — "clean plan review: round 3 approve, no open blocker (review 01MAH5FYJETYRWB5S26T5ZA0VB)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAH5FYJETYRWB5S26T5ZA0VB) (code tree 5faaef61b24696aaad025f1fac123304302789e6) (brief sha256:81a1e835484e4bcc1bb79106a583337dbb4d9d922a5ffcbe51c05a15cac30f80)
+Approved: journey 2026-12-25T07:43:38Z (approval) — "clean plan review: round 5 approve, no open blocker (review 01MAHSMYS08B3F2PZ813CZH714)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAHSMYS08B3F2PZ813CZH714) (code tree dc11dcb069f543e78fdcf458a2af4563a5c60a5f) (brief sha256:2078cf7a13e0563df6473cf1a5b070e2b11e2dd1271098c05d00a2af40c08b7f)

@@ -129,7 +129,13 @@ export function AppBar({
         )}
       >
         {back && (
-          <IconButton variant="ghost" label={backLabel} onClick={onBack}>
+          <IconButton
+            variant="ghost"
+            label={backLabel}
+            onClick={onBack}
+            /* a move between two screens that have the arrow in one place leaves the head standing (`app/router.tsx`) */
+            data-way-back={backIcon === "arrow" ? "" : undefined}
+          >
             {backIcon === "close" ? <IconClose size={24} /> : <IconArrowLeft size={24} />}
           </IconButton>
         )}

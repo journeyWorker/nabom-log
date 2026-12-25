@@ -17,6 +17,24 @@ let drawn: ParsedLocation | undefined;
 let holding = 0;
 
 /**
+ * Where the head of an entered screen stands in the window: the corner of its bar and of the arrow of its way back.
+ * None: the screen drawn has no such head (a tab's first screen, a page beside another). The last one is the one seen: a
+ * page over a screen comes after it.
+ */
+const headPlace = (): string | undefined => {
+  const arrow = [...document.querySelectorAll("#root [data-slot=app-bar] [data-way-back]")].at(-1);
+  const bar = arrow?.closest("[data-slot=app-bar]");
+  if (arrow === undefined || bar === null || bar === undefined) return undefined;
+  return [bar, arrow]
+    .map((each) => each.getBoundingClientRect())
+    .map(({ x, y }) => `${x},${y}`)
+    .join(" ");
+};
+
+/** `headPlace` of the screen that is left, as its picture is taken, until the screen entered is drawn. */
+let leftHead: string | undefined;
+
+/**
  * Holds both fades of a page transition at their first moment, the screen before still whole, until the new screen's first
  * picture is on the display. The clock of an animation goes from the frame that starts it, and that frame is the one that
  * lays out and draws the whole new screen: on a phone it was shown up to 100ms later, with most of the fade gone by.
@@ -49,6 +67,8 @@ export const router = createRouter({
         (toLocation.pathname === "/album" || toLocation.pathname === "/growth") &&
         drawn.searchStr !== toLocation.searchStr;
       if (drawn.pathname === toLocation.pathname && !changedMonth) return false;
+      leftHead = headPlace();
+      document.documentElement.removeAttribute("data-page-head");
       document.documentElement.setAttribute("data-page-capture", "");
       return ["page"];
     },
@@ -70,6 +90,15 @@ router.subscribe("onBeforeRouteMount", ({ toLocation }) => {
   if (!document.documentElement.hasAttribute("data-page-capture")) return;
   document.documentElement.removeAttribute("data-page-capture");
   holdFades();
+});
+
+// The new screen is in the document with its scroll put back, still inside the transition's update: nothing of it has been
+// shown. Its head stands (`data-page-head`, `index.css`) when it is where the head of the screen before was. A move that
+// another has overtaken does not come here, so it says nothing of the one that goes on.
+router.subscribe("onRendered", () => {
+  if (leftHead === undefined) return;
+  document.documentElement.toggleAttribute("data-page-head", leftHead === headPlace());
+  leftHead = undefined;
 });
 
 declare module "@tanstack/react-router" {

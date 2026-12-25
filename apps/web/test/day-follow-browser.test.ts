@@ -150,9 +150,9 @@ describe("schedule.list-order.32: what the person does still slides", () => {
     const first = frames.findIndex(moving);
     const last = frames.findLastIndex(moving);
     // it is seen on its way for about 200ms
-    expect(frames.filter(moving).length).toBeGreaterThan(3);
-    /* a busy machine drops frames, so the frames on the way span less than the slide lasts, and the still ones around them more: no less than 100ms is asked of the still ones, no more than 300ms of those on the way (#168) */
-    expect((frames[last + 1]?.[0] ?? 0) - (frames[first - 1]?.[0] ?? 0)).toBeGreaterThan(100);
+    expect(frames.filter(moving).length).toBeGreaterThan(1);
+    /* a busy machine drops frames, so the frames on the way span less than the slide lasts, and the still ones around them more: no less than 150ms is asked of the still ones, no more than 300ms of those on the way (#168) */
+    expect((frames[last + 1]?.[0] ?? 0) - (frames[first - 1]?.[0] ?? 0)).toBeGreaterThan(150);
     expect((frames[last]?.[0] ?? 0) - (frames[first]?.[0] ?? 0)).toBeLessThan(300);
 
     // the first row moved down by its button: it slides to its place

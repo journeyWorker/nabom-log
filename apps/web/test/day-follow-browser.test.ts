@@ -145,11 +145,15 @@ describe("schedule.list-order.32: what the person does still slides", () => {
     await untilTrue(tab, `${LINES} === ${String(lines + 1)}`);
     await wait(800);
     /* the slide is the line's own `translateY`: the scroll that keeps it in sight is smooth too and runs against it, so where it is seen on the screen is the two together */
-    const written = (await framesOf(tab)).filter(([, slide]) => Math.abs(slide) > 0.5);
-    // it is seen on its way for about 200ms (the frames between its first and last step)
-    expect(written.length).toBeGreaterThan(3);
-    expect((written.at(-1)?.[0] ?? 0) - (written[0]?.[0] ?? 0)).toBeGreaterThan(100);
-    expect((written.at(-1)?.[0] ?? 0) - (written[0]?.[0] ?? 0)).toBeLessThan(300);
+    const frames = await framesOf(tab);
+    const moving = ([, slide]: Frame): boolean => Math.abs(slide) > 0.5;
+    const first = frames.findIndex(moving);
+    const last = frames.findLastIndex(moving);
+    // it is seen on its way for about 200ms
+    expect(frames.filter(moving).length).toBeGreaterThan(3);
+    /* a busy machine drops frames, so the frames on the way span less than the slide lasts, and the still ones around them more: no less than 100ms is asked of the still ones, no more than 300ms of those on the way (#168) */
+    expect((frames[last + 1]?.[0] ?? 0) - (frames[first - 1]?.[0] ?? 0)).toBeGreaterThan(100);
+    expect((frames[last]?.[0] ?? 0) - (frames[first]?.[0] ?? 0)).toBeLessThan(300);
 
     // the first row moved down by its button: it slides to its place
     const moved = await tab.evaluate<ReadonlyArray<number>>(

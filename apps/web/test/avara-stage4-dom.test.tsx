@@ -4,6 +4,7 @@
  * keyboard, the login screen with the Google button alone, the settings' cards and the start of the day chosen on the
  * time column, the copy button of a new key, the settings' frame while the app opens and the steps of 가져오기.
  */
+import { fireEvent } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { DEFAULT_DAY_START, setDayStart } from "~/shared/lib/day/index.ts";
@@ -51,6 +52,18 @@ describe("app.design.85: a place is found by typing and chosen from the keyboard
     const chosen = await screen.findByRole("option", { name: "마포구" });
     expect(chosen.getAttribute("aria-selected")).toBe("true");
     expect(chosen.hasAttribute("data-selected")).toBe(true);
+  });
+
+  test("app.design.85: a finger put down on a place and held still has the one lit line", async () => {
+    serverIs();
+    await openApp("/settings/weather/region");
+    const [first, second] = await screen.findAllByRole("option");
+    if (first === undefined || second === undefined) throw new Error("fewer than two places");
+    const lit = (): ReadonlyArray<Element> =>
+      screen.getAllByRole("option").filter((option) => option.hasAttribute("data-active"));
+    expect(lit()).toEqual([first]);
+    fireEvent.pointerDown(second, { pointerId: 1, pointerType: "touch" });
+    expect(lit()).toEqual([second]);
   });
 
   test("app.design.85: words that name no place say so and leave no option", async () => {

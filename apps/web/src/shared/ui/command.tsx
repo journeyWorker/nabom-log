@@ -146,6 +146,8 @@ export function CommandGroup({
 /**
  * One item of a `Command`: the app's line (`Item`) as an option. The chosen one has the app's mark of a choice
  * (`selected-mark`); it takes no Tab of its own (the field keeps the focus), and while `disabled` it takes no press.
+ * The keys go on from the item the pointer is on: for a mouse that moves, and for a finger that is put down and held
+ * still, or its item would have the face of a press while another kept that of the keys.
  */
 export function CommandItem({
   title,
@@ -160,6 +162,9 @@ export function CommandItem({
 }) {
   const id = useId();
   const { active, setActive } = useContext(Active);
+  const take = (): void => {
+    if (active !== id) setActive(id);
+  };
   return (
     <Item
       id={id}
@@ -170,7 +175,8 @@ export function CommandItem({
       title={title}
       selected={selected}
       disabled={disabled}
-      onPointerMove={() => active !== id && setActive(id)}
+      onPointerDown={take}
+      onPointerMove={take}
       onClick={onSelect}
       className="select-none data-active:bg-accent"
     />

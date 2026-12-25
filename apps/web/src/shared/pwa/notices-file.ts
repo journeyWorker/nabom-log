@@ -12,4 +12,6 @@ export interface Notice {
   readonly license: string;
   readonly source: string;
   readonly text: string;
+  /** The text is the licence file of the whole source repository, which holds more than this package (and other licences than its own). Not there in a file of an older build. */
+  readonly wholeRepository?: true;
 }

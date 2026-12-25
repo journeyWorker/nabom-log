@@ -1,11 +1,12 @@
 /**
  * The notices file of a build (`notices/plugin.ts`), which neither the dev server nor a test makes: an entry of each kind
- * the list has (packages of one source, one with no version, the longest text, a long name), with texts the build ships.
+ * the list has (packages of one source, one with no version, the longest text, a long name, a text of a whole repository), with texts the build ships.
  */
 import { delay, http, HttpResponse, type HttpHandler } from "msw";
 import avara from "../notices/licenses/avara-ui.txt?raw";
 import ofl from "../notices/licenses/gaegu.txt?raw";
 import lgpl from "../notices/licenses/libheif.txt?raw";
+import posthog from "../notices/licenses/posthog-browser-common.txt?raw";
 import mit from "../notices/licenses/shadcn-ui.txt?raw";
 import { NOTICES_FILE, type Notice } from "../src/shared/pwa/notices-file.ts";
 import { currentScenario } from "./scenario.ts";
@@ -19,6 +20,14 @@ const radix = (name: string, version: string): Notice => ({
 });
 
 const NOTICES: ReadonlyArray<Notice> = [
+  {
+    name: "@posthog/browser-common",
+    version: "0.14.2",
+    license: "MIT",
+    source: "https://github.com/PostHog/posthog-js",
+    text: posthog,
+    wholeRepository: true,
+  },
   radix("primitive", "1.2.0"),
   radix("react-use-controllable-state", "1.3.0"),
   radix("react-slot", "1.5.0"),

@@ -38,7 +38,15 @@ interface Listed {
   }>;
   /** Texts of packages published without a licence file, for as long as they declare this licence. */
   readonly missingTexts: Readonly<
-    Record<string, { readonly license: string; readonly textFile: string }>
+    Record<
+      string,
+      {
+        readonly license: string;
+        readonly textFile: string;
+        /** The text is the file of the package's whole source repository, where other licences than its own stand too. */
+        readonly wholeRepository?: true;
+      }
+    >
   >;
 }
 
@@ -131,8 +139,9 @@ const gather = (
     readonly license: unknown;
     readonly source: string | undefined;
     readonly text: string | null | undefined;
+    readonly wholeRepository?: true | undefined;
   }): void => {
-    const { name, version, source, text } = entry;
+    const { name, version, source, text, wholeRepository } = entry;
     const key = version === undefined ? name : `${name}@${version}`;
     seen.add(key);
     const identifier =
@@ -153,18 +162,23 @@ const gather = (
         license: identifier,
         source,
         text: text.trimEnd(),
+        ...(wholeRepository === undefined ? {} : { wholeRepository }),
       });
   };
 
   const addPackage = (found: Found): void => {
     const listedText = listed.missingTexts[found.name];
     let text = found.licenseText;
+    let wholeRepository: true | undefined;
     if (!text?.trim() && listedText !== undefined) {
       if (listedText.license !== found.license)
         problems.push(
           `${found.name}@${found.version}: its licence is ${String(found.license)}, the text listed under missingTexts is ${listedText.license}`,
         );
-      else text = textOf(listedText.textFile);
+      else {
+        text = textOf(listedText.textFile);
+        wholeRepository = listedText.wholeRepository;
+      }
     }
     add({
       name: found.name,
@@ -173,6 +187,7 @@ const gather = (
       source: sourceUrl(found.repository, found.homepage),
       // Apache-2.0 §4(d): a NOTICE goes where its licence goes
       text: text && found.noticeText ? `${text.trimEnd()}\n\n${found.noticeText}` : text,
+      wholeRepository,
     });
   };
 

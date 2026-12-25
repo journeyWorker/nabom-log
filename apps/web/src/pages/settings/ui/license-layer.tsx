@@ -13,7 +13,7 @@ import { factsOf, keyOf, paragraphsOf, type NoticeGroup } from "../model/notices
 
 /**
  * One line of the licences, opened over the whole window: where its source is, the packages that stand under its name,
- * and the licence's text. `above`: from 600px the list is a dialog, and the text stands over it.
+ * and the licence's text, with a line over it when that text is of more than the package. `above`: from 600px the list is a dialog, and the text stands over it.
  */
 export function LicenseLayer({
   notice,
@@ -26,6 +26,9 @@ export function LicenseLayer({
   const [last, setLast] = useState(notice);
   if (notice !== undefined && notice !== last) setLast(notice);
   const shown = notice ?? last;
+  /* the packages of one line have one text: what is known of it by one of them is so for all */
+  const whole =
+    shown !== undefined && [shown, ...shown.others].some((each) => each.wholeRepository === true);
   return (
     <FullLayer
       above
@@ -72,12 +75,12 @@ export function LicenseLayer({
                 </AccordionItem>
               </Accordion>
             )}
-            <div
-              lang="en"
-              className="mt-3 flex flex-col gap-3 border-t border-border pt-5 text-label"
-            >
+            <div className="mt-3 flex flex-col gap-3 border-t border-border pt-5 text-label">
+              {whole && (
+                <p className="text-muted-foreground">{m.settings_licenses_whole_repository()}</p>
+              )}
               {paragraphsOf(shown.text).map((paragraph, at) => (
-                <p key={at} className="whitespace-pre-line wrap-anywhere">
+                <p key={at} lang="en" className="whitespace-pre-line wrap-anywhere">
                   {paragraph}
                 </p>
               ))}

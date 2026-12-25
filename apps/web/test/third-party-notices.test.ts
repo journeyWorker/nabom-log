@@ -172,6 +172,28 @@ describe("the third-party notices of a web build", () => {
     );
   });
 
+  it("say of a listed text that it is the whole source repository's, and nothing of the others", async () => {
+    const notices = await built({
+      "main.js": `import part from "part"; import bare from "bare"; console.log(part, bare);`,
+      ...dependency("part", false),
+      ...dependency("bare", false),
+      "notices/notices.json": JSON.stringify({
+        installed: [],
+        written: [],
+        missingTexts: {
+          part: { license: "MIT", textFile: "licenses/all.txt", wholeRepository: true },
+          bare: { license: "MIT", textFile: "licenses/bare.txt" },
+        },
+      }),
+      "notices/licenses/all.txt": "the licences of all of the repository\n",
+      "notices/licenses/bare.txt": "the text put by for bare\n",
+    });
+    expect(notices.map(({ name, wholeRepository }) => [name, wholeRepository])).toEqual([
+      ["bare", undefined],
+      ["part", true],
+    ]);
+  });
+
   it("read a written entry's version from the package that holds it, and stop when the shipped file says another", async () => {
     const holding = (inside: string) =>
       built({

@@ -84,7 +84,8 @@
     "@journeykit/atip": { "license": "MIT", "textFile": "licenses/journeykit-atip.txt" },
     "@posthog/browser-common": {
       "license": "MIT",
-      "textFile": "licenses/posthog-browser-common.txt"
+      "textFile": "licenses/posthog-browser-common.txt",
+      "wholeRepository": true
     },
     "mime-match": { "license": "ISC", "textFile": "licenses/mime-match.txt" },
     "react-remove-scroll-bar": {

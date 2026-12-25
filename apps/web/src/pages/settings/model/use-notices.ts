@@ -13,6 +13,7 @@ const readNotices: (text: string) => ReadonlyArray<Notice> = Schema.decodeUnknow
         license: Schema.String,
         source: Schema.String,
         text: Schema.String,
+        wholeRepository: Schema.optionalKey(Schema.Literal(true)),
       }),
     ),
   ),

@@ -51,6 +51,28 @@ describe("app.licenses.01: from the settings to a licence's text and back to its
   });
 });
 
+describe("app.licenses.11: a text of more than the package", () => {
+  test("app.licenses.11: a text that is the whole source repository's says so over it, and the others say nothing", async () => {
+    const { user, press } = await openList();
+    await press();
+    await user.click(await lineOf("@posthog/browser-common"));
+    const whole = await screen.findByRole("dialog", { name: "@posthog/browser-common" });
+    const line = within(whole).getByText(m.settings_licenses_whole_repository());
+    const [begins] = within(whole).getAllByText(/^Copyright 2020 Posthog/);
+    expect(begins).toBeDefined();
+    expect(
+      line.compareDocumentPosition(begins as HTMLElement) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    act(() => window.history.back());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+    // an entry with nothing said of it, as every entry of an older build's file is
+    await user.click(await lineOf("Avara UI"));
+    const own = await screen.findByRole("dialog", { name: "Avara UI" });
+    expect(within(own).queryByText(m.settings_licenses_whole_repository())).toBeNull();
+  });
+});
+
 describe("app.licenses.02: a list that could not be read", () => {
   test("app.licenses.02: with no connection the list says so, and 다시 시도 reads it once there is one", async () => {
     const { user, press } = await openList();

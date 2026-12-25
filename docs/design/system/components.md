@@ -21,7 +21,7 @@
 | 비활성 | 불투명도 50%, 눌림 없음(`disabled`). **이유는 옆에 글자로 말한다**(예: 종류를 고르기 전의 `보내기` 옆 "종류를 골라 주세요") |
 | 진행 중 | 기다리는 동안 채움과 글자가 40%로 옅어지고 글자 옆에 도는 표시가 붙고 눌림 반응이 없다. `aria-busy`, 포커스는 남는다 |
 | 선택됨 | `selected` 면이나 `primary` 테두리, `aria-pressed`·`aria-checked`·`data-checked` |
-| 오류 | 입력은 `destructive` 테두리와 아래 한 줄(`aria-invalid`). 줄은 제목이 `destructive` 글자. 읽기 오류는 `ReadError` |
+| 오류 | 입력은 `destructive` 테두리와 아래 한 줄(`aria-invalid`). 줄은 제목이 `destructive` 글자. 읽기 오류는 `ErrorState`이고, 보일 것이 없는 채 연결을 기다리는 열 화면은 `ReadError`(`copy.md`의 「읽기 오류」) |
 
 화면의 데이터 상태: 없음(첫 사용), 읽는 중(틀 유지), 빈, 하나, 여럿, 오류, 연결 없음·마지막으로 본 모습.
 
@@ -56,7 +56,7 @@
 | `DayCalendar` | 칸은 달력 탭과 같은 `DayCell`(D60) | 위아래로 이어 스크롤, 좌우 쓸기로 한 달, 탭이 곧 선택(`day`), 시작–끝(`range`), 보기만(`look`) | 달력 탭과 날짜를 고르는 모든 곳(D63) |
 | `FilePick` | 트리거가 정한다 | 기기의 파일 고르기 | 사진 추가, 기록 가져오기 |
 | `Progress` | 트랙 높이 8 | 진행 줄 | 사진 받는 중, 복원 |
-| `Alert`, `ErrorState`, `ReadError` | 그림 44 자리 | Avara `alert`(soft): 그림, 제목, 한 줄, 단추. `tone`은 `info`·`brand`·`success`·`warning`·`error`이고 오류는 `role="alert"`. `ErrorState`는 원인 한 줄과 `다시 시도`. `ReadError`는 보일 것이 하나도 없는 읽기 오류이고, 연결이 없을 때만 저절로 온다는 한 줄을 더한다 | 말 거는 한 줄, 들어올 수 없음(로그인), 정하지 못함(하루 시작 시각·동네), 읽기 오류, 로그아웃 대기 |
+| `Alert`, `ErrorState`, `ReadError` | 그림 44 자리 | Avara `alert`(soft): 그림, 제목, 한 줄, 단추. `tone`은 `info`·`brand`·`success`·`warning`·`error`이고 오류는 `role="alert"`. `ErrorState`는 원인 한 줄과 `다시 시도`. `ReadError`는 `ErrorState`에 저절로 온다는 한 줄을 더한 것이고, 그 줄은 연결을 기다리는 동안만 있다 | 말 거는 한 줄, 들어올 수 없음(로그인), 정하지 못함(하루 시작 시각·동네), 읽기 오류, 로그아웃 대기 |
 | `Accordion` | 머리 44 이상 | Avara `ui-accordion`(Radix). 여닫기 200ms, 꺾쇠가 돈다 | 해낸 일 접기, 시간 없는 띠, 보낼 내용 보기, 같은 소스의 패키지 |
 | `EmptyStart`(`shared/ui/empty-start.tsx`) | 모이는 것의 한 줄 + 첫 행동 버튼 하나(그림은 말 거는 화면에만) | 아무것도 시작하지 않은 계정의 사진첩(`오늘 기록 남기기`, 오늘의 회고)과 성장 탭의 기록이 없는 달. 성장 탭은 어느 달이든 같은 카드이고 문장은 그 달을 짚지 않는다(`해낸 일정과 루틴, 감정이 달마다 여기 모여요`). 이번 달의 첫 행동은 `오늘 일정 추가`, 다른 달은 `이번 달 보기`다. 원리를 설명하지 않는다 |
 | `Skeleton`, `Spinner` | | 틀 유지, reduced motion이면 멈춤 | 읽는 중 |

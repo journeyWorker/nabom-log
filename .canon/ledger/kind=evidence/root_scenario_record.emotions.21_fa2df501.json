@@ -1,0 +1,35 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:09:44.162470Z",
+  "attachments": [
+    {
+      "path": "test-results/ci-check.log",
+      "sha256": "fe31b3508c2b68ca512743c1d9ce37d08e718324f21fc378808d6a3e03e2eb27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:991f87456de1cece0d06f852afd89c6f0aed2db02cd2adc038d6b6427d519413",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "check:arch passed: ui-token-consistency holds emotion tiles 14 and 7, 14 and 13 at least 0.015 apart in OKLab"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 290,
+  "scenario_id": "record.emotions.21",
+  "schema": 3,
+  "staging_id": "fe743fe0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

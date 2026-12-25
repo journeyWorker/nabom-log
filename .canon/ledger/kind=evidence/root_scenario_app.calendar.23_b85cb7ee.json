@@ -1,0 +1,35 @@
+{
+  "activity": "verification",
+  "actor": {
+    "agent_id": "nabom-owner",
+    "role": "implementer",
+    "session_id": "01a2a8db-fe54-73d8-bdba-50ebf5e70c67"
+  },
+  "at": "2026-12-25T08:09:45.668663Z",
+  "attachments": [
+    {
+      "path": "test-results/ci-check.log",
+      "sha256": "fe31b3508c2b68ca512743c1d9ce37d08e718324f21fc378808d6a3e03e2eb27"
+    }
+  ],
+  "authority": "policy:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:817c5d333e701e915cef03c152475ce5282f28c332089cdc7fc1a9de982779c4",
+  "evidence": {
+    "kind": "test-run",
+    "ref": "https://github.com/journeyWorker/nabom-log/actions/runs/51749901793"
+  },
+  "evidence_note": {
+    "summary": "check:arch passed: headless-base and web-headless-dependencies refuse react-day-picker; the five files of the other calendars are not in this commit"
+  },
+  "evidence_sha": "29880854aa5122afe0a2775976cb56349ed88702",
+  "kind": "evidence",
+  "project_id": "root",
+  "proof": "package",
+  "run_seq": 411,
+  "scenario_id": "app.calendar.23",
+  "schema": 3,
+  "staging_id": "b61025b0",
+  "verification": "faithful",
+  "worktree_dirty": false
+}

@@ -1,0 +1,55 @@
+https://github.com/journeyWorker/nabom-log/actions/runs/51749901793 job tests (1)
+2026-12-25T07:49:48.4733584Z 29880854aa5122afe0a2775976cb56349ed88702
+2026-12-25T07:49:49.1129411Z 29880854aa5122afe0a2775976cb56349ed88702
+﻿2026-12-25T07:50:07.3843574Z ##[group]Run bun run check
+2026-12-25T07:50:07.3843850Z ^[[36;1mbun run check^[[0m
+2026-12-25T07:50:07.3873909Z shell: /usr/bin/bash -e {0}
+2026-12-25T07:50:07.3874061Z env:
+2026-12-25T07:50:07.3874172Z   BASE_REF: 
+2026-12-25T07:50:07.3874284Z   FULL: true
+2026-12-25T07:50:07.3874404Z ##[endgroup]
+2026-12-25T07:50:07.3985585Z $ bun tools/check.ts
+2026-12-25T07:50:07.4049149Z 
+2026-12-25T07:50:07.4049488Z > typecheck
+2026-12-25T07:50:07.4071617Z $ bun run i18n:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json
+2026-12-25T07:50:07.4092714Z $ bun tools/i18n-check.ts
+2026-12-25T07:50:07.7255149Z i18n:check: the copy compiles and is whole
+2026-12-25T07:50:09.1372516Z packages/adapters/src/sql-d1/weather-store.ts(135,50): suggestion TS377088: This generator applies the same inline `Effect.mapError(...)` to every yielded effect. Keep that `Effect.mapError(...)` inline and hoist it once to the generator result: `Effect.gen(...).pipe(Effect.mapError(...))`, or `Effect.fn(function*(){ ... }, Effect.mapError(...))`. effect(redundantMapError)
+2026-12-25T07:50:09.1374198Z packages/adapters/src/sql-d1/weather-store.ts(162,44): suggestion TS377088: This generator applies the same inline `Effect.mapError(...)` to every yielded effect. Keep that `Effect.mapError(...)` inline and hoist it once to the generator result: `Effect.gen(...).pipe(Effect.mapError(...))`, or `Effect.fn(function*(){ ... }, Effect.mapError(...))`. effect(redundantMapError)
+2026-12-25T07:50:11.9276759Z 
+2026-12-25T07:50:11.9277463Z > lint
+2026-12-25T07:50:11.9305105Z $ vp lint --deny-warnings
+2026-12-25T07:50:13.3286127Z Found 0 warnings and 0 errors.
+2026-12-25T07:50:13.3286517Z Finished in 1.2s on 1503 files with 111 rules using 4 threads.
+2026-12-25T07:50:13.3421437Z 
+2026-12-25T07:50:13.3422101Z > fmt:check
+2026-12-25T07:50:13.3440978Z $ vp fmt --check
+2026-12-25T07:50:13.5681316Z Checking formatting...
+2026-12-25T07:50:13.5681650Z 
+2026-12-25T07:50:13.6567020Z All matched files use the correct format.
+2026-12-25T07:50:13.6568168Z Finished in 242ms on 1573 files using 4 threads.
+2026-12-25T07:50:13.6700374Z 
+2026-12-25T07:50:13.6701410Z > check:arch
+2026-12-25T07:50:13.6718853Z $ bun tools/arch-check/main.ts
+2026-12-25T07:50:17.3445103Z check:arch: 1496 source files, 1456 modules cruised, 0 violation(s)
+2026-12-25T07:50:17.3767770Z 
+2026-12-25T07:50:17.3768590Z > check:workerd
+2026-12-25T07:50:17.3788367Z $ bun tools/check-workerd.ts
+2026-12-25T07:50:17.3966957Z check:workerd: one miniflare and one workerd are locked
+2026-12-25T07:50:17.3986560Z 
+2026-12-25T07:50:17.3987044Z > check:fsd
+2026-12-25T07:50:17.4003764Z $ cd apps/web && ./node_modules/.bin/steiger ./src
+2026-12-25T07:50:18.7533352Z ^[[32m✔ No problems found!^[[39m
+2026-12-25T07:50:18.7928009Z 
+2026-12-25T07:50:18.7928728Z > gen:check
+2026-12-25T07:50:18.7949327Z $ bun tools/gen.ts --check
+2026-12-25T07:50:19.0413633Z 
+2026-12-25T07:50:19.0414250Z check:
+2026-12-25T07:50:19.0414553Z   ok       typecheck (4.5s)
+2026-12-25T07:50:19.0414830Z   ok       lint (1.4s)
+2026-12-25T07:50:19.0415083Z   ok       fmt:check (0.3s)
+2026-12-25T07:50:19.0415305Z   ok       check:arch (3.7s)
+2026-12-25T07:50:19.0415565Z   ok       check:workerd (0.0s)
+2026-12-25T07:50:19.0415790Z   ok       check:fsd (1.4s)
+2026-12-25T07:50:19.0416016Z   ok       gen:check (0.2s)
+2026-12-25T07:50:19.0416254Z check: all 7 checks passed

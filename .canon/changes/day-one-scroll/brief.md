@@ -193,4 +193,4 @@ Source: `docs/design/decisions/decisions.gen.md#decision-d145`, `docs/design/dec
 - 주 띠를 낮추기, 일정 줄을 한 줄로 만들어 시각과 장소를 줄 끝에 놓기.
 - 일정 화면, 돌아보기, 할 일 탭.
 
-Approved: journey 2026-12-22T22:50:57Z (approval) — "clean plan review: round 2 approve, no open blocker (review 01MAFZ6AE5G15S1TX5F01ECSH9)" (delegated to orchestrator nabom-owner under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAFZ6AE5G15S1TX5F01ECSH9) (code tree 5d37c49c4abd2ce88122c81fa1595b5d4c8b3560) (brief sha256:4fa0503595fadb67ac08f19958a50baafef664da59b7d60272ae38e673b17246)
+Approved: journey 2026-12-25T07:43:50Z (approval) — "clean plan review: round 4 approve, no open blocker (review 01MAP2AZ0Y5DY066JFN0Q0343E)" (delegated to orchestrator secretariat under policy sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881 after review 01MAP2AZ0Y5DY066JFN0Q0343E) (code tree dc11dcb069f543e78fdcf458a2af4563a5c60a5f) (brief sha256:8bc1402dbefbf262e014b461d9980e732f3a65c4e57a039e3312085bba9cca2e)

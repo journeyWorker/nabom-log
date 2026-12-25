@@ -1,0 +1,39 @@
+{
+  "activity": "approval",
+  "actor": {
+    "agent_id": "secretariat",
+    "role": "orchestrator",
+    "session_id": "01a29d2f-3cce-704c-b95f-cb04969c6bea"
+  },
+  "approver": "journey",
+  "at": "2026-12-25T07:43:50.177314778Z",
+  "authority": "delegation:sha256:34e79fc08e73ab6924bafec81f0eb51c6ff12b20e7b18a0ef0eea3542122e881#orchestrator",
+  "brief_digest": "sha256:8bc1402dbefbf262e014b461d9980e732f3a65c4e57a039e3312085bba9cca2e",
+  "brief_read": {
+    "contract": {
+      "kind": "feature",
+      "sections": {
+        "Acceptance": "sha256:1ed17040e8423837c6861a8208254e9723a5187bf0c62bcbcd0d818e3de9c79b",
+        "Desired outcome": "sha256:2381b5c23c338658b274df3d212665dbdedf36aa4edd450fa7cc1623402dccf5",
+        "Intent": "sha256:4b5bdc514f752dd9a29286c3a3050f26497063ac017b64e92c46e94480e45832",
+        "Out of scope": "sha256:1f99346cfe6bf682320ca4cd990cb1bf96916e5435f9587a975df36427472bf1",
+        "Questions and assumptions": "sha256:1cb237d8d690f722d9affef99005b66dcdc309f559e1693c180cbec2a5b81e8a",
+        "Step detail": "sha256:1304029978326a885e498b1890b3181b3b78b40f7b3a806618fee14f385fa46f",
+        "User flow": "sha256:fd1d1f2671bf85695aa3409e494bf872e2a07f9c4ec6b765f4f37728c8d6de91"
+      }
+    },
+    "touches": []
+  },
+  "change_id": "day-one-scroll",
+  "code_tree": "dc11dcb069f543e78fdcf458a2af4563a5c60a5f",
+  "digest": "sha256:28342db4f0f56a3e02f8ba3d64934bd07de147d6e25d0c75c031d4d2f8e8d530",
+  "kind": "change_state",
+  "meaning": "approval",
+  "reason": "clean plan review: round 4 approve, no open blocker (review 01MAP2AZ0Y5DY066JFN0Q0343E)",
+  "review_id": "01MAP2AZ0Y5DY066JFN0Q0343E",
+  "schema": 3,
+  "state": "approved",
+  "supersedes": "sha256:adf0b290f6dbcef6d13cbf576e2d8eed36ef67d53ac9338c4b9fa441d6a444df",
+  "untouched": [],
+  "words": "clean plan review: round 4 approve, no open blocker (review 01MAP2AZ0Y5DY066JFN0Q0343E)"
+}

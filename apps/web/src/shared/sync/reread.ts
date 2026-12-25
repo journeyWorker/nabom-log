@@ -7,6 +7,7 @@
  */
 import type { QueryClient, QueryFilters } from "@tanstack/react-query";
 import { NetworkError } from "~/shared/api/index.ts";
+import { sayRereading } from "~/shared/lib/window/index.ts";
 
 export const FIRST_REREAD_MS = 2000;
 export const LONGEST_REREAD_MS = 30_000;
@@ -32,7 +33,11 @@ export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rere
 
   const reread = async (): Promise<void> => {
     clearTimeout(timer);
-    if (stopped || !canReach()) return;
+    if (stopped || !canReach()) {
+      sayRereading(false);
+      return;
+    }
+    sayRereading(true);
     // a read already on its way is not started over: it is the one that is waited for
     await client.refetchQueries(failedForWantOfConnection, { cancelRefetch: false });
     if (
@@ -41,6 +46,7 @@ export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rere
       client.getQueryCache().findAll(failedForWantOfConnection).length === 0
     ) {
       wait = FIRST_REREAD_MS;
+      sayRereading(false);
       return;
     }
     timer = setTimeout(() => void reread(), wait);
@@ -55,6 +61,7 @@ export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rere
     stop: () => {
       stopped = true;
       clearTimeout(timer);
+      sayRereading(false);
     },
   };
 };

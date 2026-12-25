@@ -16,6 +16,16 @@ export const useOnline = (): boolean =>
     () => true,
   );
 
+let rereading = false;
+
+/** Said by what reads again the reads that failed for want of a connection (`shared/sync/reread.ts`): it goes on, or it is done. */
+export const sayRereading = (on: boolean): void => {
+  rereading = on;
+};
+
+/** A read that fails now for want of a connection is read again by itself: when the connection is back, or, once it is, for as long as the reads that failed are being read again. */
+export const readsByItself = (): boolean => !navigator.onLine || rereading;
+
 const waiting = new Set<() => void>();
 let returns = 0;
 let attached = false;

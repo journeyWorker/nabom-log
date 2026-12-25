@@ -16,6 +16,8 @@ import {
   screen,
   serverDoes,
   serverIs,
+  serverLosesEachReadFirst,
+  serverTakesTime,
   untilReadsHaveLanded,
   useApp,
   waitFor,
@@ -87,8 +89,36 @@ describe("app.licenses.10: a screen that could not be read says what happens nex
       expect(screen.queryAllByText(title())).toEqual([]);
       expect(screen.queryAllByText(m.errors_load_detail())).toEqual([]);
     },
-    20_000,
   );
+
+  test("app.licenses.10: the line stands while the first reads after the connection is back fail too", async () => {
+    await openApp("/settings/day-start");
+    await untilReadsHaveLanded();
+    cutConnection();
+    await goTo("/routines");
+    await screen.findByText(m.errors_load_detail());
+
+    /* the title and the line, each time what is drawn changes */
+    const drawn: Array<readonly [title: boolean, line: boolean]> = [];
+    const watch = new MutationObserver(() => {
+      drawn.push([
+        screen.queryByText(m.errors_load_title()) !== null,
+        screen.queryByText(m.errors_load_detail()) !== null,
+      ]);
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
+    const lost = serverLosesEachReadFirst(1);
+    // long enough that the wait of each read is drawn, and the error drawn anew after it
+    serverTakesTime(600);
+    const gone = () => expect(screen.queryByText(m.errors_load_title())).toBeNull();
+    restoreConnection();
+    await waitFor(gone, { timeout: 4000 });
+    await screen.findByText(m.errors_load_title(), undefined, { timeout: 4000 });
+    expect(lost.failed()).toBeGreaterThan(0);
+    await waitFor(gone, { timeout: 6000 });
+    watch.disconnect();
+    expect(drawn.filter(([title, line]) => title && !line)).toEqual([]);
+  });
 
   test("app.licenses.10: a list the server did not answer for has the button and no promise", async () => {
     await openApp("/settings");
@@ -100,5 +130,5 @@ describe("app.licenses.10: a screen that could not be read says what happens nex
     ).toBeTruthy();
     expect(screen.getByRole("button", { name: m.common_retry() })).toBeTruthy();
     expect(screen.queryByText(m.errors_load_detail())).toBeNull();
-  }, 20_000);
+  });
 });

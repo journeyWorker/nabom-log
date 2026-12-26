@@ -4,7 +4,7 @@
  * posted to PostHog's capture endpoint, with the stack, the id of the request it was in (`request_id`, the one the
  * client's answer carries as `meta.requestId`) and the operation it belonged to. The posting is a plain `fetch`, kept
  * alive past the answer with `waitUntil`; a failed post is dropped (it must not be a second error). It holds no
- * person's words: the message of a defect is the library's, never the request's body, and is cut at 500 characters.
+ * person's words: the message of a defect is the library's, never the request's body, and is cut to 500 characters.
  */
 import { Cause, Logger, References } from "effect";
 
@@ -24,6 +24,12 @@ export interface PostHogConfig {
 }
 
 const MAX_VALUE = 500;
+
+/** A long message without its middle: it starts with what was being done and ends with why it failed, the query between them. */
+const cut = (value: string): string =>
+  value.length <= MAX_VALUE
+    ? value
+    : `${value.slice(0, MAX_VALUE / 2 - 1)}…${value.slice(-MAX_VALUE / 2)}`;
 
 /** `at fn (file:line:col)` and `at file:line:col` of a V8 stack, as PostHog's raw frames. */
 export const framesOf = (stack: string | undefined) =>
@@ -55,7 +61,7 @@ export const exceptionEventOf = (config: PostHogConfig, report: ExceptionReport)
     $exception_list: [
       {
         type: report.type,
-        value: report.value.slice(0, MAX_VALUE),
+        value: cut(report.value),
         mechanism: { handled: false, synthetic: false },
         ...(report.stack === undefined
           ? {}

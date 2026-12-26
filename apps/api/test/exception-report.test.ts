@@ -65,10 +65,17 @@ describe("the exceptions the Worker tells PostHog", () => {
         send: () => Promise.resolve(),
         waitUntil: () => undefined,
       },
-      { type: "Error", value: "x".repeat(900), stack, properties: { request_id: "req_1" } },
+      {
+        type: "Error",
+        value: `list plan items: ${"x".repeat(900)}: D1_ERROR: Network connection lost.`,
+        stack,
+        properties: { request_id: "req_1" },
+      },
     );
     expect(event.event).toBe("$exception");
-    expect(event.properties.$exception_list[0]?.value).toHaveLength(500);
+    const value = event.properties.$exception_list[0]?.value;
+    expect(value).toHaveLength(500);
+    expect(value).toMatch(/^list plan items: x+…x+: D1_ERROR: Network connection lost\.$/);
     expect(event.properties).toMatchObject({
       request_id: "req_1",
       app_build: "abc1234",

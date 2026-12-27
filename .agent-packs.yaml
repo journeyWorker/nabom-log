@@ -152,4 +152,7 @@ packs:
             - "apps/web/project.inlang/paraglide.config.ts"
             - "apps/web/notices/**"
             - "packages/adapters/drizzle.config.ts"
-          mayImport: [web]
+          mayImport: [web, tools-lib]
+        # the repository's scripts that the build configuration shares
+        - name: tools-lib
+          paths: ["tools/lib/**"]

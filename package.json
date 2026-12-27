@@ -11,7 +11,7 @@
   "type": "module",
   "scripts": {
     "check": "bun tools/check.ts",
-    "typecheck": "bun run i18n:check && tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "typecheck": "bun run i18n:check && effect-tsgo tsc --noEmit -p tsconfig.json && effect-tsgo tsc --noEmit -p apps/web/tsconfig.json",
     "lint": "vp lint --deny-warnings",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
@@ -39,7 +39,6 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
-    "@effect/language-service": "catalog:",
     "@effect/tsgo": "catalog:",
     "@effect/vitest": "catalog:",
     "@modelcontextprotocol/sdk": "catalog:",
@@ -76,7 +75,6 @@
     "@effect/vitest": "^4.2.2",
     "@effect/platform-browser": "^4.2.2",
     "@effect/tsgo": "^0.79.0",
-    "@effect/language-service": "^0.87.5",
     "dependency-cruiser": "^18.9.0",
     "ajv": "^8.20.0",
     "date-fns": "^4.4.0",

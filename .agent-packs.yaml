@@ -138,4 +138,18 @@ packs:
         - name: web
           paths: ["apps/web/src/**"]
           packages: ["@nabom/web"]
-          mayImport: [domain, contract]
+          mayImport: [domain, contract, mocks]
+        # the fake backend the web app starts in development
+        - name: mocks
+          paths: ["apps/web/mocks/**"]
+          mayImport: [domain, contract, web]
+        # the configuration files of the build tools, and the licence notices plugin the web build loads
+        - name: build-config
+          paths:
+            - "apps/*/vite.config.ts"
+            - "apps/*/cloudflare.config.ts"
+            - "apps/web/steiger.config.ts"
+            - "apps/web/project.inlang/paraglide.config.ts"
+            - "apps/web/notices/**"
+            - "packages/adapters/drizzle.config.ts"
+          mayImport: [web]

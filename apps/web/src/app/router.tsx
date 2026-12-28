@@ -17,18 +17,19 @@ let drawn: ParsedLocation | undefined;
 let holding = 0;
 
 /**
- * Where the head of an entered screen stands in the window: the corner of its bar and of the arrow of its way back.
- * None: the screen drawn has no such head (a tab's first screen, a page beside another). The last one is the one seen: a
- * page over a screen comes after it.
+ * Where the head of an entered screen stands in the window: the corner of its bar, and in it that of the arrow of its way
+ * back. The arrow's is where it is laid out, not where it is seen: an arrow that is pressed is sunk (`active:scale`) while
+ * the screen it leaves is asked, and it stands where it stood. None: the screen drawn has no such head (a tab's first
+ * screen, a page beside another). The last one is the one seen: a page over a screen comes after it.
  */
 const headPlace = (): string | undefined => {
-  const arrow = [...document.querySelectorAll("#root [data-slot=app-bar] [data-way-back]")].at(-1);
+  const arrow = [
+    ...document.querySelectorAll<HTMLElement>("#root [data-slot=app-bar] [data-way-back]"),
+  ].at(-1);
   const bar = arrow?.closest("[data-slot=app-bar]");
   if (arrow === undefined || bar === null || bar === undefined) return undefined;
-  return [bar, arrow]
-    .map((each) => each.getBoundingClientRect())
-    .map(({ x, y }) => `${x},${y}`)
-    .join(" ");
+  const { x, y } = bar.getBoundingClientRect();
+  return `${x},${y} ${arrow.offsetLeft},${arrow.offsetTop}`;
 };
 
 /** `headPlace` of the screen that is left, as its picture is taken, until the screen entered is drawn. */

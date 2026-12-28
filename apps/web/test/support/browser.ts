@@ -83,6 +83,8 @@ export interface Tab {
   readonly key: (key: "Tab" | "Escape" | "Enter") => Promise<void>;
   /** A press of the mouse's main button at `x`, `y` (CSS pixels of the window): down, then up. `at`: as `touch`'s. */
   readonly click: (x: number, y: number, at?: number) => Promise<void>;
+  /** The first element `selector` finds is drawn as one under a finger (`:active`) for as long as it is in the page. A phone goes on drawing it so for a moment after the finger is lifted, while the page is already about the press; how much of that moment a machine is given is not a test's to say. */
+  readonly holdActive: (selector: string) => Promise<void>;
   /** One step of the mouse with its main button: pressed, moved while it is held, or let go. */
   readonly mouse: (
     type: "mousePressed" | "mouseMoved" | "mouseReleased",
@@ -449,6 +451,16 @@ export const launchBrowser = async (): Promise<Browser> => {
               },
               sessionId,
             );
+        },
+        holdActive: async (selector) => {
+          await send("DOM.enable", {}, sessionId);
+          await send("CSS.enable", {}, sessionId);
+          const { root } = (await send("DOM.getDocument", {}, sessionId)) as {
+            root: { nodeId: number };
+          };
+          const node = await send("DOM.querySelector", { nodeId: root.nodeId, selector }, sessionId);
+          const held = { ...node, forcedPseudoClasses: ["active"] };
+          await send("CSS.forcePseudoState", held, sessionId);
         },
         click: async (x, y, at) => {
           for (const type of ["mousePressed", "mouseReleased"] as const)

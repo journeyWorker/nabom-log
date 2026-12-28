@@ -17,6 +17,7 @@ import {
   useVisibleArea,
   useWindowClass,
   watchPresses,
+  type Box,
 } from "../lib/window/index.ts";
 import {
   DURATIONS,
@@ -41,7 +42,7 @@ watchPresses();
  */
 function useWindowPlace(open: boolean): CSSProperties {
   const [style, setStyle] = useState<CSSProperties>({});
-  const pressedAt = useRef<DOMRect | undefined>(undefined);
+  const pressedAt = useRef<Box | undefined>(undefined);
   if (open && pressedAt.current === undefined) pressedAt.current = lastPressedBox();
   if (!open) pressedAt.current = undefined;
   useEffect(() => {

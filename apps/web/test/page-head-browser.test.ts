@@ -109,6 +109,8 @@ const along = (
 interface Move {
   /** How strong the arrow is: 1 as it stands, 0 when it is bare paper. */
   readonly arrow: ReadonlyArray<number>;
+  /** The same of the screen left, before the move: the arrow whole, but smaller when it is sunk under a finger. */
+  readonly left: number;
   /** How far the bare paper of the bar is from its own colour, at the most (of 255). */
   readonly paper: ReadonlyArray<number>;
   /** How far the name is on its way from the one left to the one entered. */
@@ -140,6 +142,7 @@ const move = async (tab: Tab, door: string, arrives: string): Promise<Move> => {
   const paper = Array.from({ length: after.arrow.length }, (_, at) => after.paper[at % 3] ?? 0);
   return {
     arrow: frames.map(({ head }) => along(head.arrow, paper, after.arrow)),
+    left: along(before.arrow, paper, after.arrow),
     paper: frames.map(({ head }) =>
       Math.max(...minus(head.paper, after.paper).map((each) => Math.abs(each))),
     ),
@@ -148,9 +151,10 @@ const move = async (tab: Tab, door: string, arrives: string): Promise<Move> => {
   };
 };
 
-const expectStands = (read: Move): void => {
+/** `arrow`: how strong the arrow of the screen left reads, when it is not as the one entered has it (sunk under a finger). */
+const expectStands = (read: Move, arrow = 1): void => {
   const said = JSON.stringify(read);
-  expect(Math.min(...read.arrow), said).toBeGreaterThan(0.98);
+  expect(Math.min(...read.arrow), said).toBeGreaterThan(arrow - 0.02);
   expect(Math.max(...read.paper), said).toBeLessThanOrEqual(1);
   // the name crosses over: from the one left, through both, to the one entered, and never back
   expect(read.name[0], said).toBeCloseTo(0, 1);
@@ -191,6 +195,28 @@ describe("app.licenses.09: the head stands as one entered screen takes the place
       const tab = await openAt("/settings", width, height);
       expectStands(await move(tab, `document.querySelector('main a[href="${path}"]')`, name));
       expectStands(await move(tab, BACK, m.settings_title()));
+    },
+    120_000,
+  );
+
+  test.each([
+    [390, 844],
+    [900, 800],
+  ])(
+    "app.licenses.09: a way back that is still sunk under the finger leaves the head standing (%i px)",
+    async (width, height) => {
+      const tab = await openAt("/settings", width, height);
+      const door = `document.querySelector('main a[href="/settings/licenses"]')`;
+      expectStands(await move(tab, door, m.settings_licenses()));
+      await tab.holdActive("#root [data-slot=app-bar] [data-way-back]");
+      expect(
+        await tab.evaluate(`${BACK}.getBoundingClientRect().width < ${BACK}.offsetWidth`),
+      ).toBe(true);
+      const back = await move(tab, BACK, m.settings_title());
+      expect(await tab.evaluate(FADES_WHOLE)).toBe(false);
+      // whole in every frame: the sunk one of the picture left goes over into the one that is not
+      expect(back.left).toBeGreaterThan(0.95);
+      expectStands(back, back.left);
     },
     120_000,
   );

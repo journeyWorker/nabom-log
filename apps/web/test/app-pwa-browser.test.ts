@@ -108,6 +108,60 @@ describe("app.pwa.10: a real browser installs the build and opens it with no con
   }, 90_000);
 });
 
+describe("app.pwa.38: the page's own file is answered with a redirect, as the deployed server does", () => {
+  beforeAll(built, BUILD_MS);
+
+  test("app.pwa.38: the page the worker kept from a redirect opens the app with the server gone, as an answer that was not redirected", async () => {
+    let redirected = 0;
+    const server = await serveBuild(dist, 0, (request) => {
+      if (request.url?.split("?")[0] === "/index.html") redirected += 1;
+      return false;
+    });
+    const browser = await launchBrowser();
+    let stopped = false;
+    // a real browser's clock, on purpose: what is waited for is the condition
+    const until = async (condition: () => Promise<boolean>, what: string): Promise<void> => {
+      const deadline = Date.now() + 15_000;
+      while (Date.now() < deadline) {
+        if (await condition().catch(() => false)) return;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      throw new Error(`the page never showed: ${what}`);
+    };
+    try {
+      const tab = await browser.newTab();
+      await tab.goto(`${server.origin}/`);
+      await until(
+        () =>
+          tab.evaluate<boolean>(
+            "navigator.serviceWorker.getRegistration().then((registration) => registration?.active != null)",
+          ),
+        "an active service worker",
+      );
+      expect(redirected).toBe(1);
+      await server.stop();
+      stopped = true;
+      // a browser refuses a redirected answer of a worker for a navigation: the app would not open
+      await tab.goto(`${server.origin}/`);
+      await until(
+        () =>
+          tab.evaluate<boolean>(
+            "document.querySelector('#root > :not([data-slot=boot-wait])') !== null",
+          ),
+        "the app drawn with the server gone",
+      );
+      expect(
+        await tab.evaluate(
+          "fetch('/').then(async (page) => ({ redirected: page.redirected, status: page.status, page: (await page.text()).includes('id=\"root\"') }))",
+        ),
+      ).toEqual({ redirected: false, status: 200, page: true });
+    } finally {
+      await browser.quit();
+      if (!stopped) await server.stop();
+    }
+  }, 60_000);
+});
+
 describe("app.pwa.15: the built app is drawn again from a newer build by itself", () => {
   beforeAll(built, BUILD_MS);
 

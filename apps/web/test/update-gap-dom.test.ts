@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 /**
  * The page is not drawn again for an update twice in 30 seconds (D84), and the build that waits for that time to be over
- * is taken when it is, with nothing more happening on the page.
+ * is taken when it is, with nothing more happening on the page. And an install that was told as interrupted is not
+ * watched any more.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { RELOAD_GAP_MS, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
@@ -71,5 +72,26 @@ describe("app.pwa.12: a build that is ready just after the page was drawn again 
     await vi.advanceTimersByTimeAsync(0);
     expect(build.tookOver()).toBe(true);
     field.remove();
+  });
+});
+
+describe("app.pwa.37: an install that was told as interrupted", () => {
+  test("app.pwa.37: the files are not counted any more once it is told, nor for an install after it", async () => {
+    const keys = vi.fn(async (): Promise<ReadonlyArray<string>> => []);
+    vi.stubGlobal("caches", { keys });
+    // dynamic on purpose: what was told is kept for one opening of the app
+    const { watchInstall } = await import("~/shared/pwa/update-report.ts");
+    const install = watchInstall();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(keys).toHaveBeenCalledTimes(3);
+
+    install.interrupted();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(keys).toHaveBeenCalledTimes(3);
+    install.ended();
+
+    watchInstall();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(keys).toHaveBeenCalledTimes(3);
   });
 });

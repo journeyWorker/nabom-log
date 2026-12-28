@@ -74,7 +74,11 @@ export interface WatchedInstall {
   readonly ended: () => void;
 }
 
+const INTERRUPTED = "interrupted";
+
 export const watchInstall = (): WatchedInstall => {
+  // told already in this opening of the app: nothing would ask for the number
+  if (told.has(INTERRUPTED)) return { interrupted: () => undefined, ended: () => undefined };
   const seenAt = Date.now();
   let kept: number | undefined;
   // counted ahead: a phone may stop the page as it goes to the back, before the cache has answered
@@ -85,7 +89,8 @@ export const watchInstall = (): WatchedInstall => {
   const counting = setInterval(() => void count(), COUNT_EVERY_MS);
   return {
     interrupted: () => {
-      if (!isFirst("interrupted")) return;
+      clearInterval(counting);
+      if (!isFirst(INTERRUPTED)) return;
       telemetry.track(
         Event.AppUpdateInterrupted,
         { install_ms: Date.now() - seenAt, kept_file_count: kept },

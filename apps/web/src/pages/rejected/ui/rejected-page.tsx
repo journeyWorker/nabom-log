@@ -66,7 +66,7 @@ export function RejectedPage() {
         <Fade
           face={nothing ? "empty" : records.status}
           fit
-          className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-6"
+          className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col [&>div]:gap-6"
         >
           {records.status === "loading" && (
             <div aria-label={m.common_loading()} className="flex flex-col gap-3">

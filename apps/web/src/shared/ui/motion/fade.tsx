@@ -111,7 +111,8 @@ function FadeLayer({
 }
 
 /**
- * Only changing-height slots observe size. The leaving face is always outside layout.
+ * Only changing-height slots observe size. The leaving face is always outside layout. The height is the face's, so a room
+ * the slot has of its own (`pt-4`) is beside it (`box-content`): counted in it, the foot of the face was cut by as much.
  *
  * A slot that is not laid out (the list of the 할 일 tab under a page that is the whole phone) keeps its height: it has
  * none to be measured, and one that had shut opened again as the list came back, too late for the scroll the router puts
@@ -198,7 +199,7 @@ export function Fade({
   readonly ready?: boolean;
 }) {
   const offset = useReducedMotion() ? 0 : slide;
-  const slotClass = `relative${inline ? " inline-block" : ""}${fit ? " overflow-y-clip [overflow-clip-margin:4px]" : ""}${className === undefined ? "" : ` ${className}`}`;
+  const slotClass = `relative${inline ? " inline-block" : ""}${fit ? " box-content overflow-y-clip [overflow-clip-margin:4px]" : ""}${className === undefined ? "" : ` ${className}`}`;
   const content = (
     <AnimatePresence initial={appear} custom={offset}>
       {face !== false && (

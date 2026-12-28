@@ -65,7 +65,7 @@ export function MoodsPage() {
           <Fade
             face={status}
             fit
-            className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+            className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
           >
             {status === "pending" && <Skeleton className="h-40 w-full" />}
             {status === "error" && <ReadError onRetry={refetch} />}

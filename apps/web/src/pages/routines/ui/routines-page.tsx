@@ -113,7 +113,7 @@ export function RoutinesPage() {
         }
       />
       <div data-arrive>
-        <Fade face={status} fit className="px-margin pt-4 [&>div]:flex [&>div]:flex-col">
+        <Fade face={status} fit className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col">
           {status === "pending" && <Skeleton className="h-24 w-full" />}
           {status === "error" && <ReadError onRetry={refetch} />}
           {status === "success" && (

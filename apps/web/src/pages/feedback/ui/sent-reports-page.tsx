@@ -54,7 +54,7 @@ export function SentReportsPage() {
                 : "pending"
           }
           fit
-          className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+          className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
         >
           {isPending && (
             <div aria-label={m.common_loading()} className="flex flex-col gap-3">

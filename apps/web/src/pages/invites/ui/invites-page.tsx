@@ -49,7 +49,7 @@ export function InvitesPage() {
         <Fade
           face={invites !== undefined ? "list" : isError ? "error" : "pending"}
           fit
-          className="px-margin pt-4 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
+          className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
         >
           {invites === undefined && !isError && <Skeleton className="h-16" />}
           {invites === undefined && isError && <ReadError onRetry={retry} />}

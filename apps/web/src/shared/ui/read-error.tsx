@@ -20,6 +20,9 @@ export function ReadError({
   /* as it failed: when the connection is back this is on its way out, and a line gone from it would move what is there */
   const [comes] = useState(readsByItself);
   return (
-    <ErrorState {...way} title={title} {...(comes ? { detail: m.errors_load_detail() } : {})} />
+    /* the line round the card is drawn 1px outside it: a slot that is as tall as what it holds (`Fade`'s `fit`) cuts what is outside */
+    <div className="py-px">
+      <ErrorState {...way} title={title} {...(comes ? { detail: m.errors_load_detail() } : {})} />
+    </div>
   );
 }

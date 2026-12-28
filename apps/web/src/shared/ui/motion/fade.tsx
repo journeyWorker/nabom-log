@@ -114,9 +114,10 @@ function FadeLayer({
  * Only changing-height slots observe size. The leaving face is always outside layout. The height is the face's, so a room
  * the slot has of its own (`pt-4`) is beside it (`box-content`): counted in it, the foot of the face was cut by as much.
  *
- * A slot that is not laid out (the list of the 할 일 tab under a page that is the whole phone) keeps its height: it has
- * none to be measured, and one that had shut opened again as the list came back, too late for the scroll the router puts
- * back as the list is drawn. What changed meanwhile is taken at once as it is laid out again: nobody saw it change.
+ * A slot that is not laid out (the list of the 할 일 tab under a page that is the whole phone) lets its height go: there
+ * is none to be measured, and laid out again it is as tall as what it holds by then, slots in it included, in the first
+ * frame it is drawn in. A height kept from before would be put right only after that frame, by a slot in a slot one frame
+ * later still, and what is under it would be seen to move (D40).
  */
 function FitFade({
   face,
@@ -136,21 +137,20 @@ function FitFade({
     const active = slot.current?.querySelector<HTMLDivElement>(":scope > [data-fade-active]");
     let resizing: { stop: () => void } | undefined;
     let target: number | undefined;
-    let unseen = false;
     const measure = () => {
       if (active != null && active.getClientRects().length === 0) {
-        unseen = true;
+        resizing?.stop();
+        target = undefined;
+        height.set("auto");
         return;
       }
-      const atOnce = reduce || unseen;
-      unseen = false;
       const next = active?.getBoundingClientRect().height ?? 0;
       if (next === target) return;
       target = next;
       const size = height.get();
       if (next === size) return;
       resizing?.stop();
-      if (size === "auto" || atOnce) height.set(next);
+      if (size === "auto" || reduce) height.set(next);
       else {
         const opens = next > size;
         resizing = animate(height, next, {

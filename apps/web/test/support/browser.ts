@@ -458,8 +458,8 @@ export const launchBrowser = async (): Promise<Browser> => {
           const { root } = (await send("DOM.getDocument", {}, sessionId)) as {
             root: { nodeId: number };
           };
-          const node = await send("DOM.querySelector", { nodeId: root.nodeId, selector }, sessionId);
-          const held = { ...node, forcedPseudoClasses: ["active"] };
+          const at = await send("DOM.querySelector", { nodeId: root.nodeId, selector }, sessionId);
+          const held = { ...at, forcedPseudoClasses: ["active"] };
           await send("CSS.forcePseudoState", held, sessionId);
         },
         click: async (x, y, at) => {

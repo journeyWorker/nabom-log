@@ -49,9 +49,17 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>app</title><input id="
  * browser takes a waiting worker over when the active one has none) and takes over only when told (as the build's own worker does). A worker
  * that `itself` takes over does it as it installs: a browser may do that for a waiting worker whose page it does not
  * control, when it likes, and what is asked here is how the page is with a worker that did, so the test makes it so.
+ * `install` is what its install does besides: nothing, fail, or go on without an end.
  */
-const workerOf = (build: string, itself: boolean): string => `
-self.addEventListener("install", () => { ${itself ? "self.skipWaiting();" : ""} });
+type Install = "done" | "fails" | "goes on";
+const INSTALL: Readonly<Record<Install, string>> = {
+  done: "",
+  fails:
+    'event.waitUntil(caches.open("app-precache-v2").then((cache) => cache.put("/kept.js", new Response("kept"))).then(() => { throw new Error("a file is gone"); }));',
+  "goes on": "event.waitUntil(new Promise(() => {}));",
+};
+const workerOf = (build: string, itself: boolean, install: Install): string => `
+self.addEventListener("install", (event) => { ${itself ? "self.skipWaiting();" : ""}${INSTALL[install]} });
 self.addEventListener("activate", (event) => event.waitUntil(fetch("/activated/" + ${JSON.stringify(build)})));
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
@@ -78,7 +86,9 @@ const leaveField = (tab: Tab): Promise<unknown> =>
 const withApp = async (
   run: (app: {
     readonly tab: Tab;
-    readonly publish: (build: string, itself?: boolean) => void;
+    readonly publish: (build: string, itself?: boolean, install?: Install) => void;
+    /** The server fails for the worker's file, or answers it again. */
+    readonly failing: (on: boolean) => void;
     readonly active: () => Promise<string>;
     readonly loads: () => Promise<number>;
     readonly seen: () => Promise<void>;
@@ -88,6 +98,8 @@ const withApp = async (
 ): Promise<void> => {
   let build = "build-1";
   let itself = false;
+  let install: Install = "done";
+  let fails = false;
   let activated = "none";
   const server = await serveBuild(dir, 0, (request, response) => {
     const path = (request.url ?? "/").split("?")[0];
@@ -102,8 +114,18 @@ const withApp = async (
       response.end();
       return true;
     }
+    if (path === "/signed-out") {
+      // the sign-out's answer, as the deployed server gives it
+      response.writeHead(204, { "Clear-Site-Data": '"storage"' }).end();
+      return true;
+    }
     if (path === "/probe.js") return send("text/javascript; charset=utf-8", probe);
-    if (path === "/sw.js") return send("text/javascript; charset=utf-8", workerOf(build, itself));
+    if (path === "/sw.js" && fails) {
+      response.writeHead(503).end();
+      return true;
+    }
+    if (path === "/sw.js")
+      return send("text/javascript; charset=utf-8", workerOf(build, itself, install));
     if (path === "/" || path === "/app") return send("text/html; charset=utf-8", PAGE);
     return false;
   });
@@ -123,9 +145,13 @@ const withApp = async (
     await until(async () => (await active()) === "build-1", "the first build active");
     await run({
       tab,
-      publish: (next, takesOverItself = false) => {
+      publish: (next, takesOverItself = false, installs = "done") => {
         build = next;
         itself = takesOverItself;
+        install = installs;
+      },
+      failing: (on) => {
+        fails = on;
       },
       active,
       loads: () => tab.evaluate<number>("probe.loads()"),
@@ -321,6 +347,101 @@ describe("app.pwa.16: a window that heard nothing of the update is drawn again f
         async () => (await loads()) === drawn + 1,
         "the page drawn again after the field was left",
       );
+    });
+  }, 120_000);
+});
+
+type Told = ReadonlyArray<Readonly<Record<string, unknown>>>;
+const toldBy = (tab: Tab): Promise<Told> => tab.evaluate<Told>("probe.told()");
+const INSTALLING =
+  "navigator.serviceWorker.getRegistration().then((registration) => registration?.installing != null)";
+/** Nothing says that nothing more is told: the browser's own time is given to it. */
+const aWhile = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 800));
+
+describe("app.pwa.35: an update that does not come about is told", () => {
+  test("app.pwa.35: a newer build that cannot be looked for is told once however often it is looked for, and not with no connection", async () => {
+    await withApp(async ({ tab, failing, seen }) => {
+      failing(true);
+      await tab.offline(true);
+      await seen();
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([]);
+
+      await tab.offline(false);
+      await seen();
+      await until(async () => (await toldBy(tab)).length > 0, "the failure told");
+      await seen();
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([
+        {
+          event: "App Update Failed",
+          failure_stage: "check",
+          error_name: "TypeError",
+          kept_file_count: 0,
+        },
+      ]);
+    });
+  }, 120_000);
+
+  test("app.pwa.36: a newer build whose install fails is told once with what the device kept, the app goes on, and a build after it is taken", async () => {
+    await withApp(async ({ tab, publish, active, loads, seen }) => {
+      publish("build-2", false, "fails");
+      await seen();
+      await until(async () => (await toldBy(tab)).length > 0, "the failure told");
+      await seen();
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([
+        {
+          event: "App Update Failed",
+          failure_stage: "install",
+          error_name: "WorkerGivenUp",
+          kept_file_count: 1,
+        },
+      ]);
+      expect([await loads(), await active()]).toEqual([1, "build-1"]);
+
+      publish("build-3");
+      await seen();
+      await until(async () => (await active()) === "build-3", "the build after it active");
+    });
+  }, 120_000);
+
+  test("app.pwa.36: a sign-out that clears the worker while a newer build installs is no failure", async () => {
+    await withApp(async ({ tab, publish, active, seen }) => {
+      publish("build-2", false, "goes on");
+      await seen();
+      await until(() => tab.evaluate<boolean>(INSTALLING), "the newer build installing");
+      publish("build-3");
+      await tab.evaluate("fetch('/signed-out', { method: 'POST' }).then(() => probe.register())");
+      await until(async () => (await active()) === "build-3", "the worker asked for again, active");
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([]);
+    });
+  }, 120_000);
+
+  test("app.pwa.37: the app going to the back while a newer build installs is told once", async () => {
+    await withApp(async ({ tab, publish, seen }) => {
+      const goesTo = (state: "hidden" | "visible"): Promise<unknown> =>
+        tab.evaluate(
+          `Object.defineProperty(document, "visibilityState", { get: () => "${state}", configurable: true }); document.dispatchEvent(new Event("visibilitychange"))`,
+        );
+      // nothing installs: going to the back is not told
+      await goesTo("hidden");
+      await goesTo("visible");
+      publish("build-2", false, "goes on");
+      await seen();
+      await until(() => tab.evaluate<boolean>(INSTALLING), "the newer build installing");
+      await goesTo("hidden");
+      await goesTo("visible");
+      await goesTo("hidden");
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([
+        {
+          event: "App Update Interrupted",
+          install_ms: expect.any(Number),
+          kept_file_count: 0,
+        },
+      ]);
     });
   }, 120_000);
 });

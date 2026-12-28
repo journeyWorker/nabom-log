@@ -16,6 +16,8 @@
  * - A window that heard nothing of it (at the back, frozen) finds its worker changed (`controllerchange`) or a chunk of its
  *   own build gone (`vite:preloadError`): the first draws the page again like any update, once nothing of the person's
  *   is under it; the second at once, like the server turning the build away.
+ * - A build that could not be looked for though there is a connection, a newer build's worker that was given up as it
+ *   installed, and one that was still installing as the app went to the back are told (`update-report.ts`).
  * - A sign-out clears the worker and the page asks for a new one, which is another registration: it is the one kept
  *   from then on.
  *
@@ -27,6 +29,7 @@
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
+import { tellUpdateFailed, tellUpdateInterrupted } from "./update-report.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
@@ -109,6 +112,16 @@ const installed = (registration: ServiceWorkerRegistration): Promise<ServiceWork
     });
   });
 
+/** Asks the server for a newer build. */
+const lookFor = async (registration: ServiceWorkerRegistration): Promise<void> => {
+  try {
+    await registration.update();
+  } catch (error) {
+    // failure-policy: a build that could not be looked for is told, and looked for again the next time the app is seen; the page goes on with the build it has
+    void tellUpdateFailed("check", error);
+  }
+};
+
 const heldListeners = new Set<() => void>();
 
 /** `listener` is told when the server turned the build away and the page was not drawn again for it (it was drawn again for this a moment ago): the person is the one to open the app anew. */
@@ -122,11 +135,8 @@ const update = async (): Promise<void> => {
   if (!("serviceWorker" in navigator)) return reload();
   const registration = await navigator.serviceWorker.getRegistration();
   if (registration === undefined) return reload();
-  try {
-    await registration.update();
-  } catch {
-    // failure-policy: the build could not be looked for; the page is drawn again from what the worker has, which a worker that is newer than the page already holds
-  }
+  // not looked for, the page is drawn again from what the worker has, which a worker that is newer than the page already holds
+  await lookFor(registration);
   const waiting = await installed(registration);
   if (waiting === undefined) return reload();
   takeOver(waiting);
@@ -161,9 +171,11 @@ let watching: ServiceWorkerRegistration | undefined;
 let drawnFromOlder = false;
 let pageListening = false;
 
+/** When the newer build's worker that is installing now began to. */
+let installingSince: number | undefined;
+
 const look = (): void => {
-  // failure-policy: no connection or a server that does not answer is a build not found now; it is looked for again at the next time the app is seen
-  void watching?.update().catch(() => undefined);
+  if (watching !== undefined) void lookFor(watching);
 };
 
 /* a build that waits takes over when nothing of the person's is under the page; otherwise it is asked again when the busy thing ends */
@@ -184,6 +196,8 @@ const listenOnPage = (): void => {
   listenForFingers();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") look();
+    else if (installingSince !== undefined)
+      void tellUpdateInterrupted(Date.now() - installingSince);
     settle();
   });
   // the field is left or the finger is lifted, or the last thing being kept on the device is kept: what held the update back has ended
@@ -202,25 +216,52 @@ const listenOnPage = (): void => {
   }, CHECK_EVERY_MS);
 };
 
+/** The browser gave a worker up before it was installed, and says so by its state only. */
+class WorkerGivenUp extends Error {
+  override readonly name = "WorkerGivenUp";
+}
+
+const givenUp = async (registration: ServiceWorkerRegistration, update: boolean): Promise<void> => {
+  // a sign-out takes the registration away with all its workers: that is no failed update. A first install that failed leaves no registration either
+  if (update && (await navigator.serviceWorker.getRegistration()) !== registration) return;
+  await tellUpdateFailed("install", new WorkerGivenUp("a worker was given up as it installed"));
+};
+
+const followed = new WeakSet<ServiceWorker>();
+
+/** Hears how the install of the registration's coming worker ends. */
+const follow = (registration: ServiceWorkerRegistration): void => {
+  const coming = registration.installing;
+  if (coming === null || followed.has(coming)) return;
+  followed.add(coming);
+  // the first install is not an update: nothing was drawn from an older build
+  const update = registration.active !== null;
+  if (update) installingSince = Date.now();
+  let installing = true;
+  coming.addEventListener("statechange", () => {
+    if (installing) {
+      installing = false;
+      installingSince = undefined;
+      if (coming.state === "redundant") void givenUp(registration, update);
+    }
+    if (coming.state === "installed") settle();
+    /* a page no worker controls (the first open after an install) lets a newer worker take over by itself: it has no waiting, and the page is drawn again when it is active */
+    if (coming.state === "activated" && update) {
+      drawnFromOlder = true;
+      settle();
+    }
+  });
+};
+
 /** Keeps the registration's build up to date for as long as the page lives; a registration that is another one than before (after a sign-out) is kept from then on. */
 export const keepUpToDate = (registration: ServiceWorkerRegistration): void => {
   if (watching === registration) return;
   watching = registration;
   listenOnPage();
 
-  registration.addEventListener("updatefound", () => {
-    const coming = registration.installing;
-    // the first install is not an update: nothing was drawn from an older build
-    const update = registration.active !== null;
-    coming?.addEventListener("statechange", () => {
-      if (coming.state === "installed") settle();
-      /* a page no worker controls (the first open after an install) lets a newer worker take over by itself: it has no waiting, and the page is drawn again when it is active */
-      if (coming.state === "activated" && update) {
-        drawnFromOlder = true;
-        settle();
-      }
-    });
-  });
+  registration.addEventListener("updatefound", () => follow(registration));
+  // one that another page of the app began, before this one opened, is not said by `updatefound` again
+  follow(registration);
 
   // a build that was already waiting when the page opened, and one to look for now
   settle();

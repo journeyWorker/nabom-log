@@ -120,7 +120,12 @@ const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined
 export interface Telemetry {
   /** PostHog may be loaded from now on; what was told before goes to it then. An error does not wait for this. */
   readonly start: () => void;
-  readonly track: <Name extends EventName>(event: Name, props: EventProps[Name]) => void;
+  /** `leaving`: the page is going to the back and may never run again, so the event is not kept for the next batch. */
+  readonly track: <Name extends EventName>(
+    event: Name,
+    props: EventProps[Name],
+    options?: { readonly leaving: boolean },
+  ) => void;
   readonly pageview: (screen: string) => void;
   readonly exception: (error: unknown, extra?: Readonly<Record<string, unknown>>) => void;
   /** The signed-in person: their internal id names them; the address and the name are on the person. */
@@ -152,7 +157,16 @@ export const createTelemetry = (
   };
   return {
     start,
-    track: (event, props) => later((posthog, told) => posthog.capture(event, { ...props }, told)),
+    track: (event, props, options) =>
+      later((posthog, told) =>
+        posthog.capture(
+          event,
+          { ...props },
+          options?.leaving === true
+            ? { ...told, send_instantly: true, transport: "sendBeacon" }
+            : told,
+        ),
+      ),
     pageview: (screen) => later((posthog, told) => posthog.capture("$pageview", { screen }, told)),
     exception: (error, extra) => {
       // an app that failed may never draw its first screen, and that is when this is needed

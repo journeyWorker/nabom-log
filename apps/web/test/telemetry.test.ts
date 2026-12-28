@@ -100,6 +100,27 @@ describe("what the app tells PostHog", () => {
     }
   });
 
+  test("an event told as the page goes to the back is sent at once, in the way that outlives the page", async () => {
+    const { calls, load, release } = fakePostHog();
+    release();
+    const telemetry = createTelemetry(() => load);
+    telemetry.start();
+    telemetry.track(Event.AppOpened, { is_installed: true });
+    await settle();
+    telemetry.track(
+      Event.AppUpdateInterrupted,
+      { install_ms: 3000, kept_file_count: 40 },
+      { leaving: true },
+    );
+    await settle();
+    expect(calls.at(-1)).toEqual([
+      "capture",
+      "App Update Interrupted",
+      { install_ms: 3000, kept_file_count: 40 },
+      { send_instantly: true, transport: "sendBeacon" },
+    ]);
+  });
+
   test("an error does not wait for the first screen: PostHog is loaded for it, and what was told before it goes first", async () => {
     const { calls, load, release } = fakePostHog();
     release();

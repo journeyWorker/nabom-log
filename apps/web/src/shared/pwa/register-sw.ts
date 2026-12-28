@@ -1,7 +1,8 @@
-import { Event, telemetry } from "../telemetry/index.ts";
 import { keepUpToDate, listenForStaleChunks } from "./auto-update.ts";
+import { tellUpdateFailed } from "./update-report.ts";
+
 /**
- * Registers the build's service worker (`/sw.js`, which `vite-plugin-pwa` makes from `vite.config.ts` with
+ * Registers the build's service worker (`/sw.js`, which `vite-plugin-pwa` builds from `sw.ts`, with
  * `injectRegister: false`: the page registers it itself, as the plugin's documentation shows for a manual registration)
  * so the app's frame is kept on the device and the app opens with no connection (`app.pwa.07`, `app.pwa.09`, `app.pwa.10`).
  *
@@ -9,7 +10,7 @@ import { keepUpToDate, listenForStaleChunks } from "./auto-update.ts";
  * two workers cannot answer for one scope. The mock is dev-only and this is build-only, so they never meet.
  *
  * The app keeps itself up to date (`auto-update.ts`, D82): a new build's worker installs and waits (it does not
- * `skipWaiting` by itself and does not claim open pages: `registerType: "prompt"` in the config), and the page tells it to
+ * `skipWaiting` by itself and does not claim open pages: `sw.ts`), and the page tells it to
  * take over when the person is not in the middle of something, then draws itself again from it.
  *
  * It is asked again when a sign-out is done (`auth/device.ts`): the server tells the browser to clear what it kept of the
@@ -29,10 +30,7 @@ export const registerServiceWorker = (): void => {
       .then(keepUpToDate)
       .catch((error: unknown) => {
         console.warn("the service worker was not registered", error);
-        telemetry.track(Event.AppUpdateFailed, {
-          error_name: error instanceof Error ? error.name : "unknown",
-        });
-        telemetry.exception(error, { failure: "service-worker" });
+        void tellUpdateFailed("register", error);
       });
   };
   // after the page has loaded: the first screen's files are not made to wait for the worker's

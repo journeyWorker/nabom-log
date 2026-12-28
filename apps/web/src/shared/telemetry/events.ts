@@ -15,6 +15,7 @@ export const Event = {
   AppOpened: "App Opened",
   AppUpdated: "App Updated",
   AppUpdateFailed: "App Update Failed",
+  AppUpdateInterrupted: "App Update Interrupted",
 
   UserSignedIn: "User Signed In",
   UserSignedOut: "User Signed Out",
@@ -99,7 +100,17 @@ interface FailureProps {
 export interface EventProps {
   [Event.AppOpened]: { readonly is_installed: boolean };
   [Event.AppUpdated]: { readonly previous_build: string };
-  [Event.AppUpdateFailed]: { readonly error_name: string };
+  [Event.AppUpdateFailed]: {
+    /** What failed: registering the worker, looking for a newer build, or the install of the newer build's worker. */
+    readonly failure_stage: "register" | "check" | "install";
+    /** `WorkerGivenUp` for an install: the browser does not say why. */
+    readonly error_name: string;
+    readonly kept_file_count: number | undefined;
+  };
+  [Event.AppUpdateInterrupted]: {
+    readonly install_ms: number;
+    readonly kept_file_count: number | undefined;
+  };
 
   [Event.UserSignedIn]: { readonly sign_in_method: "google" };
   [Event.UserSignedOut]: Record<string, never>;

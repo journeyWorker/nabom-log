@@ -33,7 +33,10 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 |---|---|---|
 | `App Opened` | 앱이 열릴 때마다 | `is_installed` |
 | `App Updated` | 지난번 열었던 빌드와 다른 빌드로 열 때 | `previous_build` |
-| `App Update Failed` | 서비스 워커 등록·갱신이 실패했을 때 | `error_name` |
+| `App Update Failed` | 서비스 워커를 등록하지 못했거나, 새 빌드를 찾지 못했거나, 새 빌드의 설치가 버려졌을 때. 브라우저가 온라인이라고 할 때만, 앱을 한 번 여는 동안 같은 실패는 한 번 | `failure_stage`(`register` 등록, `check` 새 빌드 찾기, `install` 설치), `error_name`(설치는 브라우저가 까닭을 알리지 않아 `WorkerGivenUp`), `kept_file_count` |
+| `App Update Interrupted` | 새 빌드를 아직 설치하는 중에 앱이 뒤로 갔을 때. 앱을 한 번 여는 동안 한 번. 남은 파일은 다음에 이어 받는다 | `install_ms`(설치를 시작하고 지난 시간), `kept_file_count` |
+
+`kept_file_count`는 기기가 갖고 있는 앱 파일의 수다. 열려 있는 빌드의 파일과 새 빌드에서 이미 받은 파일을 함께 센다. 여는 때마다 늘면 설치가 이어지고 있고, 그대로면 막혀 있다.
 
 ### 로그인
 

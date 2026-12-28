@@ -5,6 +5,7 @@
  * promises nothing.
  */
 import { describe, expect, test } from "vite-plus/test";
+import { personalKey } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
   cutConnection,
@@ -37,6 +38,12 @@ const somedayId = (): string => {
   return item.id;
 };
 
+/** The device is on an export or a file's preview from before: its screen asks the server for it. */
+const onOne = (kind: "export" | "import"): string => {
+  localStorage.setItem(personalKey(kind, "usr_seed001"), "kept_one");
+  return `/settings/${kind}`;
+};
+
 /** A screen that says it: what it says was not read, and its button. */
 interface Unread {
   readonly name: string;
@@ -66,6 +73,27 @@ const SCREENS: ReadonlyArray<Unread> = [
     name: "a to-do with no day",
     path: () => `/someday/${somedayId()}`,
     title: m.someday_load_title,
+  },
+  { ...unread, name: "the growth", path: () => "/growth", title: m.growth_card_load_title },
+  { ...unread, name: "the album", path: () => "/album", title: m.growth_moments_load_title },
+  { ...unread, name: "the calendar", path: () => "/calendar", title: m.calendar_load_title },
+  {
+    ...unread,
+    name: "the access keys",
+    path: () => "/settings/tokens",
+    title: m.tokens_load_title,
+  },
+  {
+    ...unread,
+    name: "the export",
+    path: () => onOne("export"),
+    title: m.backup_export_load_title,
+  },
+  {
+    ...unread,
+    name: "the import",
+    path: () => onOne("import"),
+    title: m.backup_import_load_title,
   },
 ];
 

@@ -21,7 +21,7 @@
 | 비활성 | 불투명도 50%, 눌림 없음(`disabled`). **이유는 옆에 글자로 말한다**(예: 종류를 고르기 전의 `보내기` 옆 "종류를 골라 주세요") |
 | 진행 중 | 기다리는 동안 채움과 글자가 40%로 옅어지고 글자 옆에 도는 표시가 붙고 눌림 반응이 없다. `aria-busy`, 포커스는 남는다 |
 | 선택됨 | `selected` 면이나 `primary` 테두리, `aria-pressed`·`aria-checked`·`data-checked` |
-| 오류 | 입력은 `destructive` 테두리와 아래 한 줄(`aria-invalid`). 줄은 제목이 `destructive` 글자. 읽기 오류는 `ErrorState`이고, 보일 것이 없는 채 연결을 기다리는 열 화면은 `ReadError`(`copy.md`의 「읽기 오류」) |
+| 오류 | 입력은 `destructive` 테두리와 아래 한 줄(`aria-invalid`). 줄은 제목이 `destructive` 글자. 읽기 오류는 `ErrorState`이고, 보일 것이 없는 채 연결을 기다리는 화면은 `ReadError`(화면의 목록은 `copy.md`의 「읽기 오류」) |
 
 화면의 데이터 상태: 없음(첫 사용), 읽는 중(틀 유지), 빈, 하나, 여럿, 오류, 연결 없음·마지막으로 본 모습.
 

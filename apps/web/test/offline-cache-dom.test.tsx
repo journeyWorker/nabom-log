@@ -167,7 +167,7 @@ describe("app.offline.03 .09 .10: a month the device never saw", () => {
     await untilReadsHaveLanded();
     const saysWhyWithNoGrid = () => {
       expect(screen.getAllByText(m.calendar_load_title()).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(m.calendar_load_detail()).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(m.errors_load_detail()).length).toBeGreaterThan(0);
       expect(screen.getAllByRole("button", { name: m.common_retry() }).length).toBeGreaterThan(0);
       expect(screen.queryByRole("group", { name: gridOfMonth(far) })).toBeNull();
     };

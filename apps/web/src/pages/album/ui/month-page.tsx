@@ -9,7 +9,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { lastDayOf, partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { characters } from "~/shared/brand/index.ts";
 import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
-import { AppBar, Card, ErrorState, FullLayer, MemoriesStack, Skeleton } from "~/shared/ui/index.ts";
+import { AppBar, Card, FullLayer, MemoriesStack, ReadError, Skeleton } from "~/shared/ui/index.ts";
 import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Category } from "~/shared/api/index.ts";
 import type { RoutineColor } from "@nabom/domain";
@@ -94,11 +94,9 @@ function MoodAndPhotos({ month }: { readonly month: YearMonth }) {
   const body = () => {
     if (status === "error")
       return (
-        <ErrorState
-          title={m.growth_month_page_load_title()}
-          detail={m.growth_month_page_load_detail()}
-          onRetry={refetch}
-        />
+        <div className="px-margin">
+          <ReadError title={m.growth_month_page_load_title()} onRetry={refetch} />
+        </div>
       );
     if (insight === undefined)
       return <Skeleton aria-hidden className="mx-margin h-48 rounded-group" />;

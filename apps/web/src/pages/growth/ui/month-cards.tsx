@@ -7,7 +7,7 @@ import { firstFailure } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { openDayAnew } from "~/shared/lib/day-place.ts";
 import { formatShort, monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
-import { EmptyStart, ErrorState, useStaleMark } from "~/shared/ui/index.ts";
+import { EmptyStart, ReadError, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import type { Cards } from "../model/use-growth.ts";
 import { Card } from "./card.tsx";
@@ -84,11 +84,9 @@ export function MonthCards({
   const body = () => {
     if (unread)
       return (
-        <ErrorState
-          title={m.growth_card_load_title()}
-          detail={m.growth_card_load_detail()}
-          onRetry={retry}
-        />
+        <div className="px-margin">
+          <ReadError title={m.growth_card_load_title()} onRetry={retry} />
+        </div>
       );
 
     if (nothing)

@@ -1,6 +1,6 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { m } from "~/shared/i18n/index.ts";
-import { Alert, Button, ErrorState, PageShell, Skeleton, StepperDots } from "~/shared/ui/index.ts";
+import { Alert, Button, PageShell, ReadError, Skeleton, StepperDots } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { useImport } from "../model/use-import.ts";
 import { ApplyingView } from "./applying-view.tsx";
@@ -43,11 +43,7 @@ export function ImportPage() {
         )}
         {view.kind === "loading" && <Skeleton aria-label={m.common_loading()} className="h-24" />}
         {view.kind === "unreadable" && (
-          <ErrorState
-            title={m.backup_import_load_title()}
-            detail={m.backup_import_load_detail()}
-            onRetry={imported.retry}
-          />
+          <ReadError title={m.backup_import_load_title()} onRetry={imported.retry} />
         )}
         {view.kind === "pick" && (
           <PickBlock

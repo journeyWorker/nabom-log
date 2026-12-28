@@ -1,6 +1,6 @@
 import type * as Router from "@tanstack/react-router";
 import { createElement } from "react";
-import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
+import { beforeEach, describe, expect, onTestFinished, test, vi } from "vite-plus/test";
 import { resetState } from "../mocks/store.ts";
 import { stickersInput } from "~/entities/routine/model/queries.ts";
 import { failedIndexes, monthReadFailed } from "~/widgets/day-calendar/model/read-failed.ts";
@@ -49,6 +49,9 @@ describe("the month's reads", () => {
         ? { key, failed: new Error("STORE_UNAVAILABLE") }
         : read,
     );
+    // a window that has its connection (the test's runtime says neither)
+    vi.stubGlobal("navigator", { onLine: true });
+    onTestFinished(() => void vi.unstubAllGlobals());
     const words = wordsOf(
       screenOf(
         createElement(MonthView, {
@@ -60,7 +63,8 @@ describe("the month's reads", () => {
       ),
     );
     expect(words).toContain(m.calendar_load_title());
-    expect(words).toContain(m.calendar_load_detail());
+    // the server answered with the failure: nothing reads again by itself, and nothing is promised
+    expect(words).not.toContain(m.errors_load_detail());
     expect(words).toContain(m.common_retry());
   });
 });

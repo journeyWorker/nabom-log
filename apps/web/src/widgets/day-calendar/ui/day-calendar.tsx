@@ -253,6 +253,7 @@ export function DayCalendar(props: DayCalendarProps) {
           tileWidth={scroll.tileWidth}
           pick={view}
           reading={index >= scroll.reading.first && index <= scroll.reading.last}
+          edgeToEdge={fill}
           onSelectDay={press}
         />
       </div>,

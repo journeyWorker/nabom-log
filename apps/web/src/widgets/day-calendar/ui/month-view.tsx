@@ -15,7 +15,7 @@ import {
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { firstDayOf, lastDayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
-import { ErrorState, useStaleMark } from "~/shared/ui/index.ts";
+import { ReadError, useStaleMark } from "~/shared/ui/index.ts";
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { bandsOf, lanesOf, type Band } from "../model/bands.ts";
 import { cellEntries } from "../model/slots.ts";
@@ -43,6 +43,7 @@ export const MonthView = memo(function MonthView({
   tileWidth = 0,
   pick = OPEN_PICK,
   reading = true,
+  edgeToEdge = false,
   onSelectDay,
 }: {
   readonly month: YearMonth;
@@ -53,6 +54,8 @@ export const MonthView = memo(function MonthView({
   readonly pick?: PickView;
   /** The month is in the window and the scroll has stopped: only then is it asked of the server (a month that went by in a fling is not). What it already holds is drawn either way. */
   readonly reading?: boolean;
+  /** The month is as wide as the window under 600px (the calendar tab's own): what stands in place of its grid keeps the room every screen has at its sides. */
+  readonly edgeToEdge?: boolean;
   readonly onSelectDay: (date: LocalDate) => void;
 }) {
   const online = useOnline();
@@ -114,7 +117,9 @@ export const MonthView = memo(function MonthView({
   );
 
   return failed ? (
-    <ErrorState title={m.calendar_load_title()} detail={m.calendar_load_detail()} onRetry={retry} />
+    <div className={edgeToEdge ? "px-margin two:px-0" : undefined}>
+      <ReadError title={m.calendar_load_title()} onRetry={retry} />
+    </div>
   ) : (
     <MonthGrid
       month={month}

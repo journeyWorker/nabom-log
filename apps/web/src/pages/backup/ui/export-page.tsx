@@ -1,7 +1,7 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { dateOf, formatShort } from "~/shared/lib/dates.ts";
-import { ErrorState, PageShell, Skeleton, Spinner } from "~/shared/ui/index.ts";
+import { PageShell, ReadError, Skeleton, Spinner } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { useExport } from "../model/use-export.ts";
 import { PhotoBlock } from "./photo-block.tsx";
@@ -25,11 +25,7 @@ export function ExportPage() {
       <Fade face={view.kind} fit className="[&>div]:flex [&>div]:flex-col [&>div]:gap-4">
         {view.kind === "loading" && <Skeleton aria-label={m.common_loading()} className="h-24" />}
         {view.kind === "unreadable" && (
-          <ErrorState
-            title={m.backup_export_load_title()}
-            detail={m.backup_export_load_detail()}
-            onRetry={exported.retry}
-          />
+          <ReadError title={m.backup_export_load_title()} onRetry={exported.retry} />
         )}
         {(view.kind === "none" || view.kind === "expired") && (
           <>

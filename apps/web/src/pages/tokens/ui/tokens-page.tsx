@@ -11,7 +11,7 @@ import {
   Alert,
   Card,
   ConfirmDialog,
-  ErrorState,
+  ReadError,
   AppBar,
   Skeleton,
 } from "~/shared/ui/index.ts";
@@ -109,11 +109,7 @@ export function TokensPage() {
             <Skeleton aria-label={m.common_loading()} className="h-24" />
           )}
           {tokens === undefined && isError && (
-            <ErrorState
-              title={m.tokens_load_title()}
-              detail={m.tokens_load_detail()}
-              onRetry={retry}
-            />
+            <ReadError title={m.tokens_load_title()} onRetry={retry} />
           )}
           {tokens !== undefined && (
             <Card className="overflow-hidden">

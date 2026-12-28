@@ -4,7 +4,14 @@ import { useState } from "react";
 import type { MomentMonth, MomentsResult } from "~/entities/insight/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, partsOf, todayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
-import { Button, EmptyStart, ErrorState, MasonryGrid, Skeleton } from "~/shared/ui/index.ts";
+import {
+  Button,
+  EmptyStart,
+  ErrorState,
+  MasonryGrid,
+  ReadError,
+  Skeleton,
+} from "~/shared/ui/index.ts";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { DayViewer } from "./day-viewer.tsx";
 import { MomentCard } from "./moment-card.tsx";
@@ -81,11 +88,9 @@ function MomentsContent({
   const navigate = useNavigate();
   if (moments.status === "error")
     return (
-      <ErrorState
-        title={m.growth_moments_load_title()}
-        detail={m.growth_moments_load_detail()}
-        onRetry={moments.refetch}
-      />
+      <div className="px-margin">
+        <ReadError title={m.growth_moments_load_title()} onRetry={moments.refetch} />
+      </div>
     );
   if (moments.status === "pending") return <MomentsPending />;
   // an account with no photo and no diary in any month: what gathers here, and the first thing to do (not a sentence about this month)
@@ -148,10 +153,10 @@ function MomentsContent({
         face={moments.moreFailed ? "error" : hidden && (shown.length === 0 ? "earlier" : "more")}
         className="[&>div]:flex [&>div]:flex-col"
       >
+        {/* the months read stay, and it is they that are read again by themselves, not the one before them: nothing is promised of it */}
         {moments.moreFailed && (
           <ErrorState
             title={m.growth_moments_more_failed_title()}
-            detail={m.growth_moments_load_detail()}
             onRetry={moments.loadMore}
             className="px-0 py-2"
           />

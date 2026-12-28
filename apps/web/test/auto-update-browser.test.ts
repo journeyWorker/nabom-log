@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { RELOAD_GAP_MS, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
 import { launchBrowser, type Tab } from "./support/browser.ts";
 import { serveBuild } from "./support/static-server.ts";
 
@@ -188,6 +189,33 @@ describe("app.pwa.12: the app is drawn again from a newer build by itself", () =
       // not again: nothing newer is there
       await seen();
       expect(await tab.evaluate<number>("probe.loads()")).toBe(2);
+    });
+  }, 120_000);
+
+  test("app.pwa.12: a build published just after the page was drawn again for the one before it waits until 30 seconds are over, and is taken then", async () => {
+    await withApp(async ({ tab, publish, active, loads, seen }) => {
+      publish("build-2");
+      await seen();
+      await until(async () => (await loads()) === 2, "the page drawn again");
+      await until(async () => (await active()) === "build-2", "the newer build active");
+
+      // the page of build 2 asks for its worker as the app does at every open, and finds the one after it
+      publish("build-3");
+      await tab.evaluate("probe.register()");
+      await until(
+        async () => (await tab.evaluate<{ waiting: boolean }>("probe.workers()")).waiting,
+        "the build after it waiting",
+      );
+      await aWhile();
+      expect([await loads(), await active()]).toEqual([2, "build-2"]);
+
+      // the 30 seconds are over (the moment the page keeps is put back by as much), and the app is seen again
+      await tab.evaluate(
+        `sessionStorage.setItem("${RELOADED_KEY}", String(Date.now() - ${RELOAD_GAP_MS}))`,
+      );
+      await seen();
+      await until(async () => (await active()) === "build-3", "the build after it active");
+      await until(async () => (await loads()) === 3, "the page drawn again from it");
     });
   }, 120_000);
 

@@ -10,6 +10,8 @@
  *   on the device (`in-flight.ts`). Then it waits for the field to be left, the finger to be lifted, or the app to
  *   go to the back, and takes over then; what is being kept on the device is waited for even at the back: a write is
  *   never cut.
+ * - The page is not drawn again for an update twice in 30 seconds (D84): a worker that waits, or one that has taken over
+ *   under the page, just after the page was drawn again for the one before it, is left until the rest of that time is over.
  * - The server turning the app away as too old (`CLIENT_UNSUPPORTED`) does not wait for a field to be left or a finger to
  *   be lifted: the new build is fetched and the page is drawn again at once (`updateNow`), but not while something is being
  *   kept on the device: a write is never cut.
@@ -75,13 +77,15 @@ const listenForFingers = (): void => {
 export const isBusy = (): boolean =>
   isInFlight() || (document.visibilityState !== "hidden" && (pressed || isWriting()));
 
-const reloadedRecently = (): boolean => {
+/** How long (ms) the page may not be drawn again by itself yet, having been drawn again a moment ago (D84). 0: it may. */
+const heldFor = (): number => {
   try {
-    const at = Number(sessionStorage.getItem(RELOADED_KEY));
-    return at > 0 && Date.now() - at < RELOAD_GAP_MS;
+    const since = Date.now() - Number(sessionStorage.getItem(RELOADED_KEY));
+    // a moment that is still to come (the device's clock was put back) holds nothing: it could hold for days
+    return since >= 0 && since < RELOAD_GAP_MS ? RELOAD_GAP_MS - since : 0;
   } catch {
     // failure-policy: a page that cannot keep the time is not drawn again for an update more than the browser lets it
-    return false;
+    return 0;
   }
 };
 
@@ -89,7 +93,7 @@ const reload = (): void => {
   try {
     sessionStorage.setItem(RELOADED_KEY, String(Date.now()));
   } catch {
-    // failure-policy: see `reloadedRecently`
+    // failure-policy: see `heldFor`
   }
   location.reload();
 };
@@ -161,7 +165,7 @@ let updating: Promise<void> | undefined;
  */
 export const updateNow = (): Promise<void> => {
   if (!import.meta.env.PROD) return Promise.resolve();
-  if (reloadedRecently()) {
+  if (heldFor() > 0) {
     for (const listener of heldListeners) listener();
     return Promise.resolve();
   }
@@ -184,14 +188,22 @@ const look = (): void => {
   if (watching !== undefined) void lookFor(watching);
 };
 
-/* a build that waits takes over when nothing of the person's is under the page; otherwise it is asked again when the busy thing ends */
+/** Looks again at what the gap between two updates held back (`heldFor`), once it is over. */
+let later: ReturnType<typeof setTimeout> | undefined;
+
+/* a build that waits takes over when nothing of the person's is under the page; otherwise it is asked again when the busy thing ends, or when the page may be drawn again */
 const settle = (): void => {
-  const quiet = !isBusy();
-  if (drawnFromOlder && quiet) return reload();
-  const waiting = watching?.waiting;
   // a worker that waits for a worker that is active is a newer build; the first install is installed and not yet active, and takes over by itself
-  if (waiting == null || watching?.active === null) return;
-  if (quiet) takeOver(waiting);
+  const waiting = watching === undefined || watching.active === null ? null : watching.waiting;
+  if ((!drawnFromOlder && waiting === null) || isBusy()) return;
+  const held = heldFor();
+  if (held > 0) {
+    clearTimeout(later);
+    later = setTimeout(settle, held);
+    return;
+  }
+  if (drawnFromOlder) reload();
+  else if (waiting !== null) takeOver(waiting);
 };
 const settleSoon = (): void => void setTimeout(settle, 0);
 

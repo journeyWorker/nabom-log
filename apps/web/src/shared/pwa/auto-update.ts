@@ -221,9 +221,15 @@ class WorkerGivenUp extends Error {
   override readonly name = "WorkerGivenUp";
 }
 
+/** A sign-out gives the installing worker up first and takes the registration away some milliseconds later. */
+const SIGN_OUT_SETTLES_MS = 1000;
+
 const givenUp = async (registration: ServiceWorkerRegistration, update: boolean): Promise<void> => {
   // a sign-out takes the registration away with all its workers: that is no failed update. A first install that failed leaves no registration either
-  if (update && (await navigator.serviceWorker.getRegistration()) !== registration) return;
+  if (update) {
+    await new Promise((settled) => setTimeout(settled, SIGN_OUT_SETTLES_MS));
+    if ((await navigator.serviceWorker.getRegistration()) !== registration) return;
+  }
   await tellUpdateFailed("install", new WorkerGivenUp("a worker was given up as it installed"));
 };
 

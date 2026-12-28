@@ -356,7 +356,7 @@ const toldBy = (tab: Tab): Promise<Told> => tab.evaluate<Told>("probe.told()");
 const INSTALLING =
   "navigator.serviceWorker.getRegistration().then((registration) => registration?.installing != null)";
 /** Nothing says that nothing more is told: the browser's own time is given to it. */
-const aWhile = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 800));
+const aWhile = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 1500));
 
 describe("app.pwa.35: an update that does not come about is told", () => {
   test("app.pwa.35: a newer build that cannot be looked for is told once however often it is looked for, and not with no connection", async () => {

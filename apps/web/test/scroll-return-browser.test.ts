@@ -147,6 +147,7 @@ describe("the list of the 할 일 tab stands where it was left", () => {
 
     const frames = await framesBack(tab, "the arrow");
     const rests = frames.at(-1);
+    expect(rests?.[0]).toBe(left[0]);
     expect(rests?.[1]).toBeLessThan(left[1]);
     expect(frames.filter((each) => String(each) !== String(rests)).slice(0, 5)).toEqual([]);
   }, 120_000);

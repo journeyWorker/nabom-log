@@ -16,7 +16,7 @@ import { CACHE_VERSION, verdictOf } from "~/shared/auth/persist.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf } from "./support/screen.ts";
-import { startWorker } from "./support/service-worker.ts";
+import { emptyCaches, keepIn, SCOPE, startWorker } from "./support/service-worker.ts";
 import { monthWorld } from "./support/world.ts";
 
 vi.mock("@tanstack/react-router", async (original) => ({
@@ -61,6 +61,17 @@ afterAll(() => {
   if (dist !== "") rmSync(dist, { recursive: true, force: true });
 });
 const builtFile = (name: string): Buffer => readFileSync(join(dist, name));
+/** The files of the build that are the app's frame: every file but the worker's own. */
+const frame = (): ReadonlyArray<string> =>
+  readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => `/${join(entry.parentPath, entry.name).slice(dist.length + 1)}`)
+    .filter((path) => path !== "/sw.js")
+    // not the app's frame: the settings' licences ask the server for the notices, and a first install must not grow by them
+    .filter((path) => path !== `/${NOTICES_FILE}`)
+    // read as the Worker is deployed, and served to nobody: a worker that asked for it would not install
+    .filter((path) => path !== "/_headers")
+    .toSorted();
 
 /** The manifest as the browser reads it to install the app: the fields the scenarios hold the app to. */
 const Icon = Schema.Struct({
@@ -224,18 +235,6 @@ describe("app.pwa.05: the installed app is a window of its own that can be zoome
 describe("app.pwa.07: what the service worker keeps", () => {
   beforeAll(built, BUILD_MS);
 
-  /** The files of the build that are the app's frame: every file but the worker's own two. */
-  const frame = (): ReadonlyArray<string> =>
-    readdirSync(dist, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => `/${join(entry.parentPath, entry.name).slice(dist.length + 1)}`)
-      .filter((path) => path !== "/sw.js" && !/^\/workbox-[^/]+\.js$/.test(path))
-      // not the app's frame: the settings' licences ask the server for the notices, and a first install must not grow by them
-      .filter((path) => path !== `/${NOTICES_FILE}`)
-      // read as the Worker is deployed, and served to nobody: a worker that asked for it would not install
-      .filter((path) => path !== "/_headers")
-      .toSorted();
-
   test("app.pwa.07: installing keeps the files of the app's frame and nothing the server answers, and the server's paths are not answered from it", async () => {
     const worker = await startWorker(dist);
     expect(worker.cached()).toEqual([]);
@@ -283,6 +282,60 @@ describe("app.pwa.07: what the service worker keeps", () => {
   });
 });
 
+describe("app.pwa.33: a build comes in while the app is open for a moment only", () => {
+  beforeAll(built, BUILD_MS);
+  const pathsOf = (urls: ReadonlyArray<string>): ReadonlyArray<string> =>
+    urls.map((url) => new URL(url).pathname);
+
+  test("app.pwa.33: the install asks for several files at a time, and one that was cut goes on with the files it had not kept", async () => {
+    const caches = emptyCaches();
+    const cut = await startWorker(dist, caches);
+    let answered = 0;
+    let open = 0;
+    let most = 0;
+    // the connection answers forty files, each a turn of the event loop late, and then no more: the app was closed
+    cut.holds(async () => {
+      open += 1;
+      most = Math.max(most, open);
+      if (answered === 40) return new Promise<never>(() => {});
+      answered += 1;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      open -= 1;
+    });
+    void cut.install();
+    await vi.waitFor(() => expect(cut.cached()).toHaveLength(40));
+    expect(most).toBeGreaterThanOrEqual(6);
+    expect(most).toBeLessThanOrEqual(10);
+
+    const kept = cut.cached();
+    const next = await startWorker(dist, caches);
+    await next.install();
+    expect(pathsOf(next.asked).toSorted()).toEqual(frame().filter((path) => !kept.includes(path)));
+    expect(next.cached().toSorted()).toEqual(frame());
+  });
+
+  test("app.pwa.34: on a device with the files of a worker made by Workbox, only what is new is asked for, and the older build's files stay until the new worker takes over", async () => {
+    // the name and the addresses Workbox 7 keeps a build's files under: what the devices in use have
+    const name = `workbox-precache-v2-${SCOPE}`;
+    const shared = frame().filter((path) => path.startsWith("/assets/"));
+    const older = ["/assets/older-0a1b2c3d.js", "/index.html?__WB_REVISION__=older"];
+    const caches = emptyCaches();
+    await keepIn(caches, name, [...shared, ...older]);
+
+    const worker = await startWorker(dist, caches);
+    await worker.install();
+    expect(pathsOf(worker.asked).toSorted()).toEqual(
+      frame().filter((path) => !shared.includes(path)),
+    );
+    expect(worker.cached()).toContain("/assets/older-0a1b2c3d.js");
+    expect(worker.cached().filter((path) => path === "/index.html")).toHaveLength(2);
+
+    await worker.activate();
+    expect(worker.cached().toSorted()).toEqual(frame());
+    expect([...caches.keys()]).toEqual([name]);
+  });
+});
+
 describe("app.licenses.08: the licences with no connection", () => {
   beforeAll(built, BUILD_MS);
 
@@ -322,7 +375,7 @@ describe("app.licenses.08: the licences with no connection", () => {
 describe("app.pwa.09: the build registers its service worker", () => {
   beforeAll(built, BUILD_MS);
 
-  test("app.pwa.09: the page's script asks the browser to register the build's sw.js and looks for a new build itself, and a new worker takes over only when the page tells it to", () => {
+  test("app.pwa.09: the page's script asks the browser to register the build's sw.js and looks for a new build itself, and a new worker takes over only when the page tells it to", async () => {
     const page = builtFile("index.html").toString("utf8");
     const entry = /<script[^>]*type="module"[^>]*src="\/([^"]+)"/.exec(page)?.[1] ?? "";
     expect(entry).toMatch(/^assets\/.+\.js$/);
@@ -336,10 +389,13 @@ describe("app.pwa.09: the build registers its service worker", () => {
     expect(readdirSync(dist)).toContain("sw.js");
 
     // a new build waits: the worker takes over only by a message and does not claim the open pages ...
-    const worker = builtFile("sw.js").toString("utf8");
-    expect(worker.match(/skipWaiting\(\)/g)).toHaveLength(1);
-    expect(worker).toMatch(/"SKIP_WAITING"===\w+\.data\.type&&self\.skipWaiting\(\)/);
-    expect(worker).not.toMatch(/clientsClaim|clients\.claim/);
+    const worker = await startWorker(dist);
+    await worker.install();
+    await worker.activate();
+    expect(worker.skipped()).toBe(0);
+    worker.message({ type: "SKIP_WAITING" });
+    expect(worker.skipped()).toBe(1);
+    expect(worker.claimed()).toBe(0);
     // ... and the page is the one that sends it (D82): it looks for the build (`update()`) and tells the one that waits
     expect(script).toContain("SKIP_WAITING");
     expect(script).toMatch(/\.update\(\)/);

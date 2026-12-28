@@ -1,4 +1,4 @@
-/* The notifications of rain and snow, in the service worker the build makes (`workbox.importScripts` in vite.config.ts). */
+/* The notifications of rain and snow, read by the app's service worker (`importScripts` in src/shared/pwa/sw.ts). */
 
 const DAY = "/day";
 

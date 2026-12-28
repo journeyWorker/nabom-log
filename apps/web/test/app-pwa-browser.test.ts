@@ -206,9 +206,11 @@ describe("the built page paints the paper before its style sheet comes, and draw
     const server = await serveBuild(dist, 0, (request, response) => {
       const path = (request.url ?? "").split("?")[0] ?? "";
       if (!path.endsWith(".css")) return false;
+      // read now: the worker asks for the sheet too as it installs, and that answer may come due after the build's folder is gone
+      const sheet = builtFile(path.slice(1));
       setTimeout(() => {
         response.writeHead(200, { "Content-Type": "text/css; charset=utf-8" });
-        response.end(builtFile(path.slice(1)));
+        response.end(sheet);
       }, 2000);
       return true;
     });

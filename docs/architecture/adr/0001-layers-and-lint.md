@@ -38,7 +38,7 @@
 | 저장과 인증 | `drizzle-orm`, `drizzle-kit` 1.0.0-rc.6. `better-auth`, `@better-auth/drizzle-adapter` 1.7.28 | drizzle의 latest(0.45.4)에는 Effect driver가 없다. better-auth의 peer가 drizzle rc를 받는다 |
 | Cloudflare | `@cloudflare/vite-plugin` 1.70.1. `wrangler` 4.164.0. `miniflare` 5.20261117.0-beta. `@cloudflare/workers-types` 5.20261125.1 | 셋이 workerd 하나(1.20261117.1)를 쓰는 조합이다(아래 8). wrangler의 latest는 4.168.0이고 일부러 따르지 않는다. vite plugin의 2.0은 rc라 쓰지 않는다 |
 | 웹 | `react`, `react-dom` 19.3.1. `@tanstack/react-router` 1.170.46. `@tanstack/router-plugin` 1.169.0. `@tanstack/react-query`, `@tanstack/react-query-persist-client`, `@tanstack/query-async-storage-persister` 5.108.4. `zustand` 5.1.0. `jotai` 3.0.2. `motion` 14.14.0. `dexie` 4.4.7. `dexie-react-hooks` 4.4.0. `react-aria-components` 1.22.1. `tailwindcss`, `@tailwindcss/vite` 4.3.5 | — |
-| PWA | `vite-plugin-pwa` 2.0.0. `workbox-window`, `workbox-build` 7.4.1 | — |
+| PWA | `vite-plugin-pwa` 2.0.0. `serwist` 9.6.0. `workbox-window`, `workbox-build` 7.4.1 | 서비스 워커(`apps/web/src/shared/pwa/sw.ts`)는 `serwist`로 쓴다. Workbox의 설치는 파일을 하나씩만 받아, 느린 연결에서 앱을 짧게 여는 기기가 새 빌드를 다 받지 못했다. `workbox-*`는 `vite-plugin-pwa`의 peer이고 빌드의 파일 목록을 만든다 |
 | CLI와 계약 | `@journeykit/atip` 0.1.1 | 복사본을 두지 않는다 |
 
    쓰지 않는 것: `@cloudflare/vitest-pool-workers`(아래 7), `@tanstack/react-db`(rc), `@modelcontextprotocol/sdk`와 `agents`(Effect의 `McpServer`를 쓴다. [0003](0003-one-declaration-three-surfaces.md)), `@effect/atom-react`. `pg`는 Neon으로 갈 때만 들인다([0007](0007-d1-drizzle-storage.md)).

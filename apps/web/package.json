@@ -35,6 +35,7 @@
     "radix-ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "serwist": "catalog:",
     "workbox-window": "catalog:",
     "zustand": "catalog:"
   },

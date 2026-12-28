@@ -171,9 +171,9 @@ describe("the app's style sheet cannot be had (A242-01 of the review of #120)", 
   }, 60_000);
 });
 
-/** The files the build's service worker keeps before it is installed (`self.__WB_MANIFEST` as `generateSW` writes it into `sw.js`). */
+/** The files the build's service worker keeps before it is installed (the list the build puts into `sw.js`). */
 const precached = (): ReadonlyArray<string> =>
-  [...readFileSync(join(dist, "sw.js"), "utf8").matchAll(/url:"([^"]+)"/g)].map(
+  [...readFileSync(join(dist, "sw.js"), "utf8").matchAll(/"url":"([^"]+)"/g)].map(
     (found) => `/${found[1] ?? ""}`,
   );
 

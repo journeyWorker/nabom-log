@@ -1,5 +1,5 @@
 /**
- * A browser's service worker, to the extent a build's `sw.js` needs one: the built file (and the Workbox runtime it
+ * A browser's service worker, to the extent a build's `sw.js` needs one: the built file (and the script it
  * imports) is run in a `vm` context whose `self` has what a worker has (`caches`, `clients`, `registration`,
  * `skipWaiting`, `importScripts`, `fetch`), and the events a browser sends it (`install`, `activate`, `fetch`,
  * `message`) are dispatched. The network is a stand-in that answers from the build's files and, for the server's paths,
@@ -51,6 +51,24 @@ class FakeCache {
     this.entries.delete(new WorkerRequest(request).url);
 }
 
+/** The caches of a device: they outlive the worker, one that was cut and one of an older build alike. */
+export type DeviceCaches = Map<string, FakeCache>;
+export const emptyCaches = (): DeviceCaches => new Map();
+
+/** The scope of the worker, which the names of its caches end with. */
+export const SCOPE = `${ORIGIN}/`;
+
+/** The device already has these files in the cache `name`, by their paths. */
+export const keepIn = async (
+  caches: DeviceCaches,
+  name: string,
+  paths: ReadonlyArray<string>,
+): Promise<void> => {
+  const held = caches.get(name) ?? new FakeCache();
+  caches.set(name, held);
+  for (const path of paths) await held.put(`${ORIGIN}${path}`, new Response("kept before"));
+};
+
 /** What a request came to: the worker answered it, or it went on to the network as the browser does when the worker does not. */
 export interface Answered {
   readonly by: "worker" | "network";
@@ -75,10 +93,14 @@ export interface Worker {
   readonly asked: ReadonlyArray<string>;
   /** How many times the worker took over the page at once (`skipWaiting`). */
   readonly skipped: () => number;
+  /** How many times the worker claimed the open pages. */
+  readonly claimed: () => number;
   /** The connection comes and goes. */
   online(on: boolean): void;
   /** From here on the server answers a file of the build this way (a failure, a page in its place). */
   answers(path: string, answer: () => Response): void;
+  /** From here on no request is answered before what `until` gives for its path is over. */
+  holds(until: (path: string) => Promise<void>): void;
 }
 
 /** A path of the build's files to the file, or none. */
@@ -107,6 +129,7 @@ const networkOf =
       on: boolean;
       asked: Array<string>;
       readonly answers: Map<string, () => Response>;
+      hold: (path: string) => Promise<void>;
     },
   ) =>
   async (input: RequestInfo | URL): Promise<Response> => {
@@ -114,6 +137,7 @@ const networkOf =
     state.asked.push(request.url);
     if (!state.on) throw new TypeError("the network is cut");
     const { pathname } = new URL(request.url);
+    await state.hold(pathname);
     if (SERVER_PATH.test(pathname))
       return Response.json({ ok: true, data: "from the server" }, { status: 200 });
     const answer = state.answers.get(pathname);
@@ -141,19 +165,22 @@ const requestFor = (url: string, method: string, navigate: boolean): Request => 
 };
 
 /**
- * Starts the worker of the build in `dist`: its script is read and run, no event has reached it yet. The script
- * registers its listeners a few promises after it runs (Workbox's module loader), so a turn of the event loop passes
- * first, as it does before a browser sends the first event.
+ * Starts the worker of the build in `dist` on a device with the caches `stores`: its script is read and run, no event has
+ * reached it yet. A turn of the event loop passes first, as it does before a browser sends the first event.
  */
-export const startWorker = async (dist: string): Promise<Worker> => {
+export const startWorker = async (
+  dist: string,
+  stores: DeviceCaches = emptyCaches(),
+): Promise<Worker> => {
   const listeners = new Map<string, Array<Listener>>();
-  const stores = new Map<string, FakeCache>();
   const net = {
     on: true,
     asked: [] as Array<string>,
     answers: new Map<string, () => Response>(),
+    hold: async (_path: string): Promise<void> => {},
   };
   let skipped = 0;
+  let claimed = 0;
 
   const scope = {
     ExtendableEvent,
@@ -172,8 +199,13 @@ export const startWorker = async (dist: string): Promise<Worker> => {
     queueMicrotask,
     fetch: networkOf(dist, net),
     location: new URL(`${ORIGIN}/sw.js`),
-    registration: { scope: `${ORIGIN}/` },
-    clients: { claim: async () => {}, matchAll: async () => [] },
+    registration: { scope: SCOPE },
+    clients: {
+      claim: async () => {
+        claimed += 1;
+      },
+      matchAll: async () => [],
+    },
     skipWaiting: async () => {
       skipped += 1;
     },
@@ -260,9 +292,13 @@ export const startWorker = async (dist: string): Promise<Worker> => {
       return net.asked;
     },
     skipped: () => skipped,
+    claimed: () => claimed,
     online: (on) => {
       net.on = on;
     },
     answers: (path, answer) => void net.answers.set(path, answer),
+    holds: (until) => {
+      net.hold = until;
+    },
   };
 };

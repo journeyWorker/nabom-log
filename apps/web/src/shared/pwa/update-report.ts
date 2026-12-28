@@ -39,9 +39,59 @@ export const tellUpdateFailed = async (stage: FailureStage, error: unknown): Pro
   telemetry.exception(error, { failure: "service-worker", failure_stage: stage });
 };
 
-/** The app went to the back `installMs` after the newer build's worker began to install, and it was not done. */
-export const tellUpdateInterrupted = async (installMs: number): Promise<void> => {
-  if (!isFirst("interrupted")) return;
-  const props = { install_ms: installMs, kept_file_count: await keptFiles() };
-  telemetry.track(Event.AppUpdateInterrupted, props, { leaving: true });
+/** A sign-out gives the installing worker up first and takes the registration away some milliseconds later. */
+const SIGN_OUT_SETTLES_MS = 1000;
+
+/** The registration the device has once a sign-out, if there was one, is over: another one, since the page asks for its worker again (`auth/device.ts`). */
+export const registrationLater = async (): Promise<ServiceWorkerRegistration | undefined> => {
+  await new Promise((settled) => setTimeout(settled, SIGN_OUT_SETTLES_MS));
+  return navigator.serviceWorker.getRegistration();
+};
+
+/**
+ * What was asked of the registration `held` failed. It fails too when the registration goes: a sign-out takes it away
+ * (`AbortError`), and a first install that failed, which is told by itself, leaves none. Neither is a failure to ask.
+ */
+export const tellAskFailed = async (
+  stage: "register" | "check",
+  error: unknown,
+  held: ServiceWorkerRegistration | undefined,
+): Promise<void> => {
+  const mayBeGone =
+    held !== undefined &&
+    (held.active === null || (error instanceof Error && error.name === "AbortError"));
+  if (mayBeGone && (await registrationLater()) !== held) return;
+  await tellUpdateFailed(stage, error);
+};
+
+/** How often the files are counted while a newer build installs. */
+const COUNT_EVERY_MS = 2000;
+
+/** The install of a newer build, from when the page saw it. */
+export interface WatchedInstall {
+  /** The app went to the back and the install was not done. */
+  readonly interrupted: () => void;
+  readonly ended: () => void;
+}
+
+export const watchInstall = (): WatchedInstall => {
+  const seenAt = Date.now();
+  let kept: number | undefined;
+  // counted ahead: a phone may stop the page as it goes to the back, before the cache has answered
+  const count = async (): Promise<void> => {
+    kept = await keptFiles();
+  };
+  void count();
+  const counting = setInterval(() => void count(), COUNT_EVERY_MS);
+  return {
+    interrupted: () => {
+      if (!isFirst("interrupted")) return;
+      telemetry.track(
+        Event.AppUpdateInterrupted,
+        { install_ms: Date.now() - seenAt, kept_file_count: kept },
+        { leaving: true },
+      );
+    },
+    ended: () => clearInterval(counting),
+  };
 };

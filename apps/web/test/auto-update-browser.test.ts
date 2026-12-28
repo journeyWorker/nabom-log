@@ -419,11 +419,35 @@ describe("app.pwa.35: an update that does not come about is told", () => {
     });
   }, 120_000);
 
-  test("app.pwa.37: the app going to the back while a newer build installs is told once", async () => {
+  test("app.pwa.36: a sign-out that clears the worker while it installs for the first time is no failure, and a first install that fails is one", async () => {
+    await withApp(async ({ tab, publish, active }) => {
+      const signOut = (): Promise<unknown> =>
+        tab.evaluate("fetch('/signed-out', { method: 'POST' }).then(() => probe.register())");
+      // the worker asked for again after a sign-out installs as the first one does, and another sign-out cuts it
+      publish("build-2", false, "goes on");
+      await signOut();
+      await until(() => tab.evaluate<boolean>(INSTALLING), "the first install going on");
+      publish("build-3");
+      await signOut();
+      await until(async () => (await active()) === "build-3", "the worker asked for again, active");
+      await aWhile();
+      expect(await toldBy(tab)).toEqual([]);
+
+      publish("build-4", false, "fails");
+      await signOut();
+      await until(async () => (await toldBy(tab)).length > 0, "the failed first install told");
+      expect(await toldBy(tab)).toMatchObject([
+        { event: "App Update Failed", failure_stage: "install", error_name: "WorkerGivenUp" },
+      ]);
+    });
+  }, 120_000);
+
+  test("app.pwa.37: the app going to the back while a newer build installs is told once, at once and with the files counted before", async () => {
     await withApp(async ({ tab, publish, seen }) => {
-      const goesTo = (state: "hidden" | "visible"): Promise<unknown> =>
-        tab.evaluate(
-          `Object.defineProperty(document, "visibilityState", { get: () => "${state}", configurable: true }); document.dispatchEvent(new Event("visibilitychange"))`,
+      /** How many events were told by the time the page had heard it. */
+      const goesTo = (state: "hidden" | "visible"): Promise<number> =>
+        tab.evaluate<number>(
+          `Object.defineProperty(document, "visibilityState", { get: () => "${state}", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); probe.told().length`,
         );
       // nothing installs: going to the back is not told
       await goesTo("hidden");
@@ -431,7 +455,10 @@ describe("app.pwa.35: an update that does not come about is told", () => {
       publish("build-2", false, "goes on");
       await seen();
       await until(() => tab.evaluate<boolean>(INSTALLING), "the newer build installing");
-      await goesTo("hidden");
+      await aWhile();
+      // the phone stops the page as it goes to the back: the cache does not answer any more
+      await tab.evaluate("void (caches.keys = () => new Promise(() => {}))");
+      expect(await goesTo("hidden")).toBe(1);
       await goesTo("visible");
       await goesTo("hidden");
       await aWhile();
@@ -442,6 +469,33 @@ describe("app.pwa.35: an update that does not come about is told", () => {
           kept_file_count: 0,
         },
       ]);
+    });
+  }, 120_000);
+
+  test("app.pwa.37: an install the browser began by itself, before the page asked for its worker, is told too, and a sign-out that ends what the page asked is no failure", async () => {
+    await withApp(async ({ tab, publish, active }) => {
+      await tab.evaluate("location.reload()");
+      await until(
+        () => tab.evaluate<boolean>("typeof probe === 'object' && probe.loads() === 2"),
+        "the page opened again",
+      );
+      publish("build-2", false, "goes on");
+      await tab.evaluate(
+        "navigator.serviceWorker.getRegistration().then((registration) => void registration.update())",
+      );
+      await until(() => tab.evaluate<boolean>(INSTALLING), "the newer build installing");
+      await tab.evaluate("probe.register()");
+      await aWhile();
+      await tab.evaluate(
+        "Object.defineProperty(document, 'visibilityState', { get: () => 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange'))",
+      );
+      expect(await toldBy(tab)).toMatchObject([{ event: "App Update Interrupted" }]);
+
+      publish("build-3");
+      await tab.evaluate("fetch('/signed-out', { method: 'POST' }).then(() => probe.register())");
+      await until(async () => (await active()) === "build-3", "the worker asked for again, active");
+      await aWhile();
+      expect(await toldBy(tab)).toHaveLength(1);
     });
   }, 120_000);
 });

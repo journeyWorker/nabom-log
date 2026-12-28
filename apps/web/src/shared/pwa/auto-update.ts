@@ -29,7 +29,13 @@
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
-import { tellUpdateFailed, tellUpdateInterrupted } from "./update-report.ts";
+import {
+  registrationLater,
+  tellAskFailed,
+  tellUpdateFailed,
+  type WatchedInstall,
+  watchInstall,
+} from "./update-report.ts";
 
 /** How often the app looks for a new build while it is in front of the person. */
 export const CHECK_EVERY_MS = 10 * 60_000;
@@ -118,7 +124,7 @@ const lookFor = async (registration: ServiceWorkerRegistration): Promise<void> =
     await registration.update();
   } catch (error) {
     // failure-policy: a build that could not be looked for is told, and looked for again the next time the app is seen; the page goes on with the build it has
-    void tellUpdateFailed("check", error);
+    void tellAskFailed("check", error, registration);
   }
 };
 
@@ -171,8 +177,8 @@ let watching: ServiceWorkerRegistration | undefined;
 let drawnFromOlder = false;
 let pageListening = false;
 
-/** When the newer build's worker that is installing now began to. */
-let installingSince: number | undefined;
+/** The install of the newer build's worker, while it goes on. */
+let install: WatchedInstall | undefined;
 
 const look = (): void => {
   if (watching !== undefined) void lookFor(watching);
@@ -196,8 +202,7 @@ const listenOnPage = (): void => {
   listenForFingers();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") look();
-    else if (installingSince !== undefined)
-      void tellUpdateInterrupted(Date.now() - installingSince);
+    else install?.interrupted();
     settle();
   });
   // the field is left or the finger is lifted, or the last thing being kept on the device is kept: what held the update back has ended
@@ -221,15 +226,10 @@ class WorkerGivenUp extends Error {
   override readonly name = "WorkerGivenUp";
 }
 
-/** A sign-out gives the installing worker up first and takes the registration away some milliseconds later. */
-const SIGN_OUT_SETTLES_MS = 1000;
-
 const givenUp = async (registration: ServiceWorkerRegistration, update: boolean): Promise<void> => {
-  // a sign-out takes the registration away with all its workers: that is no failed update. A first install that failed leaves no registration either
-  if (update) {
-    await new Promise((settled) => setTimeout(settled, SIGN_OUT_SETTLES_MS));
-    if ((await navigator.serviceWorker.getRegistration()) !== registration) return;
-  }
+  const now = await registrationLater();
+  // a sign-out takes the registration away with all its workers: that is no failure. A failed update leaves its registration; a first install that failed leaves none
+  if (now !== registration && (update || now !== undefined)) return;
   await tellUpdateFailed("install", new WorkerGivenUp("a worker was given up as it installed"));
 };
 
@@ -242,12 +242,13 @@ const follow = (registration: ServiceWorkerRegistration): void => {
   followed.add(coming);
   // the first install is not an update: nothing was drawn from an older build
   const update = registration.active !== null;
-  if (update) installingSince = Date.now();
+  if (update) install = watchInstall();
   let installing = true;
   coming.addEventListener("statechange", () => {
     if (installing) {
       installing = false;
-      installingSince = undefined;
+      install?.ended();
+      install = undefined;
       if (coming.state === "redundant") void givenUp(registration, update);
     }
     if (coming.state === "installed") settle();

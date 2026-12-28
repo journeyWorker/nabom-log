@@ -110,7 +110,13 @@ function FadeLayer({
   );
 }
 
-/** Only changing-height slots observe size. The leaving face is always outside layout. */
+/**
+ * Only changing-height slots observe size. The leaving face is always outside layout.
+ *
+ * A slot that is not laid out (the list of the 할 일 tab under a page that is the whole phone) keeps its height: it has
+ * none to be measured, and one that had shut opened again as the list came back, too late for the scroll the router puts
+ * back as the list is drawn. What changed meanwhile is taken at once as it is laid out again: nobody saw it change.
+ */
 function FitFade({
   face,
   ready,
@@ -129,14 +135,21 @@ function FitFade({
     const active = slot.current?.querySelector<HTMLDivElement>(":scope > [data-fade-active]");
     let resizing: { stop: () => void } | undefined;
     let target: number | undefined;
+    let unseen = false;
     const measure = () => {
+      if (active != null && active.getClientRects().length === 0) {
+        unseen = true;
+        return;
+      }
+      const atOnce = reduce || unseen;
+      unseen = false;
       const next = active?.getBoundingClientRect().height ?? 0;
       if (next === target) return;
       target = next;
       const size = height.get();
       if (next === size) return;
       resizing?.stop();
-      if (size === "auto" || reduce) height.set(next);
+      if (size === "auto" || atOnce) height.set(next);
       else {
         const opens = next > size;
         resizing = animate(height, next, {

@@ -174,6 +174,8 @@ export function Toasts() {
                   onClick={() => {
                     toast.action?.onClick();
                     dismiss(toast.id);
+                    // the button goes with the focus the press gave it, and an element taken out of the page says no `blur`: the clocks would stand for good
+                    hold(false);
                   }}
                   className="inline-flex h-target items-center rounded-full px-4 text-label font-bold text-background underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-background active:bg-background/20"
                 >

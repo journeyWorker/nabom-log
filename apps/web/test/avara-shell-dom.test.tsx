@@ -80,6 +80,30 @@ describe("app.design.66: toasts do not pile up", () => {
     // the region is a live region, which a modal layer leaves to the reader
     expect(shown[0]?.closest("[aria-live=polite]")).not.toBeNull();
   });
+
+  test("app.design.66: after the undo of a toast is pressed, the toast after it leaves by itself, and one that stood beside it too", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
+    try {
+      render(<Toasts />);
+      const undone = vi.fn();
+      act(() => {
+        showToast({ message: "곁에 있던 것" });
+        showToast({ message: "해냈어요", action: { label: "되돌리기", onClick: undone } });
+      });
+      // a press gives the button the focus, as a finger does
+      const undo = screen.getByRole("button", { name: "되돌리기" });
+      act(() => undo.focus());
+      fireEvent.click(undo);
+      expect(undone).toHaveBeenCalledOnce();
+
+      act(() => showToast({ message: "다시 해냈어요" }));
+      expect(screen.getByText("다시 해냈어요")).toBeTruthy();
+      act(() => void vi.advanceTimersByTime(6000));
+    } finally {
+      vi.useRealTimers();
+    }
+    await waitFor(() => expect(screen.queryAllByRole("status")).toEqual([]));
+  });
 });
 
 function Clock() {

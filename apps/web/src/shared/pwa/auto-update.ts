@@ -207,6 +207,16 @@ const settle = (): void => {
 };
 const settleSoon = (): void => void setTimeout(settle, 0);
 
+/**
+ * The person asks for the app anew (the line of `onUpdateHeld`). A build that waits takes over now, whatever time is left
+ * of the gap: that is for what the app does by itself, and the page alone drawn again would be of the old build once more.
+ */
+export const openAnew = (): void => {
+  if (watching !== undefined && watching.active !== null && watching.waiting !== null)
+    takeOver(watching.waiting);
+  else location.reload();
+};
+
 /** What the page hears whichever registration it keeps: the page seen again, what held the update back ended, the worker that serves it changed. */
 const listenOnPage = (): void => {
   if (pageListening) return;

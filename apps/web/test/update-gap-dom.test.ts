@@ -39,6 +39,16 @@ describe("app.pwa.12: a build that is ready just after the page was drawn again 
     expect(build.tookOver()).toBe(true);
   });
 
+  test("app.pwa.14: the person asking for the app anew is not held: the build that waits is taken at once", async () => {
+    drawnAgain(5000);
+    const build = await aNewBuildIsReady();
+    expect(build.tookOver()).toBe(false);
+    // dynamic on purpose, as `aNewBuildIsReady`'s is
+    const { openAnew } = await import("~/shared/pwa/auto-update.ts");
+    openAnew();
+    expect(build.tookOver()).toBe(true);
+  });
+
   test("app.pwa.13: a person writing as the 30 seconds end is not cut: it is taken when the field is left", async () => {
     const field = document.body.appendChild(document.createElement("input"));
     drawnAgain(5000);

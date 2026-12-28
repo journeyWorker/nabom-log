@@ -199,6 +199,8 @@ describe("app.pwa.12: the app is drawn again from a newer build by itself", () =
       await until(async () => (await loads()) === 2, "the page drawn again");
       await until(async () => (await active()) === "build-2", "the newer build active");
 
+      // the 30 seconds are counted from here, however long the browser took so far
+      await tab.evaluate(`sessionStorage.setItem("${RELOADED_KEY}", String(Date.now()))`);
       // the page of build 2 asks for its worker as the app does at every open, and finds the one after it
       publish("build-3");
       await tab.evaluate("probe.register()");

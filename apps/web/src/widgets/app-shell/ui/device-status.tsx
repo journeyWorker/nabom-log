@@ -22,6 +22,7 @@ import {
 } from "~/shared/ui/index.ts";
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
+import { openAnew } from "~/shared/pwa/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { useFailureRound, usePhotoDoor } from "../model/use-photo-door.ts";
 
@@ -133,7 +134,7 @@ function Say({
             <p className="text-body">{line.label}</p>
             <p className="text-caption text-muted-foreground">{m.errors_unsupported_detail()}</p>
           </div>
-          <Button variant="outline" size="touch" onClick={() => window.location.reload()}>
+          <Button variant="outline" size="touch" onClick={openAnew}>
             {m.errors_reload()}
           </Button>
         </div>
@@ -267,7 +268,7 @@ function Serving({ children }: { readonly children: ReactNode }) {
           prompt: {
             say: m.errors_unsupported_title(),
             press: m.errors_reload(),
-            run: () => window.location.reload(),
+            run: openAnew,
           },
         }
       : {}),

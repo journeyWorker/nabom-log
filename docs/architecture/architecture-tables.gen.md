@@ -104,7 +104,7 @@
 
 | 리소스 | 이름 | 쓰임 | 한도(2026-11-24 무료 요금제) `[확인]` |
 | --- | --- | --- | --- |
-| <a id="deploy-resource-r01"></a>Worker | `nabom-log`(운영. `nabom.chorok.day`), `nabom-log-dev`(dev. workers.dev) | 정적 에셋(SPA), `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class | 하루 100,000 요청, 호출당 CPU 10 ms. 정적 에셋 요청은 무료 |
+| <a id="deploy-resource-r01"></a>Worker | `nabom-log`(운영. `nabom.chorok.day`), `nabom-files`(운영의 앱 파일. `nabom.chorok.day/assets/*`), `nabom-log-dev`(dev. workers.dev) | 정적 에셋(SPA), `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class | 하루 100,000 요청, 호출당 CPU 10 ms. 정적 에셋 요청은 무료 |
 | <a id="deploy-resource-r02"></a>D1 | `nabom-log`(운영), `nabom-log-dev`(dev) | better-auth 표, journal, idempotency 기록, projection, 초대, 제보 | DB당 500 MB, 하루 쓰기 100,000행, 호출당 query 50개, Time Travel 7일 |
 | <a id="deploy-resource-r03"></a>R2 | `nabom-log-media`(운영), `nabom-log-media-dev`(dev) | 사진, 백업, 제보 스크린샷. 공개하지 않는다 | 10 GB-월, egress 무료 |
 | <a id="deploy-resource-r04"></a>Workflows | `FileFeedback`, `BuildExport`, `ApplyImport`, `RebuildProjections`, `PurgeAccount` | `pending`으로 답한 일을 끝낸다 | 하루 3,000 step, 상태 보존 3일 |
@@ -118,7 +118,7 @@
 | --- | --- | --- | --- | --- |
 | <a id="deploy-env-r01"></a>로컬 | 웹 `http://localhost:5173`, API `http://localhost:5175` | `vp dev`가 띄운 workerd와 로컬 D1 `[INFERENCE: 로컬 D1의 자리는 확인하지 않았다]`. 루트 `.env`를 `apps/api/.dev.vars`로 링크해 읽는다 | 웹 dev server가 `/v1`과 `/api`를 API(5175)로 proxy한다 | `bun run dev`(API), `bun run dev:web`(웹) |
 | <a id="deploy-env-r02"></a>dev | `nabom-log-dev.<subdomain>.workers.dev` | `nabom-log-dev`, D1 `nabom-log-dev` | 싣지 않는다. 에셋은 `apps/api/public`뿐이다 | `bun run deploy:dev` |
-| <a id="deploy-env-r03"></a>운영 | `https://nabom.chorok.day`(custom domain. workers.dev는 끈다) | `nabom-log`, D1 `nabom-log` | `apps/web/dist`. SPA fallback이고 `/v1/*`, `/api/*`, `/mcp`는 Worker가 먼저 받는다 | `bun run deploy:prod` |
+| <a id="deploy-env-r03"></a>운영 | `https://nabom.chorok.day`(custom domain. workers.dev는 끈다) | `nabom-log`, D1 `nabom-log`. 앱 파일은 `nabom-files` | `apps/web/dist`. SPA fallback이고 `/v1/*`, `/api/*`, `/mcp`는 Worker가 먼저 받는다 | `bun run deploy:prod` |
 
 ## 3.5 구조별 받치는 기능
 

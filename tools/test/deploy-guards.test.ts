@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { liveVersionIn, waitingIn } from "../lib/deploy-guards.ts";
+import { liveVersionIn, waitingIn, workersIn } from "../lib/deploy-guards.ts";
 
 const deployed = (...deployments: ReadonlyArray<Readonly<Record<string, number>>>): string =>
   JSON.stringify({
@@ -28,4 +28,9 @@ test("what is not cf's list of waiting migrations is not read as none waiting", 
   expect(waitingIn("Aborted.")).toBeUndefined();
   expect(waitingIn('{"Name":"0001"}')).toBeUndefined();
   expect(waitingIn("[]")).toEqual([]);
+});
+
+test("what is not cf's list of Workers is not read as a Worker that is not there", () => {
+  expect(workersIn("Aborted.")).toBeUndefined();
+  expect(workersIn('[{"id":"1","name":"nabom-log","tags":[]}]')).toEqual(["nabom-log"]);
 });

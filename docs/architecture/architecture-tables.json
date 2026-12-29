@@ -464,7 +464,7 @@
     {
       "id": "r01",
       "resource": "Worker",
-      "name": "`nabom-log`(운영. `nabom.chorok.day`), `nabom-log-dev`(dev. workers.dev)",
+      "name": "`nabom-log`(운영. `nabom.chorok.day`), `nabom-files`(운영의 앱 파일. `nabom.chorok.day/assets/*`), `nabom-log-dev`(dev. workers.dev)",
       "purpose": "정적 에셋(SPA), `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class",
       "freeLimit": "하루 100,000 요청, 호출당 CPU 10 ms. 정적 에셋 요청은 무료"
     },
@@ -532,7 +532,7 @@
       "id": "r03",
       "environment": "운영",
       "url": "`https://nabom.chorok.day`(custom domain. workers.dev는 끈다)",
-      "workerAndD1": "`nabom-log`, D1 `nabom-log`",
+      "workerAndD1": "`nabom-log`, D1 `nabom-log`. 앱 파일은 `nabom-files`",
       "webApp": "`apps/web/dist`. SPA fallback이고 `/v1/*`, `/api/*`, `/mcp`는 Worker가 먼저 받는다",
       "command": "`bun run deploy:prod`"
     }

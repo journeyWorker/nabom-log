@@ -14,12 +14,13 @@
  * Rollback of the Worker (NOT YET TRIED): the command printed before the deploy. The migrations only add, so the previous
  * version runs on the new schema; data is not rolled back by it. The files need no rollback with it: what `nabom-files` does
  * not have it asks of `nabom-log`. To be without it, delete it: `node_modules/.bin/cf workers delete nabom-files --profile
- * personal` takes its route away too, and `nabom-log` answers for its files as before.
+ * personal` takes its route away too, and `nabom-log` answers for its files as before, until
+ * the next deploy:prod makes it again.
  */
 import { resolve } from "node:path";
 import { personalCf } from "./lib/cf-profile.ts";
 import { DATABASES, migrationCommands } from "./lib/d1.ts";
-import { keepWayBack, refuseWaitingMigrations } from "./lib/deploy-guards.ts";
+import { keepWayBack, keepWayBackOrNone, refuseWaitingMigrations } from "./lib/deploy-guards.ts";
 import { unsafeMigrationsIn } from "./lib/migration-safety.ts";
 import { bin, ROOT, run } from "./lib/run.ts";
 
@@ -47,7 +48,7 @@ if (!/"bookmark":\s*"[^"]+"/.test(bookmark)) {
   process.exit(1);
 }
 keepWayBack(cf, "deploy:prod", "nabom-log", bookmark.trim().replaceAll(/\s+/g, " "));
-keepWayBack(cf, "deploy:prod", "nabom-files");
+keepWayBackOrNone(cf, "deploy:prod", "nabom-files");
 
 // 3. the builds come before the migrations, so one that fails leaves production as it was.
 // The production web build never carries the test sign-in, whatever the shell exports.

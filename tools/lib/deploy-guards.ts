@@ -43,6 +43,13 @@ export const liveVersionIn = (
   return { version: live.version_id };
 };
 
+/** What `cf workers list` prints: the Workers of the account. */
+const Workers = Schema.fromJsonString(Schema.Array(Schema.Struct({ name: Schema.String })));
+
+/** The names in what `cf workers list` printed; nothing when that is not its list. */
+export const workersIn = (printed: string): ReadonlyArray<string> | undefined =>
+  Option.getOrUndefined(Schema.decodeUnknownOption(Workers)(printed))?.map(({ name }) => name);
+
 /** What `cf d1 migrations list` prints: the migrations the database has not taken. */
 const Waiting = Schema.fromJsonString(Schema.Array(Schema.Struct({ Name: Schema.String })));
 
@@ -53,6 +60,11 @@ export const waitingIn = (printed: string): ReadonlyArray<string> | undefined =>
 const stop: (why: string) => never = (why) => {
   console.error(why);
   process.exit(1);
+};
+
+const keep = (kept: string): void => {
+  appendFileSync(resolve(ROOT, ".deploy-bookmarks.log"), kept);
+  console.log(`before this deploy (kept in .deploy-bookmarks.log):\n${kept}`);
 };
 
 /**
@@ -71,11 +83,25 @@ export const keepWayBack = (
     stop(`${who} stops before it changes anything: ${worker}: ${live.refused}`);
 
   const versions = JSON.stringify([{ version_id: live.version, percentage: 100 }]);
-  const kept = `${new Date().toISOString()} ${worker} version ${live.version}${bookmark === undefined ? "" : ` ${bookmark}`}
+  keep(`${new Date().toISOString()} ${worker} version ${live.version}${bookmark === undefined ? "" : ` ${bookmark}`}
   back: node_modules/.bin/cf workers deployments create --worker ${worker} --strategy percentage --versions '${versions}' --profile personal
-`;
-  appendFileSync(resolve(ROOT, ".deploy-bookmarks.log"), kept);
-  console.log(`before this deploy (kept in .deploy-bookmarks.log):\n${kept}`);
+`);
+};
+
+/**
+ * The same for a Worker the product does without (`nabom-files`): when the account does not have it, the way back is to
+ * delete the one this deploy makes.
+ */
+export const keepWayBackOrNone = (cf: PersonalCf, who: string, worker: string): void => {
+  const printed = cf.read(["workers", "list", "--per-page", "100"]);
+  const there = workersIn(printed);
+  if (there === undefined)
+    stop(`${who} stops before it changes anything: the Workers were not read\n${printed}`);
+  if (there.includes(worker)) keepWayBack(cf, who, worker);
+  else
+    keep(`${new Date().toISOString()} ${worker} is not there
+  back: node_modules/.bin/cf workers delete ${worker} --profile personal
+`);
 };
 
 /** `cf d1 migrations apply` ends with 0 also when its question is answered no: nothing is deployed while a migration waits. */

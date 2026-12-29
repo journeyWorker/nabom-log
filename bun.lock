@@ -251,7 +251,7 @@
     "@inlang/plugin-message-format": "^4.6.2",
     "@journeykit/atip": "^0.1.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@monotide/canon": "0.62.1",
+    "@monotide/canon": "0.73.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/query-async-storage-persister": "^5.108.9",
     "@tanstack/react-query": "^5.108.9",
@@ -730,15 +730,15 @@
 
     "@modelcontextprotocol/server": ["@modelcontextprotocol/server@2.4.0", "", { "dependencies": { "@modelcontextprotocol/core": "2.4.0", "zod": "^4.2.0" } }, "sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q=="],
 
-    "@monotide/canon": ["@monotide/canon@0.62.1", "", { "optionalDependencies": { "@monotide/canon-core-darwin-arm64": "0.62.1", "@monotide/canon-core-linux-arm64": "0.62.1", "@monotide/canon-core-linux-x64": "0.62.1", "@monotide/canon-core-win32-x64": "0.62.1" }, "bin": { "canon": "bin.js" } }, "sha512-G1SLqrkIIOJA7cyR5rn7p0o5SBxCAseS710l5cH7G/LVYJ2RxCBY5W9xGV2rSYhXtCvdvwmDXfmUJY7gksPfoA=="],
+    "@monotide/canon": ["@monotide/canon@0.73.0", "", { "optionalDependencies": { "@monotide/canon-core-darwin-arm64": "0.73.0", "@monotide/canon-core-linux-arm64": "0.73.0", "@monotide/canon-core-linux-x64": "0.73.0", "@monotide/canon-core-win32-x64": "0.73.0" }, "bin": { "canon": "bin.js" } }, "sha512-3re5xNu0qbpRGSz9HM2BUrJ09nM4OoOH6gOGMbT7YhUug7vsVI/AatAWMvaC8GvwuXjjt+1i3m9EuNEw2fAuLA=="],
 
-    "@monotide/canon-core-darwin-arm64": ["@monotide/canon-core-darwin-arm64@0.62.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-jetNiRzBcMhoyLyp29NhWOHlzUyE69AFTY4FKYBxI+OxQVqj3xMAuUPADqilRLgHtYUTPccVYIMMvCnXcw9/pg=="],
+    "@monotide/canon-core-darwin-arm64": ["@monotide/canon-core-darwin-arm64@0.73.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-3kFBHb1rRhM8SZcUZztasywg++g8K2MU/b8NMfdJRUHkjLjxJTTdh5TS2Dr1uJdWjcDvEk2v4I+LJ93PRd7Pjg=="],
 
-    "@monotide/canon-core-linux-arm64": ["@monotide/canon-core-linux-arm64@0.62.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-ohvxv7/sEzfxMtzo2/fyf+53u7mdngb8RtI95TeGfuYHCfMyb0rSliGnAds6O2aNirjmWy27xElzU3ainOebqA=="],
+    "@monotide/canon-core-linux-arm64": ["@monotide/canon-core-linux-arm64@0.73.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-Bd2oztzXk6ZwmezVb3hD4lfW7sYFW2E7weRnAJdf5bgk3WTj7ooD3sfYJMZTdPtY4YJJbgmi/tSB+NwBpSo2og=="],
 
-    "@monotide/canon-core-linux-x64": ["@monotide/canon-core-linux-x64@0.62.1", "", { "os": "linux", "cpu": "x64" }, "sha512-ZWRhBdls4Mra5eZKzC/O4hb87jMEqE1s+7Geuv80+lO7KdZOURRVXRRuD6skYNhkp2qmG8+rd3uGfiYOYS1i6g=="],
+    "@monotide/canon-core-linux-x64": ["@monotide/canon-core-linux-x64@0.73.0", "", { "os": "linux", "cpu": "x64" }, "sha512-WzmUcm7keLP8DivJA5DWDy8jEaTAVw4r1JXfHSkKF+IAPG78IB/HSimqnhMjxXFEatBaExIiXOnTWyPLKc6ETw=="],
 
-    "@monotide/canon-core-win32-x64": ["@monotide/canon-core-win32-x64@0.62.1", "", { "os": "win32", "cpu": "x64" }, "sha512-uk4I2BjELvTYVmhuidGbw20hlCJXgPPE/WDkP/sltMPNE6PgnUi5y6Rmzuxs8ioeWSdzaia3wwk8lNAHklA3OQ=="],
+    "@monotide/canon-core-win32-x64": ["@monotide/canon-core-win32-x64@0.73.0", "", { "os": "win32", "cpu": "x64" }, "sha512-ZdRHFrzDK1lJakGa2IeylDb+PTgeJ5EfDG+EVONKiNTIex7mMdqm1RCeJfGI/AWKoL85+zyOeMdXeixCEOSCbg=="],
 
     "@msw/url": ["@msw/url@0.1.3", "", {}, "sha512-IvN0kCVRFtr12gBS3Nk8PRqjWjE/80ydze2DNQ0Z74ZjnMDWibVoaYFqGv9vR2LoiUfcVgEVaBWLFyp15M5YJg=="],
 

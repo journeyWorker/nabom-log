@@ -1,7 +1,8 @@
 /**
  * `bun run deploy:prod`: builds the web app and the Worker over it, applies the D1 migrations to the production database,
- * and deploys what was built as `nabom-log` on nabom.chorok.day (custom domain) with its assets (`apps/web/dist`). Personal
- * profile only (`lib/cf-profile.ts`). The secrets are not touched: they are set with `cf workers secrets update`.
+ * and deploys what was built: first the app's files as `nabom-files` (`apps/files`, the route nabom.chorok.day/assets/*), so
+ * they are there before a page names them, then `nabom-log` on nabom.chorok.day (custom domain) with its assets
+ * (`apps/web/dist`). Personal profile only (`lib/cf-profile.ts`). The secrets are not touched: they are set with `cf workers secrets update`.
  *
  * Before anything changes it refuses a migration that does not only add (`lib/migration-safety.ts`), and keeps the way back
  * in `.deploy-bookmarks.log` (`lib/deploy-guards.ts`): the D1 Time Travel bookmark of the moment, and the version of the
@@ -11,7 +12,9 @@
  *
  * Smoke check after it: `curl https://nabom.chorok.day/v1/status`.
  * Rollback of the Worker (NOT YET TRIED): the command printed before the deploy. The migrations only add, so the previous
- * version runs on the new schema; data is not rolled back by it.
+ * version runs on the new schema; data is not rolled back by it. The files need no rollback with it: what `nabom-files` does
+ * not have it asks of `nabom-log`. To be without it, delete it: `node_modules/.bin/cf workers delete nabom-files --profile
+ * personal` takes its route away too, and `nabom-log` answers for its files as before.
  */
 import { resolve } from "node:path";
 import { personalCf } from "./lib/cf-profile.ts";
@@ -21,6 +24,7 @@ import { unsafeMigrationsIn } from "./lib/migration-safety.ts";
 import { bin, ROOT, run } from "./lib/run.ts";
 
 const API = resolve(ROOT, "apps/api");
+const FILES = resolve(ROOT, "apps/files");
 const cf = personalCf("deploy:prod");
 
 // 1. migrations only add: a drop or a rename would break the Worker that runs while they are applied, and the one a rollback puts back
@@ -43,14 +47,17 @@ if (!/"bookmark":\s*"[^"]+"/.test(bookmark)) {
   process.exit(1);
 }
 keepWayBack(cf, "deploy:prod", "nabom-log", bookmark.trim().replaceAll(/\s+/g, " "));
+keepWayBack(cf, "deploy:prod", "nabom-files");
 
-// 3. both builds come before the migrations, so one that fails leaves production as it was.
+// 3. the builds come before the migrations, so one that fails leaves production as it was.
 // The production web build never carries the test sign-in, whatever the shell exports.
 const { VITE_QA_LOGIN: _qa, ...webEnv } = process.env;
 run(bin("vp"), ["build"], { cwd: resolve(ROOT, "apps/web"), env: webEnv });
 cf.run(["build", "--mode", "prod"], { cwd: API });
+cf.run(["build", "--mode", "prod"], { cwd: FILES });
 
 for (const command of migrationCommands(DATABASES.production)) cf.run(command);
 refuseWaitingMigrations(cf, "deploy:prod", DATABASES.production);
 // `--prebuilt` with the mode: what was built above, and `cf` refuses a build of another mode
+cf.run(["deploy", "--prebuilt", "--mode", "prod"], { cwd: FILES });
 cf.run(["deploy", "--prebuilt", "--mode", "prod"], { cwd: API });

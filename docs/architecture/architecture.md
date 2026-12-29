@@ -15,7 +15,7 @@
 
 ## 1. 한눈에
 
-나봄로그는 Cloudflare Worker 하나가 PWA와 API를 같은 출처로 내보내는 Effect 4 모노레포다. PWA는 Android(Chrome)와 iOS(Safari) 둘 다에서 같은 코드로 돈다. 작은 kernel(공유 계약) 위에 제품 자신의 plugin 일곱 개(canon subject마다 하나)를 setup에서 골라 꽂는다. better-auth가 자기 plugin을 `plugins: [...]`에서 고르는 것과 같은 방식이다. plugin의 port를 한 번 선언하면 API·CLI·MCP가 그 선언에서 나온다. 사용자의 모든 변경은 지워지지 않는 journal에 event로 쌓이고, 화면이 읽는 표와 뒤에서 도는 일은 commit된 event와 사실에서 시작한다.
+나봄로그는 Cloudflare Worker가 PWA와 API를 같은 출처로 내보내는 Effect 4 모노레포다. 운영의 앱 파일(`/assets/*`)만 앞의 작은 Worker가 준다(3.4). PWA는 Android(Chrome)와 iOS(Safari) 둘 다에서 같은 코드로 돈다. 작은 kernel(공유 계약) 위에 제품 자신의 plugin 일곱 개(canon subject마다 하나)를 setup에서 골라 꽂는다. better-auth가 자기 plugin을 `plugins: [...]`에서 고르는 것과 같은 방식이다. plugin의 port를 한 번 선언하면 API·CLI·MCP가 그 선언에서 나온다. 사용자의 모든 변경은 지워지지 않는 journal에 event로 쌓이고, 화면이 읽는 표와 뒤에서 도는 일은 commit된 event와 사실에서 시작한다.
 
 표 데이터는 [1. 영역별 설계 요약](architecture-tables.gen.md#area-r01)(16행)에 있다.
 
@@ -189,6 +189,7 @@ flowchart TB
 표 데이터는 [3.4 배포 리소스와 무료 한도](architecture-tables.gen.md#deploy-resource-r01)(7행)에 있다.
 
 - Worker의 설정은 `apps/api/cloudflare.config.ts` 하나다. mode가 Worker를 고른다: `prod`는 운영, `dev`는 dev Worker, `development`는 로컬이다. mode를 말하지 않은 build는 Vite의 기본값 `production`이 되고, 그 이름의 Worker가 없어 거절된다. 선언된 것은 Worker, D1, R2(`MEDIA`), Workflow(`JOBS`), Cron이다. D1의 id와 migration 폴더는 `tools/lib/d1.ts` 한 곳에 있다. R2 bucket은 `cf --profile personal r2 buckets create`로 만든다. 구현하지 않은 것을 미리 선언하지 않는다([0016](adr/0016-runtime-and-alternatives.md) 결정 5).
+- 운영의 앱 파일은 `nabom-files`(`apps/files`)가 준다. 경로 `nabom.chorok.day/assets/*`가 custom domain보다 앞서므로 그 요청만 여기로 온다. 이 Worker에는 `placement`가 없어 파일이 사용자와 가까운 곳에서 나온다. 갖고 있지 않은 파일은 뒤의 `nabom-log`에 묻는다. `nabom-log`도 같은 파일을 갖고 있어, 경로를 떼면 앞의 구성으로 돌아간다. dev와 로컬에는 이 Worker가 없다([0016](adr/0016-runtime-and-alternatives.md) 결정 1).
 - 출처가 하나다. SPA와 API가 같은 도메인이라 cookie가 1st-party이고 CORS가 없다. 로컬에서도 같다(아래 표의 proxy).
 - 환경은 셋이다. 저장소(D1, R2)는 환경마다 따로다.
 
@@ -197,12 +198,12 @@ flowchart TB
 - 로컬의 두 port는 고정이다(`--strictPort`). 5173은 Google에 등록한 redirect 주소(`http://localhost:5173/api/auth/callback/google`)의 port다. port가 쓰이고 있으면 다른 port로 옮기지 않고 실패한다.
 - 로컬의 proxy는 `apps/web/vite.config.ts`에 있다. `VITE_API_PROXY`가 가리키는 주소로 `/v1`과 `/api`를 넘기고, 값이 없으면 proxy하지 않는다. 로컬 API를 쓸 때 그 값은 `http://localhost:5175`다. `/mcp`는 proxy하지 않는다. 이 proxy 덕분에 로컬에서도 웹과 API가 같은 출처이고 session cookie가 1st-party다.
 - 로컬 Worker는 `apps/api/.dev.vars`(루트 `.env`의 링크)에 있는 이름을 모두 binding으로 받고, 같은 이름이면 설정의 값보다 앞선다. 로컬 D1과 R2는 `apps/api/.cloudflare/state`에 있다. 로컬 D1에 migration을 넣을 때는 `apps/api`에서 `cf d1 migrations apply <dev D1의 id> --local --dir ../../packages/adapters/migrations --pattern '../../packages/adapters/migrations/*/migration.sql'`을 돌린다.
-- `bun run deploy:prod`(`tools/deploy-prod.ts`)는 차례로 한다. 더하기만 하지 않는 migration을 거절하고, D1 Time Travel bookmark와 지금 트래픽을 받는 Worker 버전을 `.deploy-bookmarks.log`에 적고, 웹(`apps/web/dist`)과 Worker(`cf build --mode prod`)를 build하고, 운영 D1에 migration을 적용하고(`cf d1 migrations apply`), 남은 migration이 없는 것을 확인하고(`cf d1 migrations list`), build한 것을 배포한다(`cf deploy --prebuilt --mode prod`). build가 실패하면 운영은 바뀌지 않는다. 버전을 읽지 못하거나 트래픽이 여러 버전에 나뉘어 있으면 아무것도 바꾸기 전에 멈추고, migration이 남아 있으면 배포하지 않는다.
+- `bun run deploy:prod`(`tools/deploy-prod.ts`)는 차례로 한다. 더하기만 하지 않는 migration을 거절하고, D1 Time Travel bookmark와 지금 트래픽을 받는 Worker 버전을 `.deploy-bookmarks.log`에 적고, 웹(`apps/web/dist`)과 Worker(`cf build --mode prod`)를 build하고, 운영 D1에 migration을 적용하고(`cf d1 migrations apply`), 남은 migration이 없는 것을 확인하고(`cf d1 migrations list`), build한 것을 앱 파일(`nabom-files`), 앱(`nabom-log`)의 차례로 배포한다(`cf deploy --prebuilt --mode prod`). build가 실패하면 운영은 바뀌지 않는다. 버전을 읽지 못하거나 트래픽이 여러 버전에 나뉘어 있으면 아무것도 바꾸기 전에 멈추고, migration이 남아 있으면 배포하지 않는다.
 - 배포 뒤의 확인은 `curl https://nabom.chorok.day/v1/status`다. 되돌리기는 앞 버전에 트래픽을 다시 100% 주는 `cf workers deployments create`이고, 그 버전을 넣은 명령은 배포 script가 올리기 전에 출력하고 `.deploy-bookmarks.log`에 적는다(아직 돌려 보지 않았다). migration은 더하기만 하므로(표와 열 추가) 바로 앞 버전의 Worker가 새 schema에서 돈다. data는 Worker를 되돌려도 돌아가지 않고, Time Travel(DB 전체, 마지막 수단)로만 되돌린다.
 - `bun run deploy:dev`(`tools/deploy-dev.ts`)는 지금 트래픽을 받는 버전을 적고, 테스트 로그인이 든 웹(`apps/web/dist-qa`)과 Worker를 build하고, dev D1에 migration(QA 전용 표 포함)을 적용하고, 남은 migration이 없는 것을 확인한 뒤 `nabom-log-dev`로 배포한다.
 - 배포 script는 `cf`의 `personal` profile에서만 돈다(`tools/lib/cf-profile.ts`). 다른 profile이나 환경의 API token이면 거절한다. secret은 건드리지 않는다: 배포는 Worker에 있는 secret을 그대로 두고, 설정에 선언한 필수 secret이 Worker에 없으면 멈춘다. CI는 배포하지 않고 사람이 손으로 돌린다.
 - 빌드는 Cloudflare의 빌드 서비스가 아니라 위의 배포 script가 로컬에서 한다. 사설 package는 검사에만 쓰는 devDependency라 배포 산출물에 들어가지 않는다([0001](adr/0001-layers-and-lint.md)).
-- 런타임은 Workers 하나다. Containers와 Vercel Hobby는 B안이고 전환 조건은 [0016](adr/0016-runtime-and-alternatives.md)에 있다. Worker의 `compatibility_date`는 test가 쓰는 workerd가 받는 날짜에 맞춘다(4.13).
+- 런타임은 Workers뿐이다. Containers와 Vercel Hobby는 B안이고 전환 조건은 [0016](adr/0016-runtime-and-alternatives.md)에 있다. Worker의 `compatibility_date`는 test가 쓰는 workerd가 받는 날짜에 맞춘다(4.13).
 
 ### 3.5 구조와 기능의 대응
 

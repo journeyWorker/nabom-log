@@ -24,7 +24,7 @@
 
 ## 결정
 
-1. **런타임은 Cloudflare Workers 하나다.** Worker 하나가 정적 에셋, `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class를 낸다.
+1. **런타임은 Cloudflare Workers 하나다.** Worker 하나(`nabom-log`)가 정적 에셋, `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class를 낸다. **2026-12-29에 하나를 더했다.** 운영의 `/assets/*`는 앞의 작은 Worker(`nabom-files`)가 준다. `nabom-log`는 D1 옆에서 돌도록 자리를 정해 두었고(`placement`), 그 설정이 정적 파일까지 그 지역을 거치게 했다. 파일 하나의 첫 바이트가 중앙값 371 ms에서 136 ms로 줄었다([잰 기록](../measurements/placement-latency.md#files)). 데이터를 다루는 것은 그대로 하나다.
 2. **무료로 시작한다.** 증분 0에서 대표 요청 세 개의 CPU p99를 잰다. 7 ms를 넘으면 Workers Paid로 간다.
 3. **Durable Object는 허용된 선택지다.** 지금은 쓰지 않는다. 한 사람의 쓰기를 직렬화하는 일은 D1의 유일 제약 재시도로 된다([0007](0007-d1-drizzle-storage.md)). 쓰게 되면 순서가 있다.
    1. 먼저 상태 없는 hint 채널이다. 사람별 객체가 hibernation이 되는 WebSocket을 쥐고 command 성공 뒤 head를 민다. 정본은 D1 그대로이고 pull이 hint라는 구조([0008](0008-sync-outbox-pwa.md))가 남는다.
@@ -55,12 +55,13 @@ B안과 전환 조건.
 | Vercel Hobby로 시작 | 안 씀 | CPU 위험 하나를 풀려고 저장과 실행 엔진을 모두 바꾼다. 같은 위험이 월 $5로 풀린다. 가능한 한 전부 Cloudflare로 한다는 요청과 어긋난다 | 위 표 |
 | Durable Object를 처음부터 | 안 씀 | 지금 푸는 문제가 없다. 저장소가 둘이 된다 | 위 표 |
 | API와 정적 에셋을 다른 출처에 | 안 씀 | cookie가 3rd-party가 되고 CORS와 QUERY의 preflight가 생긴다 | — |
+| 앞(파일)과 뒤(API) Worker로 나누고 service binding으로 잇기 | 안 씀 | 파일은 똑같이 빨라지고 API도 느려지지 않는다(dev에서 잼). 다만 모든 요청이 앞의 Worker를 거치고, 앞이 고장 나면 앱 전체가 멈춘다. 경로 하나로 같은 것을 얻는다 | 앞에서 할 일이 파일 말고 더 생긴다 |
 | Worker를 plugin마다 나누기 | 안 씀 | 배포가 여럿이 되고 plugin 사이 호출이 network가 된다. module이 일곱 개다 | 한 plugin의 배포 주기가 따로 필요하다 |
 | Effect의 cluster와 workflow module로 실행 | 안 씀 | 플랫폼의 Workflows가 있다. 실행 엔진을 둘 두지 않는다([0012](0012-durable-execution.md)) | Cloudflare 밖으로 옮긴다 |
 
 ## 결과
 
-- 좋아지는 것: 운영하는 곳이 하나다. 배포가 `wrangler deploy` 하나다. 0원에서 시작한다.
+- 좋아지는 것: 운영하는 곳이 하나다. 배포가 `bun run deploy:prod` 하나다. 0원에서 시작한다.
 - 좋아지는 것: 대안으로 가는 문턱이 숫자와 사건으로 적혀 있다. 막연한 불안으로 갈아타지 않는다.
 - 치르는 것: 무료의 CPU 10 ms에 묶인다. 넘으면 돈(월 $5)이나 이사(Vercel)다.
 - 치르는 것: Workers의 제약(isolate, 긴 process 없음, native binary 없음) 안에서 설계한다. MCP가 요청 scope로 도는 것([0003](0003-one-declaration-three-surfaces.md))과 사진을 기기에서 줄이는 것([0010](0010-photo-pipeline.md))이 그 결과다.

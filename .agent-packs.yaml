@@ -135,6 +135,10 @@ packs:
           paths: ["apps/track/src/**"]
           packages: ["@nabom/track"]
           mayImport: [kernel, domain, contract, application]
+        - name: files
+          paths: ["apps/files/src/**"]
+          packages: ["@nabom/files"]
+          mayImport: []
         - name: web
           paths: ["apps/web/src/**"]
           packages: ["@nabom/web"]

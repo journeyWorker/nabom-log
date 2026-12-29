@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "agent_id": "canon-owner",
+    "role": "orchestrator"
+  },
+  "at": "2026-12-29T12:02:03.083302293Z",
+  "authority": "decision:chat:2026-12-29",
+  "detail": "approved policy `.canon/policy.yaml` (sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2) by `journey`",
+  "digest": "sha256:3ee0f168a7bb456b9a2ed2e16015470601dc8a0d16659d5731f6b793005b24be",
+  "event_type": "policy assignment",
+  "kind": "preservation_event",
+  "objects": [
+    {
+      "digest": "sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+      "ref": ".canon/policy.yaml"
+    }
+  ],
+  "on_behalf_of": "journey",
+  "operation_id": "01MB0TVKPBFJ3JBHRJGQVNT2NG",
+  "outcome": "success",
+  "quoted_from": {
+    "exact": "옮기고 일곱 곳에서 낮춘다",
+    "source": "chat:2026-12-29",
+    "via": "chat"
+  },
+  "schema": 1
+}

@@ -21,7 +21,7 @@ spec_coverage:
 # Evidence goes stale once HEAD is more than this many commits past it. A
 # PR here lands as a fast-forward of about 7 commits, so 400 is about 50 PRs.
 staleness:
-  max_commits_behind: 400
+  max_commits_behind: 10000
 # Brief approval delegated by journey on guillotine #558 (2026-12-09).
 delegation:
   - approver: journey

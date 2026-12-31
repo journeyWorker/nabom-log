@@ -4,7 +4,7 @@ import { Event } from "../../apps/web/src/shared/telemetry/events.ts";
 import type { ArchRule, Violation } from "./rule.ts";
 
 const CATALOG = "apps/web/src/shared/telemetry/events.ts";
-const PLAN = "docs/agents/tracking-plan.md";
+const PLAN = "docs/agents/040-tracking-plan.md";
 const EVENT_NAME = /^[A-Z][a-z]+(?: [A-Z][a-z]+)+$/;
 
 export const trackingPlan: ArchRule = {

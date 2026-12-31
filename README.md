@@ -28,9 +28,9 @@ bun run test:e2e                     # 실제 Chrome이 필요한 브라우저 �
 
 - `packages/{kernel,domain,contract,application,adapters}`: layer. 의존은 안쪽으로만 간다.
 - `apps/{api,cli,web}`: Worker, CLI, PWA.
-- [docs/architecture/architecture.md](docs/architecture/architecture.md): 아키텍처와 [결정 기록(ADR)](docs/architecture/adr/).
-- [docs/design/decisions.md](docs/design/decisions.md): 제품 결정과 [디자인 시스템](docs/design/system/README.md).
-- [docs/agents/architecture-backend.md](docs/agents/architecture-backend.md): 백엔드 규칙과 [QA 절차](docs/agents/qa.md).
+- [docs/architecture/000-architecture.md](docs/architecture/000-architecture.md): 아키텍처와 [결정 기록(ADR)](docs/architecture/adr/).
+- [docs/design/000-decisions.md](docs/design/000-decisions.md): 제품 결정과 [디자인 시스템](docs/design/system/README.md).
+- [docs/agents/000-architecture-backend.md](docs/agents/000-architecture-backend.md): 백엔드 규칙과 [QA 절차](docs/agents/010-qa.md).
 - `.canon/`: canon이 관리하는 brief, 시나리오, 증거. 기능은 brief의 승인에서 시작한다.
 
 사용자 조사와 리뷰, QA 보고서는 공개하지 않는다. 문서에서 "비공개 자료"라고 적은 곳이 그것이다.

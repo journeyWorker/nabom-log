@@ -1,6 +1,6 @@
 # 디자인 시스템 재수립 (ds-v2)
 
-Source: 사용자 지적(비공개 자료, 2026-11-26. 8·23·24·28·33번이 직접 대상, 3·5·11·12·14·15·17·21번이 부품으로 풀 것), 기존 결정 `docs/design/decisions.md`(D7, D10, D24, D26, D32, D33), 현재 구현 `apps/web/src/shared/ui/`, `apps/web/src/app/styles/`. 작성일 2026-11-26. 코드는 고치지 않았고 기기에서 확인한 것은 없다.
+Source: 사용자 지적(비공개 자료, 2026-11-26. 8·23·24·28·33번이 직접 대상, 3·5·11·12·14·15·17·21번이 부품으로 풀 것), 기존 결정 `docs/design/000-decisions.md`(D7, D10, D24, D26, D32, D33), 현재 구현 `apps/web/src/shared/ui/`, `apps/web/src/app/styles/`. 작성일 2026-11-26. 코드는 고치지 않았고 기기에서 확인한 것은 없다.
 
 외부 사실은 이번에 출처를 직접 읽은 것만 적었다. 기억으로 적은 것은 `[기억]`, 미루어 적은 것은 `[INFERENCE]`로 표시했다.
 
@@ -142,13 +142,13 @@ Base UI를 고른 이유:
 
 규칙 한 줄: 화면 가장자리에 닿는 것과 격자는 각지고, 떠 있는 것과 누르는 것은 둥글다. 모서리 값은 역할 이름 여섯(`none`, `chip`, `control`, `surface`, `sheet`, `full`)에서만 고른다.
 
-주목도는 다섯 층이다: 구조, 내용, 상태, 주 동작, 순간. 채운 초록은 한 화면에 주 동작 하나와 오늘 표시뿐이고, 꿀색과 튀는 움직임은 해낸 순간에만 쓴다. 표와 값은 [tokens.md](tokens.md) 6·7절에 있다.
+주목도는 다섯 층이다: 구조, 내용, 상태, 주 동작, 순간. 채운 초록은 한 화면에 주 동작 하나와 오늘 표시뿐이고, 꿀색과 튀는 움직임은 해낸 순간에만 쓴다. 표와 값은 [00-tokens.md](spec/00-tokens.md) 6·7절에 있다.
 
 기각: 전부 둥글게 하면 격자와 목록의 정보 밀도가 떨어지고 달력 칸이 버튼처럼 보인다. 전부 각지게 하면 동글동글한 캐릭터와 어긋난다.
 
 ### 결정 4. 색은 팔레트와 역할 두 층
 
-초록 11단계의 기준은 500이다. 500은 표시에 쓰고, 흰 글자를 올리는 채움은 light 600, dark 400이다. 세컨더리는 도토리(레서판다의 색), 악센트는 꿀이다. 값, 대비 수치, 쓰지 않는 조합은 [tokens.md](tokens.md)에 있다.
+초록 11단계의 기준은 500이다. 500은 표시에 쓰고, 흰 글자를 올리는 채움은 light 600, dark 400이다. 세컨더리는 도토리(레서판다의 색), 악센트는 꿀이다. 값, 대비 수치, 쓰지 않는 조합은 [00-tokens.md](spec/00-tokens.md)에 있다.
 
 기각: 400 기준은 바탕 위 2.02:1이라 필수 표시가 3:1에 못 닿는다. 원시 팔레트 없이 역할만 두는 지금 방식은 사용자의 23번과 맞지 않고, 새 역할이 필요할 때마다 값을 새로 지어야 한다.
 
@@ -187,13 +187,13 @@ shared/ui
 
 | 경계 | 주인 | 쓰는 쪽 | 내용 | 깨는 변경 | 지키는 검사 |
 |---|---|---|---|---|---|
-| 역할 token | `app/styles/tokens.css`, `product.css` | `shared/ui`, 화면 | 역할 이름과 그 뜻([tokens.md](tokens.md) 4절) | 이름을 지우거나 뜻을 바꿈. 같은 PR에서 쓰는 곳을 전부 고친다. 별칭을 남기지 않는다 | `token-parity`, `token-contrast`, `no-raw-color`, `no-primitive-color` |
+| 역할 token | `app/styles/tokens.css`, `product.css` | `shared/ui`, 화면 | 역할 이름과 그 뜻([00-tokens.md](spec/00-tokens.md) 4절) | 이름을 지우거나 뜻을 바꿈. 같은 PR에서 쓰는 곳을 전부 고친다. 별칭을 남기지 않는다 | `token-parity`, `token-contrast`, `no-raw-color`, `no-primitive-color` |
 | 팔레트 | `palette.css` | `tokens.css`만 | 색 × 11단계 | 단계를 지움 | `token-scale` |
 | 모양 | `@theme`의 모서리 역할 | 화면 | 역할 이름 여섯 | 역할을 지움 | `radius-roles`, `no-decorative-rotate` |
 | 부품 | `shared/ui/index.ts` | 화면 | props는 DOM과 Base UI의 이름(`onClick`, `disabled`, `open`). 누르는 부품은 상태 일곱(기본, 누름, 포커스, 비활성, 진행 중, 선택됨, 오류)과 44px | export를 지우거나 props 뜻을 바꿈 | `interaction-via-shared-ui`, `headless-base`, 갤러리 리뷰 |
-| 일정 격자 | `shared/ui/schedule` | 캘린더 화면 | `ScheduleGrid` props([components.md](components.md) 4.1). 격자는 받은 것만 그리고 스스로 상태를 갖지 않는다 | 필드 뜻을 바꿈 | 어댑터 테스트(겹침, 종일, 자정 넘김) |
+| 일정 격자 | `shared/ui/schedule` | 캘린더 화면 | `ScheduleGrid` props([01-components.md](spec/01-components.md) 4.1). 격자는 받은 것만 그리고 스스로 상태를 갖지 않는다 | 필드 뜻을 바꿈 | 어댑터 테스트(겹침, 종일, 자정 넘김) |
 | 공휴일 | 도메인 `HolidayCalendar` | 달력, 피커, 격자 | `between(from, to) → { holidays, covered }`. 데이터 없는 해는 빈 배열 | `kind` 값을 지움 | 고정 날짜 넷 테스트, 주 1회 버전 확인 |
-| 반복 규칙 | 도메인 `expand` | 서버, 웹, 편집기 | RFC 5545 RRULE 문자열의 부분집합([components.md](components.md) 4.3) | 부분집합에서 뺌 | RFC 예시 테스트 |
+| 반복 규칙 | 도메인 `expand` | 서버, 웹, 편집기 | RFC 5545 RRULE 문자열의 부분집합([01-components.md](spec/01-components.md) 4.3) | 부분집합에서 뺌 | RFC 예시 테스트 |
 
 오류 모델은 화면 부품 쪽에서 단순하다. 부품은 실패하지 않고 받은 값을 그린다. 실패는 부르는 쪽(쿼리)이 알고 `Banner`, `ErrorState`, 토스트로 보인다. 격자에서 끌어 놓은 일정이 서버에서 거절되면 부르는 쪽이 `entries`를 되돌리고 격자는 따라 그린다.
 
@@ -216,7 +216,7 @@ shared/ui
 | FullCalendar의 headless 층 | TanStack Table처럼 계산만 주는 캘린더 | 문서가 나오면 다시 본다 | 지금은 문서 없는 베타다 |
 | `@ilamy/calendar`, lramos33/big-calendar | shadcn 모양의 월·주·일과 반복 편집 | 반복 편집 흐름을 참고한다 | Radix·dayjs 의존 |
 
-살펴보고 쓰지 않은 것은 [components.md](components.md) 4절의 표에 전부 있다.
+살펴보고 쓰지 않은 것은 [01-components.md](spec/01-components.md) 4절의 표에 전부 있다.
 
 ### 표준
 
@@ -311,12 +311,12 @@ shared/ui
 | 지금 `tokens.md`의 "원시 팔레트 층을 두지 않는다" | 뒤집음 | 사용자 23번. 화면이 원시 이름을 읽지 않는다는 규칙은 `no-primitive-color`로 남긴다 |
 | 지금 `tokens.md`의 "빨강을 상태에 쓰지 않는다" | 유지 | 공휴일은 날짜의 성질이지 일정의 상태가 아니다 |
 
-`docs/design/decisions.md`에 더할 문안은 병합하는 쪽이 번호를 붙인다. 내용은 이 문서 4절의 결정 넷과 [components.md](components.md) 4절의 추천 여섯이다.
+`docs/design/000-decisions.md`에 더할 문안은 병합하는 쪽이 번호를 붙인다. 내용은 이 문서 4절의 결정 넷과 [01-components.md](spec/01-components.md) 4절의 추천 여섯이다.
 
 ## 11. 문서
 
 | 문서 | 내용 |
 |---|---|
-| [tokens.md](tokens.md) | 팔레트 일곱 색 11단계, 역할, 대비 수치, 모양 규칙, 주목도 층, 그림자, 모션, 검사 |
-| [components.md](components.md) | 쓸 것·가져올 것·만들 것, 영역별 후보 비교(버전, 라이선스, 크기, 상태), 계약, 출처 |
-| [migration.md](migration.md) | 기반 → 토큰 → 프리미티브 → 화면, 단계별 할 일·검사·끝·되돌리기 |
+| [00-tokens.md](spec/00-tokens.md) | 팔레트 일곱 색 11단계, 역할, 대비 수치, 모양 규칙, 주목도 층, 그림자, 모션, 검사 |
+| [01-components.md](spec/01-components.md) | 쓸 것·가져올 것·만들 것, 영역별 후보 비교(버전, 라이선스, 크기, 상태), 계약, 출처 |
+| [02-migration.md](spec/02-migration.md) | 기반 → 토큰 → 프리미티브 → 화면, 단계별 할 일·검사·끝·되돌리기 |

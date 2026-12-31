@@ -1,6 +1,6 @@
 # nabom-log 규칙
 
-나봄로그는 두 사람이 쓰는 라이프로그 PWA다. 기준 기기는 Android Chrome과 iOS Safari이고 테마는 초록이다. 제품 결정은 `docs/design/decisions.md`에 있다.
+나봄로그는 두 사람이 쓰는 라이프로그 PWA다. 기준 기기는 Android Chrome과 iOS Safari이고 테마는 초록이다. 제품 결정은 `docs/design/000-decisions.md`에 있다.
 
 ## 최상단 규칙
 
@@ -8,9 +8,9 @@
 
 ## 제품·QA
 
-- 화면 문구는 다람쥐 캐릭터가 말 걸듯 자연스럽게 쓴다. 기준은 `docs/design/system/copy.md`다.
-- 사용자가 일으킨 요소는 둘레가 200ms 안팎으로 이어서 움직이며 자리를 내준다. 사용자가 하지 않은 일로는 아무것도 밀리지 않는다(`docs/design/decisions.md` D40).
-- UI·UX 검증은 Android 에뮬레이터에서 사용자 A 페르소나로 확인한다(`docs/agents/qa.md`).
+- 화면 문구는 다람쥐 캐릭터가 말 걸듯 자연스럽게 쓴다. 기준은 `docs/design/system/spec/03-copy.md`다.
+- 사용자가 일으킨 요소는 둘레가 200ms 안팎으로 이어서 움직이며 자리를 내준다. 사용자가 하지 않은 일로는 아무것도 밀리지 않는다(`docs/design/000-decisions.md` D40).
+- UI·UX 검증은 Android 에뮬레이터에서 사용자 A 페르소나로 확인한다(`docs/agents/010-qa.md`).
 - 리뷰 JSON, QA 보고서, 사용자의 지적 원문, 페르소나, 시안 이미지는 저장소에 두지 않는다. 비공개 저장소에 두고, 앞으로의 리뷰·QA 보고서도 거기에 쓴다. 문서에서는 "비공개 자료"로 가리킨다.
 - 웹 브라우저 지원 기준은 Baseline Widely available이다.
 - 같은 일을 하는 화면 요소는 앱 어디서나 같은 컴포넌트를 쓰고 같게 동작한다. 날짜 고르기는 달력 탭의 `DayCalendar`(D63)이고 그 사람이 적어 둔 것을 보여 준다. 고른 표시는 `selected-mark`(D60), 더하는 길은 목록 끝의 적는 줄 하나(D70·D79)다.
@@ -33,18 +33,18 @@
 
 ## 구조와 검사
 
-package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domain,contract,application,adapters}`, `apps/{api,cli,web}`. 규칙과 검사의 짝은 `docs/agents/architecture-backend.md`에 있다.
+package는 layer이고 의존은 안쪽으로만 간다: `packages/{kernel,domain,contract,application,adapters}`, `apps/{api,cli,web}`. 규칙과 검사의 짝은 `docs/agents/000-architecture-backend.md`에 있다.
 
 - 옮김 체인, 사건 기록, 완료율 계산 같은 무결성 규칙은 클라이언트가 아닌 서버 유스케이스에서 보장한다.
 - 처음부터 그 분야의 표준·공식 권장 방식으로 구현한다. 단순한 길로 먼저 만들고 나중에 고치는 순서를 택하지 않는다.
-- 리뷰는 아키텍처·기획·디자인 세 갈래이고, 등급과 판정 항목은 `docs/agents/review.md`를 따른다. 리뷰를 맡으면 그 표의 항목 이름으로 지적한다.
+- 리뷰는 아키텍처·기획·디자인 세 갈래이고, 등급과 판정 항목은 `docs/agents/020-review.md`를 따른다. 리뷰를 맡으면 그 표의 항목 이름으로 지적한다.
 - 전체 검사(타입, lint, 포맷, 줄 수, 구조, 의존 방향, 생성물)는 `bun run check`(CI와 같다), 전체 테스트는 `bun run test`(실제 Chrome을 띄우는 `*-browser.test.ts`는 뺀다), 그 Chrome 테스트는 `bun run test:e2e`(CI는 릴리스 PR·밤·수동에서만 돌린다. 다른 PR은 바뀐 것과 관련된 테스트만 돈다, D95), 단일 파일 테스트는 `bun run test -- <파일경로>`다. `evidence:refresh`는 둘 다 돈다.
 - 시각에 기대는 깨짐을 찾으려면 웹 테스트 전체를 시계를 고정해 돈다: `NABOM_TEST_NOW=2026-11-30T01:30:00+09:00 bun run test -- apps/web/test`(`apps/web/test/support/test-clock.ts`, 실제 Chrome 페이지에도 같은 시계가 든다). 하루가 달력 날짜와 어긋나는 0~6시(01:30)와 하루 시작 직전(05:59)에 한 번씩 돌린다. 하루는 `dayOf`(하루 시작 시각에 바뀜) 하나로 정하고, 보낸 시각처럼 '때'의 날짜 표시만 달력 날짜(`dateOf`)다(D85).
 - 생성물(`docs/api/*.json`, `docs/cli/nabom.cli.json`)은 `bun run gen`으로만 갱신한다.
 - canon은 저장소 루트에서 `bun run canon <명령>`으로 부른다(`package.json`에 고정한 판). AGENTS.md와 canon 스킬에 적힌 `canon <명령>`도 이렇게 부른다. 전역 `canon`은 다른 판일 수 있고, `bunx canon`은 설치 전 clone에서 이름만 같은 다른 패키지를 받는다.
 - `bun run canon gate check`가 evidence stale을 보고할 때만 `bun run evidence:refresh --actor <이름> --session <세션> --role implementer`를 돌려 `.canon/`을 커밋한다.
 - 의존성 버전은 루트 `package.json`의 `catalog` 한 곳에서만 관리한다.
-- 로컬 실행: `bun run dev`(API 5175), `bun run dev:web`(웹 5173), API 없이 화면만 `bun run --cwd apps/web dev:mock`. dev QA 시작: `bun run dev:seed-qa --run <새-run-id>`(`docs/agents/qa.md`).
+- 로컬 실행: `bun run dev`(API 5175), `bun run dev:web`(웹 5173), API 없이 화면만 `bun run --cwd apps/web dev:mock`. dev QA 시작: `bun run dev:seed-qa --run <새-run-id>`(`docs/agents/010-qa.md`).
 - `cf`는 이 저장소 루트에서만 실행한다(worktree에서는 401). 회사 계정은 쓰지 않는다.
 - 임시 파일은 저장소 밖 임시 폴더(`TMPDIR`)에 둔다.
 - 커밋은 의미 단위로 로컬에만 한다. push, PR, 배포는 오케스트레이터가 한다.

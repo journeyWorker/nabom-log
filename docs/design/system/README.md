@@ -1,6 +1,6 @@
 # 나봄로그 디자인 시스템
 
-Source: `docs/design/decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 기록), `docs/design/characters/README.md`, 비공개 자료 `00-vivid-ui-lessons`. 구현은 `apps/web`이다. 이 문서들은 지금 코드가 하는 일을 적는다. 값은 `apps/web/src/app/styles/`의 세 파일에 있고, 문서는 그 값의 이유와 쓰는 법이다. 설계의 근거와 기각한 안은 `docs/design/ds-v2/`에 남아 있고 고치지 않는다. 사용자 시험이나 journey의 말로 뒤집히면 새 결정으로 대체한다.
+Source: `docs/design/000-decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 기록), `docs/design/characters/README.md`, 비공개 자료 `00-vivid-ui-lessons`. 구현은 `apps/web`이다. 이 문서들은 지금 코드가 하는 일을 적는다. 값은 `apps/web/src/app/styles/`의 세 파일에 있고, 문서는 그 값의 이유와 쓰는 법이다. 설계의 근거와 기각한 안은 `docs/design/ds-v2/`에 남아 있고 고치지 않는다. 사용자 시험이나 journey의 말로 뒤집히면 새 결정으로 대체한다.
 
 이 문서를 읽으면 화면을 만들 때 어떤 부품과 색, 모서리, 모션을 고르는지, 어떤 규칙을 검사가 막는지 찾을 수 있다.
 
@@ -20,11 +20,11 @@ Source: `docs/design/decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 �
 
 | 문서 | 내용 |
 |---|---|
-| [tokens.md](tokens.md) | 팔레트 일곱 색, 역할, 대비 수치, 모서리 역할, 눈을 끄는 층, 그림자, 모션 길이, 토큰 검사 |
-| [components.md](components.md) | 부품 목록과 쓰는 곳, 상태, 받은 shadcn 파일에 가한 편집, 직접 만든 것, 검사 규칙, 동작이 바뀐 점, 알려진 남은 것 |
-| [motion.md](motion.md) | 스티커 붙기, 펜 화살표, 시트, 토스트, 층의 값과 reduced motion |
-| [copy.md](copy.md) | 문구 규칙 요약과 쓰는 말·피하는 말 |
-| [assets.md](assets.md) | SVG와 캐릭터 컷아웃, 만든 과정, 후속 작업 |
+| [00-tokens.md](spec/00-tokens.md) | 팔레트 일곱 색, 역할, 대비 수치, 모서리 역할, 눈을 끄는 층, 그림자, 모션 길이, 토큰 검사 |
+| [01-components.md](spec/01-components.md) | 부품 목록과 쓰는 곳, 상태, 받은 shadcn 파일에 가한 편집, 직접 만든 것, 검사 규칙, 동작이 바뀐 점, 알려진 남은 것 |
+| [02-motion.md](spec/02-motion.md) | 스티커 붙기, 펜 화살표, 시트, 토스트, 층의 값과 reduced motion |
+| [03-copy.md](spec/03-copy.md) | 문구 규칙 요약과 쓰는 말·피하는 말 |
+| [04-assets.md](spec/04-assets.md) | SVG와 캐릭터 컷아웃, 만든 과정, 후속 작업 |
 | [screens/](screens/) | 390px 화면 스크린샷. ds-v2 이전에 찍은 묶음이라 지금 모양과 다르다 |
 
 ## 코드에서 어디에 있나
@@ -38,7 +38,7 @@ Source: `docs/design/decisions.md`(D1–D16, D38), `docs/design/ds-v2/`(설계 �
 | 부품 | `apps/web/src/shared/ui/`(shadcn `radix-maia`와 Avara UI로 받은 것과 만든 것. 동작은 Radix 위), `shared/ui/art/`(SVG), `shared/ui/motion/`(이름 있는 움직임) |
 | 갤러리 | `/dev/gallery`(`apps/web/src/pages/gallery`, 개발 서버에만 있다) |
 | 캐릭터 | `apps/web/src/shared/brand/characters/` |
-| 문구 | `apps/web/messages/ko/<group>.json`을 Paraglide JS가 메시지 함수(`m.<key>()`)로 컴파일한다. 코드에 한글을 쓰지 않는다(`tools/arch-check`의 `no-raw-korean`). `copy.md` |
+| 문구 | `apps/web/messages/ko/<group>.json`을 Paraglide JS가 메시지 함수(`m.<key>()`)로 컴파일한다. 코드에 한글을 쓰지 않는다(`tools/arch-check`의 `no-raw-korean`). `spec/03-copy.md` |
 | 검사 | `tools/arch-check/`, `.dependency-cruiser.cjs`, 시나리오 `.canon/specs/kind=feature/area=app/design.feature` |
 
 ## 갤러리

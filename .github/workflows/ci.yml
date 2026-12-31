@@ -8,8 +8,8 @@
 # The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
 # The structure rules of this repository run as our own code: layers in .dependency-cruiser.cjs, the rest in
-# tools/arch-check (docs/agents/architecture-backend.md). The packs of .agent-packs.yaml run beside them, by a public
-# action that carries their files; the version there is the action's. `docs` is the one that does not run yet (#204).
+# tools/arch-check (docs/agents/000-architecture-backend.md). The packs of .agent-packs.yaml run beside them, by a public
+# action that carries their files; the version there is the action's.
 # Nothing here needs a secret or a private package, and nothing deploys: the dev Worker is deployed by hand with the
 # `cf` CLI.
 #
@@ -69,7 +69,7 @@ jobs:
           if [ "$FULL" != true ]; then
             changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
             if [ -n "$changed" ] && ! grep -Evq '^(docs/.*|README|AGENTS|CLAUDE)\.md$' <<<"$changed" &&
-              ! grep -qx 'docs/agents/tracking-plan.md' <<<"$changed"; then text=true; fi
+              ! grep -qx 'docs/agents/040-tracking-plan.md' <<<"$changed"; then text=true; fi
           fi
           echo "text=$text" >> "$GITHUB_OUTPUT"
           if [ "$text" = true ]; then
@@ -136,6 +136,11 @@ jobs:
         uses: *pack-check
         with:
           pack: writing
+      - name: Check the documents' data and layout
+        if: matrix.shard == 1 && !cancelled()
+        uses: *pack-check
+        with:
+          pack: docs
       # Each job writes the list it split and its junit. A failure is annotated and written into the job's summary the
       # moment it happens (tools/ci-failures.ts, in place of vitest's `github-actions` reporter, which speaks when the
       # whole run is over), and the step ends before the job's limit: a run out of time is then a failed job that still

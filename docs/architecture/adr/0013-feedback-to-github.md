@@ -31,7 +31,7 @@ GitHub의 사실 `[확인: 2026-11-24]`.
 | 자동 첨부 | 보던 화면의 경로, 앱 build와 계약 버전, OS와 그 버전(iOS, Android), 설치한 앱인지, 저장소가 영속인지(`navigator.storage.persisted()`), 화면 크기, 언어, 시간대, 올리지 못한 기록 수, 최근 failure 5개의 code와 request id | 일정 제목, 일기, 한 줄, 감정, 사진, 이메일, 이름 |
 
 7. **자동 첨부의 Schema에 자유 글 필드가 없다.** 화면의 경로는 route의 pattern이다(`/day/$date`). 날짜 같은 값은 넣지 않는다.
-8. **보내기 전에 보인다.** 기본 화면에는 함께 가는 정보의 종류와 개수만 보인다. `보낼 내용 보기`를 펼치면 서버로 가는 내용이 그대로 보인다(`docs/design/decisions.md`의 "제안·불편 보내기의 함께 가는 정보" 결정). 펼쳐 보이는 것과 보내는 것은 같은 값이다. failure code 같은 내부 이름은 펼치기 전의 화면에 나오지 않는다.
+8. **보내기 전에 보인다.** 기본 화면에는 함께 가는 정보의 종류와 개수만 보인다. `보낼 내용 보기`를 펼치면 서버로 가는 내용이 그대로 보인다(`docs/design/000-decisions.md`의 "제안·불편 보내기의 함께 가는 정보" 결정). 펼쳐 보이는 것과 보내는 것은 같은 값이다. failure code 같은 내부 이름은 펼치기 전의 화면에 나오지 않는다.
 9. **issue의 모양.** 제목은 종류와 글의 첫 줄. label은 `from-app`과 `kind:idea` 또는 `kind:bug`. 본문은 코드의 template 하나에서 만든다. 누가 보냈는지는 앱 안의 표시 이름이 아니라 "사용자 A" 같은 고정 별칭이다.
 10. **스크린샷.** 사진과 같은 길을 지난다([0010](0010-photo-pipeline.md)): 기기가 다시 인코딩하고, 서버는 올라온 bytes에 EXIF가 있으면 `PHOTO_INVALID`로 거절한다. iOS와 Android 어느 쪽의 사진첩에서 고른 사진도 위치 정보 없이 올라간다. R2에 두고 issue에는 서명한 기한 있는 link(Worker가 내보냄, 30일)를 넣는다. GitHub에 파일을 올리지 않는다.
 11. **저장소는 private이다.** 사용자의 글이 들어간다.
@@ -74,7 +74,7 @@ feedback-report.
 - "내가 보낸 제안"에 운영자의 답글을 보일 것인가. 상태만 보이는 것을 제안한다. 답글을 보이려면 issue의 댓글을 읽어 사용자에게 내는 method가 는다.
 - issue 저장소(이 레포인가 다른 private 저장소인가).
 
-## 확인한 것(2026-11-26, [increment-2](../measurements/increment-2.md))
+## 확인한 것(2026-11-26, [increment-2](../measurements/020-increment-2.md))
 
 - GitHub App의 JWT(RS256)를 workerd의 WebCrypto로 서명해 installation token을 받고 issue를 만들었다. WebCrypto는 PKCS#8만 읽는다. GitHub가 주는 PKCS#1(`BEGIN RSA PRIVATE KEY`)은 읽지 못하므로(Bun에서 `Invalid keyData`) `openssl pkcs8 -topk8 -nocrypt`로 바꾼 PKCS#8을 secret으로 둔다. 어댑터는 PKCS#1을 이름을 대며 거절하고 바꿔 읽지 않는다.
 - 표식 찾기는 `from-app` label의 issue 목록을 그 제보를 받은 시각(`since`)부터 page로 읽어 본문에서 찾는다. 검색 API는 색인이 늦을 수 있어 쓰지 않는다.

@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/vocabulary-meta.schema.json",
+  "schemaVersion": 1,
+  "kind": "cli-vocabulary",
+  "rowSchema": "../schemas/vocabulary-row.schema.json",
+  "rows": 60,
+  "sources": [
+    {
+      "id": "cli-main",
+      "path": "apps/cli/src/main.ts",
+      "note": "nabom CLI 명령과 옵션이 쓰는 이름·값 이름의 정본 정의"
+    }
+  ]
+}

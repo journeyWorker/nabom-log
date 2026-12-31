@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/journeyWorker/nabom-log/docs/cli/schemas/vocabulary-meta.schema.json",
+  "title": "CLI 용어집 사이드카",
+  "description": "docs/cli/vocabulary/vocabulary.jsonl의 행 스키마, 행 수, 출처를 적는 사이드카.",
+  "type": "object",
+  "required": ["$schema", "schemaVersion", "kind", "rowSchema", "rows", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "cli-vocabulary" },
+    "rowSchema": { "type": "string" },
+    "rows": { "type": "integer", "minimum": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

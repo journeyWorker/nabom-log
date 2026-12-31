@@ -42,7 +42,7 @@ const decodeFormat = Schema.decodeUnknownResult(FormatOnly);
 const decodeBundle = Schema.decodeUnknownResult(Schema.fromJsonString(ImportedBundle));
 const ChunkText = Schema.fromJsonString(Schema.Array(CloudEvent));
 const decodeChunk = Schema.decodeUnknownEffect(ChunkText);
-const encodeChunk = Schema.encodeSync(ChunkText);
+const encodeChunk = Schema.encodeEffect(ChunkText);
 
 /** The records of a file left out, by reason, as the screens read them: only counts, never what the records said. */
 const countsOf = (reasons: ReadonlyArray<string>) => {
@@ -199,7 +199,10 @@ export const previewImport = Effect.fn("Data.previewImport")(function* (
   const chunks = Math.ceil(toAdd.length / RESTORE_CHUNK);
   const prefix = prefixOf("import", owner, id);
   for (let n = 0; n < chunks; n += 1) {
-    const chunk = encodeChunk(toAdd.slice(n * RESTORE_CHUNK, (n + 1) * RESTORE_CHUNK));
+    // failure-policy: the events were just decoded with this Schema, so one that does not encode is a bug
+    const chunk = yield* Effect.orDie(
+      encodeChunk(toAdd.slice(n * RESTORE_CHUNK, (n + 1) * RESTORE_CHUNK)),
+    );
     const chunkBytes = encoder.encode(chunk);
     yield* blobs.put(`${prefix}chunk-${n}.json`, chunkBytes, {
       sha256: yield* sha256Hex(chunkBytes),
@@ -218,7 +221,7 @@ export const previewImport = Effect.fn("Data.previewImport")(function* (
     reason: undefined,
     createdAt: now,
     expiresAt: now + Duration.toMillis(SEVEN_DAYS),
-    detail: encodeDetail({
+    detail: yield* encodeDetail({
       digest,
       bundleOwner: bundle.success.owner,
       exportedAt: bundle.success.exportedAt,
@@ -286,7 +289,7 @@ export const applyImport = Effect.fn("Data.applyImport")(function* (
   const applying: JobRow = {
     ...job,
     state: "applying",
-    detail: encodeDetail({ ...detail, today: input.today }),
+    detail: yield* encodeDetail({ ...detail, today: input.today }),
   };
   yield* store.saveJob(applying);
   yield* starter.start({ owner, id: job.id, kind: "import" });
@@ -352,7 +355,10 @@ export const advanceImport = Effect.fn("Data.advanceImport")(function* (job: Job
     if (add.length > 0) {
       yield* store.saveJob({
         ...job,
-        detail: encodeDetail({ ...detail, inflight: { cursor: detail.cursor, adds: add.length } }),
+        detail: yield* encodeDetail({
+          ...detail,
+          inflight: { cursor: detail.cursor, adds: add.length },
+        }),
       });
       yield* store.restore({ owner: job.owner, key: stepKey(job.id, detail.cursor), facts: add });
     }
@@ -365,7 +371,7 @@ export const advanceImport = Effect.fn("Data.advanceImport")(function* (job: Job
     const { inflight: _written, ...rest } = detail;
     yield* store.saveJob({
       ...job,
-      detail: encodeDetail({
+      detail: yield* encodeDetail({
         ...rest,
         cursor: detail.cursor + 1,
         added: detail.added + add.length + recovered,

@@ -10,38 +10,42 @@ import {
 } from "@nabom/contract";
 import { InputInvalid } from "@nabom/kernel";
 import { Cause, Effect, Result, Schema } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { checkClient, failureResponse, logFailure, respond } from "./respond.ts";
 
 const decodeImportId = Schema.decodeUnknownResult(ImportId);
 const decodeExportId = Schema.decodeUnknownResult(ExportId);
 
-/** Failures of these routes end as the envelope every other route answers with; anything else is `INTERNAL`. */
-const enveloped = <R>(
-  requestId: string,
-  program: Effect.Effect<HttpServerResponse.HttpServerResponse, unknown, R>,
+/**
+ * A request of these routes under an id of its own. Its failures end as the envelope every other route answers with;
+ * anything else is `INTERNAL`.
+ */
+const enveloped = <E, R>(
+  program: (requestId: string) => Effect.Effect<HttpServerResponse.HttpServerResponse, E, R>,
 ) =>
-  program.pipe(
-    // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
-    Effect.catchCause((cause) => {
-      const failure = Cause.squash(cause);
-      const parts = isKnownFailure(failure)
-        ? failureParts(failure)
-        : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
-      return logFailure("bundle route failed", cause).pipe(
-        Effect.as(failureResponse(parts, requestId, false)),
-      );
-    }),
-  );
+  Effect.gen(function* () {
+    const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
+    return yield* program(requestId).pipe(
+      // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
+      Effect.catchCause((cause) => {
+        const failure = Cause.squash(cause);
+        const parts = isKnownFailure(failure)
+          ? failureParts(failure)
+          : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
+        return logFailure("bundle route failed", cause).pipe(
+          Effect.as(failureResponse(parts, requestId, false)),
+        );
+      }),
+    );
+  });
 
 /**
  * `POST /v1/imports?id=imp_…`: the bundle the person chose, as the body (JSON). The answer is its preview; nothing of the
  * person's records changes. The body is the file as it is: the server reads it once.
  */
-const preview = (request: HttpServerRequest.HttpServerRequest) => {
-  const requestId = `req_${crypto.randomUUID()}`;
-  return enveloped(
-    requestId,
+const preview = (request: HttpServerRequest.HttpServerRequest) =>
+  enveloped((requestId) =>
     Effect.gen(function* () {
       yield* checkClient(request);
       // a preview makes a job and keeps the file: a token that only reads does neither
@@ -71,14 +75,11 @@ const preview = (request: HttpServerRequest.HttpServerRequest) => {
       return respond(200, successOf(view, requestId, {}), false);
     }),
   );
-};
 
 const download =
   (file: "bundle" | "calendar" | "someday", name: string, type: string) =>
-  (request: HttpServerRequest.HttpServerRequest) => {
-    const requestId = `req_${crypto.randomUUID()}`;
-    return enveloped(
-      requestId,
+  (request: HttpServerRequest.HttpServerRequest) =>
+    enveloped(() =>
       Effect.gen(function* () {
         const who = yield* admit(
           { effect: "read", audience: ["member"] },
@@ -107,7 +108,6 @@ const download =
         });
       }),
     );
-  };
 
 /** The routes of the data plugin that carry a file, not JSON: the bundle and the calendar files out, a chosen file in. */
 export const bundleRoutes = [

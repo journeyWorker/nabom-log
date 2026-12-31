@@ -17,10 +17,10 @@ export const advanceJob = Effect.fn("Data.advanceJob")(function* (owner: string,
   const store = yield* DataStore;
   const job = yield* store.getJob(owner, id);
   if (job === undefined) return false;
-  const run = <R>(step: (row: JobRow) => Effect.Effect<boolean, unknown, R>) =>
+  const run = <E, R>(step: (row: JobRow) => Effect.Effect<boolean, E, R>) =>
     step(job).pipe(
       // failure-policy: the store not answering goes on (below); any other failure ends the job as `failed` with one sentence, and the cause is in the log
-      Effect.catchCause((cause) => {
+      Effect.catchCause((cause): Effect.Effect<boolean, E | StoreFailed> => {
         const failure = Cause.squash(cause);
         // the store not answering is not the job's fault: it goes on to the Workflow, which tries the step again, and
         // `failJob` ends the job only when the tries are used up

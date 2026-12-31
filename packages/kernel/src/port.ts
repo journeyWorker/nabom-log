@@ -11,10 +11,13 @@ export type Audience = "anyone" | "member" | "operator";
 export type Surface = "http" | "cli" | "mcp";
 export type SchemaVersion = `${number}.${number}`;
 
-/** A class of tagged error a method may fail with. The failure registry maps each to one code. */
-export type FailureClass = abstract new (...args: ReadonlyArray<never>) => {
+/** What an operation fails with: a tagged error. Which ones a method may is its spec's `errors`. */
+export interface OperationFailure {
   readonly _tag: string;
-};
+}
+
+/** A class of tagged error a method may fail with. The failure registry maps each to one code. */
+export type FailureClass = abstract new (...args: ReadonlyArray<never>) => OperationFailure;
 
 export type QueryOperator =
   | "$eq"

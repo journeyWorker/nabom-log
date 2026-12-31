@@ -1,7 +1,12 @@
-import { Effect, Layer } from "effect";
+import { Effect, Layer, Schema } from "effect";
 import type { Context } from "effect";
 import type { Call } from "./call.ts";
-import { type AnyPortSpec, type FlatOperation, operationsOf } from "./port.ts";
+import {
+  type AnyPortSpec,
+  type FlatOperation,
+  type OperationFailure,
+  operationsOf,
+} from "./port.ts";
 
 /** What a product chose: the plugins it turned on and their options. Data only. Server, web and CLI all read it. */
 export interface Setup<
@@ -25,12 +30,13 @@ export interface PublishedPort<Provided = never> {
 /**
  * Any plugin, for lists of them: what every `Plugin` is. No one `Plugin<Id, Provided, Needed>` can say it, since
  * `Provided` goes both ways (a port's tag gives it out, a `Layer` takes it in: `in ROut`). So each member is the widest
- * of its own: tags of anything, and a layer that provides nothing by name and may need anything.
+ * of its own: tags of anything, and a layer that provides nothing by name and may need any service (a service's
+ * identifier is an object).
  */
 export interface AnyPlugin {
   readonly id: string;
   readonly ports: ReadonlyArray<PublishedPort<unknown>>;
-  readonly layer: Layer.Layer<never, never, unknown>;
+  readonly layer: Layer.Layer<never, never, object>;
 }
 
 /**
@@ -40,7 +46,7 @@ export interface AnyPlugin {
 export interface Plugin<
   Id extends string = string,
   Provided = never,
-  Needed = never,
+  Needed extends object = never,
 > extends AnyPlugin {
   readonly id: Id;
   readonly ports: ReadonlyArray<PublishedPort<Provided>>;
@@ -73,7 +79,11 @@ export type Agreement<S extends Setup, P extends ReadonlyArray<AnyPlugin>> = [
       readonly "in plugins, not in the setup": Extra<S, P>;
     };
 
-export class AppDefinitionError extends Error {}
+/** The app was put together wrong: a bug of its definition, thrown or died, never answered to a person. */
+export class AppDefinitionError extends Schema.TaggedError<AppDefinitionError>()(
+  "AppDefinitionError",
+  { message: Schema.String },
+) {}
 
 export interface App<S extends Setup, P extends ReadonlyArray<AnyPlugin>> {
   readonly setup: S;
@@ -114,9 +124,9 @@ export const defineApp = <
       operationsOf(port.spec).map((operation): AppOperation<unknown> => {
         const owner = seen.get(operation.name);
         if (owner !== undefined)
-          throw new AppDefinitionError(
-            `operation ${operation.name} is declared by plugin ${owner} and by plugin ${plugin.id}: a name belongs to one plugin`,
-          );
+          throw new AppDefinitionError({
+            message: `operation ${operation.name} is declared by plugin ${owner} and by plugin ${plugin.id}: a name belongs to one plugin`,
+          });
         seen.set(operation.name, plugin.id);
         return { ...operation, port: port.spec, tag: port.tag };
       }),
@@ -139,15 +149,15 @@ export const defineApp = <
  * place the app's types are taken on trust.
  */
 function isAppLayer<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
-  _layer: Layer.Layer<never, unknown, unknown>,
-): _layer is App<S, P>["layer"] & Layer.Layer<never, unknown, unknown> {
+  _layer: AnyPlugin["layer"],
+): _layer is App<S, P>["layer"] & AnyPlugin["layer"] {
   return true;
 }
 
 function appLayerOf<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
-  layer: Layer.Layer<never, unknown, unknown>,
+  layer: AnyPlugin["layer"],
 ): App<S, P>["layer"] {
-  if (!isAppLayer<S, P>(layer)) throw new AppDefinitionError("unreachable");
+  if (!isAppLayer<S, P>(layer)) throw new AppDefinitionError({ message: "unreachable" });
   return layer;
 }
 
@@ -160,13 +170,14 @@ function isAppOperations<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
 function appOperationsOf<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
   operations: ReadonlyArray<AppOperation<unknown>>,
 ): App<S, P>["operations"] {
-  if (!isAppOperations<S, P>(operations)) throw new AppDefinitionError("unreachable");
+  if (!isAppOperations<S, P>(operations)) throw new AppDefinitionError({ message: "unreachable" });
   return operations;
 }
 
 const nonEmpty = <A>(items: ReadonlyArray<A>): [A, ...Array<A>] => {
   const [first, ...rest] = items;
-  if (first === undefined) throw new AppDefinitionError("an app has at least one plugin");
+  if (first === undefined)
+    throw new AppDefinitionError({ message: "an app has at least one plugin" });
   return [first, ...rest];
 };
 
@@ -179,7 +190,7 @@ export const invoke = <Provided>(
   operation: AppOperation<Provided>,
   call: Call,
   input: unknown,
-): Effect.Effect<unknown, unknown, Provided> =>
+): Effect.Effect<unknown, OperationFailure, Provided> =>
   Effect.gen(function* () {
     const service: unknown = yield* operation.tag;
     const method: unknown =
@@ -188,19 +199,22 @@ export const invoke = <Provided>(
         : undefined;
     if (typeof method !== "function")
       return yield* Effect.die(
-        new AppDefinitionError(
-          `the service of ${operation.port.name} has no method ${operation.name}`,
-        ),
+        new AppDefinitionError({
+          message: `the service of ${operation.port.name} has no method ${operation.name}`,
+        }),
       );
     const result: unknown = Reflect.apply(method, service, [call, input]);
     if (!isEffectOf<Provided>(result))
       return yield* Effect.die(
-        new AppDefinitionError(`${operation.name} did not return an Effect`),
+        new AppDefinitionError({ message: `${operation.name} did not return an Effect` }),
       );
     return yield* result;
   });
 
-/** `Effect.isEffect` knows an Effect, not what it requires; the method belongs to a service of `Provided`. */
-function isEffectOf<R>(value: unknown): value is Effect.Effect<unknown, unknown, R> {
+/**
+ * `Effect.isEffect` knows an Effect, not what it fails with or requires: the method belongs to a service of `Provided`,
+ * and fails only with the tagged errors its spec declares (`PortService`).
+ */
+function isEffectOf<R>(value: unknown): value is Effect.Effect<unknown, OperationFailure, R> {
   return Effect.isEffect(value);
 }

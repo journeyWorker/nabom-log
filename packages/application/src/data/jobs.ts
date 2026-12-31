@@ -55,7 +55,9 @@ export type RestoreDetail = typeof RestoreDetail.Type;
 
 const decodeBuild = Schema.decodeUnknownEffect(Schema.fromJsonString(BuildDetail));
 const decodeRestore = Schema.decodeUnknownEffect(Schema.fromJsonString(RestoreDetail));
-export const encodeDetail = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+/** The text of a job's state. It is made here from values JSON holds, so one that does not encode is a bug. */
+export const encodeDetail = (detail: unknown) => Effect.orDie(encodeJson(detail));
 
 const corrupt = (error: unknown) =>
   new StoreFailed({

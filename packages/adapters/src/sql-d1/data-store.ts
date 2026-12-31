@@ -327,9 +327,9 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
           const held = new Set<string>();
           const by = (prefix: string) =>
             keys.filter((key) => key.startsWith(prefix)).map((key) => key.slice(prefix.length));
-          const ask = <Row extends { readonly id: string }>(
+          const ask = <Row extends { readonly id: string }, E>(
             prefix: string,
-            run: (ids: ReadonlyArray<string>) => Effect.Effect<ReadonlyArray<Row>, unknown>,
+            run: (ids: ReadonlyArray<string>) => Effect.Effect<ReadonlyArray<Row>, E>,
           ) =>
             Effect.gen(function* () {
               const ids = by(prefix);
@@ -403,7 +403,7 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
             plan: (head) =>
               Effect.gen(function* () {
                 const has = (module: string) => facts.some((each) => each.module === module);
-                const mapped = <A>(effect: Effect.Effect<A, unknown>) =>
+                const mapped = <A, E>(effect: Effect.Effect<A, E>) =>
                   effect.pipe(Effect.mapError(failed("read the rows a restore changes")));
                 const scheduleBefore = has("schedule")
                   ? yield* mapped(scheduleWorld(drizzle, owner))

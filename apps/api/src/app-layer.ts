@@ -59,13 +59,21 @@ import {
 } from "@nabom/application";
 import { isOperator, mayJoin, normalizeEmail, operatorEmailsOf } from "@nabom/domain";
 import type { AnyPlugin, App, AppOperation, Setup } from "@nabom/kernel";
-import { Cause, Clock, Context, Effect, Layer, Logger } from "effect";
+import { Clock, Context, Effect, Layer, Logger } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { nabom } from "./app.ts";
 import { counted, makeBudget } from "./budget.ts";
 import { webHandlerOf as edgeHandler } from "./edge-http/index.ts";
 import { withLoginRenewal } from "./edge-http/login-renewal.ts";
-import { type ExceptionReport, exceptionLogger } from "./exception-report.ts";
+import { ExceptionSenderHttp } from "./edge-http/outbound.ts";
+import {
+  type ExceptionReport,
+  exceptionLogger,
+  exceptionReporterOf,
+  type PostHogBindings,
+} from "./exception-report.ts";
 import { PromiseBridge } from "./edge-http/promise-bridge.ts";
+import { logged } from "./request-log.ts";
 
 /** The bindings and variables the Worker is deployed with. Read by `main.ts` and handed here: nothing else reads them. */
 export interface Bindings {
@@ -288,6 +296,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     PhotoFilesService.pipe(Layer.provide(adapters)),
     BundleFilesService.pipe(Layer.provide(adapters)),
     Layer.succeed(PromiseBridge, (services, effect) => Effect.runPromiseWith(services)(effect)),
+    // the ids of the requests the edge answers
+    SecureRandom.layerWebCrypto,
     journal,
   );
   // a test fixes the time the app sees; the deployed Worker keeps the runtime's clock
@@ -320,71 +330,62 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   const api = edgeHandler(operations, services);
   if (!needsNothingMore(api.handler)) throw new Error("unreachable");
   const served = withLoginRenewal(api.handler);
+  // what runs outside a request: the Cron's work, a Workflow's steps and a test's
+  const run = <A, E>(program: Effect.Effect<A, E, Layer.Success<typeof sweepLayer>>): Promise<A> =>
+    Effect.runPromise(program.pipe(Effect.provide(sweepLayer)));
   return {
     auth,
-    /** Takes away the uploads nobody put on a day within a day; how many it took. Run by the Worker's Cron Trigger. */
+    /** What the Worker's entries ask of the app outside a request (`worker.ts`). */
+    run,
+    /** Takes away the uploads nobody put on a day within a day; how many it took. */
     sweepUploads: (): Promise<number> =>
-      Effect.runPromise(
+      run(
         Effect.gen(function* () {
           const files = yield* PhotoFiles;
           return yield* files.sweepUploads;
-        }).pipe(Effect.provide(sweepLayer)),
+        }),
       ),
     /** One step of a job: whether more remain. What a Workflow step calls. */
-    advanceJob: (owner: string, id: string): Promise<boolean> =>
-      Effect.runPromise(advanceJob(owner, id).pipe(Effect.provide(sweepLayer))),
+    advanceJob: (owner: string, id: string): Promise<boolean> => run(advanceJob(owner, id)),
     /** The Workflow used up its tries on a job's step: the job ends as failed, for the person to ask again. */
-    failJob: (owner: string, id: string): Promise<void> =>
-      Effect.runPromise(failJob(owner, id).pipe(Effect.provide(sweepLayer))),
+    failJob: (owner: string, id: string): Promise<void> => run(failJob(owner, id)),
     /** Every unfinished job to its end: for a test, and for a run that finds work left. */
-    advanceAll: (): Promise<number> =>
-      Effect.runPromise(advanceAll().pipe(Effect.provide(sweepLayer))),
+    advanceAll: (): Promise<number> => run(advanceAll()),
     /** The Cron's daily work of the data plugin: what is past its days is deleted, unfinished jobs are handed on, Sunday's copy is started. */
     runDaily: (
       limits?: DailyLimits,
     ): Promise<{ expired: number; resumed: number; backups: number; keys: number }> =>
-      Effect.runPromise(runDaily(limits).pipe(Effect.provide(sweepLayer))),
+      run(runDaily(limits)),
     /** Step 1 of filing a report: the token for GitHub, kept in memory. Nothing of it is returned. */
-    authorizeTracker: (): Promise<void> =>
-      Effect.runPromise(authorizeTracker().pipe(Effect.provide(sweepLayer))),
+    authorizeTracker: (): Promise<void> => run(authorizeTracker()),
     /** Step 2: makes the report's issue (or finds it) and answers its number; a failure of GitHub rejects, and the Workflow step tries again. */
     fileIssue: (owner: string, id: string): Promise<number | undefined> =>
-      Effect.runPromise(fileIssue(owner, id).pipe(Effect.provide(sweepLayer))),
+      run(fileIssue(owner, id)),
     /** Step 3: writes the number of the issue on the report. */
     keepIssue: (owner: string, id: string, number: number): Promise<void> =>
-      Effect.runPromise(keepIssue(owner, id, number).pipe(Effect.provide(sweepLayer))),
+      run(keepIssue(owner, id, number)),
     /** The runner gave up on a report for now: it is kept, and the Cron starts it again later. */
     failFeedback: (owner: string, id: string, reason: string): Promise<void> =>
-      Effect.runPromise(failFeedback(owner, id, reason).pipe(Effect.provide(sweepLayer))),
+      run(failFeedback(owner, id, reason)),
     /** The Cron's daily work of the holiday plugin: the table of red days is taken again from the public calendar, or kept as it is when that fails. */
-    refreshHolidays: (): Promise<Refreshed> =>
-      Effect.runPromise(refreshHolidays().pipe(Effect.provide(sweepLayer))),
+    refreshHolidays: (): Promise<Refreshed> => run(refreshHolidays()),
     /** The Cron's work for the weather: the forecasts that are stale are taken (what is kept stays when one cannot be). */
-    refreshWeather: (): Promise<Weathered> =>
-      Effect.runPromise(refreshForecasts().pipe(Effect.provide(sweepLayer))),
+    refreshWeather: (): Promise<Weathered> => run(refreshForecasts()),
     /** The Cron's daily work for the weather: the forecast zone list is taken and the region table linked to it again. */
-    refreshZones: (): Promise<boolean> =>
-      Effect.runPromise(refreshZones().pipe(Effect.provide(sweepLayer))),
+    refreshZones: (): Promise<boolean> => run(refreshZones()),
     /** The Cron's work for notifications: the rain notices not yet sent are sent between 08:00 and 21:00; how many people were told. */
-    sendRainNotices: (): Promise<number> =>
-      Effect.runPromise(sendRainNotices().pipe(Effect.provide(sweepLayer))),
+    sendRainNotices: (): Promise<number> => run(sendRainNotices()),
     /** A Cron run begins and ends: the outgoing requests are counted between (`budget.ts`). */
     beginRun: budget.begin,
     endRun: budget.end,
-    /** A task of the Cron failed: it is an error in the log and an exception in PostHog, with the task's name. */
-    cronFailed: (task: string, error: unknown): Promise<void> =>
-      Effect.runPromise(
-        Effect.logError("a cron task failed", Cause.die(error)).pipe(
-          Effect.annotateLogs({ cron_task: task }),
-          Effect.provide(sweepLayer),
-        ),
-      ),
     /** The Cron's work for reports: the ones with no runner are started; how many. */
-    resumeFeedback: (limit?: number): Promise<number> =>
-      Effect.runPromise(resumeFeedback(limit).pipe(Effect.provide(sweepLayer))),
+    resumeFeedback: (limit?: number): Promise<number> => run(resumeFeedback(limit)),
     handler: async (request: Request): Promise<Response> => {
       const { pathname } = new URL(request.url);
-      if (!pathname.startsWith("/api/auth/")) return served(request);
+      if (!pathname.startsWith("/api/auth/"))
+        return Effect.runPromise(
+          served(request).pipe(Effect.catchTag("ServeFailed", ({ cause }) => Effect.die(cause))),
+        );
       const answer = await auth.handler(request);
       // signing out also clears what the browser kept of the person: the cache and the storage of the origin
       // (the session cookie is better-auth's own)
@@ -406,3 +407,22 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
 /** The product's own app. */
 export const webHandler = (bindings: Bindings, options: Options = {}) =>
   webHandlerOf(nabom, bindings, options);
+
+/** The Worker's `fetch`: the answer `serve` gives, with its line logged after it. */
+export const fetchOf =
+  (serve: (request: Request) => Promise<Response>, now: () => number) =>
+  (request: Request): Promise<Response> =>
+    Effect.runPromise(
+      logged(request, serve, now).pipe(
+        Effect.catchTag("ServeFailed", ({ cause }) => Effect.die(cause)),
+      ),
+    );
+
+/** Where a deployed Worker tells its exceptions: PostHog, after the answer has gone; without a key, nowhere. */
+export const postHogReporterOf = (
+  bindings: PostHogBindings,
+  waitUntil: (work: Promise<unknown>) => void,
+) =>
+  exceptionReporterOf(bindings, (post) =>
+    waitUntil(Effect.runPromise(post.pipe(Effect.provide(ExceptionSenderHttp)))),
+  );

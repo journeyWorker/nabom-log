@@ -2,11 +2,23 @@
  * What the Worker could not handle, told to PostHog's error tracking (docs/agents/telemetry.md): every line the app logs at
  * `Error` level (a defect of an operation, a route that failed, a cron step that gave up) is also an `$exception` event
  * posted to PostHog's capture endpoint, with the stack, the id of the request it was in (`request_id`, the one the
- * client's answer carries as `meta.requestId`) and the operation it belonged to. The posting is a plain `fetch`, kept
- * alive past the answer with `waitUntil`; a failed post is only a warning (it must not be a second error). It holds no
- * person's words: the message of a defect is the library's, never the request's body, and is cut to 500 characters.
+ * client's answer carries as `meta.requestId`) and the operation it belonged to. The posting is kept alive past the
+ * answer with `waitUntil`; a failed post is only a warning (it must not be a second error). It holds no person's words:
+ * the message of a defect is the library's, never the request's body, and is cut to 500 characters.
  */
-import { Cause, Logger, References } from "effect";
+import { Cause, Console, Context, Effect, Logger, References, Schema } from "effect";
+
+/** The post did not reach the error tracking: `cause` is what the transport threw. */
+export class ExceptionPostFailed extends Schema.TaggedError<ExceptionPostFailed>()(
+  "ExceptionPostFailed",
+  { cause: Schema.Defect() },
+) {}
+
+/** Sends a JSON body to the error tracking. The edge implements it over HTTP. */
+export class ExceptionSender extends Context.Service<
+  ExceptionSender,
+  { readonly post: (url: string, body: string) => Effect.Effect<void, ExceptionPostFailed> }
+>()("@nabom/api/exception-report/ExceptionSender") {}
 
 export interface ExceptionReport {
   readonly type: string;
@@ -19,8 +31,8 @@ export interface PostHogConfig {
   readonly key: string;
   readonly host: string;
   readonly build: string;
-  readonly send: (url: string, init: RequestInit) => Promise<unknown>;
-  readonly waitUntil: (promise: Promise<unknown>) => void;
+  /** Runs the post after the answer has gone: the entry's, over `waitUntil`. */
+  readonly later: (post: Effect.Effect<void, never, ExceptionSender>) => void;
 }
 
 const MAX_VALUE = 500;
@@ -75,35 +87,46 @@ export const exceptionEventOf = (config: PostHogConfig, report: ExceptionReport)
   },
 });
 
+const encodeEvent = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
 /**
  * Reporting an error must never be an error: a post that fails is warned of in Workers Logs, where the line it was about
  * already is. The warning goes to the console and not to the app's logger, whose `Error` lines are reported here.
  */
-const post = async (config: PostHogConfig, report: ExceptionReport): Promise<void> => {
-  try {
-    await config.send(`${config.host}/capture/`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(exceptionEventOf(config, report)),
-    });
-  } catch (error) {
-    console.warn({ message: "an exception report was not posted", error: String(error) });
-  }
-};
+const post = (config: PostHogConfig, report: ExceptionReport) =>
+  Effect.gen(function* () {
+    const sender = yield* ExceptionSender;
+    yield* sender.post(
+      `${config.host}/capture/`,
+      yield* encodeEvent(exceptionEventOf(config, report)),
+    );
+  }).pipe(
+    // failure-policy: a report that cannot be posted, for whatever reason, is a warning and nothing else
+    Effect.catchCause((cause) => {
+      const failure = Cause.squash(cause);
+      return Console.warn({
+        message: "an exception report was not posted",
+        error: String(failure instanceof ExceptionPostFailed ? failure.cause : failure),
+      });
+    }),
+  );
 
 /** Posts the exception. */
 export const reportException = (config: PostHogConfig, report: ExceptionReport): void => {
-  config.waitUntil(post(config, report));
+  config.later(post(config, report));
 };
+
+/** The variables of the Worker the reporter reads. */
+export interface PostHogBindings {
+  readonly POSTHOG_KEY?: string | undefined;
+  readonly POSTHOG_HOST?: string | undefined;
+  readonly APP_BUILD: string;
+}
 
 /** The reporter of a deployed Worker, or `undefined` without a key (the dev server and a test report nothing). */
 export const exceptionReporterOf = (
-  bindings: {
-    readonly POSTHOG_KEY?: string | undefined;
-    readonly POSTHOG_HOST?: string | undefined;
-    readonly APP_BUILD: string;
-  },
-  runtime: Pick<PostHogConfig, "send" | "waitUntil">,
+  bindings: PostHogBindings,
+  later: PostHogConfig["later"],
 ): ((report: ExceptionReport) => void) | undefined => {
   const { POSTHOG_KEY: key, POSTHOG_HOST: host } = bindings;
   if (key === undefined || key === "") return undefined;
@@ -111,7 +134,7 @@ export const exceptionReporterOf = (
     key,
     host: host ?? "https://us.i.posthog.com",
     build: bindings.APP_BUILD,
-    ...runtime,
+    later,
   };
   return (report) => reportException(config, report);
 };

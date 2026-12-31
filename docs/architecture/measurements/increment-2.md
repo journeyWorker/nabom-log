@@ -1,4 +1,6 @@
-# 증분 2(제보)의 실측: dev Worker와 진짜 GitHub
+# 증분 2(제보)의 실측
+
+대상은 dev Worker와 진짜 GitHub다.
 
 제보를 진짜 Cloudflare와 진짜 GitHub에서 한 번 돌려 본 결과다. 해석과 결정은 [0013](../adr/0013-feedback-to-github.md)에 있다.
 

@@ -4,7 +4,9 @@
 
 PostHog를 어디서 어떻게 보는지는 `docs/agents/telemetry.md`에 있다.
 
-## 이름 규칙 (Segment의 "Object Action")
+## 이름 규칙 (Segment식)
+
+Segment의 "Object Action" 형식을 따른다.
 
 | 대상 | 규칙 | 예 |
 |---|---|---|
@@ -22,7 +24,7 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 
 - **distinct_id**: 서버의 내부 사용자 id. 로그인 전에는 PostHog가 만든 익명 id이고, 로그인하면 `identify`가 같은 사람으로 잇는다. 로그아웃(`User Signed Out`)과 세션 끝(`User Session Ended`)에서 `reset`한다.
 - **person 속성**: `email`, `name`(표시 이름), `is_operator`. 사람에게만 붙고 이벤트 속성에는 붙지 않는다.
-- **super properties**(모든 이벤트에 붙는다): `app_build`(빌드한 커밋), `contract_version`, `display_mode`(`standalone`은 설치한 앱, `browser`는 탭), `screen_class`(`compact` 600px 미만, `medium` 840px 미만, `expanded` 840px 이상 — 앱 레이아웃의 창 크기 등급과 같은 값), `is_dev`(dev Worker의 빌드).
+- **super properties**(모든 이벤트에 붙는다): `app_build`(빌드한 커밋), `contract_version`, `display_mode`(`standalone`은 설치한 앱, `browser`는 탭), `screen_class`(`compact` 600px 미만, `medium` 840px 미만, `expanded` 840px 이상. 앱 레이아웃의 창 크기 등급과 같은 값이다), `is_dev`(dev Worker의 빌드).
 - 화면 바뀜 `$pageview`의 `screen` 속성은 주소가 아니라 라우트 패턴(`/_app/day/$date/`)이다.
 
 ## 이벤트
@@ -118,7 +120,7 @@ PostHog가 정한 이름은 그대로 쓴다: `$pageview`(화면 바뀜), `$page
 | 이벤트 | 언제 | 속성 |
 |---|---|---|
 | `Sync Write Rejected` | 서버가 기기에 담아 둔 쓰기를 거절했을 때 | `write_operation`, `error_code`, `http_status`, `server_request_id` |
-| `Photo Reduce Failed` | 사진을 줄이지 못했을 때. 고른 파일을 담기 전에 앱이 닫혀 다음에 열 때 못 읽은 자리가 될 때도(`failure_stage: resume`, 파일 속성 없음) | `error_name`, `failure_reason`(`format` 열 수 없는 형식, `size` 시간·크기 초과, `other` 그 밖 — 화면 배너와 같은 구분), `failure_stage` |
+| `Photo Reduce Failed` | 사진을 줄이지 못했을 때. 고른 파일을 담기 전에 앱이 닫혀 다음에 열 때 못 읽은 자리가 될 때도(`failure_stage: resume`, 파일 속성 없음) | `error_name`, `failure_reason`(`format` 열 수 없는 형식, `size` 시간·크기 초과, `other` 그 밖. 화면 배너와 같은 구분이다), `failure_stage` |
 | `Photo Upload Failed` | 사진이 올라가지 못했을 때(연결 없음은 브라우저가 온라인이라고 할 때만) | `error_code`, `http_status`, `server_request_id` |
 | `Read Refresh Failed` | 읽기가 서버의 5xx나 기기의 오류로 실패했을 때(연결 없음은 아니다) | `query_name`, `error_code`, `http_status`, `server_request_id` |
 | `Device Write Failed` | 기기 저장소가 쓰기를 담지 못했을 때(저장소가 닫혔거나 답하지 않거나 자리가 없을 때). 고른 사진의 자리를 적지 못하거나 지우지 못한 것은 `write_operation: photos.slot` | `write_operation`, `error_name`(`StoreSilent`, `StoreClosed`, `QuotaExceededError`) |

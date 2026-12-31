@@ -1,4 +1,6 @@
-# 0008. 서버 권위, outbox, PWA(iOS와 Android)
+# 0008. 서버 권위, outbox, PWA
+
+PWA는 iOS와 Android 둘 다를 다룬다.
 
 상태: 제안(2026-11-25에 고침). 근거: PWA가 iOS와 Android 둘 다라는 것, Linear sync engine 분석을 참고하라는 것, Dexie를 써도 된다는 것은 지정(2026-11-25, 아래 맥락). "신뢰가 필요한 쓰기는 서버 use case"는 oqa의 후회에서 온 지정이다. 구조와 세부는 제안이다.
 

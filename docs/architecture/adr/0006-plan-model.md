@@ -1,4 +1,6 @@
-# 0006. 계획 항목, 옮김 link, 반복과 회차 override, 언젠가, 루틴
+# 0006. 계획 항목과 반복, 루틴
+
+옮김 link, 회차 override, 언젠가를 다룬다.
 
 상태: 제안(2026-11-26에 고침). 근거: 원칙은 지정(`.canon/changes/schedule-status/brief.md`, `docs/design/decisions.md`, 비공개 자료 `00-synthesis`의 불변식), 모델은 제안. 2026-11-26에 루틴의 요일 이력과 변경의 경계(결정 12·13·15·16)를 승인된 brief `.canon/changes/routine-manage/brief.md`에 맞췄다. 규칙은 그 brief가 정했고 모델의 모양은 제안이다.
 

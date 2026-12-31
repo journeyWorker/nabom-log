@@ -1,4 +1,4 @@
-# 0009. better-auth + Google + 초대
+# 0009. better-auth, Google, 초대
 
 상태: 제안(2026-11-26에 고침). 근거: 지정. 사용자가 better-auth, Google 로그인, 초대한 사람만 쓰는 것을 정했다. 기기가 iOS와 Android 둘이라는 것도 지정이다(2026-11-25). 2026-11-26에 결정 9의 `OPERATOR_EMAILS`를 배포 설정에 맞춰 secret으로 고쳤다.
 

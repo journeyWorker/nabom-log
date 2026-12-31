@@ -1,4 +1,6 @@
-# 0012. durable 실행: `pending`, Workflows, Cron
+# 0012. durable 실행 방법
+
+`pending`, Workflows, Cron을 쓴다.
 
 상태: 제안(2026-11-25에 고침). 근거: "durable"의 뜻은 지정. 사용자가 이 ADR의 해석을 확인했고 Durable Object도 허용했다(2026-11-25). 방법(Workflows, Cron, `pending`)은 제안.
 

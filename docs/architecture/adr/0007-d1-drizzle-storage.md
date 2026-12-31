@@ -1,4 +1,6 @@
-# 0007. D1과 drizzle. Neon은 B안, Durable Object는 허용된 선택지
+# 0007. D1과 drizzle 저장소
+
+Neon은 B안, Durable Object는 허용된 선택지다.
 
 상태: 제안(2026-11-25에 고침). 근거: Cloudflare와 drizzle은 지정. DB가 확실하지 않으면 Neon을 쓴다는 조건, Supabase를 쓰지 않는다는 것, Durable Object를 써도 된다는 것도 지정이다(2026-11-25, 아래 맥락). 기록원본을 D1 하나로 두는 것은 제안.
 

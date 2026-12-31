@@ -1,4 +1,6 @@
-# 운영 나봄로그가 느린 이유: Worker와 D1의 자리, 첫 화면의 500 ms
+# 운영 나봄로그가 느린 이유: Worker와 D1의 자리
+
+첫 화면의 500 ms도 다룬다.
 
 사용자의 요청(2026-12-20): 사이트 로딩이 느린 원인을 찾는다. 그래서 운영(`nabom.chorok.day`)을 쟀다. 숫자는 운영 Workers Logs와 Workers Traces(보관 7일, 2026-12-13~12-20), PostHog `$web_vitals`(45일), 이 맥의 한국 회선(`loc=KR`)에서 보낸 `curl`에서 읽었다.
 
@@ -14,7 +16,9 @@
 
 ## 숫자
 
-### 서버 (Workers Logs의 요청 줄 `duration_ms`, 7일)
+### 서버 (7일)
+
+Workers Logs의 요청 줄 `duration_ms`로 잰다.
 
 | 요청 | 건수(표본) | 중앙값 ms | p90 ms |
 |---|---|---|---|
@@ -34,7 +38,9 @@
 
 같은 trace에서 `sql_duration_ms`는 0.06~0.28 ms였다. 그래서 D1 span 시간의 대부분은 SIN과 ICN 또는 KIX 사이의 네트워크 왕복으로 본다[INFERENCE: span에서 SQL 시간을 뺀 나머지를 왕복으로 읽었다]. 앞선 dev 측정(`insights-latency.md`)에서는 Worker와 D1이 같은 SIN에 있을 때 D1 한 번이 약 10 ms였다.
 
-### edge (Workers Traces의 `time_to_first_byte_ms`, `QUERY` 요청)
+### edge (`QUERY` 요청)
+
+Workers Traces의 `time_to_first_byte_ms`로 잰다.
 
 | 구간 | 중앙값 ms | p90 ms |
 |---|---|---|
@@ -50,7 +56,9 @@ D1이 ICN에서 KIX로 옮긴 뒤에도 중앙값은 같다. 그래서 최근 �
 - PostHog `$web_vitals`(Android, `app_build`별 중앙값)에서 LCP는 12-06 이전 빌드에서 0.5~0.85초, `f82497b8`(12-06) 이후 빌드에서 1.5~1.8초다(`41d20c92`: 표본 29, LCP 1540, FCP 852). 느린 경우의 LCP 요소는 하루 목록의 항목 글(`span.line-clamp-2.text-body`)이고, `timeToFirstByte`는 0.1초 안팎, `elementRenderDelay`가 1.1~1.7초다. 문서는 빨리 받았지만 목록이 늦게 그려진다는 뜻이다.
 - 목록 항목이 LCP인 열기만 보면 12-06 전후 모두 중앙값 1.6~1.9초이고, 머리 제목(`h2`)이 LCP인 열기는 0.6~0.7초다. 목록 항목이 LCP인 열기가 31번 중 6번에서 52번 중 29번으로 늘어서 전체 중앙값이 올랐다. 그래서 오름의 대부분은 LCP 요소가 바뀐 데서 온 것으로 보인다. 하루에 적은 일이 많아져 항목 글이 가장 큰 요소가 된 날이 늘었다는 해석은 항목 수 자료 없이 한 추정이다[INFERENCE]. 12-05~12-06의 화면 전환 커밋(1a42bb2c, 1be5761a)도 같은 때 들어왔다. 다만 앱을 처음 그릴 때는 전환을 쓰지 않는다(13d092ca 이후 `fromLocation === undefined`이면 `false`, 운영 태그 2026.12.06-5부터 모두 그렇다). 전환이 LCP에 준 영향은 따로 재지 않았다.
 
-### 첫 화면 (dev Worker와 mock 개발 서버, WebKit, 2026-12-20)
+### 첫 화면 (WebKit, 2026-12-20)
+
+dev Worker와 mock 개발 서버에서 잰다.
 
 dev Worker에 QA 사람(`perf242a`, 페르소나 `user-a`)을 시드하고 `/`를 열어 머리 제목(`h2.text-title`)과 첫 목록 항목이 DOM에 생기는 시각, `/v1` 요청의 시작과 끝을 쟀다.
 

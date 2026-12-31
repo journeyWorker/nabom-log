@@ -14,8 +14,7 @@
     "@nabom/contract": "workspace:*",
     "@nabom/domain": "workspace:*",
     "@nabom/kernel": "workspace:*",
-    "effect": "catalog:",
-    "zod": "catalog:"
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "catalog:",

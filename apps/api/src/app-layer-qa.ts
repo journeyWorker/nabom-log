@@ -10,8 +10,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { QA_PERSONA_KEYS, makeQa, qaJson } from "@nabom/adapters/qa";
 import { StoreFailed } from "@nabom/kernel";
-import { Clock, Effect } from "effect";
-import { z } from "zod";
+import { Clock, Effect, Option, Schema, SchemaTransformation } from "effect";
 import { type Bindings, type Options, webHandler } from "./app-layer.ts";
 
 const NOW_HEADER = "x-qa-now";
@@ -33,17 +32,31 @@ const clock: Clock.Clock = {
 
 const RUNS = "/api/qa/runs";
 const personaPath = /^\/api\/qa\/runs\/([^/]+)\/personas\/([^/]+)$/u;
-const runId = z
-  .string()
-  .regex(/^[A-Za-z0-9-]{1,32}$/u)
-  .transform((value) => value.toLowerCase());
-const persona = z.enum(QA_PERSONA_KEYS);
-const reserveInput = z
-  .strictObject({ runId, personas: z.array(persona).min(1).max(3) })
-  .refine(({ personas }) => new Set(personas).size === personas.length);
-const loginInput = z.strictObject({ runId, persona });
-const joinInput = z.strictObject({});
-const finishInput = z.strictObject({ ready: z.boolean() });
+const RunId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9-]{1,32}$/u)).pipe(
+  Schema.decode(SchemaTransformation.toLowerCase()),
+);
+const Persona = Schema.Literals(QA_PERSONA_KEYS);
+
+/** A body of the test routes: a member it does not declare is refused. */
+const strict = <A>(schema: Schema.Decoder<A>) => {
+  const decode = Schema.decodeUnknownOption(schema);
+  return (input: unknown) => decode(input, { onExcessProperty: "error" });
+};
+
+const reserveInput = strict(
+  Schema.Struct({
+    runId: RunId,
+    personas: Schema.Array(Persona).check(
+      Schema.isMinLength(1),
+      Schema.isMaxLength(3),
+      Schema.isUnique(),
+    ),
+  }),
+);
+const loginInput = strict(Schema.Struct({ runId: RunId, persona: Persona }));
+// an empty struct takes any value but null and undefined; a record of no member takes `{}` alone
+const joinInput = strict(Schema.Record(Schema.String, Schema.Never));
+const finishInput = strict(Schema.Struct({ ready: Schema.Boolean }));
 
 // failure-policy: malformed JSON is an invalid QA request, before any database writes
 const bodyOf = (request: Request): Promise<unknown> => request.json().catch(() => undefined);
@@ -81,29 +94,29 @@ export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
   const handler = async (request: Request): Promise<Response> => {
     const { pathname } = new URL(request.url);
     if (pathname === RUNS && request.method === "POST") {
-      const input = reserveInput.safeParse(await bodyOf(request));
-      if (!input.success) return qaJson(400, { error: "QA_RUN_INVALID" });
-      return (await qa.reserve(input.data.runId, input.data.personas))
-        ? qaJson(201, { runId: input.data.runId })
+      const input = reserveInput(await bodyOf(request));
+      if (Option.isNone(input)) return qaJson(400, { error: "QA_RUN_INVALID" });
+      return (await qa.reserve(input.value.runId, input.value.personas))
+        ? qaJson(201, { runId: input.value.runId })
         : qaJson(409, { error: "QA_RUN_EXISTS" });
     }
     const match = personaPath.exec(pathname);
     if (match !== null && (request.method === "POST" || request.method === "PATCH")) {
-      const input = loginInput.safeParse({ runId: match[1], persona: match[2] });
-      if (!input.success) return qaJson(400, { error: "QA_PERSONA_INVALID" });
+      const input = loginInput({ runId: match[1], persona: match[2] });
+      if (Option.isNone(input)) return qaJson(400, { error: "QA_PERSONA_INVALID" });
       if (request.method === "POST") {
-        if (!joinInput.safeParse(await bodyOf(request)).success)
+        if (Option.isNone(joinInput(await bodyOf(request))))
           return qaJson(400, { error: "QA_PERSONA_INVALID" });
-        return qa.join(input.data.runId, input.data.persona, request.headers);
+        return qa.join(input.value.runId, input.value.persona, request.headers);
       }
-      const result = finishInput.safeParse(await bodyOf(request));
-      if (!result.success) return qaJson(400, { error: "QA_RESULT_INVALID" });
-      return qa.finish(input.data.runId, input.data.persona, result.data.ready, request.headers);
+      const result = finishInput(await bodyOf(request));
+      if (Option.isNone(result)) return qaJson(400, { error: "QA_RESULT_INVALID" });
+      return qa.finish(input.value.runId, input.value.persona, result.value.ready, request.headers);
     }
     if (pathname === "/api/qa/login" && request.method === "POST") {
-      const input = loginInput.safeParse(await bodyOf(request));
-      return input.success
-        ? qa.login(input.data.runId, input.data.persona, request.headers)
+      const input = loginInput(await bodyOf(request));
+      return Option.isSome(input)
+        ? qa.login(input.value.runId, input.value.persona, request.headers)
         : qaJson(400, { error: "QA_LOGIN_INVALID" });
     }
     const named = Number(request.headers.get(NOW_HEADER));

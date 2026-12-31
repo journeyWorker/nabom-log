@@ -1,4 +1,11 @@
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import type { DaySummary } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import {
@@ -126,22 +133,27 @@ function PartView({
 /** A part that went with the person's write: it stays where it was for 150ms, thinning out, over the room that the parts after it take back. */
 function LeavingPart({
   name,
+  part,
   text,
-  left,
+  leftsRef,
   done,
 }: {
   readonly name: string;
+  readonly part: Part["key"];
   readonly text: string;
-  readonly left: number;
+  /** Where each part of the line stood at its last draw. */
+  readonly leftsRef: RefObject<ReadonlyMap<string, number>>;
   readonly done: (name: string) => void;
 }) {
-  const part = useRef<HTMLSpanElement>(null);
+  const view = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    const element = part.current;
+    const element = view.current;
     if (element === null || typeof element.animate !== "function") {
       done(name);
       return;
     }
+    /* the line notes its places after this effect, so this is still where the part stood before it went */
+    element.style.left = `${leftsRef.current.get(part) ?? 0}px`;
     const thinning = element.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: DURATIONS.fast * 1000,
       easing: EASING.exit,
@@ -149,13 +161,9 @@ function LeavingPart({
     });
     const gone = (): void => done(name);
     thinning.finished.then(gone, gone);
-  }, [name, done]);
+  }, [name, part, leftsRef, done]);
   return (
-    <span
-      ref={part}
-      style={{ left }}
-      className="pointer-events-none absolute top-0 inline-block whitespace-pre"
-    >
+    <span ref={view} className="pointer-events-none absolute top-0 inline-block whitespace-pre">
       {text}
     </span>
   );
@@ -163,8 +171,8 @@ function LeavingPart({
 
 interface Leaving {
   readonly name: string;
+  readonly part: Part["key"];
   readonly text: string;
-  readonly left: number;
 }
 
 /**
@@ -180,7 +188,6 @@ function Line({
   sentence,
   appear,
   leaving,
-  lefts,
   done,
 }: {
   readonly parts: ReadonlyArray<Part>;
@@ -188,14 +195,14 @@ function Line({
   readonly sentence: string;
   readonly appear: ReadonlyArray<string>;
   readonly leaving: ReadonlyArray<Leaving>;
-  readonly lefts: Map<string, number>;
   readonly done: (name: string) => void;
 }) {
   const root = useRef<HTMLSpanElement>(null);
+  const lefts = useRef(new Map<string, number>());
   /* where each part stands, for the one that goes to be drawn there while it thins out */
   useLayoutEffect(() => {
     for (const element of root.current?.querySelectorAll<HTMLElement>("[data-part]") ?? [])
-      lefts.set(element.dataset["part"] ?? "", element.offsetLeft);
+      lefts.current.set(element.dataset["part"] ?? "", element.offsetLeft);
   });
   return (
     /* a quiet pill, 20px tall as the line it stands in: it has no width while there is nothing to say */
@@ -215,7 +222,7 @@ function Line({
           />
         ))}
         {leaving.map((each) => (
-          <LeavingPart key={each.name} {...each} done={done} />
+          <LeavingPart key={each.name} {...each} leftsRef={lefts} done={done} />
         ))}
       </span>
     </p>
@@ -249,7 +256,6 @@ export function DaySummaryLine({
   readonly brief?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const lefts = useRef(new Map<string, number>()).current;
   const [seen, setSeen] = useState({
     summary,
     brief,
@@ -294,8 +300,8 @@ export function DaySummaryLine({
               .filter((had) => !after.some((part) => part.key === had.key))
               .map((had) => ({
                 name: `${had.key}-${seen.epoch}-${took.used}`,
+                part: had.key,
                 text: sayPart(had),
-                left: lefts.get(had.key) ?? 0,
               })),
           ]
         : [],
@@ -311,7 +317,6 @@ export function DaySummaryLine({
       sentence={sentence}
       appear={seen.appear}
       leaving={seen.leaving}
-      lefts={lefts}
       done={done}
     />
   );

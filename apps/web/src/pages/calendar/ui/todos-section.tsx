@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
 import { childrenList, MAX_CHILDREN, type ItemParent } from "@nabom/domain";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   datedEntries,
   KindCircle,
@@ -70,9 +70,8 @@ export function TodosSection({
   const order = useListOrder(childrenList(entry.childKey));
   const items = order.arrange(kids.items ?? [], (item) => item.id);
   const done = items.filter((item) => item.outcome === "done").length;
-  const unplaced = useMemo(
-    () => items.filter((item) => item.placement.kind === "someday" && item.outcome === "open"),
-    [items],
+  const unplaced = items.filter(
+    (item) => item.placement.kind === "someday" && item.outcome === "open",
   );
   const full = items.length >= MAX_CHILDREN;
 

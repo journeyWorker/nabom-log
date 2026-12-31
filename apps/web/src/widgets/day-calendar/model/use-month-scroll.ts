@@ -106,7 +106,6 @@ export function useMonthScroll({
 }): MonthScroll {
   const reduce = useReducedMotion();
   const named = useRef(onVisibleMonth);
-  named.current = onVisibleMonth;
   const scroller = useRef<HTMLDivElement>(null);
   const [base] = useState(() => baseMonth());
   const [measured, setMeasured] = useState(0);
@@ -121,11 +120,15 @@ export function useMonthScroll({
     : PICK_TILE;
   const strip = useMemo(() => stripOf(base, tile), [base, tile]);
   const stripRef = useRef(strip);
-  stripRef.current = strip;
   const heightRef = useRef(viewHeight);
-  heightRef.current = viewHeight;
   const reduceRef = useRef(reduce);
-  reduceRef.current = reduce;
+  /* what the handlers, the timers and the observers read is what is drawn: first of the layout effects, for the ones after it read it */
+  useLayoutEffect(() => {
+    named.current = onVisibleMonth;
+    stripRef.current = strip;
+    heightRef.current = viewHeight;
+    reduceRef.current = reduce;
+  });
   const buffer = viewHeight / 2;
 
   const [start] = useState(() => indexOfMonth(strip, month ?? monthOf(openDay ?? todayOf())));
@@ -137,7 +140,6 @@ export function useMonthScroll({
   const [span, setSpan] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const [reading, setReading] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const readingRef = useRef(reading);
-  readingRef.current = reading;
   const settling = useRef<number | undefined>(undefined);
   /* a move to a month that is on its way: `stop` ends it where it is */
   const moving = useRef<{ readonly slides: boolean; readonly stop: () => void } | undefined>(
@@ -162,14 +164,14 @@ export function useMonthScroll({
         heightRef.current,
         heightRef.current / 2,
       );
-      if (next.first !== readingRef.current.first || next.last !== readingRef.current.last)
-        setReading(next);
+      if (next.first === readingRef.current.first && next.last === readingRef.current.last) return;
+      readingRef.current = next;
+      setReading(next);
     }, SETTLED_MS);
   }, []);
   const [visible, setVisible] = useState(start);
   const visibleRef = useRef(start);
   const spanRef = useRef(span);
-  spanRef.current = span;
 
   const drawRange = useCallback((first: number, last: number): void => {
     if (first === spanRef.current.first && last === spanRef.current.last) return;

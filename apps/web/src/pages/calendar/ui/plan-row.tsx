@@ -52,7 +52,7 @@ export function PlanRow({
   const moment = useBonusMoment(entry.early && entry.state === "done" ? [entry.key] : [], true);
   const canDefer = !bonus && entry.state === "open";
 
-  /* What this render changed: the sticker lands and the arrow is drawn only on the row that was just changed. */
+  /* What was changed while the row was here: the sticker lands and the arrow is drawn on that row and no other. */
   const justChanged = useJustChanged(entry.state);
   const [previous, setPrevious] = useState(entry.state);
   const [drawnHere, setDrawnHere] = useState(false);

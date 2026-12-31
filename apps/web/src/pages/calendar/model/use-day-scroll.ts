@@ -138,7 +138,8 @@ export function useDayScroll({
   const wide = useRef<HTMLDivElement>(null);
   const asIs = useRef<HTMLDivElement>(null);
   const boxes = { phone, wide, asIs };
-  const box = boxes[arrangement];
+  /* named one by one, not looked up in `boxes`: what scrolls is seen to be a ref, and is written to */
+  const box = arrangement === "phone" ? phone : arrangement === "wide" ? wide : asIs;
   const dateLine = useRef<HTMLDivElement>(null);
   const over = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
@@ -184,6 +185,22 @@ export function useDayScroll({
   };
   useEffect(() => () => window.clearTimeout(stands.current), []);
 
+  /* what stands over the rows grew: what is wholly over the top (and the band as the day opens) is taken off the scroll */
+  const kept = useKeptHeights((what, by) => {
+    const element = box.current;
+    if (element === null || !element.contains(what) || placed.current !== at) return;
+    const top = element.getBoundingClientRect().top;
+    const wasOver = what.getBoundingClientRect().bottom - by <= top + 0.5;
+    const opening =
+      what === currentBand.current &&
+      !touched.current &&
+      !opensAtBand.current &&
+      fold === undefined;
+    if (!wasOver && !opening) return;
+    element.scrollTop += by;
+    gone.look(element);
+  });
+
   const settle = (element: HTMLElement, to: Placing): void => {
     if (room.current !== null) room.current.style.height = "";
     const top = to.anchor === undefined ? (to.top ?? 0) : topAt(element, to.anchor);
@@ -206,7 +223,7 @@ export function useDayScroll({
       return { anchor: place.anchor, top: 0, fold: undefined };
     /* the head is held over the hours in both: what had gone by of it goes by without (or with) the week's days */
     const by = place.top - folded;
-    const stripped = by - place.over + aboveIn();
+    const stripped = by - place.over + aboveIn(wide.current);
     return { top: folded + (by > 0 ? Math.max(0, stripped) : 0), fold: folded, holds };
   };
   /* the head left where it was pressed, `by` px of it gone by: over the first sight of the hours, or over a day whose band is open under it */
@@ -214,8 +231,10 @@ export function useDayScroll({
     const hours = open ? undefined : Math.max(0, lead);
     return { fold: hours, top: by + (hours ?? 0), holds: true };
   };
-  const aboveIn = (): number => (arrangement === "phone" ? (wide.current?.offsetTop ?? 0) : 0);
-  const headEnd = (): number => aboveIn() + (over.current?.offsetHeight ?? 0);
+  /* the box is handed in, so that what is set from the measure is seen to come from the DOM */
+  const aboveIn = (scroll: HTMLElement | null): number =>
+    arrangement === "phone" ? (scroll?.offsetTop ?? 0) : 0;
+  const headEnd = (): number => aboveIn(wide.current) + (over.current?.offsetHeight ?? 0);
 
   /* how tall what is seen of the day is, for the room kept under its last hour */
   useLayoutEffect(() => {
@@ -285,7 +304,7 @@ export function useDayScroll({
       (stays ? Math.min(Math.max(0, element.scrollTop - (fold ?? 0)), headEnd()) : undefined);
     opensAtBand.current = head || (by !== undefined && filling);
     touched.current = false;
-    setAbove(aboveIn());
+    setAbove(aboveIn(wide.current));
     if (toPhotoLine) {
       setPlacing({ anchor: { find: PHOTO_LINE, offset: 0 }, fold: undefined, holds: true });
       return;
@@ -305,7 +324,7 @@ export function useDayScroll({
   const boxChanged = useEffectEvent((): void => {
     if (scrolls.current === arrangement) return;
     scrolls.current = arrangement;
-    setAbove(aboveIn());
+    setAbove(aboveIn(wide.current));
     const saved = placeOfDay(at);
     if (placed.current !== at || saved === undefined || (box.current?.clientHeight ?? 0) === 0)
       return;
@@ -314,9 +333,10 @@ export function useDayScroll({
   useLayoutEffect(() => boxChanged(), [arrangement]);
 
   /* folded, what the head covers of the top is what the focus is brought clear of */
-  const measureCovered = useEffectEvent((): void =>
-    setCovered(fold === undefined ? 0 : headEnd() + PASSED_LINE_PX),
-  );
+  const measureCovered = useEffectEvent((): void => {
+    const head = over.current?.offsetHeight ?? 0;
+    setCovered(fold === undefined ? 0 : aboveIn(wide.current) + head + PASSED_LINE_PX);
+  });
   useLayoutEffect(() => measureCovered(), [fold, arrangement]);
 
   /* the scroll is hidden while a row's page is the whole screen (under 600px) and its place goes with it: when it is drawn again it is put back where it was */
@@ -340,20 +360,6 @@ export function useDayScroll({
     return () => watch.disconnect();
   }, [at, box]);
 
-  const kept = useKeptHeights((what, by) => {
-    const element = box.current;
-    if (element === null || !element.contains(what) || placed.current !== at) return;
-    const top = element.getBoundingClientRect().top;
-    const wasOver = what.getBoundingClientRect().bottom - by <= top + 0.5;
-    const opening =
-      what === currentBand.current &&
-      !touched.current &&
-      !opensAtBand.current &&
-      fold === undefined;
-    if (!wasOver && !opening) return;
-    element.scrollTop += by;
-    gone.look(element);
-  });
   const { watch: watchHeight } = kept;
   useEffect(() => (over.current === null ? undefined : watchHeight(over.current)), [watchHeight]);
   /* Bind the observer to the node's lifetime without rendering again when the view changes. */
@@ -461,7 +467,7 @@ export function useDayScroll({
       seen.current = to;
       opensAtBand.current = next === "list" || atBand || filling;
       touched.current = false;
-      setAbove(aboveIn());
+      setAbove(aboveIn(wide.current));
       setPlacing(under(by, opensAtBand.current));
     },
     toBand: () => openBand(true),

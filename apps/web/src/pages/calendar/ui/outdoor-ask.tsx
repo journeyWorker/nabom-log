@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { InstallSteps, useInstallMode } from "~/features/install-guide/index.ts";
 import { useNotifications } from "~/features/weather/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -20,18 +20,14 @@ export function OutdoorAsk({ outdoor }: { readonly outdoor: boolean }) {
   const asked = usePrefs((prefs) => prefs.notifyAsked);
   const answer = usePrefs((prefs) => prefs.askedNotify);
   const [steps, setSteps] = useState(false);
-  const was = useRef(outdoor);
-  const [turned, setTurned] = useState(false);
-  useEffect(() => {
-    if (outdoor && !was.current) setTurned(true);
-    if (!outdoor) setTurned(false);
-    was.current = outdoor;
-  }, [outdoor]);
+  /* turned on while the page was open: set as the switch changes */
+  const [seen, setSeen] = useState({ outdoor, turned: false });
+  if (seen.outdoor !== outdoor) setSeen({ outdoor, turned: outdoor });
   const ios = state === "hidden" && mode === "steps";
   const askable = state === "off" || ios;
   return (
     <>
-      <Collapse show={turned && outdoor && !asked && askable} duration="base">
+      <Collapse show={seen.turned && !asked && askable} duration="base">
         <div className="px-1 pt-2 pb-3">
           <Alert
             tone="brand"

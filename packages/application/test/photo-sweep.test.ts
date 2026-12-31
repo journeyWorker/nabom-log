@@ -1,4 +1,4 @@
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Effect, Layer, ManagedRuntime } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { Blobs, type BlobsShape } from "../src/ports/blobs.ts";
 import { PhotoFiles } from "../src/ports/photo-files.ts";
@@ -52,32 +52,33 @@ const clockAt = (at: number): Clock.Clock => {
   };
 };
 
-const sweepWith = (store: RecordStoreShape, blobs: BlobsShape) =>
-  Effect.gen(function* () {
-    return yield* (yield* PhotoFiles).sweepUploads;
-  }).pipe(
-    Effect.provide(
-      PhotoFilesService.pipe(
-        Layer.provide(
-          Layer.mergeAll(Layer.succeed(RecordStore, store), Layer.succeed(Blobs, blobs)),
-        ),
-      ),
+const sweepWith = (store: RecordStoreShape, blobs: BlobsShape) => {
+  const runtime = ManagedRuntime.make(
+    PhotoFilesService.pipe(
+      Layer.provide(Layer.mergeAll(Layer.succeed(RecordStore, store), Layer.succeed(Blobs, blobs))),
     ),
-    Effect.provideService(Clock.Clock, clockAt(UNATTACHED_MS * 3)),
   );
+  return runtime
+    .runPromise(
+      Effect.gen(function* () {
+        return yield* (yield* PhotoFiles).sweepUploads;
+      }).pipe(Effect.provideService(Clock.Clock, clockAt(UNATTACHED_MS * 3))),
+    )
+    .finally(() => runtime.dispose());
+};
 
 describe("the sweep of uploads nobody put on a day", () => {
   test("photo.sweep.01: the files of an upload are deleted only by the call that took its row, so one put on a day while the sweep ran keeps its files", async () => {
     const stale = [{ owner: "usr_a", id: "pho_1" }];
     const lost = storeOf(stale, false);
     const kept = blobsOf();
-    expect(await Effect.runPromise(sweepWith(lost.store, kept.blobs))).toBe(0);
+    expect(await sweepWith(lost.store, kept.blobs)).toBe(0);
     expect(lost.claims).toEqual(["usr_a/pho_1"]);
     expect(kept.deleted).toEqual([]);
 
     const won = storeOf(stale, true);
     const gone = blobsOf();
-    expect(await Effect.runPromise(sweepWith(won.store, gone.blobs))).toBe(1);
+    expect(await sweepWith(won.store, gone.blobs)).toBe(1);
     expect(gone.deleted).toEqual(["u/usr_a/p/pho_1/image.jpg", "u/usr_a/p/pho_1/thumbnail.jpg"]);
   });
 });

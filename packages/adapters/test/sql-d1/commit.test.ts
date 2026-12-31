@@ -1,6 +1,7 @@
-import { afterAll, beforeAll, expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { afterAll, beforeAll, expect, layer } from "@effect/vitest";
+import { Effect, Layer } from "effect";
 import { Miniflare } from "miniflare";
+import { SqlD1 } from "../../src/index.ts";
 import { cases, runCase } from "./cases.ts";
 import { migrationStatements } from "./migrations.ts";
 
@@ -32,15 +33,18 @@ afterAll(async () => {
   await mf.dispose();
 });
 
-for (const item of cases) {
-  it.live(item.name, () =>
-    Effect.gen(function* () {
-      const report = yield* runCase(item, db);
-      yield* Effect.sync(() =>
-        console.log(`${item.name.slice(0, 13)} ${report.ms} ms: ${report.detail}`),
-      );
-      expect(report.detail).toBeTypeOf("string");
-      expect(report.ok, report.detail).toBe(true);
-    }),
-  );
-}
+// One D1 client for every case, built after `beforeAll` has the database. The cases run on the real clock.
+layer(Layer.unwrap(Effect.sync(() => SqlD1(db))), { excludeTestServices: true })((it) => {
+  for (const item of cases) {
+    it.effect(item.name, () =>
+      Effect.gen(function* () {
+        const report = yield* runCase(item);
+        yield* Effect.sync(() =>
+          console.log(`${item.name.slice(0, 13)} ${report.ms} ms: ${report.detail}`),
+        );
+        expect(report.detail).toBeTypeOf("string");
+        expect(report.ok, report.detail).toBe(true);
+      }),
+    );
+  }
+});

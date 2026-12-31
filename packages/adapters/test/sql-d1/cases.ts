@@ -1,6 +1,6 @@
 /**
  * The eight scenarios of `app.commit` (`.canon/specs/kind=feature/area=app/commit.feature`) as plain Effect programs over
- * a `D1Database`. The local suite runs them on miniflare's D1 and `tools/remote-suite` runs the same module on the real
+ * a D1 client. The local suite runs them on miniflare's D1 and `tools/remote-suite` runs the same module on the real
  * one, so this file imports nothing of node or of the test runner. Every case uses owners of its own (random ids), so the
  * append-only journal never needs a cleanup, and takes its time from a fixed `Clock` it provides to `commit`.
  */
@@ -8,7 +8,7 @@ import { D1Client } from "@effect/sql-d1/D1Client";
 import { TrialItemAddedData } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
 import { Cause, Clock, Effect, Result, Schema } from "effect";
-import { commit, SqlD1 } from "../../src/index.ts";
+import { commit } from "../../src/index.ts";
 import { causeMessage } from "../../src/sql-d1/errors.ts";
 
 export class CaseFailure extends Schema.TaggedError<CaseFailure>()("CaseFailure", {
@@ -18,7 +18,7 @@ export class CaseFailure extends Schema.TaggedError<CaseFailure>()("CaseFailure"
 /** One scenario: its name starts with the scenario id; `run` answers a line of what it measured, or fails. */
 export interface Case {
   readonly name: string;
-  readonly run: (db: D1Database) => Effect.Effect<string, unknown>;
+  readonly run: Effect.Effect<string, unknown, D1Client>;
 }
 
 export interface CaseReport {
@@ -169,22 +169,18 @@ const journalRow = (owner: string, seq: number, id: string) =>
     );
   });
 
-const definition = (name: string, body: Effect.Effect<string, unknown, D1Client>): Case => ({
-  name,
-  run: (db) => body.pipe(Effect.provide(SqlD1(db))),
-});
+const definition = (name: string, run: Case["run"]): Case => ({ name, run });
 
 const input = { name: "산책", on: "2026-11-25" } as const;
 
 /**
  * One `trial-items.add` command at the real time with a random owner and a fresh key: the write whose CPU time the
- * remote suite measures (`POST /commit-once`). It builds its D1 client layer per call, as a request would.
+ * remote suite measures (`POST /commit-once`).
  */
-export const commitOnce = (db: D1Database) =>
-  Effect.gen(function* () {
-    const now = yield* Clock.currentTimeMillis;
-    return yield* add(newOwner(), keyAt(now), input, now);
-  }).pipe(Effect.provide(SqlD1(db)));
+export const commitOnce = Effect.gen(function* () {
+  const now = yield* Clock.currentTimeMillis;
+  return yield* add(newOwner(), keyAt(now), input, now);
+});
 
 export const cases: ReadonlyArray<Case> = [
   definition(
@@ -500,10 +496,10 @@ export const cases: ReadonlyArray<Case> = [
 ];
 
 /** Runs one case and reports it: a failed or died case is a report with `ok: false`, never a thrown error. */
-export const runCase = (item: Case, db: D1Database): Effect.Effect<CaseReport> =>
+export const runCase = (item: Case): Effect.Effect<CaseReport, never, D1Client> =>
   Effect.gen(function* () {
     const started = yield* Clock.currentTimeMillis;
-    const outcome = yield* item.run(db).pipe(
+    const outcome = yield* item.run.pipe(
       Effect.matchCause({
         onSuccess: (detail) => ({ ok: true, detail }),
         onFailure: (cause) => ({ ok: false, detail: Cause.pretty(cause) }),

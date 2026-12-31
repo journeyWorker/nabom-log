@@ -7,6 +7,7 @@
  * (docs/architecture/measurements/increment-0.md): it is not part of the product.
  */
 import { Effect, Result } from "effect";
+import { SqlD1 } from "../../../packages/adapters/src/index.ts";
 import { cases, commitOnce, runCase } from "../../../packages/adapters/test/sql-d1/cases.ts";
 
 interface Env {
@@ -38,7 +39,11 @@ export default {
     const bearer = request.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
     if (!(await authorized(bearer, env.SUITE_TOKEN))) return json({ error: "unauthorized" }, 401);
     if (url.pathname === "/commit-once") {
-      const done = await Effect.runPromise(Effect.result(commitOnce(env.DB)));
+      const done = await commitOnce.pipe(
+        Effect.result,
+        Effect.provide(SqlD1(env.DB)),
+        Effect.runPromise,
+      );
       return Result.isSuccess(done)
         ? json(done.success)
         : json({ error: String(done.failure) }, 500);
@@ -46,8 +51,9 @@ export default {
     const wanted = url.searchParams.get("case");
     const chosen = wanted === null ? cases : cases.filter((item) => item.name.startsWith(wanted));
     if (chosen.length === 0) return json({ error: `no case ${wanted}` }, 404);
-    const reports = await Effect.runPromise(
-      Effect.forEach(chosen, (item) => runCase(item, env.DB)),
+    const reports = await Effect.forEach(chosen, runCase).pipe(
+      Effect.provide(SqlD1(env.DB)),
+      Effect.runPromise,
     );
     return json({ colo: request.cf?.colo ?? null, reports });
   },

@@ -14,7 +14,6 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -395,20 +394,22 @@ export function SyncProvider({
     },
     [owner, onWrite, sendKept],
   );
-  const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal, again: () => void) => {
-    void afterPhotos(signal, (onLine) =>
-      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, onLine, again),
-    );
+  /* a look comes long after its effect ran (the window in front again, a place let go): it takes what the last commit made */
+  const latestAfterPhotos = useRef(afterPhotos);
+  useLayoutEffect(() => {
+    latestAfterPhotos.current = afterPhotos;
   });
   useEffect(() => {
     if (owner === undefined) return;
     const scope = new AbortController();
     photoScope.current = scope;
     const look = (): void =>
-      resumePhotos(owner, scope.signal, () => {
-        /* a window behind another does not look: `front` does as it comes to the front */
-        if (!scope.signal.aborted && document.visibilityState === "visible") look();
-      });
+      void latestAfterPhotos.current(scope.signal, (onLine) =>
+        resumePhotoIntake(owner, STORE_ANSWER_MS, scope.signal, onLine, () => {
+          /* a window behind another does not look: `front` does as it comes to the front */
+          if (!scope.signal.aborted && document.visibilityState === "visible") look();
+        }),
+      );
     // the launch looks wherever the window is
     look();
     /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to

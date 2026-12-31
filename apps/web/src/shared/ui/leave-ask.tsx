@@ -1,5 +1,5 @@
 import { useRouter, type HistoryLocation } from "@tanstack/react-router";
-import { useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { m } from "../i18n/index.ts";
 import { onLayerEntry } from "../lib/history/index.ts";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
@@ -78,7 +78,10 @@ export function useLeaveAsk({
      that one move only */
   const letGo = useRef(false);
   /* what the blocker and the page's way out find when they are called, not when they were set */
-  const latest = useEffectEvent(() => ({ changed, stays, asking }));
+  const latest = useRef({ changed, stays, asking });
+  useLayoutEffect(() => {
+    latest.current = { changed, stays, asking };
+  });
 
   useEffect(() => {
     if (!changed) return undefined;
@@ -89,8 +92,8 @@ export function useLeaveAsk({
           letGo.current = false;
           return false;
         }
-        if (latest().stays(place(currentLocation), place(nextLocation))) return false;
-        if (latest().asking !== undefined) {
+        if (latest.current.stays(place(currentLocation), place(nextLocation))) return false;
+        if (latest.current.asking !== undefined) {
           /* a way out while the question is open: the question goes, the page stays */
           setAsking(undefined);
           return true;
@@ -119,7 +122,7 @@ export function useLeaveAsk({
   useEffect(() => {
     if (askRef === undefined) return undefined;
     askRef.current = () => {
-      if (!latest().changed || letGo.current) return false;
+      if (!latest.current.changed || letGo.current) return false;
       setAsking({ kind: "page" });
       return true;
     };

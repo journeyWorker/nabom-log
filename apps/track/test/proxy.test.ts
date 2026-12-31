@@ -1,5 +1,6 @@
+import { Effect } from "effect";
 import { describe, expect, test } from "vite-plus/test";
-import { ASSET_HOST, INGEST_HOST, MAX_BODY_BYTES, proxy, type Upstream } from "../src/index.ts";
+import { ASSET_HOST, INGEST_HOST, MAX_BODY_BYTES, proxy, type Upstream } from "../src/proxy.ts";
 
 /** An upstream that answers `status` and keeps what was asked of it, with a cache that holds what was put in it. */
 const upstreamOf = (status = 200) => {
@@ -24,6 +25,10 @@ const upstreamOf = (status = 200) => {
 const waiting: Promise<unknown>[] = [];
 const ctx = { waitUntil: (promise: Promise<unknown>) => void waiting.push(promise) };
 
+/** One request through the proxy, as the Worker's entry runs it. */
+const ask = (request: Request, upstream: Upstream) =>
+  Effect.runPromise(proxy(request, upstream, ctx));
+
 describe("the PostHog proxy on track.chorok.day", () => {
   test("an event goes to the ingest host with its body and method, without the cookies of this domain", async () => {
     const { upstream, asked } = upstreamOf();
@@ -32,7 +37,7 @@ describe("the PostHog proxy on track.chorok.day", () => {
       headers: { cookie: "session=secret", "content-type": "text/plain" },
       body: '{"event":"x"}',
     });
-    const answer = await proxy(sent, upstream, ctx);
+    const answer = await ask(sent, upstream);
     expect(answer.status).toBe(200);
     expect(asked).toHaveLength(1);
     const [forwarded] = asked;
@@ -45,26 +50,24 @@ describe("the PostHog proxy on track.chorok.day", () => {
 
   test("the flags question and a recording go to the ingest host too", async () => {
     const { upstream, asked } = upstreamOf();
-    await proxy(
+    await ask(
       new Request("https://track.chorok.day/flags/?v=2", { method: "POST", body: "{}" }),
       upstream,
-      ctx,
     );
-    await proxy(
+    await ask(
       new Request("https://track.chorok.day/s/?ver=1", { method: "POST", body: "{}" }),
       upstream,
-      ctx,
     );
     expect(asked.map((request) => new URL(request.url).host)).toEqual([INGEST_HOST, INGEST_HOST]);
   });
 
   test("a script under /static comes from the asset host and is kept: the second ask is not sent on", async () => {
     const { upstream, asked } = upstreamOf();
-    const ask = () =>
-      proxy(new Request("https://track.chorok.day/static/recorder.js?v=1.455.4"), upstream, ctx);
-    const first = await ask();
+    const script = () =>
+      ask(new Request("https://track.chorok.day/static/recorder.js?v=1.455.4"), upstream);
+    const first = await script();
     await Promise.all(waiting);
-    const second = await ask();
+    const second = await script();
     expect(await first.text()).toBe("answer");
     expect(await second.text()).toBe("answer");
     expect(asked).toHaveLength(1);
@@ -73,11 +76,7 @@ describe("the PostHog proxy on track.chorok.day", () => {
 
   test("a script that the asset host refuses is not kept", async () => {
     const { upstream, kept } = upstreamOf(404);
-    const answer = await proxy(
-      new Request("https://track.chorok.day/static/nothing.js"),
-      upstream,
-      ctx,
-    );
+    const answer = await ask(new Request("https://track.chorok.day/static/nothing.js"), upstream);
     await Promise.all(waiting);
     expect(answer.status).toBe(404);
     expect(kept.size).toBe(0);
@@ -86,23 +85,21 @@ describe("the PostHog proxy on track.chorok.day", () => {
   test("a path PostHog has and the app does not use is not forwarded, nor a method it does not use, nor a body larger than a recording", async () => {
     const { upstream, asked } = upstreamOf();
     for (const path of ["/", "/api/projects/1/", "/admin", "/i/v1/logs", "/static"]) {
-      const refused = await proxy(new Request(`https://track.chorok.day${path}`), upstream, ctx);
+      const refused = await ask(new Request(`https://track.chorok.day${path}`), upstream);
       expect(refused.status, path).toBe(404);
     }
-    const put = await proxy(
+    const put = await ask(
       new Request("https://track.chorok.day/e/", { method: "PUT", body: "{}" }),
       upstream,
-      ctx,
     );
     expect(put.status).toBe(405);
-    const large = await proxy(
+    const large = await ask(
       new Request("https://track.chorok.day/s/", {
         method: "POST",
         headers: { "content-length": String(MAX_BODY_BYTES + 1) },
         body: "{}",
       }),
       upstream,
-      ctx,
     );
     expect(large.status).toBe(413);
     expect(asked).toEqual([]);
@@ -110,17 +107,15 @@ describe("the PostHog proxy on track.chorok.day", () => {
 
   test("a script is asked for without the cookies of this domain too, and a host that does not answer is a 502, not a crash", async () => {
     const { upstream, asked } = upstreamOf();
-    await proxy(
+    await ask(
       new Request("https://track.chorok.day/static/array.js", { headers: { cookie: "a=b" } }),
       upstream,
-      ctx,
     );
     expect(asked[0]?.headers.get("cookie")).toBeNull();
     const down: Upstream = { ...upstream, fetch: () => Promise.reject(new TypeError("network")) };
-    const answer = await proxy(
+    const answer = await ask(
       new Request("https://track.chorok.day/flags/?v=2", { method: "POST", body: "{}" }),
       down,
-      ctx,
     );
     expect(answer.status).toBe(502);
   });

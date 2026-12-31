@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vite-plus/test";
 import {
   fixedClock,
@@ -305,10 +306,12 @@ describe("a login that goes on being used", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const gone = "better-auth.session_token=gone.signature";
     for (const headers of [{ cookie: gone }, {}])
-      await logged(
-        new Request(`${api.url}/v1/whoami`, { headers }),
-        (request) => realFetch(request),
-        () => 0,
+      await Effect.runPromise(
+        logged(
+          new Request(`${api.url}/v1/whoami`, { headers }),
+          (request) => realFetch(request),
+          () => 0,
+        ),
       );
     const lines = log.mock.calls
       .map(([line]) => line as Record<string, unknown>)

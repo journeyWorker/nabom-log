@@ -11,7 +11,7 @@ export default defineConfig({
       );
     return {
       name: "nabom-track",
-      entrypoint: "src/index.ts",
+      entrypoint: "src/main.ts",
       compatibilityDate: "2026-11-17",
       workersDev: false,
       domains: ["track.chorok.day"],

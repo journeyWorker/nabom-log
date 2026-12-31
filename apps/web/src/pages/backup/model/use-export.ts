@@ -102,11 +102,14 @@ export const useExport = () => {
       }
     });
 
-  const day = dateOf(new Date(made?.createdAt ?? Date.now()));
+  /* nothing is received before the export is read, so what stands in for its time until then is never seen */
+  const [openedAt] = useState(() => Date.now());
+  const createdAt = made?.createdAt ?? openedAt;
+  const day = dateOf(new Date(createdAt));
   const expired = () => void query.refetch();
   const photos = usePhotoPack({
     exportId: id ?? "",
-    createdAt: made?.createdAt ?? Date.now(),
+    createdAt,
     nameOf: (part) => `nabom-log-photos-${day}-${part}.zip`,
     onExpired: expired,
   });

@@ -18,9 +18,12 @@ const QUIET = "-ml-4 px-4";
 function Thumbnail({ blob }: { readonly blob: Blob }) {
   const [url, setUrl] = useState<string | undefined>(undefined);
   useEffect(() => {
-    const made = URL.createObjectURL(blob);
-    setUrl(made);
-    return () => URL.revokeObjectURL(made);
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (typeof reader.result === "string") setUrl(reader.result);
+    });
+    reader.readAsDataURL(blob);
+    return () => reader.abort();
   }, [blob]);
   return url === undefined ? (
     <span aria-hidden className="size-14 shrink-0 rounded-chip bg-muted" />

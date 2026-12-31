@@ -1,12 +1,5 @@
 import { byPlace } from "@nabom/domain";
-import {
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type RefObject,
-} from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
@@ -78,25 +71,16 @@ interface Drawn {
   question: boolean;
 }
 
-/** Counts the sheet on the screen and, once it has gone and given the focus back, runs what waits for that. */
-function Gone({
-  drawn,
-  run,
-}: {
-  readonly drawn: RefObject<Drawn>;
-  readonly run: RefObject<() => void>;
-}) {
-  const wentAway = useEffectEvent((): void => run.current());
+/** Tells that the sheet is on the screen and, once it has gone and given the focus back, that it is not. */
+function Gone({ onCome, onGone }: { readonly onCome: () => void; readonly onGone: () => void }) {
+  const came = useEffectEvent(onCome);
+  const went = useEffectEvent(onGone);
   useEffect(() => {
-    const there = drawn.current;
-    there.sheets += 1;
+    came();
     return () => {
-      window.setTimeout(() => {
-        there.sheets -= 1;
-        wentAway();
-      });
+      window.setTimeout(() => went());
     };
-  }, [drawn]);
+  }, []);
   return null;
 }
 
@@ -282,7 +266,15 @@ export function PhotoSheet({
         ];
     return (
       <div className="flex flex-col gap-5">
-        <Gone drawn={there} run={gone} />
+        <Gone
+          onCome={() => {
+            there.current.sheets += 1;
+          }}
+          onGone={() => {
+            there.current.sheets -= 1;
+            gone.current();
+          }}
+        />
         <div className="flex items-start gap-4">
           <span className="relative block size-22 shrink-0 overflow-hidden rounded-chip bg-muted text-muted-foreground">
             {pictured.map((each) => (

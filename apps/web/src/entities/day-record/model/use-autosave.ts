@@ -146,7 +146,11 @@ export const useAutosavedText = ({
   /* the person has typed here, or a draft of theirs was put back: from then on the text is theirs */
   const own = useRef(false);
   const latest = useRef({ text, held, save });
-  latest.current = { text: latest.current.text, held, save };
+  /* what the day holds and how it is written, as the screen last drew them: the saves run later */
+  useLayoutEffect(() => {
+    latest.current.held = held;
+    latest.current.save = save;
+  });
   const dirty = useRef(false);
   const saveTimer = useRef<number | undefined>(undefined);
   const saving = useRef(0);

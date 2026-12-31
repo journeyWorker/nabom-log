@@ -3,11 +3,12 @@ import { createElement } from "react";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { SettingsPage } from "~/pages/settings/index.ts";
 import { MonthView } from "~/widgets/day-calendar/ui/month-view.tsx";
-import { SyncProvider, useSync } from "~/shared/sync/index.ts";
+import { useSync } from "~/shared/sync/index.ts";
 import { openDeviceStore } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { screenOf, wordsOf } from "./support/screen.ts";
+import { synced } from "./support/synced.tsx";
 import { monthWorld, VIEWER } from "./support/world.ts";
 
 const shown = vi.hoisted(() => vi.fn());
@@ -35,11 +36,7 @@ describe("account.login.08: the menu of someone who is not an operator", () => {
       return wordsOf(
         screenOf(
           // the menu is a screen of the shell: it signs out through what the shell's sync sends
-          createElement(SyncProvider, {
-            onChange: async () => {},
-            onWrite: async () => {},
-            children: createElement(SettingsPage),
-          }),
+          synced(createElement(SettingsPage)),
           [{ key: ["whoami"], data: { ...VIEWER, operator } }],
         ),
       );
@@ -71,14 +68,7 @@ describe("account.sync.06: a device that cannot keep a write", () => {
       } as never);
       return null;
     }
-    screenOf(
-      createElement(SyncProvider, {
-        onChange: async () => {},
-        onWrite: async () => {},
-        children: createElement(Press),
-      }),
-      [{ key: ["whoami"], data: VIEWER }],
-    );
+    screenOf(synced(createElement(Press)), [{ key: ["whoami"], data: VIEWER }]);
     // a test has no IndexedDB: the device's store cannot be written, as with a device whose storage is full
     expect(await answer).toBe(false);
     expect(shown).toHaveBeenCalledWith({ message: m.errors_device_full() });

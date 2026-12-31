@@ -1,6 +1,7 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useMonthInsight, useMoments, type MomentsResult } from "~/entities/insight/index.ts";
-import { useEmotions } from "~/entities/day-record/index.ts";
+import { rereadEmotions, useEmotions } from "~/entities/day-record/index.ts";
 import { useRoutines } from "~/entities/routine/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { firstFailure, type Insight, type ReadFailure } from "~/shared/api/index.ts";
@@ -42,14 +43,14 @@ export const useGrowth = (
     .filter((row) => !emotions.byId.has(row.emotionId))
     .map((row) => row.emotionId)
     .join(",");
-  const [asked, setAsked] = useState<string | undefined>(undefined);
-  const { refetch: reloadEmotions } = emotions;
+  /* what was missing when the list was last read again: set once that read is over (at once with no connection) */
+  const [answered, setAnswered] = useState<string | undefined>(undefined);
+  const due = missing !== "" && answered !== missing && emotions.status !== "pending";
+  const client = useQueryClient();
   useEffect(() => {
-    if (missing === "" || asked === missing || emotions.status === "pending") return;
-    setAsked(missing);
-    reloadEmotions();
-  }, [missing, asked, emotions.status, reloadEmotions]);
-  const moodsNaming = missing !== "" && (asked !== missing || emotions.fetching);
+    if (due) void rereadEmotions(client).then(() => setAnswered(missing));
+  }, [due, missing, client]);
+  const moodsNaming = missing !== "" && (answered !== missing || emotions.fetching);
   const statuses = [read.status, routines.status, emotions.status];
   const status: Reads = statuses.includes("error")
     ? "error"

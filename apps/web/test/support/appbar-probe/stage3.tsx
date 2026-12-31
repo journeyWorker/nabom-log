@@ -1,5 +1,5 @@
 import { MotionConfig } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Item,
@@ -30,7 +30,9 @@ const RACE = ["가", "나", "다"];
  */
 function RaceList() {
   const [rows, setRows] = useState(RACE);
-  window.raceRead = () => setRows((now) => [...now, `라${now.length}`]);
+  useEffect(() => {
+    window.raceRead = () => setRows((now) => [...now, `라${now.length}`]);
+  }, []);
   return (
     <ReorderList
       items={rows}

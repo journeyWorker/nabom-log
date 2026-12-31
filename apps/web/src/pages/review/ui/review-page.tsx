@@ -70,7 +70,12 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   const timer = useRef<number | undefined>(undefined);
   const { step } = flow;
   useEffect(() => () => window.clearTimeout(timer.current), [step]);
-  useEffect(() => setFlying(false), [step]);
+  /* another step: nothing flies on it */
+  const [shownStep, setShownStep] = useState(step);
+  if (shownStep !== step) {
+    setShownStep(step);
+    setFlying(false);
+  }
 
   const mood = day.record.mood;
   /* Keep the saved face, but do not add a second choice for a hidden or deleted homonym. */

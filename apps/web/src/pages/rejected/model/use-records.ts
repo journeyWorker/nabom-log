@@ -1,7 +1,7 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { FeedbackKind } from "@nabom/domain";
 import { Option, Schema } from "effect";
-import { useMemo, useReducer, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { DAILY_LIMIT_CODE } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -184,8 +184,19 @@ interface Acted {
 /** The list of one person, as it is held while it is open. */
 interface Kept extends Acted {
   readonly owner: string | undefined;
-  lines: Lines | undefined;
+  /** The device's answer `lines` were laid from; none once the person did something, so they are laid again. */
+  readonly views: Lines | undefined;
+  readonly lines: Lines | undefined;
 }
+
+/** What is held of a list that has just been opened. */
+const NOTHING_KEPT: Kept = {
+  owner: undefined,
+  views: undefined,
+  lines: undefined,
+  erased: new Set(),
+  replaced: new Set(),
+};
 
 /**
  * The lines as the list holds them, one for each photo: its line stays in the part and the place where the list first
@@ -254,17 +265,10 @@ export const useRecords = () => {
   const lists = useRecordLists(owner, attempt);
   const today = useToday();
   /* what the list holds of the photos' lines, and what the person did to them: all of one person's, and let go with them */
-  const kept = useRef<Kept>(undefined);
-  if (kept.current === undefined || kept.current.owner !== owner)
-    kept.current = { owner, lines: undefined, erased: new Set(), replaced: new Set() };
-  const held = kept.current;
-  const [, redraw] = useReducer((count: number) => count + 1, 0);
-  /* a line is told what the person did with it: what is held is another object then, so the lines are made again */
+  const [kept, setKept] = useState(NOTHING_KEPT);
+  /* a line is told what the person did with it: the lines are laid again */
   const edit = (change: (now: Kept) => Partial<Kept>): void => {
-    const now = kept.current;
-    if (now === undefined || now.owner !== owner) return;
-    kept.current = { ...now, ...change(now) };
-    redraw();
+    setKept((now) => (now.owner === owner ? { ...now, ...change(now), views: undefined } : now));
   };
 
   const views = useMemo(() => {
@@ -288,11 +292,13 @@ export const useRecords = () => {
       ),
     };
   }, [lists, client, owner, today, resending]);
-  const lines = useMemo(() => {
-    if (views === undefined) return undefined;
-    held.lines = linesOver(held.lines, views, held);
-    return held.lines;
-  }, [views, held]);
+  const mine = kept.owner === owner ? kept : { ...NOTHING_KEPT, owner };
+  const held =
+    views === undefined || mine.views === views
+      ? mine
+      : { ...mine, views, lines: linesOver(mine.lines, views, mine) };
+  if (held !== kept) setKept(held);
+  const lines = views === undefined ? undefined : held.lines;
 
   return {
     status: lists.status,

@@ -1,5 +1,5 @@
 import type { MomentCard } from "@nabom/domain";
-import { useLayoutEffect, useState } from "react";
+import { useDeferredValue } from "react";
 import { PhotoViewer, useDayPhotos, type DayPhoto } from "~/entities/day-record/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { usePendingPhotos } from "~/shared/outbox/index.ts";
@@ -23,8 +23,7 @@ export function DayViewer({
   /* what the device still holds the file of: until the day is read, only that is drawn from there */
   const filed = new Set(usePendingPhotos(useViewer().data?.id).map((photo) => photo.id));
   /* the pile's press mounts this: the layer is drawn closed first, so it comes in (one drawn already open is just there) */
-  const [drawn, setDrawn] = useState(false);
-  useLayoutEffect(() => setDrawn(true), []);
+  const drawn = useDeferredValue(true, false);
   /* once the day is read its photos are what it has (one taken off elsewhere since the card was read is not there) */
   const answered = read.status === "success";
   const photos: ReadonlyArray<DayPhoto> = answered

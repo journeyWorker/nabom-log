@@ -95,11 +95,13 @@ export function AlbumPhotoAdd({
   const addButton = () => add.current?.querySelector("button");
 
   /* the day photos were just picked for here, until who speaks of it is settled (once its cards are read) */
-  const [picked, setPicked] = useState<LocalDate>();
+  const [picked, setPicked] = useState<{ readonly day: LocalDate }>();
+  /* the pick that has been settled: a later change of the cards does not settle it again */
+  const settled = useRef<{ readonly day: LocalDate }>(undefined);
   useEffect(() => {
-    if (picked === undefined || cards === "reading") return;
-    setPicked(undefined);
-    onClaim?.(cards !== "unread" && inSight(picked) ? undefined : picked);
+    if (picked === undefined || picked === settled.current || cards === "reading") return;
+    settled.current = picked;
+    onClaim?.(cards !== "unread" && inSight(picked.day) ? undefined : picked.day);
   }, [picked, cards, onClaim]);
   /* with nothing read, this line speaks, and goes on speaking of that day when its card is read after all */
   useEffect(() => {
@@ -129,7 +131,7 @@ export function AlbumPhotoAdd({
         <IconCalendar size={20} />
         {formatShortWeekday(day)}
       </Button>
-      <div ref={add} className="w-24 shrink-0" onChangeCapture={() => setPicked(day)}>
+      <div ref={add} className="w-24 shrink-0" onChangeCapture={() => setPicked({ day })}>
         <DayPhotoAdd date={day} />
       </div>
       <div className={large ? "w-full" : "ml-auto w-30 shrink-0"}>

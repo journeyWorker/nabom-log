@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { FeedbackState } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
@@ -46,10 +46,7 @@ export function SentReportRow({ report }: { readonly report: ShownReport }) {
   const [known, setKnown] = useState<string | undefined>(report.text);
   const words = report.text ?? (open ? known : undefined);
   const hasMore = words !== undefined && words !== report.firstLine;
-  useEffect(() => {
-    if (report.text !== undefined) setKnown(report.text);
-    else if (!open) setKnown(undefined);
-  }, [report.text, open]);
+  if (words !== known) setKnown(words);
 
   /* the first line is cut at two lines: measured while it is closed, and again when the screen changes its width */
   useLayoutEffect(() => {

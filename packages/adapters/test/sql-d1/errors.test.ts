@@ -1,5 +1,5 @@
 import { PushStore } from "@nabom/application";
-import { expect, it } from "@effect/vitest";
+import { expect, layer } from "@effect/vitest";
 import { Effect } from "effect";
 import { PushStoreD1 } from "../../src/index.ts";
 
@@ -9,11 +9,13 @@ const db = {
   prepare: () => ({ bind: () => ({ all: lost, raw: lost, run: lost }) }),
 } as unknown as D1Database;
 
-it.effect("a read that D1 fails says why D1 failed it", () =>
-  Effect.gen(function* () {
-    const store = yield* PushStore;
-    const failure = yield* Effect.flip(store.owners);
-    expect(failure.message).toContain("list who has a device");
-    expect(failure.message).toContain("D1_ERROR: Network connection lost.");
-  }).pipe(Effect.provide(PushStoreD1(db))),
-);
+layer(PushStoreD1(db))((it) => {
+  it.effect("a read that D1 fails says why D1 failed it", () =>
+    Effect.gen(function* () {
+      const store = yield* PushStore;
+      const failure = yield* Effect.flip(store.owners);
+      expect(failure.message).toContain("list who has a device");
+      expect(failure.message).toContain("D1_ERROR: Network connection lost.");
+    }),
+  );
+});

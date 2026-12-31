@@ -1,6 +1,6 @@
 import { PushSender } from "@nabom/application";
 import type { PushMessage } from "@nabom/application";
-import { Effect, Result } from "effect";
+import { Effect, ManagedRuntime, Result } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { PushSenderUnset, PushSenderWebPush } from "../../src/push-webpush/index.ts";
 import { decryptPush, makeDevice, makeVapidKeys } from "./support.ts";
@@ -24,12 +24,16 @@ const setup = async (answer: () => Promise<Response>) => {
       return answer();
     },
   });
-  const send = (message: PushMessage, endpoint = ENDPOINT) =>
-    Effect.runPromise(
-      PushSender.use((sender) =>
-        sender.send({ endpoint, p256dh: device.publicKey, auth: device.auth }, message),
-      ).pipe(Effect.provide(layer), Effect.result),
-    );
+  const send = (message: PushMessage, endpoint = ENDPOINT) => {
+    const runtime = ManagedRuntime.make(layer);
+    return runtime
+      .runPromise(
+        PushSender.use((sender) =>
+          sender.send({ endpoint, p256dh: device.publicKey, auth: device.auth }, message),
+        ).pipe(Effect.result),
+      )
+      .finally(() => runtime.dispose());
+  };
   return { device, sent, send };
 };
 

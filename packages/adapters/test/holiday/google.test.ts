@@ -1,15 +1,14 @@
 import { HolidaySource } from "@nabom/application";
-import { Effect, Result } from "effect";
+import { Effect, ManagedRuntime, Result } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { FETCH_LIMITS, HolidaySourceGoogle } from "../../src/holiday-google/index.ts";
 
-const taken = (fetchText: Parameters<typeof HolidaySourceGoogle>[0], limits = FETCH_LIMITS) =>
-  Effect.runPromise(
-    HolidaySource.use((source) => source.calendar).pipe(
-      Effect.provide(HolidaySourceGoogle(fetchText, limits)),
-      Effect.result,
-    ),
-  );
+const taken = (fetchText: Parameters<typeof HolidaySourceGoogle>[0], limits = FETCH_LIMITS) => {
+  const runtime = ManagedRuntime.make(HolidaySourceGoogle(fetchText, limits));
+  return runtime
+    .runPromise(HolidaySource.use((source) => source.calendar).pipe(Effect.result))
+    .finally(() => runtime.dispose());
+};
 
 const failure = (done: Awaited<ReturnType<typeof taken>>): string =>
   Result.isFailure(done) ? done.failure.message : "";

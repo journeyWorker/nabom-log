@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../lib/classes/index.ts";
 import type { LineDraft } from "../outbox/index.ts";
 import { IconPlus } from "./art/index.ts";
@@ -69,7 +69,9 @@ function WritingLine({
   }
   /* what is on the line now, for an answer that comes after it may have changed */
   const typed = useRef(title);
-  typed.current = title;
+  useLayoutEffect(() => {
+    typed.current = title;
+  }, [title]);
   const line = useRef<HTMLLabelElement>(null);
   const reduce = useReducedMotion();
   /* the rows last drawn, whether a line was written here since, and how many times the line has slid for its own */

@@ -1,5 +1,5 @@
 import { useRouter, type HistoryLocation } from "@tanstack/react-router";
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { m } from "../i18n/index.ts";
 import { onLayerEntry } from "../lib/history/index.ts";
 import { ConfirmDialog } from "./confirm-dialog.tsx";
@@ -72,13 +72,13 @@ export function useLeaveAsk({
 }): LeaveAsk {
   const router = useRouter();
   const back = usePageBack();
-  const slot = useContext(AskContext);
+  const askRef = useContext(AskContext);
   const [asking, setAsking] = useState<Held | undefined>(undefined);
   /* the page's own way out, once the person chose to go or the change was dealt with: the move it makes is let through,
      that one move only */
   const letGo = useRef(false);
-  const latest = useRef({ changed, stays, asking });
-  latest.current = { changed, stays, asking };
+  /* what the blocker and the page's way out find when they are called, not when they were set */
+  const latest = useEffectEvent(() => ({ changed, stays, asking }));
 
   useEffect(() => {
     if (!changed) return undefined;
@@ -89,8 +89,8 @@ export function useLeaveAsk({
           letGo.current = false;
           return false;
         }
-        if (latest.current.stays(place(currentLocation), place(nextLocation))) return false;
-        if (latest.current.asking !== undefined) {
+        if (latest().stays(place(currentLocation), place(nextLocation))) return false;
+        if (latest().asking !== undefined) {
           /* a way out while the question is open: the question goes, the page stays */
           setAsking(undefined);
           return true;
@@ -117,16 +117,16 @@ export function useLeaveAsk({
 
   /* the page's own ways out ask before the page plays its exit, so the page is never half gone while it asks */
   useEffect(() => {
-    if (slot === undefined) return undefined;
-    slot.current = () => {
-      if (!latest.current.changed || letGo.current) return false;
+    if (askRef === undefined) return undefined;
+    askRef.current = () => {
+      if (!latest().changed || letGo.current) return false;
       setAsking({ kind: "page" });
       return true;
     };
     return () => {
-      slot.current = undefined;
+      askRef.current = undefined;
     };
-  }, [slot]);
+  }, [askRef]);
 
   /* the page's own way out, past the block once; when the page stays (`beforeLeave` took the way out) nothing is let go */
   const leave = (): void => {

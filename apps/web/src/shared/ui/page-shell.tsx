@@ -1,6 +1,14 @@
 import { useRouter, type NavigateOptions } from "@tanstack/react-router";
 import { motion, useIsPresent, type MotionStyle } from "motion/react";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
@@ -235,8 +243,7 @@ export function PageShell({
 
   /* A page taking over the window restores its opener; a side page does not trap focus. */
   const returnFocus = useFocusReturn(!inline, layer);
-  const giveBack = useRef(returnFocus);
-  giveBack.current = returnFocus;
+  const giveBack = useEffectEvent(returnFocus);
   /* the page is where the person is now: a reader starts at its name (a heading takes the focus with no ring drawn), the way back is the first stop of Tab, and a field that asked for the focus keeps it */
   useEffect(() => {
     const element = page.current;
@@ -258,7 +265,7 @@ export function PageShell({
         surface.contains(active) ||
         closingQuestion != null
       )
-        giveBack.current(new Event("close"));
+        giveBack(new Event("close"));
     };
   }, [inline, present]);
 

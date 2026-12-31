@@ -4,5 +4,5 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "paths": { "~/*": ["./apps/web/src/*"] } },
   "include": ["packages/**/*.ts", "apps/**/*.ts", "apps/**/*.tsx", "tools/**/*.ts"],
-  "exclude": ["node_modules", "dist", "**/node_modules/**", "apps/*/test/fixtures/**"]
+  "exclude": ["node_modules", "dist", "**/node_modules/**"]
 }

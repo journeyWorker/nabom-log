@@ -1,5 +1,0 @@
-{
-  "extends": "../../../../tsconfig.json",
-  "include": ["disagree.ts", "../../src/env.d.ts"],
-  "exclude": []
-}

@@ -29,7 +29,7 @@ const Deployments = Schema.fromJsonString(
 export const liveVersionIn = (
   printed: string,
 ): { readonly version: string } | { readonly refused: string } => {
-  const listed = Schema.decodeUnknownOption(Deployments)(printed);
+  const listed = Schema.decodeOption(Deployments)(printed);
   if (Option.isNone(listed))
     return { refused: `the version that runs now was not read\n${printed}` };
   const serving =
@@ -48,14 +48,14 @@ const Workers = Schema.fromJsonString(Schema.Array(Schema.Struct({ name: Schema.
 
 /** The names in what `cf workers list` printed; nothing when that is not its list. */
 export const workersIn = (printed: string): ReadonlyArray<string> | undefined =>
-  Option.getOrUndefined(Schema.decodeUnknownOption(Workers)(printed))?.map(({ name }) => name);
+  Option.getOrUndefined(Schema.decodeOption(Workers)(printed))?.map(({ name }) => name);
 
 /** What `cf d1 migrations list` prints: the migrations the database has not taken. */
 const Waiting = Schema.fromJsonString(Schema.Array(Schema.Struct({ Name: Schema.String })));
 
 /** The names in what `cf d1 migrations list` printed; nothing when that is not its list. */
 export const waitingIn = (printed: string): ReadonlyArray<string> | undefined =>
-  Option.getOrUndefined(Schema.decodeUnknownOption(Waiting)(printed))?.map(({ Name }) => Name);
+  Option.getOrUndefined(Schema.decodeOption(Waiting)(printed))?.map(({ Name }) => Name);
 
 const stop: (why: string) => never = (why) => {
   console.error(why);

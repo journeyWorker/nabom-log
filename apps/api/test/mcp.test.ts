@@ -85,7 +85,7 @@ const rpc = async (secret: string | undefined, method: string, params?: unknown)
     }),
   });
   const text = await response.text();
-  return { status: response.status, text, body: Schema.decodeUnknownSync(Rpc)(text) };
+  return { status: response.status, text, body: Schema.decodeSync(Rpc)(text) };
 };
 
 /** Calls one operation of a tool; the answer of the operation is the HTTP document in the text of the result. */
@@ -102,7 +102,7 @@ const tool = async (
     status: reply.status,
     isError: result.isError ?? false,
     text,
-    document: Schema.decodeUnknownSync(Document)(text),
+    document: Schema.decodeSync(Document)(text),
   };
 };
 

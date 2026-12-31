@@ -100,7 +100,7 @@ try {
     "--json",
     ...deep,
   ]);
-  const report = Schema.decodeUnknownSync(Schema.fromJsonString(Report))(checked.stdout);
+  const report = Schema.decodeSync(Schema.fromJsonString(Report))(checked.stdout);
   if (report.data === undefined) {
     console.log(
       `atip check ${LEVEL} contract ${CONTRACT} could not run: ${report.error?.code}: ${report.error?.message}`,

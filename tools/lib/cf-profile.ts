@@ -34,7 +34,7 @@ export const personalCf = (who: string): PersonalCf => {
     console.error(asked.stderr);
     process.exit(1);
   }
-  const whoami = Schema.decodeUnknownSync(Schema.fromJsonString(Whoami))(asked.stdout);
+  const whoami = Schema.decodeSync(Schema.fromJsonString(Whoami))(asked.stdout);
   if (!whoami.authenticated || whoami.profile.overridden || whoami.profile.name !== PROFILE) {
     console.error(
       `${who} runs with the ${PROFILE} profile only: sign in with \`cf auth create ${PROFILE}\`, and unset CLOUDFLARE_API_TOKEN if it is set`,

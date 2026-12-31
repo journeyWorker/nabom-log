@@ -26,6 +26,9 @@ export const CONTRACT_VERSION = 15;
  * thing, or draw an answer wrongly (ADR 0003 decision 18, D82). A version that only adds (a new read, a new field) is not
  * here: the app updates itself (D82) and the old one goes on working until it does.
  *
+ * A new value in a closed set of an answer (a status, a kind, a category) does belong here, and so does a field that is
+ * gone: the app reads every answer by the contract's Schema of its own build, and one that does not fit is a failed read.
+ *
  * Add a version here only with the reason, in the comment of that version below.
  */
 export const BREAKING_CONTRACTS = [2, 3, 4, 5, 6, 7, 10, 11, 13] as const;

@@ -1,5 +1,6 @@
 import { Schema } from "effect";
-import { type FailureCode, type FailureParts, rowOf } from "./failures.ts";
+import { type FailureCode, rowOf } from "./failure-codes.ts";
+import type { FailureParts } from "./failure-parts.ts";
 
 /** The version of the documents this API answers with: `<major>.<minor>`. Fields are added, never changed. */
 export const API_SCHEMA_VERSION = "1.0";

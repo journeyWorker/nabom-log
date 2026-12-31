@@ -68,20 +68,20 @@ module.exports = {
     },
     {
       name: "contract-external-dependencies",
-      comment: "Outside the workspace, contract uses only Effect and @journeykit/atip.",
+      comment: "Outside the workspace, contract uses only Effect.",
       severity: "error",
       from: { path: "^packages/contract/src/" },
       to: {
-        pathNot: `(${WORKSPACE}|${EFFECT}|${npm("@journeykit/atip")})`,
+        pathNot: `(${WORKSPACE}|${EFFECT})`,
       },
     },
     {
       name: "atip-validate-in-tests-only",
-      comment: "@journeykit/atip/validate loads ajv for test suites; no shipped source imports it.",
+      comment: "@monotide/atip/validate is for test suites; no shipped source imports it.",
       severity: "error",
       from: { path: SRC },
       to: {
-        path: `((^|/)node_modules/@journeykit/atip/dist/validate\\.|^@journeykit/atip/validate)`,
+        path: `((^|/)node_modules/@monotide/atip/dist/validate\\.|^@monotide/atip/validate)`,
       },
     },
     {

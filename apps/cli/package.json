@@ -7,13 +7,9 @@
   },
   "type": "module",
   "dependencies": {
-    "@effect/platform-bun": "catalog:",
-    "@journeykit/atip": "catalog:",
+    "@monotide/atip": "catalog:",
     "@nabom/contract": "workspace:*",
     "@nabom/domain": "workspace:*",
     "effect": "catalog:"
-  },
-  "devDependencies": {
-    "ajv": "catalog:"
   }
 }

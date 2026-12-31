@@ -43,7 +43,7 @@ const Listed = Schema.Struct({ items: Schema.Array(Schema.Struct({ title: Schema
 const Named = Schema.Struct({ id: Schema.String });
 const Previewed = Schema.Struct({ planDigest: Schema.String });
 const Commands = Schema.Struct({
-  commands: Schema.Array(Schema.Struct({ command: Schema.String })),
+  operations: Schema.Array(Schema.Struct({ operation: Schema.String })),
 });
 
 const http = async (
@@ -114,7 +114,7 @@ const Failed = Schema.Struct({
   error: Schema.Struct({
     code: Schema.String,
     message: Schema.String,
-    hint: Schema.optionalKey(Schema.String),
+    hint: Schema.optionalKey(Schema.Struct({ text: Schema.optionalKey(Schema.String) })),
     field: Schema.optionalKey(Schema.String),
   }),
 });
@@ -124,8 +124,15 @@ const failureOf = (ran: Ran) => Schema.decodeUnknownSync(Failed)(envelopeOf(ran)
 const WithMeta = Schema.Struct({
   meta: Schema.Struct({
     page: Schema.optionalKey(Schema.Struct({ nextCursor: Schema.optionalKey(Schema.String) })),
-    next: Schema.optionalKey(Schema.Array(Schema.Struct({ argv: Schema.Array(Schema.String) }))),
-    "x-operation": Schema.optionalKey(Schema.String),
+    next: Schema.optionalKey(
+      Schema.Array(
+        Schema.Struct({
+          operation: Schema.String,
+          arguments: Schema.Record(Schema.String, Schema.Unknown),
+        }),
+      ),
+    ),
+    "x-idempotency-key": Schema.optionalKey(Schema.String),
   }),
 });
 
@@ -165,7 +172,7 @@ describe("access", () => {
     expect(missing.code).toBe(2);
     expect(requests).toBe(0);
     expect(failureOf(missing)).toMatchObject({ code: "AUTH_REQUIRED" });
-    expect(failureOf(missing).hint).toContain("settings of the app");
+    expect(failureOf(missing).hint?.text).toContain("settings of the app");
     const rejected = await nabom(["whoami", "--json"], {
       NABOM_URL: api.url,
       NABOM_TOKEN: `nbm_${"x".repeat(43)}`,
@@ -250,11 +257,11 @@ describe("writing", () => {
     expect(failureOf(ran)).toMatchObject({ code: "INPUT_INVALID" });
     const missing = await nabom(["plan-item", "create", "--on", "2026-12-05", "--json"], who.env);
     expect(missing.code).toBe(2);
-    expect(failureOf(missing)).toMatchObject({ code: "USAGE" });
+    expect(failureOf(missing)).toMatchObject({ code: "INPUT_INVALID", field: "/title" });
     expect(await month(who)).toHaveLength(0);
   });
 
-  test("cli.records.09: the same --operation twice is one plan item, and a key nabom makes is printed", async () => {
+  test("cli.records.09: the same --idempotency-key twice is one plan item, and a key nabom makes is printed", async () => {
     const who = await person("cr09");
     const key = uuid7();
     const args = [
@@ -264,7 +271,7 @@ describe("writing", () => {
       "한 번만",
       "--on",
       "2026-12-06",
-      "--operation",
+      "--idempotency-key",
       key,
     ];
     const first = await nabom([...args, "--json"], who.env);
@@ -272,18 +279,18 @@ describe("writing", () => {
     expect([first.code, second.code]).toEqual([0, 0]);
     expect(dataOf(second.stdout)).toEqual(dataOf(first.stdout));
     expect(await month(who)).toHaveLength(1);
-    expect(metaOf(first)["x-operation"]).toBeUndefined();
+    expect(metaOf(first)["x-idempotency-key"]).toBeUndefined();
     const made = await nabom(
       ["plan-item", "create", "--title", "키는 내가", "--on", "2026-12-07", "--json"],
       who.env,
     );
     expect(made.code).toBe(0);
-    expect(metaOf(made)["x-operation"]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7/);
+    expect(metaOf(made)["x-idempotency-key"]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7/);
     const text = await nabom(
       ["plan-item", "create", "--title", "글로 봄", "--on", "2026-12-08"],
       who.env,
     );
-    expect(text.stdout).toMatch(/operation: [0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/);
+    expect(text.stdout).toMatch(/idempotency-key: [0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-/);
   });
 
   test("cli.records.10: a key older than 90 days is refused with the reason to use a new key", async () => {
@@ -297,7 +304,7 @@ describe("writing", () => {
         "옛 키",
         "--on",
         "2026-12-09",
-        "--operation",
+        "--idempotency-key",
         old,
         "--json",
       ],
@@ -305,7 +312,7 @@ describe("writing", () => {
     );
     expect(ran.code).toBe(2);
     expect(failureOf(ran)).toMatchObject({ code: "OPERATION_EXPIRED" });
-    expect(failureOf(ran).hint).toContain("new key");
+    expect(failureOf(ran).hint?.text).toContain("new key");
     expect(await month(who)).toHaveLength(0);
   });
 
@@ -333,7 +340,10 @@ describe("what cannot be undone", () => {
       ok: true,
       data: { committed: false, effects: [{ target: id }] },
     });
-    expect(metaOf(preview).next?.[0]?.argv).toContain("--commit");
+    expect(metaOf(preview).next?.[0]).toMatchObject({
+      operation: "plan-item.delete",
+      arguments: { id, commit: true },
+    });
     expect(await month(who)).toHaveLength(1);
     const stale = await nabom(
       [
@@ -401,23 +411,23 @@ describe("discovery", () => {
   test("cli.records.11: nabom schema lists every command and the input of one", async () => {
     const ran = await nabom(["schema", "--json"], {});
     expect(ran.code).toBe(0);
-    const listed = Schema.decodeUnknownSync(Commands)(dataOf(ran.stdout)).commands.map(
-      (entry) => entry.command,
+    const listed = Schema.decodeUnknownSync(Commands)(dataOf(ran.stdout)).operations.map(
+      (entry) => entry.operation,
     );
     const wanted = contractOperations(specsOf(setup))
       .filter((operation) => operation.spec.surfaces.includes("cli"))
-      .map((operation) => operation.cli.join(" "));
-    expect(wanted).toContain("plan-series create");
+      .map((operation) => operation.cli.join("."));
+    expect(wanted).toContain("plan-series.create");
     for (const command of wanted) expect(listed).toContain(command);
-    const one = await nabom(["schema", "plan-item", "create", "--json"], {});
+    const one = await nabom(["schema", "plan-item.create", "--json"], {});
     expect(one.code).toBe(0);
-    for (const option of ["title", "on", "operation", "input"])
-      expect(one.stdout).toContain(`"${option}"`);
+    for (const argument of ["title", "on", "idempotencyKey"])
+      expect(one.stdout).toContain(`"${argument}"`);
   });
 
   test("cli.records.12: a command that does not exist exits 2", async () => {
     const ran = await nabom(["plan-item", "frobnicate", "--json"], {});
     expect(ran.code).toBe(2);
-    expect(failureOf(ran)).toMatchObject({ code: "UNKNOWN_COMMAND" });
+    expect(failureOf(ran)).toMatchObject({ code: "OPERATION_NOT_FOUND" });
   });
 });

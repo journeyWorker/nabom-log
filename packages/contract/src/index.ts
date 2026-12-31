@@ -13,6 +13,8 @@ export * from "./schedule.ts";
 export * from "./app.ts";
 export * from "./envelope.ts";
 export * from "./feedback.ts";
+export * from "./failure-codes.ts";
+export * from "./failure-parts.ts";
 export * from "./failures.ts";
 export * from "./guards.ts";
 export * from "./operations.ts";

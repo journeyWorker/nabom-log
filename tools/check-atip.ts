@@ -1,7 +1,7 @@
 /**
- * The atip/1 gate (`bun run check:atip`): compiles the CLI, starts the API in process on the port the fixture names,
- * runs the contract's checker (`@journeykit/atip-check`, from npm) at the level and minor nabom claims, prints what it
- * judged, and exits with the checker's code. Interface mode, as CI runs it; `--deep` is passed through for a hand run.
+ * The atip/2 gate (`bun run check:atip`): compiles the CLI, starts the API in process on the port the fixture names,
+ * runs the contract's checker (`@monotide/atip-check`, from npm) at the level nabom claims, prints what it judged,
+ * and exits with the checker's code. Interface mode, as CI runs it; `--deep` is passed through for a hand run.
  */
 import { execFile } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -10,9 +10,8 @@ import { join } from "node:path";
 import { Schema } from "effect";
 import { startApi } from "./test-support/api.ts";
 
-const CHECKER = "@journeykit/atip-check@0.4.1";
+const CHECKER = "@monotide/atip-check@0.30.0";
 const LEVEL = "L2";
-const CONTRACT = "1.6";
 /** The port `docs/cli/atip-fixture.ci.json` names in its `NABOM_URL`. */
 const PORT = 18787;
 const ROOT = join(import.meta.dirname, "..");
@@ -43,6 +42,7 @@ const Report = Schema.Struct({
   ok: Schema.Boolean,
   data: Schema.optionalKey(
     Schema.Struct({
+      contractVersion: Schema.String,
       mode: Schema.String,
       passed: Schema.Boolean,
       checks: Schema.Array(
@@ -95,15 +95,13 @@ try {
     "docs/cli/atip-fixture.ci.json",
     "--level",
     LEVEL,
-    "--contract",
-    CONTRACT,
     "--json",
     ...deep,
   ]);
   const report = Schema.decodeSync(Schema.fromJsonString(Report))(checked.stdout);
   if (report.data === undefined) {
     console.log(
-      `atip check ${LEVEL} contract ${CONTRACT} could not run: ${report.error?.code}: ${report.error?.message}`,
+      `atip check ${LEVEL} could not run: ${report.error?.code}: ${report.error?.message}`,
     );
   } else {
     const counts = new Map<string, number>();
@@ -111,7 +109,7 @@ try {
       counts.set(check.result, (counts.get(check.result) ?? 0) + 1);
     const summary = [...counts].map(([result, count]) => `${count} ${result}`).join(", ");
     console.log(
-      `atip check ${LEVEL} contract ${CONTRACT} (${report.data.mode}): ${report.data.passed ? "passed" : "failed"}; ${summary}`,
+      `atip check ${LEVEL} contract ${report.data.contractVersion} (${report.data.mode}): ${report.data.passed ? "passed" : "failed"}; ${summary}`,
     );
     for (const check of report.data.checks.filter(
       (each) => each.result === "fail" || each.result === "unprovided",

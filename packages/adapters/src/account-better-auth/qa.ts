@@ -76,7 +76,11 @@ type AuthFailure = {
  * and password way switched on and an address of {@link QA_DOMAIN} the only one that may be made. The cookie it sets
  * is read by the Worker's own better-auth: same secret, same tables.
  */
-export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure) => void) => {
+export const makeQa = (
+  config: AuthConfig,
+  reportFailure: (failure: AuthFailure) => void,
+  now: () => number,
+) => {
   const auth = betterAuth({
     ...authOptionsOf({
       ...config,
@@ -146,14 +150,13 @@ export const makeQa = (config: AuthConfig, reportFailure: (failure: AuthFailure)
           db.prepare("UPDATE auth_user SET email_verified = 1 WHERE email = ?").bind(email),
         ];
         if (persona !== "user-b") {
-          // ambient-time: the dev Worker's wall clock stamps new QA invitations
-          const now = Date.now();
+          const at = now();
           writes.push(
             db
               .prepare(
                 "INSERT INTO invites (id, email, invited_by, created_at) VALUES (?, ?, 'qa', ?) ON CONFLICT (email) DO NOTHING",
               )
-              .bind(`inv_${uuid7(now)}`, email, now),
+              .bind(`inv_${uuid7(at)}`, email, at),
           );
         }
         await db.batch(writes);

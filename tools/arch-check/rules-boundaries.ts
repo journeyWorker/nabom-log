@@ -7,13 +7,11 @@ import {
   isEntry,
   isProgramBody,
   isShipped,
-  marked,
   violationAt,
   type ArchRule,
 } from "./rule.ts";
 import { calleeName, child, children, name, walk, walkWithAncestors } from "./source.ts";
 
-const AMBIENT_MARKER = "ambient-time:";
 const AMBIENT_MEMBERS = ["Date.now", "Bun.sleep", "performance.now"];
 const AMBIENT_GLOBALS = ["setTimeout", "setInterval"];
 
@@ -36,14 +34,14 @@ export const noAmbientTime: ArchRule = {
             if (name(child(node, "callee")) === "Date" && children(node, "arguments").length === 0)
               what = "new Date()";
           }
-          return what === undefined || marked(file, node, AMBIENT_MARKER)
+          return what === undefined
             ? []
             : [
                 violationAt(
                   "no-ambient-time",
                   file,
                   node,
-                  `${what} is ambient time: use Clock/DateTime.now, Effect.sleep/Schedule (or \`// ${AMBIENT_MARKER} <why>\`)`,
+                  `${what} is ambient time: use Clock/DateTime.now or Effect.sleep/Schedule, or take the clock from the entry`,
                 ),
               ];
         }),

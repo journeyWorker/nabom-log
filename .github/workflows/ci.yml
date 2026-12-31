@@ -7,8 +7,9 @@
 # main without `check` and `atip` (the ruleset "main: required checks").
 # The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
-# The Effect and structure rules run as our own code: layers in .dependency-cruiser.cjs, the rest in tools/arch-check
-# (docs/agents/architecture-backend.md). Of the packs, `writing` runs here, by a public action that carries its files.
+# The structure rules of this repository run as our own code: layers in .dependency-cruiser.cjs, the rest in
+# tools/arch-check (docs/agents/architecture-backend.md). The packs of .agent-packs.yaml run beside them, by a public
+# action that carries their files; the version there is the action's. `docs` is the one that does not run yet (#204).
 # Nothing here needs a secret or a private package, and nothing deploys: the dev Worker is deployed by hand with the
 # `cf` CLI.
 #
@@ -113,10 +114,26 @@ jobs:
         run: bun audit --audit-level=high
       - if: matrix.shard == 1
         run: bun run check
-      # The prose of the documents. The action carries the check's own files, so it needs no registry and no token.
+      # The packs of .agent-packs.yaml. The action carries each check's own files, so it needs no registry of ours and no
+      # token. One that fails does not keep the next from saying what it found.
+      - name: Check the Effect rules
+        if: matrix.shard == 1 && !cancelled()
+        uses: &pack-check monotide-haus/ci/actions/pack-check@18087e88caf2cb769d6ea5b1df4717ca89774bf9 # v1.15.0
+        with:
+          pack: effect-ts
+      - name: Check the stack's packages and versions
+        if: matrix.shard == 1 && !cancelled()
+        uses: *pack-check
+        with:
+          pack: stack-standard
+      - name: Check the CLI's options and words
+        if: matrix.shard == 1 && !cancelled()
+        uses: *pack-check
+        with:
+          pack: cli-design
       - name: Check the documents' prose
-        if: matrix.shard == 1
-        uses: monotide-haus/ci/actions/pack-check@de62eaf7a996311aaaf36ac953b7e3f88a8be173 # v1.13.0
+        if: matrix.shard == 1 && !cancelled()
+        uses: *pack-check
         with:
           pack: writing
       # Each job writes the list it split and its junit. A failure is annotated and written into the job's summary the
@@ -197,7 +214,7 @@ jobs:
           retention-days: 30
           overwrite: true
 
-  # The atip contract's checker from npm over the CLI (tools/check-atip.ts): L1, contract 1.6.
+  # The atip contract's checker from npm over the CLI (tools/check-atip.ts), at the level and contract it names.
   atip:
     runs-on: ubuntu-latest
     timeout-minutes: 15

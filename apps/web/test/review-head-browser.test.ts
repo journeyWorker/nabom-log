@@ -78,8 +78,8 @@ describe("app.review.12: the head of the look back is one line on a phone", () =
       if (lab === undefined) throw new Error("the lab did not start");
       await lab.fresh();
       const tab = await lab.open(width, height);
-      // the widest date there is: two figures of the month and two of the day, a day with nothing stuck (it begins at the emotion)
-      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+      // the widest date there is: two figures of the month and two of the day, a day with nothing stuck (it begins at the emotion); two years back stays outside the seed window on Jan 1
+      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 2}-12-31`;
       await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
       const seen: Array<{ text: string; lines: number }> = [];
       await headSays(tab, m.record_step_name_mood());

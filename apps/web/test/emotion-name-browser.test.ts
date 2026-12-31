@@ -57,7 +57,7 @@ for (const width of [384, 411])
     await lab.fresh();
     const tab = await lab.open(width, 866);
     const origin = await tab.evaluate<string>("location.origin");
-    const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+    const day = `${Number((await todayIn(tab)).slice(0, 4)) - 2}-12-31`;
     await tab.goto(`${origin}/day/${day}/review`);
     const labelPrefix = JSON.stringify(`${NAME},`);
     const radio = `document.querySelector('[role=radio][aria-label^=${labelPrefix}]')`;

@@ -6,35 +6,21 @@
  */
 import { checkJpeg, PHOTO_MAX_BYTES, PhotoId, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
 import { Schema } from "effect";
-import { delay, http, HttpResponse, type HttpHandler } from "msw";
+import { http, HttpResponse, type HttpHandler } from "msw";
 import { todayOf } from "../../src/shared/lib/dates.ts";
 import { failure, ok } from "../envelope.ts";
+import { fileGate } from "../file-gate.ts";
 import { currentScenario } from "../scenario.ts";
 import { getState, save } from "../store.ts";
 import { findPhotoFile, keepPhotoFile } from "./photos.ts";
 
 const isPhotoId = Schema.is(PhotoId);
 
-/** What the scenario and the session do to a request before the route sees it. */
-const gate = async (isWrite: boolean): Promise<Response | undefined> => {
-  const scenario = currentScenario();
-  /* the connection is down: a photo's file ends as every request does with no network (`serve` in `handlers.ts`) */
-  if (scenario === "offline") return HttpResponse.error();
-  if (scenario === "slow") await delay(1500);
-  if (getState(todayOf()).session === "none")
-    return failure({ code: "AUTH_REQUIRED", message: "sign in first" });
-  if (scenario === "revoked")
-    return failure({ code: "MEMBER_DENIED", message: "the invite was withdrawn" });
-  if (isWrite && scenario === "unsupported")
-    return failure({ code: "CLIENT_UNSUPPORTED", message: "this app is out of date" });
-  return undefined;
-};
-
 const hex = (digest: ArrayBuffer): string =>
   Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 
-const sha256Of = async (bytes: Uint8Array): Promise<string> =>
-  hex(await crypto.subtle.digest("SHA-256", bytes as BufferSource));
+const sha256Of = async (bytes: Uint8Array<ArrayBuffer>): Promise<string> =>
+  hex(await crypto.subtle.digest("SHA-256", bytes));
 
 const refusal = (name: string, bytes: Uint8Array, max: number): Response | undefined => {
   if (bytes.length > max)
@@ -50,7 +36,10 @@ const refusal = (name: string, bytes: Uint8Array, max: number): Response | undef
   return undefined;
 };
 
-const fileOf = async (form: FormData, name: string): Promise<Uint8Array | undefined> => {
+const fileOf = async (
+  form: FormData,
+  name: string,
+): Promise<Uint8Array<ArrayBuffer> | undefined> => {
   const part = form.get(name);
   return typeof part === "string" || part === null
     ? undefined
@@ -58,14 +47,16 @@ const fileOf = async (form: FormData, name: string): Promise<Uint8Array | undefi
 };
 
 const upload = async (request: Request): Promise<Response> => {
-  const gated = await gate(true);
+  const gated = await fileGate(true);
   if (gated !== undefined) return gated;
   if (currentScenario() === "reject")
     return failure({ code: "PHOTO_INVALID", message: "the server did not accept the photo" });
   let form: FormData;
   try {
     form = await request.formData();
-  } catch {
+  } catch (error) {
+    // `formData()` rejects a body that is not one with a TypeError; anything else is the mock's own fault
+    if (!(error instanceof TypeError)) console.error("the mock could not read an upload", error);
     return failure({ code: "INPUT_INVALID", message: "the body is not multipart/form-data" });
   }
   const id = form.get("id");
@@ -124,7 +115,7 @@ const drawingOf = (id: string): Response => {
 
 const open =
   (variant: "image" | "thumbnail") => async (context: { params: Record<string, unknown> }) => {
-    const gated = await gate(false);
+    const gated = await fileGate(false);
     if (gated !== undefined) return gated;
     const id = String(context.params["id"]);
     const state = getState(todayOf());

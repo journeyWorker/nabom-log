@@ -12,14 +12,12 @@ import {
   TokenNotFound,
   type AccessToken,
   type IssuedToken,
-  type NewToken,
   type QueryRequest,
-  type TokenRef,
 } from "@nabom/contract";
 import { Result } from "effect";
 import { todayOf } from "../../src/shared/lib/dates.ts";
 import { listOf } from "../query.ts";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { Failed } from "../schedule.ts";
 import type { TokenMockRow } from "./state.ts";
 
@@ -58,6 +56,7 @@ export const viewOf = (row: TokenMockRow, now: number): AccessToken => ({
 });
 
 const registry = AccountSpec.collections.tokens.query;
+const tokenOps = AccountSpec.collections.tokens.operations;
 
 const parsed = (input: QueryRequest) => {
   const result = parseQuery(registry, input);
@@ -66,7 +65,7 @@ const parsed = (input: QueryRequest) => {
 };
 
 export const tokenImplementations: Readonly<Record<string, Implementation>> = {
-  "tokens.list": (state, input: QueryRequest) => {
+  "tokens.list": implement(tokenOps.list, (state, input) => {
     const now = Date.now();
     const page = listOf(
       state.account.tokens,
@@ -74,8 +73,8 @@ export const tokenImplementations: Readonly<Record<string, Implementation>> = {
       parsed(input),
     );
     return { data: { ...page, items: page.items.map((row) => viewOf(row, now)) } };
-  },
-  "tokens.create": (state, input: NewToken) => {
+  }),
+  "tokens.create": implement(tokenOps.create, (state, input) => {
     const now = Date.now();
     const live = state.account.tokens.filter((row) => row.expiresAt > now).length;
     if (state.account.tokens.some((row) => row.id === input.id) || live >= TOKEN_LIMIT)
@@ -96,13 +95,13 @@ export const tokenImplementations: Readonly<Record<string, Implementation>> = {
     state.account.tokens.push(row);
     const issued: IssuedToken = { ...viewOf(row, now), secret };
     return { data: issued, scopes: [] };
-  },
-  "tokens.delete": (state, input: TokenRef) => {
+  }),
+  "tokens.delete": implement(tokenOps.delete, (state, input) => {
     if (!state.account.tokens.some((row) => row.id === input.id))
       throw new Failed(
         failureParts(new TokenNotFound({ message: `you have no token ${input.id}` })),
       );
     state.account.tokens = state.account.tokens.filter((row) => row.id !== input.id);
     return { data: { id: input.id }, scopes: [] };
-  },
+  }),
 };

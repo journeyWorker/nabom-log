@@ -4,27 +4,8 @@
  * commands (`schedule.ts`), the invites, and who is asking; the other plugins' tables are in their own folders.
  */
 import {
-  type CompleteOccurrence,
-  type CompletePlanItem,
-  type EndPlanSeries,
-  type ExpandInput,
-  type NewInvite,
-  type AttachPlanItem,
-  type NewPlanItem,
-  type NewPlanSeries,
-  type PlanItemChange,
-  type PlanItemRef,
-  type RepeatPlanItem,
-  type QueryRequest,
-  type RecordOccurrenceTime,
-  type RecordTime,
-  type RevertMove,
-  type RevertOccurrenceMove,
-  type InviteRef,
-  type MoveOccurrence,
-  type MovePlanItem,
   type OccurrenceRef,
-  type ReorderList,
+  type QueryRequest,
   InviteConflict,
   InviteNotFound,
   ScheduleSpec,
@@ -52,7 +33,7 @@ import { listOf } from "./query.ts";
 import { recordImplementations } from "./record/index.ts";
 import { routineImplementations } from "./routine/index.ts";
 import { Failed, itemView, occurrenceView, run, seriesView, type Written } from "./schedule.ts";
-import type { Implementation, Outcome } from "./outcome.ts";
+import { implement, type Implementation, type Outcome } from "./outcome.ts";
 import type { MockState } from "./types.ts";
 
 const MAX_EXPAND_DAYS = 400;
@@ -67,6 +48,11 @@ const itemRegistry = ScheduleSpec.collections["plan-items"].query;
 const seriesRegistry = ScheduleSpec.collections["plan-series"].query;
 const orderRegistry = ScheduleSpec.collections["list-orders"].query;
 const inviteRegistry = AccountSpec.collections.invites.query;
+const itemOps = ScheduleSpec.collections["plan-items"].operations;
+const seriesOps = ScheduleSpec.collections["plan-series"].operations;
+const orderOps = ScheduleSpec.collections["list-orders"].operations;
+const occurrenceOps = ScheduleSpec.collections.occurrences.operations;
+const inviteOps = AccountSpec.collections.invites.operations;
 
 const itemAnswer = ({ world, scopes }: Written, id: string): Outcome => {
   const item = world.items.get(id);
@@ -95,11 +81,6 @@ const occurrenceAnswer = ({ world, scopes }: Written, ref: OccurrenceRef): Outco
   };
 };
 
-const impl =
-  <Input>(fn: (state: MockState, input: Input) => Outcome): Implementation =>
-  (state, input) =>
-    fn(state, input);
-
 const operator = (state: MockState): void => {
   if (state.session !== "operator")
     throw new Failed({ code: "ACCESS_DENIED", message: "only an operator may do this" });
@@ -114,11 +95,11 @@ export const implementations: Readonly<Record<string, Implementation>> = {
   ...recordImplementations,
   ...insightImplementations,
   ...feedbackImplementations,
-  whoami: impl((state) => ({
+  whoami: (state) => ({
     data: { id: "usr_seed001", name: "사용자 A", operator: state.session === "operator" },
-  })),
+  }),
 
-  "plan-items.list": impl((state, input: QueryRequest) => {
+  "plan-items.list": implement(itemOps.list, (state, input) => {
     const page = listOf(
       state.items,
       (item) => ({
@@ -136,7 +117,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     );
     return { data: { ...page, items: page.items.map(itemView) } };
   }),
-  "plan-items.create": impl((state, input: NewPlanItem) =>
+  "plan-items.create": implement(itemOps.create, (state, input) =>
     itemAnswer(
       run(
         state,
@@ -157,7 +138,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "plan-items.record-time": impl((state, input: RecordTime) =>
+  "plan-items.record-time": implement(itemOps["record-time"], (state, input) =>
     itemAnswer(
       run(
         state,
@@ -167,16 +148,16 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "plan-items.attach": impl((state, input: AttachPlanItem) =>
+  "plan-items.attach": implement(itemOps.attach, (state, input) =>
     itemAnswer(
       run(state, { kind: "attach", id: input.id, parent: input.parent }, input.id),
       input.id,
     ),
   ),
-  "plan-items.detach": impl((state, input: PlanItemRef) =>
+  "plan-items.detach": implement(itemOps.detach, (state, input) =>
     itemAnswer(run(state, { kind: "detach", id: input.id }, input.id), input.id),
   ),
-  "plan-items.update": impl((state, input: PlanItemChange) =>
+  "plan-items.update": implement(itemOps.update, (state, input) =>
     itemAnswer(
       run(
         state,
@@ -197,11 +178,11 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "plan-items.delete": impl((state, input: PlanItemRef) => ({
+  "plan-items.delete": implement(itemOps.delete, (state, input) => ({
     data: { id: input.id },
     scopes: run(state, { kind: "discard", id: input.id }, input.id).scopes,
   })),
-  "plan-items.complete": impl((state, input: CompletePlanItem) => {
+  "plan-items.complete": implement(itemOps.complete, (state, input) => {
     const written = run(
       state,
       {
@@ -213,10 +194,10 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     );
     return itemAnswer(written, input.id);
   }),
-  "plan-items.reopen": impl((state, input: PlanItemRef) =>
+  "plan-items.reopen": implement(itemOps.reopen, (state, input) =>
     itemAnswer(run(state, { kind: "reopen", id: input.id }, input.id), input.id),
   ),
-  "plan-items.move": impl((state, input: MovePlanItem) =>
+  "plan-items.move": implement(itemOps.move, (state, input) =>
     itemAnswer(
       run(
         state,
@@ -233,7 +214,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.newId,
     ),
   ),
-  "plan-items.revert-move": impl((state, input: RevertMove) => ({
+  "plan-items.revert-move": implement(itemOps["revert-move"], (state, input) => ({
     data: { id: input.id },
     scopes: run(
       state,
@@ -242,7 +223,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     ).scopes,
   })),
 
-  "plan-items.repeat": impl((state, input: RepeatPlanItem) =>
+  "plan-items.repeat": implement(itemOps.repeat, (state, input) =>
     seriesAnswer(
       run(
         state,
@@ -253,7 +234,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     ),
   ),
 
-  "plan-series.list": impl((state, input: QueryRequest) => {
+  "plan-series.list": implement(seriesOps.list, (state, input) => {
     const page = listOf(
       state.series,
       (series) => ({ id: series.id, start: series.start }),
@@ -261,7 +242,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     );
     return { data: { ...page, items: page.items.map(seriesView) } };
   }),
-  "plan-series.create": impl((state, input: NewPlanSeries) =>
+  "plan-series.create": implement(seriesOps.create, (state, input) =>
     seriesAnswer(
       run(
         state,
@@ -282,7 +263,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "plan-series.delete": impl((state, input: EndPlanSeries) =>
+  "plan-series.delete": implement(seriesOps.delete, (state, input) =>
     seriesAnswer(
       run(
         state,
@@ -298,7 +279,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "plan-series.expand": impl((state, input: ExpandInput) => {
+  "plan-series.expand": implement(seriesOps.expand, (state, input) => {
     const days = spanDays(input.from, input.to);
     if (days < 0 || days > MAX_EXPAND_DAYS)
       throw new Failed({
@@ -315,14 +296,14 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     };
   }),
 
-  "list-orders.list": impl((state, input: QueryRequest) => {
+  "list-orders.list": implement(orderOps.list, (state, input) => {
     const fieldsOf = (each: { readonly list: string }) => {
       const ref = listRefOf(each.list);
       return { id: each.list, list: each.list, ...(ref?.kind === "day" ? { on: ref.day } : {}) };
     };
     return { data: listOf(state.orders, fieldsOf, parsed(orderRegistry, input)) };
   }),
-  "list-orders.reorder": impl((state, input: ReorderList) => ({
+  "list-orders.reorder": implement(orderOps.reorder, (state, input) => ({
     data: { list: input.list, order: input.order },
     scopes: run(
       state,
@@ -331,7 +312,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     ).scopes,
   })),
 
-  "occurrences.complete": impl((state, input: CompleteOccurrence) =>
+  "occurrences.complete": implement(occurrenceOps.complete, (state, input) =>
     occurrenceAnswer(
       run(
         state,
@@ -346,7 +327,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input,
     ),
   ),
-  "occurrences.reopen": impl((state, input: OccurrenceRef) =>
+  "occurrences.reopen": implement(occurrenceOps.reopen, (state, input) =>
     occurrenceAnswer(
       run(
         state,
@@ -356,7 +337,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input,
     ),
   ),
-  "occurrences.exclude": impl((state, input: OccurrenceRef) => ({
+  "occurrences.exclude": implement(occurrenceOps.exclude, (state, input) => ({
     data: { seriesId: input.seriesId, date: input.date },
     scopes: run(
       state,
@@ -364,7 +345,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input.seriesId,
     ).scopes,
   })),
-  "occurrences.record-time": impl((state, input: RecordOccurrenceTime) =>
+  "occurrences.record-time": implement(occurrenceOps["record-time"], (state, input) =>
     occurrenceAnswer(
       run(
         state,
@@ -380,7 +361,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input,
     ),
   ),
-  "occurrences.move": impl((state, input: MoveOccurrence) =>
+  "occurrences.move": implement(occurrenceOps.move, (state, input) =>
     occurrenceAnswer(
       run(
         state,
@@ -397,7 +378,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       input,
     ),
   ),
-  "occurrences.revert-move": impl((state, input: RevertOccurrenceMove) =>
+  "occurrences.revert-move": implement(occurrenceOps["revert-move"], (state, input) =>
     occurrenceAnswer(
       run(
         state,
@@ -413,7 +394,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     ),
   ),
 
-  "invites.list": impl((state, input: QueryRequest) => {
+  "invites.list": implement(inviteOps.list, (state, input) => {
     operator(state);
     return {
       data: listOf(
@@ -423,7 +404,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
       ),
     };
   }),
-  "invites.create": impl((state, input: NewInvite) => {
+  "invites.create": implement(inviteOps.create, (state, input) => {
     operator(state);
     if (state.invites.some((each) => each.id === input.id || each.email === input.email))
       throw new Failed(
@@ -432,7 +413,7 @@ export const implementations: Readonly<Record<string, Implementation>> = {
     state.invites.push({ id: input.id, email: input.email });
     return { data: { id: input.id, email: input.email }, scopes: [] };
   }),
-  "invites.delete": impl((state, input: InviteRef) => {
+  "invites.delete": implement(inviteOps.delete, (state, input) => {
     operator(state);
     if (!state.invites.some((each) => each.id === input.id))
       throw new Failed(failureParts(new InviteNotFound({ message: `no invite ${input.id}` })));

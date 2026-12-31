@@ -27,6 +27,8 @@ import { Result, Schema } from "effect";
 import type { MockState } from "../types.ts";
 import { basisOf, OWNER } from "./journal.ts";
 
+const decodeJson = Schema.decodeUnknownResult(Schema.fromJsonString(Schema.Unknown));
+const parseJson = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const decodeBundle = Schema.decodeUnknownResult(ImportedBundle);
 const decodeEvents = Schema.decodeUnknownResult(Schema.Array(CloudEvent));
 
@@ -34,12 +36,9 @@ const decodeEvents = Schema.decodeUnknownResult(Schema.Array(CloudEvent));
 export const readBundle = (
   text: string,
 ): Result.Result<ImportedBundle, "format" | "unreadable"> => {
-  let json: unknown;
-  try {
-    json = JSON.parse(text);
-  } catch {
-    return Result.fail("unreadable");
-  }
+  const parsed = decodeJson(text);
+  if (Result.isFailure(parsed)) return Result.fail("unreadable");
+  const json = parsed.success;
   const format =
     typeof json === "object" && json !== null && "format" in json ? json.format : undefined;
   if (format !== "nabom-log/export/1") return Result.fail("format");
@@ -88,7 +87,7 @@ export const countsOf = (
 export const chunkText = (events: ReadonlyArray<CloudEvent>): string => JSON.stringify(events);
 
 export const eventsOfChunk = (text: string): ReadonlyArray<CloudEvent> => {
-  const decoded = decodeEvents(JSON.parse(text));
+  const decoded = decodeEvents(parseJson(text));
   return Result.isFailure(decoded) ? [] : decoded.success;
 };
 

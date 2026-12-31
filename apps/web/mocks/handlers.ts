@@ -43,6 +43,8 @@ interface Route {
   readonly encode: (data: unknown) => Result.Result<unknown, { readonly message: string }>;
 }
 
+const decodeJson = Schema.decodeUnknownResult(Schema.fromJsonString(Schema.Unknown));
+
 const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const contractRoutes: ReadonlyArray<Route> = contractOperations([
@@ -92,13 +94,12 @@ const scenarioGate = async (
 const readBody = async (request: Request): Promise<Record<string, unknown>> => {
   const text = await request.text();
   if (text.trim() === "") return {};
-  try {
-    const body: unknown = JSON.parse(text);
-    if (typeof body === "object" && body !== null && !Array.isArray(body))
-      return Object.fromEntries(Object.entries(body));
-  } catch {
+  const parsed = decodeJson(text);
+  if (Result.isFailure(parsed))
     throw new Failed({ code: "INPUT_INVALID", message: "the body is not JSON" });
-  }
+  const body = parsed.success;
+  if (typeof body === "object" && body !== null && !Array.isArray(body))
+    return Object.fromEntries(Object.entries(body));
   throw new Failed({ code: "INPUT_INVALID", message: "the body is a JSON object" });
 };
 
@@ -182,7 +183,7 @@ const serve =
           code: "PLAN_ITEM_CONFLICT",
           message: "the server did not accept the change",
         });
-      const outcome = implementations[route.name]?.(state, decoded.success as never);
+      const outcome = implementations[route.name]?.(state, decoded.success);
       if (outcome === undefined) throw new Error(`the mock has no operation ${route.name}`);
       const encoded = route.encode(outcome.data);
       if (Result.isFailure(encoded)) {

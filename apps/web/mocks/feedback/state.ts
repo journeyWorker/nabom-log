@@ -11,5 +11,6 @@ export interface FeedbackMockRow {
   readonly report: FeedbackReport;
   readonly text: string;
   readonly context: FeedbackContext;
-  readonly issue: "open" | "closed" | undefined;
+  /** A state kept in `localStorage` has no key for one that is not made yet. */
+  readonly issue?: "open" | "closed" | undefined;
 }

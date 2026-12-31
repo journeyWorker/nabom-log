@@ -39,11 +39,22 @@ const DIARY_TIRED = "일이 꼬여서 자꾸 같은 자리를 돌았다. 내일�
 
 const DIARY_HOPE = "새 달력을 사 왔다. 스티커를 붙일 칸이 넓어서 마음에 든다.";
 
+const builtinId = (at: number): string => {
+  const emotion = DEFAULT_EMOTIONS[at];
+  if (emotion === undefined) throw new Error(`there is no default emotion at ${at}`);
+  return emotion.id;
+};
+
 export const seedRecord = (today: string): RecordMock => {
   const record = defaults();
-  const [proud, happy, calm, easy, passion, flutter, tired, upset] = DEFAULT_EMOTIONS.map(
-    (emotion) => emotion.id,
-  ) as [string, string, string, string, string, string, string, string];
+  const proud = builtinId(0);
+  const happy = builtinId(1);
+  const calm = builtinId(2);
+  const easy = builtinId(3);
+  const passion = builtinId(4);
+  const flutter = builtinId(5);
+  const tired = builtinId(6);
+  const upset = builtinId(7);
   const walk = own(1, "산책", "🚶");
   const stuck = own(2, "답답함", "😤", true);
   record.emotions.push(walk, stuck);

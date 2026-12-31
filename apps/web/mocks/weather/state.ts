@@ -1,6 +1,6 @@
 /** What the mock server keeps for the `weather` plugin: the person's own place, their devices, and the notices they left. */
 export interface WeatherMock {
-  homeRegion: string | undefined;
+  homeRegion?: string | undefined;
   /** The hour the person's day begins at (D65); a state kept before it was made has none, and the day begins at 6. */
   dayStart?: number;
   devices: Array<{ id: string; endpoint: string }>;

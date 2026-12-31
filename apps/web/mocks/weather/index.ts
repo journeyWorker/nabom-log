@@ -11,11 +11,7 @@ import {
   parseQuery,
   PlanItemNotFound,
   WeatherSpec,
-  type NewPushSubscription,
-  type ProfileChange,
-  type QueryRequest,
   type RainNotice,
-  type RainNoticeRef,
 } from "@nabom/contract";
 import {
   addDaysTo,
@@ -32,13 +28,17 @@ import {
   weatherDays,
 } from "@nabom/domain";
 import { Result } from "effect";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
 
 export { emptyWeather } from "./state.ts";
 
 const registry = WeatherSpec.collections["weather-days"].query;
+const dayOps = WeatherSpec.collections["weather-days"].operations;
+const profileOps = WeatherSpec.collections.profiles.operations;
+const deviceOps = WeatherSpec.collections["push-subscriptions"].operations;
+const noticeOps = WeatherSpec.collections["rain-notices"].operations;
 const NOTICE_DAYS = 10;
 
 /** The place a `where` names, if it names one. */
@@ -122,7 +122,7 @@ const today = (state: MockState): string =>
   dayOf(Date.now(), state.weather.dayStart ?? DEFAULT_DAY_START);
 
 export const weatherImplementations: Readonly<Record<string, Implementation>> = {
-  "weather-days.list": (state, input: QueryRequest) => {
+  "weather-days.list": implement(dayOps.list, (state, input) => {
     const parsed = parseQuery(registry, input);
     if (Result.isFailure(parsed)) throw new Failed(failureParts(parsed.failure));
     const region = regionAsked(parsed.success.filter) ?? state.weather.homeRegion;
@@ -151,7 +151,7 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       nowMs: Date.now(),
     });
     return { data: { items: days } };
-  },
+  }),
   "profiles.get": (state) => ({
     data: {
       id: "me",
@@ -159,7 +159,7 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       dayStart: state.weather.dayStart ?? 6,
     },
   }),
-  "profiles.update": (state, input: ProfileChange) => {
+  "profiles.update": implement(profileOps.update, (state, input) => {
     if (input.homeRegion === undefined && input.dayStart === undefined)
       throw new Failed({
         code: "INPUT_INVALID",
@@ -175,21 +175,21 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
         dayStart: state.weather.dayStart ?? 6,
       },
     };
-  },
+  }),
   "push-subscriptions.list": (state) => ({ data: { items: state.weather.devices } }),
-  "push-subscriptions.create": (state, input: NewPushSubscription) => {
+  "push-subscriptions.create": implement(deviceOps.create, (state, input) => {
     const known = state.weather.devices.find((device) => device.endpoint === input.endpoint);
     if (known !== undefined) return { data: known };
     const device = { id: input.id, endpoint: input.endpoint };
     state.weather.devices.push(device);
     return { data: device };
-  },
-  "push-subscriptions.delete": (state, input: { readonly id: string }) => {
+  }),
+  "push-subscriptions.delete": implement(deviceOps.delete, (state, input) => {
     state.weather.devices = state.weather.devices.filter((device) => device.id !== input.id);
     return { data: { id: input.id } };
-  },
+  }),
   "rain-notices.list": (state) => ({ data: { items: noticesOf(state, today(state)) } }),
-  "rain-notices.dismiss": (state, input: RainNoticeRef) => {
+  "rain-notices.dismiss": implement(noticeOps.dismiss, (state, input) => {
     const now = today(state);
     const home = state.weather.homeRegion;
     const plan = outdoorPlansOf({
@@ -207,7 +207,7 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       );
     state.weather.dismissed.push(`${plan.key}|${atOf(plan)}`);
     return { data: { ...notice, dismissed: true } };
-  },
+  }),
   "push-key": () => ({
     data: {
       publicKey:

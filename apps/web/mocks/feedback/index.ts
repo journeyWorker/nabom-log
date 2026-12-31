@@ -16,8 +16,6 @@ import {
   failureParts,
   parseQuery,
   type FeedbackReport,
-  type NewFeedbackReport,
-  type QueryRequest,
 } from "@nabom/contract";
 import {
   DEFAULT_ZONE,
@@ -28,7 +26,7 @@ import {
 } from "@nabom/domain";
 import { Result } from "effect";
 import { OWNER } from "../data/journal.ts";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { listOf } from "../query.ts";
 import { currentScenario } from "../scenario.ts";
 import { Failed } from "../schedule.ts";
@@ -39,9 +37,10 @@ export { seedFeedback };
 export type { FeedbackMockRow };
 
 const registry = AppSpec.collections["feedback-reports"].query;
+const reportOps = AppSpec.collections["feedback-reports"].operations;
 
 export const feedbackImplementations: Readonly<Record<string, Implementation>> = {
-  "feedback-reports.list": (state, input: QueryRequest) => {
+  "feedback-reports.list": implement(reportOps.list, (state, input) => {
     const parsed = parseQuery(registry, {
       ...input,
       sort: input.sort ?? [{ field: "createdAt", dir: "desc" }],
@@ -69,8 +68,8 @@ export const feedbackImplementations: Readonly<Record<string, Implementation>> =
         })),
       },
     };
-  },
-  "feedback-reports.create": (state, input: NewFeedbackReport) => {
+  }),
+  "feedback-reports.create": implement(reportOps.create, (state, input) => {
     if (currentScenario() === "tracker-unset")
       throw new Failed(
         failureParts(
@@ -110,5 +109,5 @@ export const feedbackImplementations: Readonly<Record<string, Implementation>> =
       issue: undefined,
     });
     return { data: report, scopes: [] };
-  },
+  }),
 };

@@ -5,6 +5,7 @@
  * a timer, so a restore goes on with the app closed).
  */
 import {
+  DataSpec,
   failureParts,
   type Import,
   ImportConflict,
@@ -15,7 +16,7 @@ import {
 import { countAdds, type CloudEvent } from "@nabom/domain";
 import { Result } from "effect";
 import { todayOf } from "../../src/shared/lib/dates.ts";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { currentScenario } from "../scenario.ts";
 import { Failed } from "../schedule.ts";
 import { getState, save } from "../store.ts";
@@ -42,8 +43,10 @@ const keepChunk = (id: string, text: string): void => {
   chunks.set(id, text);
   try {
     if (hasStorage()) localStorage.setItem(chunkKey(id), text);
-  } catch {
+  } catch (error) {
     // the file is larger than `localStorage` keeps: it stays in memory, which a reload loses
+    if (!(error instanceof DOMException && error.name === "QuotaExceededError"))
+      console.error("the mock could not keep the records of a preview", error);
   }
 };
 const findChunk = (id: string): string | undefined =>
@@ -219,18 +222,13 @@ export const previewOf = async (state: MockState, id: string, text: string): Pro
   return importView(state, row);
 };
 
-interface Apply {
-  readonly id: string;
-  readonly planDigest: string;
-  readonly confirmOtherAccount?: boolean;
-  readonly today: string;
-}
+const importOps = DataSpec.collections.imports.operations;
 
 export const importImplementations: Readonly<Record<string, Implementation>> = {
-  "imports.get": (state, input: { readonly id: string }) => ({
+  "imports.get": implement(importOps.get, (state, input) => ({
     data: importView(state, findImport(state, input.id)),
-  }),
-  "imports.apply": (state, input: Apply) => {
+  })),
+  "imports.apply": implement(importOps.apply, (state, input) => {
     const row = findImport(state, input.id);
     if (row.planDigest !== input.planDigest)
       throw new Failed(
@@ -275,8 +273,8 @@ export const importImplementations: Readonly<Record<string, Implementation>> = {
       row.chunks * RESTORE_STEP_MS + 50,
     );
     return { data: importView(state, row) };
-  },
-  "imports.delete": (state, input: { readonly id: string }) => {
+  }),
+  "imports.delete": implement(importOps.delete, (state, input) => {
     const row = findImport(state, input.id);
     advanceImports(state);
     if (row.state === "applying")
@@ -291,5 +289,5 @@ export const importImplementations: Readonly<Record<string, Implementation>> = {
     row.state = "closed";
     dropChunk(row.id);
     return { data: { id: row.id } };
-  },
+  }),
 };

@@ -1,7 +1,7 @@
 /** `exports.create` and `exports.get` on the mock server: an export is `pending` a few seconds, then it can be received (the server takes a few steps). */
-import { type Export, ExportNotFound, failureParts } from "@nabom/contract";
+import { DataSpec, type Export, ExportNotFound, failureParts } from "@nabom/contract";
 import { todayOf } from "../../src/shared/lib/dates.ts";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { currentScenario } from "../scenario.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
@@ -45,8 +45,10 @@ export const findExport = (state: MockState, id: string): ExportRow => {
   return row;
 };
 
+const exportOps = DataSpec.collections.exports.operations;
+
 export const exportImplementations: Readonly<Record<string, Implementation>> = {
-  "exports.create": (state, input: { readonly id: string }) => {
+  "exports.create": implement(exportOps.create, (state, input) => {
     const known = state.data.exports.find((each) => each.id === input.id);
     if (known !== undefined) return { data: exportView(state, known) };
     const now = Date.now();
@@ -58,8 +60,8 @@ export const exportImplementations: Readonly<Record<string, Implementation>> = {
     };
     state.data.exports.push(row);
     return { data: exportView(state, row) };
-  },
-  "exports.get": (state, input: { readonly id: string }) => ({
-    data: exportView(state, findExport(state, input.id)),
   }),
+  "exports.get": implement(exportOps.get, (state, input) => ({
+    data: exportView(state, findExport(state, input.id)),
+  })),
 };

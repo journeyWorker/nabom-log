@@ -9,7 +9,6 @@ import {
   InsightSpec,
   parseQuery,
   type FilterNode,
-  type QueryRequest,
 } from "@nabom/contract";
 import {
   CARD_PHOTOS,
@@ -26,7 +25,7 @@ import {
   type MonthInsight,
 } from "@nabom/domain";
 import { Result } from "effect";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
 import {
@@ -38,7 +37,7 @@ import {
   planFacts,
 } from "./facts.ts";
 
-const registry = InsightSpec.collections.insights.query;
+const { query: registry, operations } = InsightSpec.collections.insights;
 
 /** The most months a range may name. */
 const MAX_RANGE = 24;
@@ -179,7 +178,7 @@ const monthOf = (
 };
 
 export const insightImplementations: Readonly<Record<string, Implementation>> = {
-  "insights.list": (state: MockState, input: QueryRequest) => {
+  "insights.list": implement(operations.list, (state, input) => {
     const parsed = parseQuery(registry, {
       ...input,
       sort: input.sort ?? [{ field: "month", dir: "asc" }],
@@ -213,5 +212,5 @@ export const insightImplementations: Readonly<Record<string, Implementation>> = 
     const last = page.at(-1);
     if (rest.length <= query.limit || last === undefined) return { data: { items } };
     return { data: { items, nextCursor: encodeCursor(query.digest, [last, last]) } };
-  },
+  }),
 };

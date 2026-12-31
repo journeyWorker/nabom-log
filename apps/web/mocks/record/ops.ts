@@ -28,7 +28,7 @@ import {
   type RecordWorld,
 } from "@nabom/domain";
 import { Result } from "effect";
-import type { Implementation, Outcome } from "../outcome.ts";
+import { implement, type Implementation, type Outcome } from "../outcome.ts";
 import { listOf } from "../query.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
@@ -36,6 +36,9 @@ import type { MockState } from "../types.ts";
 const dayRegistry = RecordSpec.collections.days.query;
 const emotionRegistry = RecordSpec.collections.emotions.query;
 const photoRegistry = RecordSpec.collections.photos.query;
+const dayOps = RecordSpec.collections.days.operations;
+const emotionOps = RecordSpec.collections.emotions.operations;
+const photoOps = RecordSpec.collections.photos.operations;
 
 const parsed = (registry: Parameters<typeof parseQuery>[0], input: QueryRequest) => {
   const result = parseQuery(registry, input);
@@ -130,11 +133,6 @@ const run = (state: MockState, command: RecordCommand, subject: string, field: s
   return { world, scopes: [...scopes].sort() };
 };
 
-const impl =
-  <Input>(fn: (state: MockState, input: Input) => Outcome): Implementation =>
-  (state, input) =>
-    fn(state, input);
-
 const dayAnswer = ({ world, scopes }: Written, day: string): Outcome => ({
   data: world.days.get(day) ?? { day },
   scopes,
@@ -146,13 +144,8 @@ const emotionAnswer = ({ world, scopes }: Written, id: string): Outcome => {
   return { data: emotion, scopes };
 };
 
-interface DayWrite {
-  readonly id: string;
-  readonly today: string;
-}
-
 export const recordImplementations: Readonly<Record<string, Implementation>> = {
-  "days.list": impl((state, input: QueryRequest) => {
+  "days.list": implement(dayOps.list, (state, input) => {
     const page = listOf(
       state.record.days,
       (day) => ({ id: day.day, day: day.day }),
@@ -160,10 +153,10 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
     );
     return { data: { ...page, items: page.items.map(summaryOfDay) } };
   }),
-  "days.get": impl((state, input: { readonly id: string }) => ({
+  "days.get": implement(dayOps.get, (state, input) => ({
     data: state.record.days.find((day) => day.day === input.id) ?? { day: input.id },
   })),
-  "days.mood": impl((state, input: DayWrite & { readonly emotionId: string }) =>
+  "days.mood": implement(dayOps.mood, (state, input) =>
     dayAnswer(
       run(
         state,
@@ -174,13 +167,13 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "days.clear-mood": impl((state, input: DayWrite) =>
+  "days.clear-mood": implement(dayOps["clear-mood"], (state, input) =>
     dayAnswer(
       run(state, { kind: "clear-mood", day: input.id, today: input.today }, input.id, "/id"),
       input.id,
     ),
   ),
-  "days.line": impl((state, input: DayWrite & { readonly text: string }) =>
+  "days.line": implement(dayOps.line, (state, input) =>
     dayAnswer(
       run(
         state,
@@ -191,7 +184,7 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "days.diary": impl((state, input: DayWrite & { readonly text: string }) =>
+  "days.diary": implement(dayOps.diary, (state, input) =>
     dayAnswer(
       run(
         state,
@@ -202,7 +195,7 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
       input.id,
     ),
   ),
-  "days.memo": impl((state, input: DayWrite & { readonly text: string }) =>
+  "days.memo": implement(dayOps.memo, (state, input) =>
     dayAnswer(
       run(
         state,
@@ -214,126 +207,104 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
     ),
   ),
 
-  "emotions.list": impl((state, input: QueryRequest) => ({
+  "emotions.list": implement(emotionOps.list, (state, input) => ({
     data: listOf(
       state.record.emotions,
       (emotion) => ({ id: emotion.id, order: emotion.order }),
       parsed(emotionRegistry, input),
     ),
   })),
-  "emotions.create": impl(
-    (
-      state,
-      input: {
-        readonly id: string;
-        readonly name: string;
-        readonly emoji: string;
-        readonly today: string;
-      },
-    ) =>
-      emotionAnswer(
-        run(
-          state,
-          {
-            kind: "add-emotion",
-            id: input.id,
-            name: input.name,
-            emoji: input.emoji,
-            today: input.today,
-          },
-          input.id,
-          "/id",
-        ),
+  "emotions.create": implement(emotionOps.create, (state, input) =>
+    emotionAnswer(
+      run(
+        state,
+        {
+          kind: "add-emotion",
+          id: input.id,
+          name: input.name,
+          emoji: input.emoji,
+          today: input.today,
+        },
         input.id,
+        "/id",
       ),
+      input.id,
+    ),
   ),
-  "emotions.update": impl(
-    (
-      state,
-      input: {
-        readonly id: string;
-        readonly name?: string;
-        readonly emoji?: string;
-        readonly today: string;
-      },
-    ) =>
-      emotionAnswer(
-        run(
-          state,
-          {
-            kind: "revise-emotion",
-            id: input.id,
-            ...(input.name === undefined ? {} : { name: input.name }),
-            ...(input.emoji === undefined ? {} : { emoji: input.emoji }),
-            today: input.today,
-          },
-          input.id,
-          "/id",
-        ),
+  "emotions.update": implement(emotionOps.update, (state, input) =>
+    emotionAnswer(
+      run(
+        state,
+        {
+          kind: "revise-emotion",
+          id: input.id,
+          ...(input.name === undefined ? {} : { name: input.name }),
+          ...(input.emoji === undefined ? {} : { emoji: input.emoji }),
+          today: input.today,
+        },
         input.id,
+        "/id",
       ),
+      input.id,
+    ),
   ),
-  "emotions.hide": impl((state, input: DayWrite) =>
+  "emotions.hide": implement(emotionOps.hide, (state, input) =>
     emotionAnswer(
       run(state, { kind: "hide-emotion", id: input.id, today: input.today }, input.id, "/id"),
       input.id,
     ),
   ),
-  "emotions.show": impl((state, input: DayWrite) =>
+  "emotions.show": implement(emotionOps.show, (state, input) =>
     emotionAnswer(
       run(state, { kind: "show-emotion", id: input.id, today: input.today }, input.id, "/id"),
       input.id,
     ),
   ),
-  "emotions.delete": impl((state, input: DayWrite) =>
+  "emotions.delete": implement(emotionOps.delete, (state, input) =>
     emotionAnswer(
       run(state, { kind: "delete-emotion", id: input.id, today: input.today }, input.id, "/id"),
       input.id,
     ),
   ),
-  "emotions.reorder": impl(
-    (state, input: { readonly order: ReadonlyArray<string>; readonly today: string }) => {
-      const written = run(
-        state,
-        { kind: "reorder-emotions", order: input.order, today: input.today },
-        "order",
-        "/order",
-      );
-      const order = [...written.world.emotions.values()]
-        .toSorted((a, b) => a.order - b.order)
-        .map((each) => each.id);
-      return { data: { order }, scopes: written.scopes };
-    },
-  ),
+  "emotions.reorder": implement(emotionOps.reorder, (state, input) => {
+    const written = run(
+      state,
+      { kind: "reorder-emotions", order: input.order, today: input.today },
+      "order",
+      "/order",
+    );
+    const order = [...written.world.emotions.values()]
+      .toSorted((a, b) => a.order - b.order)
+      .map((each) => each.id);
+    return { data: { order }, scopes: written.scopes };
+  }),
 
-  "photos.list": impl((state, input: QueryRequest) => ({
+  "photos.list": implement(photoOps.list, (state, input) => ({
     data: listOf(
       state.record.photos,
       (photo) => ({ id: photo.id, day: photo.day }),
       parsed(photoRegistry, input),
     ),
   })),
-  "photos.attach": impl(
-    (state, input: DayWrite & { readonly day: string; readonly order?: number }) => {
-      const placed = input.order !== undefined && input.order <= Date.now() + PHOTO_ORDER_AHEAD_MS;
-      const written = run(
-        state,
-        {
-          kind: "attach-photo",
-          id: input.id,
-          day: input.day,
-          today: input.today,
-          ...(placed ? { order: input.order } : {}),
-        },
-        input.id,
-        "/day",
-      );
-      const photo = written.world.photos.get(input.id);
-      if (photo === undefined) throw new Error(`the write left no photo ${input.id}`);
-      return { data: photo, scopes: written.scopes };
-    },
-  ),
-  "photos.detach": impl((state, input: DayWrite) => ({
+  "photos.attach": implement(photoOps.attach, (state, input) => {
+    const placed = input.order !== undefined && input.order <= Date.now() + PHOTO_ORDER_AHEAD_MS;
+    const written = run(
+      state,
+      {
+        kind: "attach-photo",
+        id: input.id,
+        day: input.day,
+        today: input.today,
+        ...(placed ? { order: input.order } : {}),
+      },
+      input.id,
+      "/day",
+    );
+    const photo = written.world.photos.get(input.id);
+    if (photo === undefined) throw new Error(`the write left no photo ${input.id}`);
+    return { data: photo, scopes: written.scopes };
+  }),
+  "photos.detach": implement(photoOps.detach, (state, input) => ({
     data: { id: input.id },
     scopes: run(state, { kind: "detach-photo", id: input.id, today: input.today }, input.id, "/id")
       .scopes,

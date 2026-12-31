@@ -52,14 +52,17 @@ interface Draft {
   readonly data: unknown;
 }
 
+const moduleOf = (type: `${Draft["module"]}/${string}`): Draft["module"] =>
+  type.startsWith("schedule/") ? "schedule" : type.startsWith("routine/") ? "routine" : "record";
+
 const draft = (
-  type: string,
+  type: `${Draft["module"]}/${string}`,
   subjectKind: string,
   subjectId: string,
   occurredAt: string | undefined,
   data: unknown,
 ): Draft => ({
-  module: type.split("/")[0] as Draft["module"],
+  module: moduleOf(type),
   type,
   subjectKind,
   subjectId,

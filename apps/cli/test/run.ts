@@ -44,4 +44,4 @@ export const envelopeOf = (ran: Ran): unknown => {
 
 /** The `data` of an HTTP answer. */
 export const dataOf = (text: string): unknown =>
-  Schema.decodeUnknownSync(Schema.fromJsonString(Answer))(text).data;
+  Schema.decodeSync(Schema.fromJsonString(Answer))(text).data;

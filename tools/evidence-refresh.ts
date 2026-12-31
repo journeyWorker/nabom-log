@@ -98,7 +98,7 @@ const takeFromRun = (runId: string) => {
   )
     refuse(`HEAD ${head} is not on public main`);
 
-  const run = Schema.decodeUnknownSync(Run)(
+  const run = Schema.decodeSync(Run)(
     output(
       "gh",
       ["run", "view", runId, "-R", REPOSITORY, "--json", "status,conclusion,event,headSha,url"],

@@ -20,10 +20,8 @@ describe("the region table", () => {
     expect(decode({ text: "책방", region: "50110" })._tag).toBe("Success");
     for (const region of ["", "5011", "5011000000", "99999", "제주시"])
       expect(decode({ text: "책방", region })._tag, region).toBe("Failure");
-    expect(Schema.decodeUnknownResult(ChosenRegion)("11110")._tag).toBe("Success");
+    expect(Schema.decodeResult(ChosenRegion)("11110")._tag).toBe("Success");
     // what was written stays readable if the table changes: a code of five digits reads, the table or not
-    expect(Schema.decodeUnknownResult(Place)({ text: "책방", region: "99999" })._tag).toBe(
-      "Success",
-    );
+    expect(Schema.decodeResult(Place)({ text: "책방", region: "99999" })._tag).toBe("Success");
   });
 });

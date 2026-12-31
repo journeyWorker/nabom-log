@@ -51,7 +51,11 @@ export function KindCircle({
   readonly category: Category;
   readonly size?: number;
   readonly done?: boolean;
-  readonly landing?: { readonly tilt: number; readonly play: boolean };
+  readonly landing?: {
+    readonly tilt: number;
+    readonly play: boolean;
+    readonly onDrawn?: (() => void) | undefined;
+  };
   readonly className?: string;
 }) {
   const Drawing = ICON[category];
@@ -81,7 +85,7 @@ export function KindCircle({
           )
         ) : (
           <StickerPresence show={done}>
-            <StickerStick tilt={landing.tilt} play={landing.play}>
+            <StickerStick tilt={landing.tilt} play={landing.play} onDrawn={landing.onDrawn}>
               <StickerDisc
                 category={DONE_STICKER}
                 size={sticker}

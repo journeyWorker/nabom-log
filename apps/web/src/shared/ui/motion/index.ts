@@ -1,6 +1,7 @@
 export { Burst } from "./burst.tsx";
 export { PenArrowDraw } from "./pen-arrow.tsx";
 export { StickerPresence, StickerStick, tiltOf } from "./stick.tsx";
+export { useJustChanged } from "./use-just-changed.ts";
 export { Collapse } from "./collapse.tsx";
 export { Fade } from "./fade.tsx";
 export { ImageFade } from "./image-fade.tsx";

@@ -5,8 +5,7 @@ import type { StripLine } from "../model/derive.ts";
 import { RoutineDot } from "./routine-sticker.tsx";
 import { m } from "~/shared/i18n/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
-import { StickerPresence, StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
-import { useJustChanged } from "../model/use-just-changed.ts";
+import { StickerPresence, StickerStick, tiltOf, useJustChanged } from "~/shared/ui/motion/index.ts";
 
 /** The pale face and ring of a routine's color, the same rule as the circle of a plan or a to-do (`KindCircle`, D71): written whole so the classes are found. */
 const PALE: Readonly<Record<RoutineColor, string>> = {
@@ -77,7 +76,8 @@ export function RoutineMark({
 }) {
   const { routine, sticker, resting } = line;
   const stuck = sticker !== undefined;
-  const landed = useJustChanged(stuck) && stuck;
+  const [changed, drawn] = useJustChanged(stuck);
+  const landed = changed && stuck;
   const label = resting
     ? m.routine_row_resting({ name: routine.name })
     : locked
@@ -104,7 +104,11 @@ export function RoutineMark({
               <>
                 {!stuck && <RoutineCircle color={routine.color} ahead={locked} />}
                 <StickerPresence show={stuck}>
-                  <StickerStick tilt={tiltOf(sticker?.id ?? routine.id)} play={landed}>
+                  <StickerStick
+                    tilt={tiltOf(sticker?.id ?? routine.id)}
+                    play={landed}
+                    onDrawn={drawn}
+                  >
                     <RoutineDot
                       color={routine.color}
                       size={MARK}

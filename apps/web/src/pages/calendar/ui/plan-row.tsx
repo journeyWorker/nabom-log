@@ -8,8 +8,7 @@ import { cx } from "~/shared/lib/classes/index.ts";
 import { formatShort } from "~/shared/lib/dates.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { IconRepeat, PenArrow } from "~/shared/ui/art/index.ts";
-import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
-import { useJustChanged } from "../model/use-just-changed.ts";
+import { tiltOf, useJustChanged, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { SWIPE_DISTANCE, useRowGestures } from "../model/use-row-gestures.ts";
 import { BonusMark, destinationOf, PostponedMark, ToggleMark } from "./row-mark.tsx";
 
@@ -52,8 +51,8 @@ export function PlanRow({
   const moment = useBonusMoment(entry.early && entry.state === "done" ? [entry.key] : [], true);
   const canDefer = !bonus && entry.state === "open";
 
-  /* What was changed while the row was here: the sticker lands and the arrow is drawn on that row and no other. */
-  const justChanged = useJustChanged(entry.state);
+  /* What was just changed: the sticker lands and the arrow is drawn only on the row that was changed. */
+  const [justChanged, drawn] = useJustChanged(entry.state);
   const [previous, setPrevious] = useState(entry.state);
   const [drawnHere, setDrawnHere] = useState(false);
   const [erasing, setErasing] = useState(false);
@@ -113,7 +112,7 @@ export function PlanRow({
         )}
       >
         {bonus ? (
-          <BonusMark entry={entry} />
+          <BonusMark entry={entry} onDrawn={drawn} />
         ) : postponed || erasing ? (
           <PostponedMark entry={entry} variant={variant} animated={drawnHere} erasing={erasing} />
         ) : (
@@ -121,6 +120,7 @@ export function PlanRow({
             entry={entry}
             tilt={tilt}
             stick={justChanged && entry.state === "done"}
+            onDrawn={drawn}
             onToggle={gestures.guard(() => onToggle(entry))}
           />
         )}

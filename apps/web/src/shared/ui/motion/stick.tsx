@@ -15,9 +15,17 @@ export const tiltOf = (id: string): number => {
 const STICKER_REACH = 26;
 
 /** A sticker that is not landing: a plain tilted span, so a month of them costs no animation runtime. */
-function RestingSticker({ children, tilt }: { children: ReactNode; tilt: number }) {
+function RestingSticker({
+  children,
+  tilt,
+  onDrawn,
+}: {
+  children: ReactNode;
+  tilt: number;
+  onDrawn: (() => void) | undefined;
+}) {
   return (
-    <span className="inline-flex" style={{ transform: `rotate(${tilt}deg)` }}>
+    <span ref={onDrawn} className="inline-flex" style={{ transform: `rotate(${tilt}deg)` }}>
       {children}
     </span>
   );
@@ -27,10 +35,12 @@ function LandingSticker({
   children,
   tilt,
   burst,
+  onDrawn,
 }: {
   children: ReactNode;
   tilt: number;
   burst: boolean;
+  onDrawn: (() => void) | undefined;
 }) {
   const [scope, play] = useAnimate<HTMLSpanElement>();
   useLayoutEffect(() => {
@@ -40,7 +50,7 @@ function LandingSticker({
     return () => controls.stop();
   }, [play, scope, tilt]);
   return (
-    <span className="relative inline-flex">
+    <span ref={onDrawn} className="relative inline-flex">
       <span ref={scope} className="inline-flex" style={{ transform: "scale(1.25) rotate(-8deg)" }}>
         {children}
       </span>
@@ -54,27 +64,32 @@ function LandingSticker({
  * overshoots once and settles, and three pieces of honey and green fly off it (`Burst`, 300ms). The state is already
  * changed when this starts; the motion plays on top of it and never blocks input. `play` is read when the sticker is
  * first drawn: false (or reduced motion) draws it as it is. `burst` is false for a sticker that lands again where it
- * was pressed already (the calendar's cell, on coming back to it): the pieces belong to the press.
+ * was pressed already (the calendar's cell, on coming back to it): the pieces belong to the press. `onDrawn` is called
+ * once the sticker is on the page, landing or not: what asked for the drop lets go of it then (`useJustChanged`).
  */
 export function StickerStick({
   children,
   tilt,
   play,
   burst = true,
+  onDrawn,
 }: {
   children: ReactNode;
   tilt: number;
   play: boolean;
   burst?: boolean;
+  onDrawn?: (() => void) | undefined;
 }) {
   const reduce = useReducedMotion();
   const [landing] = useState(play && !reduce);
   return landing ? (
-    <LandingSticker tilt={tilt} burst={burst}>
+    <LandingSticker tilt={tilt} burst={burst} onDrawn={onDrawn}>
       {children}
     </LandingSticker>
   ) : (
-    <RestingSticker tilt={tilt}>{children}</RestingSticker>
+    <RestingSticker tilt={tilt} onDrawn={onDrawn}>
+      {children}
+    </RestingSticker>
   );
 }
 

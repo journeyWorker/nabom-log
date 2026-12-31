@@ -22,12 +22,15 @@ export function ToggleMark({
   entry,
   tilt,
   stick,
+  onDrawn,
   onToggle,
 }: {
   readonly entry: Entry;
   readonly tilt: number;
-  /** The row became 함 while it was on the screen: the sticker lands as it is first drawn. */
+  /** The row has just become 함: the sticker lands as it is first drawn. */
   readonly stick: boolean;
+  /** The sticker is on the page. */
+  readonly onDrawn?: (() => void) | undefined;
   readonly onToggle: () => void;
 }) {
   const done = entry.state === "done";
@@ -42,7 +45,7 @@ export function ToggleMark({
           category={entry.category}
           size={MARK}
           done={done}
-          landing={{ tilt, play: stick }}
+          landing={{ tilt, play: stick, onDrawn }}
         />
       </span>
     </Pressable>
@@ -86,9 +89,16 @@ export function PostponedMark({
 }
 
 /** A plan done before its day: the acorn, and the row opens its detail. */
-export function BonusMark({ entry }: { readonly entry: Entry }) {
+export function BonusMark({
+  entry,
+  onDrawn,
+}: {
+  readonly entry: Entry;
+  /** The acorn is on the page: a row that became 함 as it became this is drawn, and no sticker drops for it later. */
+  readonly onDrawn: () => void;
+}) {
   return (
-    <span role="img" aria-label={`${entry.title}, ${m.day_early()}`} className={AREA}>
+    <span ref={onDrawn} role="img" aria-label={`${entry.title}, ${m.day_early()}`} className={AREA}>
       <AcornSticker size={MARK} />
     </span>
   );

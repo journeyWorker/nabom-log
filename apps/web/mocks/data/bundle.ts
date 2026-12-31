@@ -63,11 +63,11 @@ export const bundleOf = async (state: MockState, createdAt: number): Promise<str
   const events = journalOf(state, createdAt, todayOf(new Date(createdAt))).map((entry) => {
     const event = toCloudEvent(entry);
     if (Result.isFailure(event)) throw new Error(event.failure);
-    return jsonText(event.success);
+    return Result.getOrThrow(jsonText(event.success));
   });
   return (
-    bundleHead({ exportedAt: createdAt, zone: DEFAULT_ZONE, owner: OWNER }) +
+    Result.getOrThrow(bundleHead({ exportedAt: createdAt, zone: DEFAULT_ZONE, owner: OWNER })) +
     events.join(",") +
-    bundleTail(snapshotOf(state), await photosOf(state))
+    Result.getOrThrow(bundleTail(snapshotOf(state), await photosOf(state)))
   );
 };

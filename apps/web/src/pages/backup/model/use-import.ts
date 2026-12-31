@@ -1,4 +1,6 @@
+import { Import } from "@nabom/contract";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Schema } from "effect";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   ApiError,
@@ -8,7 +10,6 @@ import {
   importUploadPath,
   send,
   uploadJson,
-  type Import,
 } from "~/shared/api/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
@@ -16,12 +17,16 @@ import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { openPack } from "~/shared/lib/zip.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { checkBundleFile, type Refusal } from "./check-file.ts";
+import { isBadPack, reportRequestFailure } from "./failures.ts";
+import { putAnswer } from "./put-answer.ts";
 import { EMPTY_TALLY, uploadPack, type PhotoTally } from "./restore-photos.ts";
 import { useStoredId } from "./stored-id.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** How often a restore under way is asked about again. */
 const POLL_MS = 1000;
+
+const decodeImport = Schema.decodeUnknownOption(Import);
 
 /** Why the screen is at the choice of a file when a file was chosen or one was open: what the person is told above the button. */
 export type Notice = Refusal | "uploadError" | "gone";
@@ -104,8 +109,8 @@ export const useImport = () => {
           return;
         }
         const next = newId("imp");
-        const preview = (await uploadJson(importUploadPath(next), checked.text)) as Import;
-        client.setQueryData(["imports.get", next], preview);
+        const preview = await uploadJson(importUploadPath(next), checked.text);
+        putAnswer(client, ["imports.get", next], decodeImport(preview));
         setPack(undefined);
         setTally(undefined);
         keep(next);
@@ -130,8 +135,12 @@ export const useImport = () => {
         setTally(
           await uploadPack({ ids: chosen.ids, read: chosen.read, onPhoto: setTally, signal }),
         );
-      } catch {
-        if (!signal.aborted) setTally({ ...EMPTY_TALLY, network: chosen.ids.length });
+      } catch (error) {
+        // stopped with the screen: nothing failed
+        if (!signal.aborted) {
+          reportRequestFailure("restore-photos", error);
+          setTally({ ...EMPTY_TALLY, network: chosen.ids.length });
+        }
       } finally {
         setSending(false);
         // the pictures are on the days now: the reads that drew them as missing are read again
@@ -147,7 +156,8 @@ export const useImport = () => {
       const chosen = { name: file.name, ids: opened.ids, read: opened.read };
       setPack(chosen);
       if (view.kind === "done") void sendPhotos(chosen);
-    } catch {
+    } catch (error) {
+      if (!isBadPack(error)) telemetry.exception(error, { failure: "restore-pack" });
       setPackError(true);
     }
   };
@@ -158,7 +168,7 @@ export const useImport = () => {
       setProblem(undefined);
       setAsking(true);
       try {
-        const applying = (await send(
+        const applying = await send(
           DATA_WRITES["imports.apply"],
           {
             id: held.id,
@@ -167,9 +177,9 @@ export const useImport = () => {
             today: todayOf(),
           },
           uuidv7(),
-        )) as Import;
+        );
         telemetry.track(Event.ImportApplied, {});
-        client.setQueryData(["imports.get", held.id], applying);
+        putAnswer(client, ["imports.get", held.id], decodeImport(applying));
       } catch (error) {
         if (error instanceof ApiError && error.code === "IMPORT_NOT_FOUND") void query.refetch();
         else if (error instanceof ApiError && error.code === "IMPORT_CONFLICT")

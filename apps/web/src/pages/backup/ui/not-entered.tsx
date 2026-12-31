@@ -2,19 +2,19 @@ import { Fade } from "~/shared/ui/motion/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { Card, Item } from "~/shared/ui/index.ts";
 
-const REASONS = {
+const REASONS: Readonly<Partial<Record<string, Say>>> = {
   "plugin-off": m.backup_import_reason_plugin_off,
   "newer-version": m.backup_import_reason_newer_version,
   "subject-exists": m.backup_import_reason_subject_exists,
   "subject-missing": m.backup_import_reason_subject_missing,
   "sticker-taken": m.backup_import_reason_sticker_taken,
-} as const satisfies Record<string, Say>;
+};
 
 /** The words for a reason a record is not entered; a reason this app has no words for is `그 밖의 기록`. */
 const reasonLabel = (reason: string): string =>
-  (Object.hasOwn(REASONS, reason)
-    ? REASONS[reason as keyof typeof REASONS]
-    : m.backup_import_reason_other)();
+  (
+    (Object.hasOwn(REASONS, reason) ? REASONS[reason] : undefined) ?? m.backup_import_reason_other
+  )();
 
 /**
  * `들어오지 않는 기록`: the records the account's own records do not let in (decisions D21: nothing is merged or

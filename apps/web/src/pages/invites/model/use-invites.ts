@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Option, Schema } from "effect";
 import { useEffect, useMemo, useRef } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
@@ -6,6 +7,11 @@ import { call, queryKeyOf } from "~/shared/api/index.ts";
 import { invitesList, type Invite } from "~/shared/api/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { usePendingRows } from "~/shared/outbox/index.ts";
+
+/** What a waiting invite write holds, as the device kept it: a make has the address, a cancel the id alone. */
+const decodeWaiting = Schema.decodeUnknownOption(
+  Schema.Struct({ id: Schema.String, email: Schema.optional(Schema.String) }),
+);
 
 /**
  * The invites the server has, with the person's own adds and cancels that have not gone yet applied on top, so a
@@ -32,7 +38,9 @@ export const useInvites = () => {
   const invites = useMemo((): ReadonlyArray<Invite> | undefined => {
     if (query.data === undefined) return undefined;
     return waiting.reduce<ReadonlyArray<Invite>>((list, row) => {
-      const input = row.input as { readonly id: string; readonly email?: string };
+      const decoded = decodeWaiting(row.input);
+      if (Option.isNone(decoded)) return list;
+      const input = decoded.value;
       if (row.operation === "invites.create")
         return list.some((invite) => invite.id === input.id)
           ? list

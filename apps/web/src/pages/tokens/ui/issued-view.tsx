@@ -1,8 +1,8 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
-import type { IssuedToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { Alert, Button, CopyButton } from "~/shared/ui/index.ts";
+import type { MadeToken } from "../model/use-tokens.ts";
 
 /**
  * The value of a token the person has just made, as Avara's copy field: the value on a quiet face, selectable, and the
@@ -15,7 +15,7 @@ export function IssuedView({
   onCopied,
   onClose,
 }: {
-  readonly issued: IssuedToken;
+  readonly issued: MadeToken;
   readonly onCopied: () => void;
   readonly onClose: () => void;
 }) {

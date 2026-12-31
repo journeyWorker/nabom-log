@@ -1,7 +1,7 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
-import type { IssuedToken, TokenMode } from "~/shared/api/index.ts";
+import type { TokenMode } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
@@ -17,7 +17,7 @@ import {
 } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { TokenFields } from "../model/drafts.ts";
-import { TokenFailure, useTokens } from "../model/use-tokens.ts";
+import { TokenFailure, useTokens, type MadeToken } from "../model/use-tokens.ts";
 import { IssuedView } from "./issued-view.tsx";
 
 const NAME_MAX = 20;
@@ -30,7 +30,7 @@ const NAME_MAX = 20;
  * browser's back, a reload) without having copied it asks once, and says what is lost.
  */
 export function TokenNewPage() {
-  const [issued, setIssued] = useState<IssuedToken | undefined>(undefined);
+  const [issued, setIssued] = useState<MadeToken | undefined>(undefined);
   return (
     <PageShell title={m.tokens_form_title()} fallback={{ to: "/settings/tokens" }}>
       {issued === undefined ? <NewForm onIssued={setIssued} /> : <Issued issued={issued} />}
@@ -39,7 +39,7 @@ export function TokenNewPage() {
 }
 
 /** The made token's value and, while it is not copied, the question before it is left. */
-function Issued({ issued }: { readonly issued: IssuedToken }) {
+function Issued({ issued }: { readonly issued: MadeToken }) {
   const [copied, setCopied] = useState(false);
   const leave = usePageBack();
   const { ask } = useLeaveAsk({
@@ -60,11 +60,11 @@ function Issued({ issued }: { readonly issued: IssuedToken }) {
   );
 }
 
-function NewForm({ onIssued }: { readonly onIssued: (issued: IssuedToken) => void }) {
+function NewForm({ onIssued }: { readonly onIssued: (issued: MadeToken) => void }) {
   const { create } = useTokens();
   const online = useOnline();
   /* a name typed on the list's last line is the name, over a draft of an earlier visit */
-  const { name: given } = useSearch({ strict: false }) as { name?: string };
+  const { name: given } = useSearch({ strict: false });
   const draft = usePageDraft({
     page: "token-new",
     schema: TokenFields,

@@ -10,13 +10,7 @@
 import { PHOTO_ORDER_AHEAD_MS } from "@nabom/domain";
 import { Duration, Effect } from "effect";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import {
-  afterDelay,
-  type BrowserOperationError,
-  nowMillis,
-  runBrowser,
-  tryPromise,
-} from "../runtime/index.ts";
+import { afterDelay, nowMillis, tryPromise } from "../runtime/index.ts";
 import { reportDeviceWriteFailure } from "../telemetry/index.ts";
 import {
   deviceStore,
@@ -29,12 +23,8 @@ import {
 } from "./db.ts";
 import { keepWithin } from "./keep-within.ts";
 import { placeOfAttach } from "./photo-line.ts";
+import { runTx } from "./photo-reads.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
-
-const runTx = <A>(effect: Effect.Effect<A, BrowserOperationError>): Promise<A> =>
-  runBrowser(
-    effect.pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
-  );
 
 /* the largest order this page has given */
 let lastGiven = 0;

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/journeyWorker/nabom-log/docs/cli/schemas/vocabulary-row.schema.json",
+  "title": "CLI 용어집 항목",
+  "description": "cli-design 팩이 읽는 CLI 옵션 이름·값 이름·개념 한 줄.",
+  "type": "object",
+  "required": ["id", "concept"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "valueName": { "type": "string", "minLength": 1 },
+    "concept": { "type": "string", "minLength": 1 }
+  }
+}

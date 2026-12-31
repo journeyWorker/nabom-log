@@ -26,7 +26,7 @@ B안과 전환 조건을 다룬다.
 
 ## 결정
 
-1. **런타임은 Cloudflare Workers 하나다.** Worker 하나(`nabom-log`)가 정적 에셋, `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class를 낸다. **2026-12-29에 하나를 더했다.** 운영의 `/assets/*`는 앞의 작은 Worker(`nabom-files`)가 준다. `nabom-log`는 D1 옆에서 돌도록 자리를 정해 두었고(`placement`), 그 설정이 정적 파일까지 그 지역을 거치게 했다. 파일 하나의 첫 바이트가 중앙값 371 ms에서 136 ms로 줄었다([잰 기록](../measurements/placement-latency.md#files)). 데이터를 다루는 것은 그대로 하나다.
+1. **런타임은 Cloudflare Workers 하나다.** Worker 하나(`nabom-log`)가 정적 에셋, `/v1/*`, `/api/auth/*`, `/mcp`, `scheduled`, Workflow class를 낸다. **2026-12-29에 하나를 더했다.** 운영의 `/assets/*`는 앞의 작은 Worker(`nabom-files`)가 준다. `nabom-log`는 D1 옆에서 돌도록 자리를 정해 두었고(`placement`), 그 설정이 정적 파일까지 그 지역을 거치게 했다. 파일 하나의 첫 바이트가 중앙값 371 ms에서 136 ms로 줄었다([잰 기록](../measurements/050-placement-latency.md#files)). 데이터를 다루는 것은 그대로 하나다.
 2. **무료로 시작한다.** 증분 0에서 대표 요청 세 개의 CPU p99를 잰다. 7 ms를 넘으면 Workers Paid로 간다.
 3. **Durable Object는 허용된 선택지다.** 지금은 쓰지 않는다. 한 사람의 쓰기를 직렬화하는 일은 D1의 유일 제약 재시도로 된다([0007](0007-d1-drizzle-storage.md)). 쓰게 되면 순서가 있다.
    1. 먼저 상태 없는 hint 채널이다. 사람별 객체가 hibernation이 되는 WebSocket을 쥐고 command 성공 뒤 head를 민다. 정본은 D1 그대로이고 pull이 hint라는 구조([0008](0008-sync-outbox-pwa.md))가 남는다.

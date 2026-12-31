@@ -6,7 +6,7 @@
 
 사용자의 요청(2026-11-25): 첨부할 이미지 수는 당장 제한하지 않는다. 대신 기기에서 미리 압축하거나 서버에서 Cloudflare의 이미지 기능으로 압축한다.
 
-프로토타입은 사진을 원본 크기의 base64로 localStorage에 넣었다. 몇 장이면 5 MB를 넘고 저장이 조용히 실패했다(`docs/reverse-spec/prototype-analysis.md` §6의 결함 목록).
+프로토타입은 사진을 원본 크기의 base64로 localStorage에 넣었다. 몇 장이면 5 MB를 넘고 저장이 조용히 실패했다(`docs/reverse-spec/000-prototype-analysis.md` §6의 결함 목록).
 
 이 ADR의 앞 판은 하루 1장과 아이폰만을 전제했다. 둘 다 바뀌었다. 사진은 몇 장이든 붙고, 기기는 Android와 iOS다.
 
@@ -29,7 +29,7 @@
 4. **형식은 JPEG 하나다.** 두 플랫폼이 모두 인코딩하는 형식이다.
 5. **파일 입력은 `accept="image/*"`다.** 여러 장을 한 번에 고른다. 파일 공급자가 선택한 파일을 놓기 전에 모든 바이트 읽기를 시작한다. MIME 타입이 비어 있어도 파일 헤더로 판별한다.
 6. **EXIF는 기기에서 지우고 서버가 확인한다.** 다시 인코딩했다고 EXIF가 없어지지는 않는다. WebKit의 canvas JPEG에는 Exif와 IPTC가 실린다. 그래서 웹이 다시 인코딩한 JPEG에서 APP 세그먼트(Exif·IPTC 등)를 잘라 내고 `checkJpeg`로 다시 검사한 뒤 올린다. 서버는 올라온 bytes의 앞부분에서 EXIF segment를 찾고, 있으면 `PHOTO_INVALID`로 거절한다. 서버가 지워 주지 않는다.
-7. **파일은 최대 세 장씩 동시에 올린다.** 웹에서 Uppy Core와 XHR Upload를 사용한다. 한 장마다 `POST /v1/photos` 한 번으로 multipart의 `id`, `image`, `thumbnail`, 각 SHA-256을 보낸다. 서버는 R2에 파일 두 개(`u/<owner>/p/<photoId>/<variant>.jpg`)를 쓰고 D1의 업로드 표에 한 행을 삽입한다. 이 경로에서는 저널 head를 읽거나 갱신하지 않으므로 [증분 0에서 측정한 command 쓰기 경합](../measurements/increment-0.md)이 발생하는 경로와 다르다.
+7. **파일은 최대 세 장씩 동시에 올린다.** 웹에서 Uppy Core와 XHR Upload를 사용한다. 한 장마다 `POST /v1/photos` 한 번으로 multipart의 `id`, `image`, `thumbnail`, 각 SHA-256을 보낸다. 서버는 R2에 파일 두 개(`u/<owner>/p/<photoId>/<variant>.jpg`)를 쓰고 D1의 업로드 표에 한 행을 삽입한다. 이 경로에서는 저널 head를 읽거나 갱신하지 않으므로 [증분 0에서 측정한 command 쓰기 경합](../measurements/010-increment-0.md)이 발생하는 경로와 다르다.
 8. **붙이기와 떼기는 다른 command다.** `POST /v1/photos/{id}/attach`에 `{ day }`, `POST /v1/photos/{id}/detach`. 이때 `record/PhotoAttached`, `record/PhotoRemoved` event가 생긴다. 이 command들은 outbox를 지난다([0008](0008-sync-outbox-pwa.md)). 한 사진은 한 날에만 붙는다.
 9. **읽기는 Worker가 내보낸다.** `GET /v1/photos/{id}/image`와 `GET /v1/photos/{id}/thumbnail`이 session과 주인을 확인한다. R2 bucket은 공개하지 않는다. 응답은 `Cache-Control: private, immutable`이고 service worker가 캐시한다. 그날의 사진과 순간 모음은 `QUERY /v1/photos`에 `{ "where": { "day": … } }`다([0003](0003-one-declaration-three-surfaces.md)).
 10. **메타를 저장하지 않는다.** 위치, 기기, 찍은 시각, 날씨를 저장하지 않는다. 저장하는 것은 id, 날짜, 순서, 크기, SHA-256이다.

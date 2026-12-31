@@ -91,6 +91,7 @@ function Picture({
 function DayPictures({
   date,
   picked,
+  onPickDone,
   thumbs,
   large,
   row,
@@ -99,6 +100,8 @@ function DayPictures({
   readonly date: LocalDate;
   /** The day photos were just chosen for, until the first of them is shown. */
   readonly picked: RefObject<LocalDate | undefined>;
+  /** The choice is no longer waited for: it is shown, or it was for another day. */
+  readonly onPickDone: () => void;
   readonly thumbs: boolean;
   readonly large: boolean;
   /** The line of the day's photos, `사진 추가` first in it. */
@@ -148,14 +151,14 @@ function DayPictures({
       return;
     }
     if (picked.current !== date) {
-      picked.current = undefined;
+      onPickDone();
       return;
     }
     const chosen = tiles.find(
       (tile) => !was.has(tile.id) && (tile.photo === undefined || tile.photo.waiting === true),
     );
     if (chosen === undefined) return;
-    picked.current = undefined;
+    onPickDone();
     bring(chosen.id, behavior, true);
   });
 
@@ -308,6 +311,9 @@ export function DayPhotoRow({
             key={date}
             date={date}
             picked={picked}
+            onPickDone={() => {
+              picked.current = undefined;
+            }}
             thumbs={thumbs}
             large={large}
             row={row}

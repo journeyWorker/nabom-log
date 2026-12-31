@@ -26,7 +26,7 @@ export function ToggleMark({
 }: {
   readonly entry: Entry;
   readonly tilt: number;
-  /** This render is the one where the row became 함: the sticker lands. */
+  /** The row became 함 while it was on the screen: the sticker lands as it is first drawn. */
   readonly stick: boolean;
   readonly onToggle: () => void;
 }) {

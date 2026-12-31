@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { DURATIONS, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 
@@ -14,8 +14,7 @@ export function useFollowPlaced(
   followed: () => void,
   lines: ReadonlyArray<Entry>,
 ): void {
-  const done = useRef(followed);
-  done.current = followed;
+  const done = useEffectEvent(followed);
   const reduce = useReducedMotion();
   const before = useRef<ReadonlySet<string> | undefined>(undefined);
   useEffect(() => {
@@ -29,7 +28,7 @@ export function useFollowPlaced(
     const row = document.querySelector<HTMLElement>(
       `[data-slot=day-scroll] [data-key="${CSS.escape(added.key)}"]`,
     );
-    done.current();
+    done();
     if (row === null) return;
     row.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
     row.dataset["arrived"] = "";

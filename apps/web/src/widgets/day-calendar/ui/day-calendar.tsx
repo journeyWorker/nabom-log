@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -150,7 +151,9 @@ export function DayCalendar(props: DayCalendarProps) {
   );
   /* the press is the same function at every render (the cells are drawn again only when what they show changed): it reads what the calendar was given last */
   const latest = useRef(props);
-  latest.current = props;
+  useLayoutEffect(() => {
+    latest.current = props;
+  });
   const press = useCallback((date: LocalDate): void => {
     const now = latest.current;
     if ((now.min !== undefined && date < now.min) || (now.max !== undefined && date > now.max))

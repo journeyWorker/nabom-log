@@ -28,7 +28,10 @@ export interface PlanRowProps {
 const ARROW_DRAW_SECONDS = 0.42 + 0.15;
 
 /** The pen arrow of the row, one of three wobbles picked from the row's key so it is the same arrow every time. */
-const variantOf = (key: string): 0 | 1 | 2 => (Math.abs(tiltOf(key)) % 3) as 0 | 1 | 2;
+const variantOf = (key: string): 0 | 1 | 2 => {
+  const rest = Math.abs(tiltOf(key)) % 3;
+  return rest === 0 ? 0 : rest === 1 ? 1 : 2;
+};
 
 /**
  * One line of the day: the mark (dotted place, sticker, pen arrow or acorn), the title with its tags (in the day's list,

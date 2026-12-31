@@ -1,4 +1,6 @@
+import { Export } from "@nabom/contract";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Schema } from "effect";
 import { useState } from "react";
 import {
   ApiError,
@@ -8,7 +10,6 @@ import {
   exportFilePath,
   exportsGet,
   send,
-  type Export,
   type ExportFile,
 } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
@@ -18,6 +19,8 @@ import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { usePendingPhotos } from "~/shared/outbox/index.ts";
+import { reportRequestFailure } from "./failures.ts";
+import { putAnswer } from "./put-answer.ts";
 import { useStoredId } from "./stored-id.ts";
 import { usePhotoPack } from "./use-photo-pack.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
@@ -36,6 +39,8 @@ export type ExportView =
   | { readonly kind: "ready"; readonly export: Export };
 
 const EXTENSIONS = { bundle: "json", calendar: "ics", someday: "ics" } as const;
+
+const decodeExport = Schema.decodeUnknownOption(Export);
 
 /**
  * The export of the person: asked for with a new id (the same id is the same export), read until it is ready, and
@@ -85,17 +90,14 @@ export const useExport = () => {
       setRequesting(true);
       setRequestError(false);
       try {
-        const created = (await send(
-          DATA_WRITES["exports.create"],
-          { id: next },
-          uuidv7(),
-        )) as Export;
+        const created = await send(DATA_WRITES["exports.create"], { id: next }, uuidv7());
         telemetry.track(Event.ExportRequested, {});
-        client.setQueryData(["exports.get", next], created);
+        putAnswer(client, ["exports.get", next], decodeExport(created));
         keep(next);
         setReceiveError(false);
         setReceived(new Set());
-      } catch {
+      } catch (error) {
+        reportRequestFailure("export-request", error);
         setRequestError(true);
       } finally {
         setRequesting(false);

@@ -1,4 +1,5 @@
 import { useRouter, type RouterHistory } from "@tanstack/react-router";
+import { Option, Schema } from "effect";
 import { useLayoutEffect, useRef, useState } from "react";
 import { REVIEW_OPENER, useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
@@ -7,7 +8,8 @@ import { openerState } from "~/shared/lib/opener-focus.ts";
 import { useDayStickers, type DaySticker } from "./use-day-stickers.ts";
 
 /** The five steps of the look back, in the order they come: what was done, the emotion, the line, the diary with the photos, the day's one card. */
-export type Step = "today" | "mood" | "line" | "diary" | "card";
+const STEPS = ["today", "mood", "line", "diary", "card"] as const;
+export type Step = (typeof STEPS)[number];
 
 export interface ReviewFlow {
   /** The reads that say where the flow begins have an answer: nothing is drawn of a step before. */
@@ -57,28 +59,21 @@ interface Closing {
 /** The position belongs to this visit, not to every visit to the same date. */
 const KEPT = "review";
 
-/** The steps in their order; a day with nothing stuck has no first. */
-const STEPS: ReadonlyArray<Step> = ["today", "mood", "line", "diary", "card"];
+/** A day with nothing stuck has no first step. */
 const WITHOUT_STICKERS = STEPS.slice(1);
-const isStep = (value: unknown): value is Step =>
-  typeof value === "string" && (STEPS as ReadonlyArray<string>).includes(value);
+
+const decodeKept = Schema.decodeUnknownOption(
+  Schema.Struct({
+    [KEPT]: Schema.Struct({
+      step: Schema.Literals(STEPS),
+      today: Schema.Boolean,
+      fresh: Schema.Boolean,
+    }),
+  }),
+);
 
 /** The position of the current entry survives reload and returning from another screen. */
-const keptAt = (state: object): At | undefined => {
-  const kept: unknown = KEPT in state ? (state as Record<string, unknown>)[KEPT] : undefined;
-  if (
-    typeof kept !== "object" ||
-    kept === null ||
-    !("step" in kept) ||
-    !("fresh" in kept) ||
-    !("today" in kept)
-  )
-    return undefined;
-  const { step, today, fresh } = kept;
-  return isStep(step) && typeof today === "boolean" && typeof fresh === "boolean"
-    ? { step, today, fresh }
-    : undefined;
-};
+const keptAt = (state: object): At | undefined => Option.getOrUndefined(decodeKept(state))?.[KEPT];
 
 function keepAt(history: RouterHistory, href: string, at: At, replace = false): void {
   if (replace)
@@ -121,7 +116,7 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   useLayoutEffect(() => () => closing.current?.letGo(), []);
   const [ready, setReady] = useState(false);
   const today = at?.today ?? stickers.length > 0;
-  const order = today ? STEPS : WITHOUT_STICKERS;
+  const order: ReadonlyArray<Step> = today ? STEPS : WITHOUT_STICKERS;
   const first = record.record.mood !== undefined ? "card" : today ? "today" : "mood";
   const step = at?.step ?? first;
   const failed = online && record.status === "error";

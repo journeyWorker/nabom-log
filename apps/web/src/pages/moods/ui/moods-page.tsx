@@ -1,6 +1,7 @@
 import { AnimatePresence } from "motion/react";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useRouter } from "@tanstack/react-router";
+import { Match } from "effect";
 import { useEffect, useRef, useState } from "react";
 import type { EmotionState } from "@nabom/domain";
 import { useEmotions } from "~/entities/day-record/index.ts";
@@ -67,14 +68,17 @@ export function MoodsPage() {
             fit
             className="px-margin pt-4 pb-1 [&>div]:flex [&>div]:flex-col [&>div]:gap-4"
           >
-            {status === "pending" && <Skeleton className="h-40 w-full" />}
-            {status === "error" && <ReadError onRetry={refetch} />}
-            {status === "success" && (
-              <EmotionList
-                focus={focus}
-                onAdd={(name) => setView({ kind: "form", name })}
-                onEdit={(emotion) => setView({ kind: "form", emotion })}
-              />
+            {Match.value(status).pipe(
+              Match.when("pending", () => <Skeleton className="h-40 w-full" />),
+              Match.when("error", () => <ReadError onRetry={refetch} />),
+              Match.when("success", () => (
+                <EmotionList
+                  focus={focus}
+                  onAdd={(name) => setView({ kind: "form", name })}
+                  onEdit={(emotion) => setView({ kind: "form", emotion })}
+                />
+              )),
+              Match.exhaustive,
             )}
           </Fade>
         </div>

@@ -68,7 +68,7 @@ export function EventWritePage() {
 function EventForm() {
   const { add, addSeries, remove, removeSeries } = useScheduleActions();
   const formId = useId();
-  const { title: given } = useSearch({ strict: false }) as { title?: string };
+  const { title: given } = useSearch({ strict: false });
   /* what is typed is kept on the device until the event is made: back, a reload or a fold does not take it, and leaving with it asks first; a title typed in the group's line is the title, over a draft of an earlier visit */
   const draft = usePageDraft({
     page: "write-event",

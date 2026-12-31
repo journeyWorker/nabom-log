@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { dateOf, formatShort } from "~/shared/lib/dates.ts";
@@ -20,32 +21,37 @@ export function ExportPage() {
   const online = useOnline();
   const { view } = exported;
   const requestError = exported.requestError ? m.backup_export_request_error() : undefined;
-  return (
-    <PageShell title={m.backup_export_title()} fallback={{ to: "/settings" }}>
-      <Fade face={view.kind} fit className="[&>div]:flex [&>div]:flex-col [&>div]:gap-4">
-        {view.kind === "loading" && <Skeleton aria-label={m.common_loading()} className="h-24" />}
-        {view.kind === "unreadable" && (
-          <ReadError title={m.backup_export_load_title()} onRetry={exported.retry} />
-        )}
-        {(view.kind === "none" || view.kind === "expired") && (
-          <>
-            {view.kind === "expired" ? (
-              <p role="status" className="text-body">
-                {m.backup_export_expired()}
-              </p>
-            ) : (
-              <p className="text-body text-muted-foreground">{m.backup_export_intro()}</p>
-            )}
-            <StartButton
-              label={m.backup_export_request()}
-              onClick={() => void exported.request()}
-              pending={exported.requesting}
-              online={online}
-              error={requestError}
-            />
-          </>
-        )}
-        {view.kind === "failed" && (
+  /* the line of an export that is not there to receive, and the button that asks for one */
+  const ask = (line: ReactNode): ReactNode => (
+    <>
+      {line}
+      <StartButton
+        label={m.backup_export_request()}
+        onClick={() => void exported.request()}
+        pending={exported.requesting}
+        online={online}
+        error={requestError}
+      />
+    </>
+  );
+  /* the state is the server's: one this app has no face for draws nothing */
+  const face = (): ReactNode => {
+    const { kind } = view;
+    switch (kind) {
+      case "loading":
+        return <Skeleton aria-label={m.common_loading()} className="h-24" />;
+      case "unreadable":
+        return <ReadError title={m.backup_export_load_title()} onRetry={exported.retry} />;
+      case "none":
+        return ask(<p className="text-body text-muted-foreground">{m.backup_export_intro()}</p>);
+      case "expired":
+        return ask(
+          <p role="status" className="text-body">
+            {m.backup_export_expired()}
+          </p>,
+        );
+      case "failed":
+        return (
           <>
             <div role="alert" className="flex flex-col gap-1">
               <p className="text-title font-bold">{m.backup_export_build_failed_title()}</p>
@@ -61,14 +67,16 @@ export function ExportPage() {
               error={requestError}
             />
           </>
-        )}
-        {view.kind === "pending" && (
+        );
+      case "pending":
+        return (
           <p role="status" className="flex items-center gap-3 text-body">
             <Spinner aria-hidden role="presentation" />
             {m.backup_export_pending()}
           </p>
-        )}
-        {view.kind === "ready" && (
+        );
+      case "ready":
+        return (
           <>
             {view.export.expiresAt !== undefined && (
               <p className="text-label text-muted-foreground">
@@ -133,7 +141,16 @@ export function ExportPage() {
             />
             {!online && <OfflineLine />}
           </>
-        )}
+        );
+      default:
+        kind satisfies never;
+        return null;
+    }
+  };
+  return (
+    <PageShell title={m.backup_export_title()} fallback={{ to: "/settings" }}>
+      <Fade face={view.kind} fit className="[&>div]:flex [&>div]:flex-col [&>div]:gap-4">
+        {face()}
       </Fade>
     </PageShell>
   );

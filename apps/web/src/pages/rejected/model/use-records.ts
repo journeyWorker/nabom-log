@@ -164,7 +164,7 @@ const viewOf = (
         ? "tomorrow"
         : "ready",
     thumbnail: extra.thumbnail,
-    photo: id === undefined || day === undefined ? undefined : { id, day: day as LocalDate },
+    photo: id === undefined || day === undefined ? undefined : { id, day },
     resending: extra.resending === true,
   };
 };

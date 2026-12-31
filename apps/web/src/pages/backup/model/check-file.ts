@@ -1,5 +1,7 @@
 import { BUNDLE_FORMAT } from "@nabom/domain";
 import { Result, Schema } from "effect";
+import { telemetry } from "~/shared/telemetry/index.ts";
+import { isUnreadableFile } from "./failures.ts";
 
 /**
  * The largest file a preview reads in one request: the server's own limit (`PREVIEW_MAX_BYTES` in
@@ -26,7 +28,8 @@ export const checkBundleFile = async (file: Blob): Promise<Checked> => {
   let text: string;
   try {
     text = await file.text();
-  } catch {
+  } catch (error) {
+    if (!isUnreadableFile(error)) telemetry.exception(error, { failure: "import-file" });
     return { kind: "refused", reason: "unreadable" };
   }
   const json = decodeJson(text);

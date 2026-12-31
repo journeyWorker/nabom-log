@@ -1,5 +1,6 @@
 import { Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
+import { Match } from "effect";
 import { useEffect, useRef, useState } from "react";
 import {
   REVIEW_OPENER,
@@ -115,63 +116,66 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
           className="mx-auto w-full max-w-40"
         />
         <StepperContent step={step} at={flow.position.of} className="flex-1">
-          {step === "today" && <TodayStep stickers={flow.stickers} />}
-          {step === "mood" && (
-            <Fade
-              face={
-                current !== undefined
-                  ? "mood"
-                  : emotions.status === "pending" && !unread
-                    ? "pending"
-                    : "error"
-              }
-              className="flex flex-1 [&>div]:flex [&>div]:flex-1 [&>div]:flex-col"
-            >
-              {current !== undefined ? (
-                <MoodStep
-                  choices={choices}
-                  current={current}
-                  pressed={pressed}
-                  onSelect={setPicked}
-                  onManage={() => void navigate({ to: "/moods" })}
-                  onClear={
-                    mood === undefined
-                      ? undefined
-                      : () => {
-                          setPicked(undefined);
-                          void actions.clearMood(date);
-                        }
-                  }
-                />
-              ) : emotions.status === "pending" && !unread ? (
-                <ReviewPending />
-              ) : (
-                <ErrorState
-                  title={m.record_faces_unread()}
-                  exit={{
-                    label: m.day_reload(),
-                    onClick: () => {
-                      emotions.refetch();
-                    },
-                  }}
-                />
-              )}
-            </Fade>
-          )}
-          {step === "line" && (
-            <LineStep date={date} emotion={chosen} held={day.record.line} online={online} />
-          )}
-          {step === "diary" && <DiaryStep date={date} online={online} />}
-          {step === "card" && (
-            <CardStep
-              emotion={chosen}
-              line={day.record.line}
-              diary={day.record.diary}
-              photos={photos.photos}
-              stickers={flow.stickers}
-              fresh={flow.fresh}
-              onGo={flow.go}
-            />
+          {Match.value(step).pipe(
+            Match.when("today", () => <TodayStep stickers={flow.stickers} />),
+            Match.when("mood", () => (
+              <Fade
+                face={
+                  current !== undefined
+                    ? "mood"
+                    : emotions.status === "pending" && !unread
+                      ? "pending"
+                      : "error"
+                }
+                className="flex flex-1 [&>div]:flex [&>div]:flex-1 [&>div]:flex-col"
+              >
+                {current !== undefined ? (
+                  <MoodStep
+                    choices={choices}
+                    current={current}
+                    pressed={pressed}
+                    onSelect={setPicked}
+                    onManage={() => void navigate({ to: "/moods" })}
+                    onClear={
+                      mood === undefined
+                        ? undefined
+                        : () => {
+                            setPicked(undefined);
+                            void actions.clearMood(date);
+                          }
+                    }
+                  />
+                ) : emotions.status === "pending" && !unread ? (
+                  <ReviewPending />
+                ) : (
+                  <ErrorState
+                    title={m.record_faces_unread()}
+                    exit={{
+                      label: m.day_reload(),
+                      onClick: () => {
+                        emotions.refetch();
+                      },
+                    }}
+                  />
+                )}
+              </Fade>
+            )),
+            Match.when("line", () => (
+              <LineStep date={date} emotion={chosen} held={day.record.line} online={online} />
+            )),
+            Match.when("diary", () => <DiaryStep date={date} online={online} />),
+            Match.when("card", () => (
+              <CardStep
+                emotion={chosen}
+                line={day.record.line}
+                diary={day.record.diary}
+                photos={photos.photos}
+                stickers={flow.stickers}
+                fresh={flow.fresh}
+                onGo={flow.go}
+              />
+            )),
+            Match.exhaustive,
           )}
         </StepperContent>
       </div>

@@ -19,7 +19,7 @@ import {
 } from "~/shared/ui/motion/index.ts";
 
 /** What stands in a message where a number goes, so the words around the numbers are known whatever order a language puts them in. */
-const SLOTS = ["\uE000", "\uE001"] as const;
+const SLOTS: readonly [string, string] = ["\uE000", "\uE001"];
 
 interface Part {
   readonly key: "done" | "postponed" | "bonus";
@@ -67,7 +67,7 @@ const partsOf = (summary: DaySummary, ahead: boolean): ReadonlyArray<Part> => [
 /** The message of a part with its numbers in it. */
 const sayPart = (part: Part): string =>
   part.text.replace(new RegExp(`[${SLOTS.join("")}]`, "g"), (slot) =>
-    String(part.numbers[SLOTS.indexOf(slot as (typeof SLOTS)[number])]),
+    String(part.numbers[SLOTS.indexOf(slot)]),
   );
 
 /** A piece of the line that is carried to its new place over `shift` when what is before it changes its length. */
@@ -88,7 +88,7 @@ function PartText({ part, shift }: { readonly part: Part; readonly shift: number
     <>
       {pieces.map((piece, index) => {
         if (piece === "") return null;
-        const slot = SLOTS.indexOf(piece as (typeof SLOTS)[number]);
+        const slot = SLOTS.indexOf(piece);
         const number = slot < 0 ? undefined : part.numbers[slot];
         return number === undefined ? (
           <Piece key={index} shift={shift}>
@@ -262,7 +262,7 @@ export function DaySummaryLine({
     /* a line that does not move is drawn again whole, so nothing of an earlier roll is left on it */
     epoch: 0,
     used: lastPersonMove(),
-    shift: DURATIONS.base as number,
+    shift: DURATIONS.base satisfies number as number,
     appear: [] as ReadonlyArray<string>,
     leaving: [] as ReadonlyArray<Leaving>,
   });

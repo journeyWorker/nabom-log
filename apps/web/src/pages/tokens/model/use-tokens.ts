@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Schema } from "effect";
 import {
   ApiError,
   call,
@@ -9,11 +10,18 @@ import {
   tokensCreate,
   tokensDelete,
   tokensList,
-  type IssuedToken,
   type TokenMode,
 } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
+
+/**
+ * What is read of a make's answer: the value, which is all the page shows. It is in this answer alone, so nothing else
+ * of the answer can turn it away.
+ */
+const MadeToken = Schema.Struct({ secret: Schema.String });
+export type MadeToken = typeof MadeToken.Type;
+const decodeMade = Schema.decodeUnknownSync(MadeToken);
 
 /** Why a make or a revoke did not go, as the message that says it with what to do next. */
 export class TokenFailure extends Error {
@@ -62,13 +70,11 @@ export const useTokens = () => {
     isError: query.isError,
     retry: () => void query.refetch(),
     /** Makes a token; the answer holds its value. It throws a {@link TokenFailure} that says why not. */
-    create: async (name: string, mode: TokenMode): Promise<IssuedToken> => {
+    create: async (name: string, mode: TokenMode): Promise<MadeToken> => {
       try {
-        const issued = (await send(
-          tokensCreate,
-          { id: newId("tok"), name, mode },
-          uuidv7(),
-        )) as IssuedToken;
+        const issued = decodeMade(
+          await send(tokensCreate, { id: newId("tok"), name, mode }, uuidv7()),
+        );
         void reread();
         return issued;
       } catch (error) {

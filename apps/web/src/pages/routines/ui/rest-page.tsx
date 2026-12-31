@@ -1,5 +1,6 @@
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { decideRoutine, type RoutineRefusal } from "@nabom/domain";
+import { Match } from "effect";
 import { useId, useState } from "react";
 import type { RestSearch } from "../model/rest-search.ts";
 import {
@@ -193,93 +194,96 @@ function RestForm() {
   return (
     <>
       <Fade face={status} fit>
-        {status === "pending" && <Skeleton className="h-24 w-full" />}
-        {status === "error" && <ReadError onRetry={refetch} />}
-        {status === "success" && (
-          <form
-            id={formId}
-            noValidate
-            className="flex flex-col gap-group"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void submit();
-            }}
-          >
-            <Tiles>
-              <Tile className="px-4 py-3">
-                <FieldSet className="gap-1">
-                  <FieldLabel className="text-caption font-normal text-muted-foreground">
-                    {m.routine_rest_routines()}
-                  </FieldLabel>
-                  <div className="flex flex-col">
-                    {listed.map((each) => (
-                      <RoutineChoice
-                        key={each.id}
-                        id={`${base}-${each.id}`}
-                        name={each.name}
-                        color={each.color}
-                        selected={chosen.includes(each.id)}
-                        onChange={(selected) => {
-                          keep({
-                            chosen: selected
-                              ? [...chosen, each.id]
-                              : chosen.filter((id) => id !== each.id),
-                          });
-                          setProblem(undefined);
-                        }}
-                      />
-                    ))}
+        {Match.value(status).pipe(
+          Match.when("pending", () => <Skeleton className="h-24 w-full" />),
+          Match.when("error", () => <ReadError onRetry={refetch} />),
+          Match.when("success", () => (
+            <form
+              id={formId}
+              noValidate
+              className="flex flex-col gap-group"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void submit();
+              }}
+            >
+              <Tiles>
+                <Tile className="px-4 py-3">
+                  <FieldSet className="gap-1">
+                    <FieldLabel className="text-caption font-normal text-muted-foreground">
+                      {m.routine_rest_routines()}
+                    </FieldLabel>
+                    <div className="flex flex-col">
+                      {listed.map((each) => (
+                        <RoutineChoice
+                          key={each.id}
+                          id={`${base}-${each.id}`}
+                          name={each.name}
+                          color={each.color}
+                          selected={chosen.includes(each.id)}
+                          onChange={(selected) => {
+                            keep({
+                              chosen: selected
+                                ? [...chosen, each.id]
+                                : chosen.filter((id) => id !== each.id),
+                            });
+                            setProblem(undefined);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </FieldSet>
+                </Tile>
+              </Tiles>
+              {/* the days, as a plan's time is: the choice at the top of the tile, and the days of a stretch as its lines under it */}
+              <Tiles>
+                <Tile>
+                  <div className="px-4 pt-3 pb-2">
+                    <Segmented
+                      aria-label={m.routine_rest_title()}
+                      value={span}
+                      onValueChange={change(setSpan)}
+                      options={[
+                        { value: "today", label: m.routine_rest_today() },
+                        { value: "range", label: m.routine_rest_range() },
+                      ]}
+                    />
                   </div>
-                </FieldSet>
-              </Tile>
-            </Tiles>
-            {/* the days, as a plan's time is: the choice at the top of the tile, and the days of a stretch as its lines under it */}
-            <Tiles>
-              <Tile>
-                <div className="px-4 pt-3 pb-2">
-                  <Segmented
-                    aria-label={m.routine_rest_title()}
-                    value={span}
-                    onValueChange={change(setSpan)}
-                    options={[
-                      { value: "today", label: m.routine_rest_today() },
-                      { value: "range", label: m.routine_rest_range() },
-                    ]}
-                  />
-                </div>
-                <Collapse show={span === "range"} duration="base">
-                  <div className="flex flex-col">
-                    <DateField
-                      label={m.routine_rest_start()}
-                      value={from}
-                      min={today}
-                      onChange={change((day: LocalDate) =>
-                        keep({
-                          from: day,
-                          ...(to !== undefined && to < day ? { to: undefined } : {}),
-                        }),
-                      )}
-                    />
-                    <DateField
-                      label={m.routine_rest_last()}
-                      value={to}
-                      min={from}
-                      onChange={change(setTo)}
-                      onClear={() => change(setTo)(undefined)}
-                    />
-                    <Collapse show={to === undefined} duration="base">
+                  <Collapse show={span === "range"} duration="base">
+                    <div className="flex flex-col">
                       <DateField
-                        label={m.routine_rest_review()}
-                        value={reviewOn}
-                        min={from}
-                        onChange={change(setReviewOn)}
+                        label={m.routine_rest_start()}
+                        value={from}
+                        min={today}
+                        onChange={change((day: LocalDate) =>
+                          keep({
+                            from: day,
+                            ...(to !== undefined && to < day ? { to: undefined } : {}),
+                          }),
+                        )}
                       />
-                    </Collapse>
-                  </div>
-                </Collapse>
-              </Tile>
-            </Tiles>
-          </form>
+                      <DateField
+                        label={m.routine_rest_last()}
+                        value={to}
+                        min={from}
+                        onChange={change(setTo)}
+                        onClear={() => change(setTo)(undefined)}
+                      />
+                      <Collapse show={to === undefined} duration="base">
+                        <DateField
+                          label={m.routine_rest_review()}
+                          value={reviewOn}
+                          min={from}
+                          onChange={change(setReviewOn)}
+                        />
+                      </Collapse>
+                    </div>
+                  </Collapse>
+                </Tile>
+              </Tiles>
+            </form>
+          )),
+          Match.exhaustive,
         )}
       </Fade>
       {status === "success" && (

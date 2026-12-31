@@ -15,12 +15,36 @@ import { TodoList, WRITE_SCHEDULE_OPENER } from "./todo-list.tsx";
 import { TodoPane } from "./todo-pane.tsx";
 
 /** What the place screen holds, from the address (`/someday/place?ids=…&p=…&d=…`): the to-dos in order, the plan they hang on and the day it opens on. */
-const heldOf = (search: { ids?: string; p?: string; d?: string; from?: string }) => ({
+const heldOf = (search: { ids?: string; p?: string; d?: string; from?: string | undefined }) => ({
   ids: (search.ids ?? "").split(",").filter((id) => id !== ""),
   parent: search.p,
   day: search.d,
   from: search.from,
 });
+
+/** What the open pane is to the tab. */
+interface Shown {
+  readonly placing: boolean;
+  /** The page of the column at the right; the place screen stands there when there is none. */
+  readonly page: Exclude<Pane, { readonly kind: "place" }> | undefined;
+  /** The to-do or the routine that is open, marked in the list. */
+  readonly todo?: string;
+  readonly routine?: string;
+}
+
+const shownOf = (pane: Pane | undefined): Shown => {
+  if (pane === undefined) return { placing: false, page: undefined };
+  switch (pane.kind) {
+    case "place":
+      return { placing: true, page: undefined };
+    case "todo":
+      return { placing: false, page: pane, todo: pane.id };
+    case "routine":
+      return { placing: false, page: pane, routine: pane.id };
+    case "routine-new":
+      return { placing: false, page: pane };
+  }
+};
 
 /**
  * The 할 일 tab: what is written before it has a day. The list is the main column (the two ways to write a plan with a
@@ -35,13 +59,9 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
   const navigate = useNavigate();
   const remember = useRememberOpener();
   useRestoreOpener();
-  const search = useSearch({ strict: false }) as {
-    ids?: string;
-    p?: string;
-    d?: string;
-    from?: string;
-  };
-  const held = pane?.kind === "place" ? heldOf(search) : heldOf({});
+  const search = useSearch({ strict: false });
+  const { placing, page, todo, routine } = shownOf(pane);
+  const held = heldOf(placing ? search : {});
   /* the day the hours show: the address's at first (a rain notice names its day), and what is pressed on the month after that */
   const today = todayOf();
   const [chosen, setChosen] = useState<LocalDate>(
@@ -64,18 +84,17 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
 
   const routines = (
     <RoutineGroup
-      selected={pane?.kind === "routine" ? pane.id : undefined}
+      selected={routine}
       onOpen={(id) => open({ to: "/someday/routines/$id", params: { id } }, id)}
       onAddNamed={(name) => open({ to: "/someday/routines/new", search: { name } })}
     />
   );
-  const placing = pane?.kind === "place";
   return (
     <Columns
       from="expanded"
       sideOpen={placing ? held.ids.length > 0 : pane !== undefined}
       side={
-        pane === undefined || pane.kind === "place" ? (
+        page === undefined ? (
           <PlacePane
             ids={held.ids}
             parent={held.parent}
@@ -86,14 +105,14 @@ export function TodoPage({ pane }: { readonly pane: Pane | undefined }) {
             onDay={setChosen}
           />
         ) : (
-          <TodoPane pane={pane} />
+          <TodoPane pane={page} />
         )
       }
     >
       <main aria-label={m.common_tab_todo()} className="flex flex-1 flex-col">
         <AppBar title={m.common_tab_todo()} />
         <TodoList
-          selected={pane?.kind === "todo" ? pane.id : undefined}
+          selected={todo}
           held={held.ids}
           routines={routines}
           onOpenTodo={(id) => open({ to: "/someday/$id", params: { id } }, id)}

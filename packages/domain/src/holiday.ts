@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { isCalendarDate, nextDay } from "./calendar.ts";
 
 /** One red day of the public holiday calendar: the day and the name the app shows beside it. */
@@ -55,7 +56,7 @@ interface Event {
 }
 
 /** The most days one event may cover: the longest real holiday is a few days, so a longer event is a mistake of the calendar and is not red. */
-export const MAX_EVENT_DAYS = 14;
+export const MAX_EVENT_SPAN = Duration.days(14);
 
 /** The red days an event covers: its start day to the day before its exclusive end, a one-day event being the common one. */
 const daysOf = (event: Event): ReadonlyArray<HolidayDay> => {
@@ -72,7 +73,7 @@ const daysOf = (event: Event): ReadonlyArray<HolidayDay> => {
   do {
     days.push({ on, name });
     on = nextDay(on);
-    if (days.length > MAX_EVENT_DAYS) return [];
+    if (days.length > Duration.toDays(MAX_EVENT_SPAN)) return [];
   } while (event.end !== undefined && on < event.end);
   return days;
 };

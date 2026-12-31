@@ -85,13 +85,17 @@ export const toCloudEvent = (row: JournalEntry): Result.Result<CloudEvent, strin
 export interface RestoredFact {
   readonly id: string;
   readonly module: string;
-  readonly fact: JournalFact;
+  readonly fact: JournalFact & { readonly type: `${string}/${string}` };
   readonly schemaVersion: number;
   readonly recordedAt: number;
   readonly actor: string;
 }
 
 const SOURCE = /^\/nabom-log\/([a-z]+)$/;
+
+/** Whether an event's type is one of the module's: `<module>/<Name>`. */
+const isTypeOf = (type: string, module: string): type is `${string}/${string}` =>
+  type.startsWith(`${module}/`);
 
 /**
  * The fact a CloudEvent was, for `owner` to take in: an actor that was the file's owner is `owner` now, the subject is
@@ -103,7 +107,8 @@ export const factOfCloudEvent = (
   owner: string,
 ): Result.Result<RestoredFact, string> => {
   const module = SOURCE.exec(event.source)?.[1];
-  if (module === undefined || !event.type.startsWith(`${module}/`))
+  const { type } = event;
+  if (module === undefined || !isTypeOf(type, module))
     return Result.fail(`the source and the type of ${event.id} do not agree`);
   const slash = event.subject.indexOf("/");
   if (slash <= 0) return Result.fail(`the subject of ${event.id} is <kind>/<id>`);
@@ -117,7 +122,7 @@ export const factOfCloudEvent = (
     recordedAt,
     actor: actorId === bundleOwner ? owner : actorId,
     fact: {
-      type: event.type,
+      type,
       subjectKind: event.subject.slice(0, slash),
       subjectId: event.subject.slice(slash + 1),
       occurredAt: event.nabomoccurredat,

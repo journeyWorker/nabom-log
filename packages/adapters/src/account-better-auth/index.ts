@@ -5,7 +5,7 @@ import { StoreFailed } from "@nabom/kernel";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { defineRelations, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
-import { Effect, Layer } from "effect";
+import { Duration, Effect, Layer } from "effect";
 import { authAccount, authSession, authUser, authVerification } from "./schema.ts";
 
 export interface AuthConfig {
@@ -41,8 +41,8 @@ const authRelations = defineRelations(
   }),
 );
 
-const THIRTY_DAYS = 60 * 60 * 24 * 30;
-const ONE_HOUR = 60 * 60;
+const SESSION_LIFETIME = Duration.days(30);
+const RENEW_AFTER = Duration.hours(1);
 
 /**
  * better-auth over the `auth_*` tables of the same D1 (ADR 0009). Google is the only way in. A session lasts thirty days
@@ -69,7 +69,10 @@ export const authOptionsOf = (config: AuthConfig) =>
         clientSecret: config.google.clientSecret,
       },
     },
-    session: { expiresIn: THIRTY_DAYS, updateAge: ONE_HOUR },
+    session: {
+      expiresIn: Duration.toSeconds(SESSION_LIFETIME),
+      updateAge: Duration.toSeconds(RENEW_AFTER),
+    },
     advanced: {
       useSecureCookies: config.baseURL.startsWith("https://"),
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },

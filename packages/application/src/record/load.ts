@@ -32,5 +32,7 @@ export const loadRecordFor = (
       case "detach-photo":
         yield* reader.upload(command.id);
         return yield* reader.photo(command.id);
+      default:
+        command satisfies never;
     }
   });

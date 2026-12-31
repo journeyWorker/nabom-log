@@ -1,8 +1,11 @@
 import { Result } from "effect";
 import type { RestoredFact } from "./bundle.ts";
+import type { RecordEvent } from "./record/events.ts";
 import { decodeRecordEvent } from "./record/replay.ts";
 import { DEFAULT_EMOTIONS } from "./record/state.ts";
+import type { RoutineEvent } from "./routine/events.ts";
 import { decodeRoutineEvent } from "./routine/replay.ts";
+import type { ScheduleEvent } from "./schedule/events.ts";
 import { decodeEvent as decodeScheduleEvent } from "./schedule/replay.ts";
 
 /** The plugins whose records a restore brings back. A record of any other plugin is not entered. */
@@ -42,6 +45,95 @@ interface Role {
 
 const key = (module: string, kind: string, id: string): string => `${module}:${kind}/${id}`;
 
+const scheduleRole = (module: string, event: ScheduleEvent): Role => {
+  const self = key(module, event.subject.kind, event.subject.id);
+  switch (event.type) {
+    case "schedule/ItemAdded":
+    case "schedule/SomedayAdded":
+    case "schedule/SeriesStarted":
+      return { creates: [self] };
+    case "schedule/ItemMoved":
+    case "schedule/OccurrenceMoved":
+      return { requires: [self], creates: [key(module, "plan-item", event.data.newId)] };
+    case "schedule/ItemDiscarded":
+      return { requires: [self], removes: [self] };
+    case "schedule/MoveChainReverted":
+      return { removes: event.data.removed.map((gone) => key(module, "plan-item", gone.id)) };
+    case "schedule/ListReordered":
+      // an order names rows and needs none of them: a name of no row is passed over where the list is drawn
+      return {};
+    case "schedule/ItemRevised":
+    case "schedule/ItemAttached":
+    case "schedule/ItemDetached":
+    case "schedule/ItemTimeRecorded":
+    case "schedule/OccurrenceTimeRecorded":
+    case "schedule/ItemDone":
+    case "schedule/ItemReopened":
+    case "schedule/SeriesRevised":
+    case "schedule/OccurrenceRevised":
+    case "schedule/SeriesEnded":
+    case "schedule/OccurrenceDone":
+    case "schedule/OccurrenceReopened":
+    case "schedule/OccurrenceExcluded":
+      return { requires: [self] };
+  }
+};
+
+const routineRole = (module: string, event: RoutineEvent): Role => {
+  const self = key(module, event.subject.kind, event.subject.id);
+  switch (event.type) {
+    case "routine/RoutineAdded":
+    case "routine/RestStarted":
+      return { creates: [self] };
+    case "routine/StickerPlaced":
+      return {
+        creates: [self],
+        requires: [key(module, "routine", event.data.routineId)],
+        takes: `${event.data.routineId}|${event.data.on}`,
+      };
+    case "routine/StickerRemoved":
+      return {
+        requires: [self],
+        removes: [self],
+        frees: `${event.data.routineId}|${event.data.on}`,
+      };
+    case "routine/RoutinesReordered":
+      return {};
+    case "routine/RoutineRevised":
+    case "routine/RoutineArchived":
+    case "routine/RestEnded":
+    case "routine/RestExtended":
+      return { requires: [self] };
+  }
+};
+
+const recordRole = (module: string, event: RecordEvent): Role => {
+  const self = key(module, event.subject.kind, event.subject.id);
+  switch (event.type) {
+    case "record/EmotionAdded":
+    case "record/PhotoAttached":
+      return { creates: [self] };
+    case "record/EmotionRevised":
+    case "record/EmotionHidden":
+    case "record/EmotionShown":
+    case "record/EmotionDeleted":
+      return { requires: [self] };
+    case "record/MoodSet":
+      return { requires: [key(module, "emotion", event.data.emotionId)] };
+    case "record/PhotoRemoved":
+      return { requires: [self], removes: [self] };
+    case "record/MoodCleared":
+    case "record/LineSet":
+    case "record/LineCleared":
+    case "record/DiarySaved":
+    case "record/DiaryCleared":
+    case "record/MemoSaved":
+    case "record/MemoCleared":
+    case "record/EmotionsReordered":
+      return {};
+  }
+};
+
 /** A record that cannot be read as the plugin's own event is a file that is not right: the reason is the file's. */
 export const roleOf = (restored: RestoredFact): Result.Result<Role, string> => {
   const { module, fact } = restored;
@@ -49,83 +141,16 @@ export const roleOf = (restored: RestoredFact): Result.Result<Role, string> => {
   if (module === "schedule") {
     const decoded = decodeScheduleEvent(fact);
     if (Result.isFailure(decoded)) return Result.fail(wrong(decoded.failure));
-    const event = decoded.success;
-    const self = key(module, event.subject.kind, event.subject.id);
-    switch (event.type) {
-      case "schedule/ItemAdded":
-      case "schedule/SomedayAdded":
-      case "schedule/SeriesStarted":
-        return Result.succeed({ creates: [self] });
-      case "schedule/ItemMoved":
-        return Result.succeed({
-          requires: [self],
-          creates: [key(module, "plan-item", event.data.newId)],
-        });
-      case "schedule/OccurrenceMoved":
-        return Result.succeed({
-          requires: [self],
-          creates: [key(module, "plan-item", event.data.newId)],
-        });
-      case "schedule/ItemDiscarded":
-        return Result.succeed({ requires: [self], removes: [self] });
-      case "schedule/MoveChainReverted":
-        return Result.succeed({
-          removes: event.data.removed.map((gone) => key(module, "plan-item", gone.id)),
-        });
-      case "schedule/ListReordered":
-        // an order names rows and needs none of them: a name of no row is passed over where the list is drawn
-        return Result.succeed({});
-      default:
-        return Result.succeed({ requires: [self] });
-    }
+    return Result.succeed(scheduleRole(module, decoded.success));
   }
   if (module === "routine") {
     const decoded = decodeRoutineEvent(fact);
     if (Result.isFailure(decoded)) return Result.fail(wrong(decoded.failure));
-    const event = decoded.success;
-    const self = key(module, event.subject.kind, event.subject.id);
-    switch (event.type) {
-      case "routine/RoutineAdded":
-      case "routine/RestStarted":
-        return Result.succeed({ creates: [self] });
-      case "routine/StickerPlaced":
-        return Result.succeed({
-          creates: [self],
-          requires: [key(module, "routine", event.data.routineId)],
-          takes: `${event.data.routineId}|${event.data.on}`,
-        });
-      case "routine/StickerRemoved":
-        return Result.succeed({
-          requires: [self],
-          removes: [self],
-          frees: `${event.data.routineId}|${event.data.on}`,
-        });
-      case "routine/RoutinesReordered":
-        return Result.succeed({});
-      default:
-        return Result.succeed({ requires: [self] });
-    }
+    return Result.succeed(routineRole(module, decoded.success));
   }
   const decoded = decodeRecordEvent(fact);
   if (Result.isFailure(decoded)) return Result.fail(wrong(decoded.failure));
-  const event = decoded.success;
-  const self = key(module, event.subject.kind, event.subject.id);
-  switch (event.type) {
-    case "record/EmotionAdded":
-    case "record/PhotoAttached":
-      return Result.succeed({ creates: [self] });
-    case "record/EmotionRevised":
-    case "record/EmotionHidden":
-    case "record/EmotionShown":
-    case "record/EmotionDeleted":
-      return Result.succeed({ requires: [self] });
-    case "record/MoodSet":
-      return Result.succeed({ requires: [key(module, "emotion", event.data.emotionId)] });
-    case "record/PhotoRemoved":
-      return Result.succeed({ requires: [self], removes: [self] });
-    default:
-      return Result.succeed({});
-  }
+  return Result.succeed(recordRole(module, decoded.success));
 };
 
 const DEFAULT_EMOTION_KEYS = DEFAULT_EMOTIONS.map((each) => key("record", "emotion", each.id));

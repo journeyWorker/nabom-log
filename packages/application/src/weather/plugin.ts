@@ -8,7 +8,7 @@ import {
 } from "@nabom/contract";
 import { dayOf, regionOf, weatherDays, type Region, type WeatherDay } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
-import { Clock, Effect, Layer, Semaphore } from "effect";
+import { Clock, Duration, Effect, Layer, Semaphore } from "effect";
 import { Background } from "../ports/background.ts";
 import { DayStarts } from "../ports/day-starts.ts";
 import { ForecastSource } from "../ports/forecast-source.ts";
@@ -17,11 +17,11 @@ import { OutdoorReader } from "../ports/outdoor-reader.ts";
 import { PushPublicKey, PushStore } from "../ports/push-store.ts";
 import { Weather } from "../ports/weather.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
-import { ensureUltra, refreshFor, ULTRA_READ_MAX_AGE_MS } from "./forecasts.ts";
+import { ensureUltra, refreshFor, ULTRA_READ_MAX_AGE } from "./forecasts.ts";
 import { noticesOf, type NoticeRow } from "./notices.ts";
 
 /** How long a place that was asked for is not asked for again, answered or not. */
-const ASK_AGAIN_AFTER_MS = 5 * 60_000;
+const ASK_AGAIN_AFTER = Duration.minutes(5);
 
 const dayRegistry = WeatherSpec.collections["weather-days"].query;
 
@@ -118,7 +118,7 @@ export const weather = (): Plugin<
         const now = yield* Clock.currentTimeMillis;
         const key = `${region.nx},${region.ny}`;
         const before = failedAt.get(key);
-        if (before !== undefined && now - before < ASK_AGAIN_AFTER_MS) return;
+        if (before !== undefined && now - before < Duration.toMillis(ASK_AGAIN_AFTER)) return;
         yield* background.run(
           gateOf(key).withPermit(
             Effect.gen(function* () {
@@ -141,7 +141,8 @@ export const weather = (): Plugin<
         found.linked &&
         found.ultraNow !== undefined &&
         found.ultra !== undefined &&
-        now - Math.min(found.ultraNow.takenAt, found.ultra.takenAt) <= ULTRA_READ_MAX_AGE_MS;
+        now - Math.min(found.ultraNow.takenAt, found.ultra.takenAt) <=
+          Duration.toMillis(ULTRA_READ_MAX_AGE);
 
       /** What is kept for a place: every forecast a day of it is made of. */
       const readOf = (region: Region) =>

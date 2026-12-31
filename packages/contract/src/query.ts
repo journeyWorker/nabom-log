@@ -174,7 +174,14 @@ const fieldCondition = (
             values: all,
           }));
         }
-        default:
+        case "$eq":
+        case "$ne":
+        case "$lt":
+        case "$lte":
+        case "$gt":
+        case "$gte":
+        case "$contains":
+        case "$startsWith":
           return Result.map(scalarOf(spec.type, operand, where), (scalar): FilterNode => ({
             kind: "compare",
             field,

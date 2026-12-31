@@ -10,17 +10,20 @@ import {
   parseUv,
   parseZones,
 } from "@nabom/domain";
-import { Effect, Layer, Result } from "effect";
+import { Duration, Effect, Layer, Result } from "effect";
 
 const HOST = "https://apis.data.go.kr/1360000";
 const ZONE_URL = "https://apis.data.go.kr/1360000/FcstZoneInfoService/getFcstZoneCd";
 
 /** What one call may cost: the short-term forecast of a grid is about 300 KB in two pages, so more is not the service's answer. */
 export interface ForecastLimits {
-  readonly timeoutMs: number;
+  readonly timeout: Duration.Duration;
   readonly maxBytes: number;
 }
-export const FORECAST_LIMITS: ForecastLimits = { timeoutMs: 10_000, maxBytes: 2 * 1024 * 1024 };
+export const FORECAST_LIMITS: ForecastLimits = {
+  timeout: Duration.seconds(10),
+  maxBytes: 2 * 1024 * 1024,
+};
 
 /** What takes a page: the Worker's `fetch`. `signal` ends the request, and the reading of its body, when the time is up. */
 export type FetchForecast = (
@@ -98,7 +101,7 @@ export const ForecastSourceKma = (
               .join("&");
             const url = `${path.startsWith("https:") ? path : `${HOST}/${path}`}?serviceKey=${encodeURIComponent(serviceKey)}&${query}`;
             const response = await fetchPage(url, {
-              signal: AbortSignal.timeout(limits.timeoutMs),
+              signal: AbortSignal.timeout(Duration.toMillis(limits.timeout)),
             });
             if (!response.ok) throw new Error(`the weather service answered ${response.status}`);
             return readBounded(response, limits.maxBytes);
@@ -107,7 +110,7 @@ export const ForecastSourceKma = (
           catch: (error) =>
             unavailable(
               error instanceof Error && error.name === "TimeoutError"
-                ? `the weather service did not answer in ${limits.timeoutMs} ms`
+                ? `the weather service did not answer in ${Duration.toMillis(limits.timeout)} ms`
                 : `the weather service could not be reached: ${
                     error instanceof Error
                       ? error.message

@@ -11,13 +11,13 @@ import {
   type RainNotice,
   regionOf,
 } from "@nabom/domain";
-import { Clock, Effect } from "effect";
+import { Clock, Duration, Effect } from "effect";
 import type { NoticeState } from "../ports/notice-store.ts";
 import { DayStarts } from "../ports/day-starts.ts";
 import { NoticeStore } from "../ports/notice-store.ts";
 import { OutdoorReader } from "../ports/outdoor-reader.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
-import { NOTICE_DAYS } from "./forecasts.ts";
+import { NOTICE_AHEAD } from "./forecasts.ts";
 
 /** A notice for one outdoor plan: what is expected, and what was done about it. */
 export interface NoticeRow {
@@ -68,7 +68,7 @@ export const noticesOf = Effect.fn("Weather.notices")(function* (owner: string) 
   const dayStart = yield* (yield* DayStarts).of(owner);
   // the person's today (D65): early in the morning before their day begins it is still yesterday
   const today = dayNowOf(now, dayStart);
-  const to = addDaysTo(today.day, NOTICE_DAYS);
+  const to = addDaysTo(today.day, Duration.toDays(NOTICE_AHEAD));
   const facts = yield* reader.read(owner, today.day, to);
   const home = yield* store.homeRegionOf(owner);
   const plans = outdoorPlansOf({ ...facts, from: today.day, to, home, dayStart });

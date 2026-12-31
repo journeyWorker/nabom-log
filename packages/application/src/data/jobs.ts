@@ -1,13 +1,13 @@
 import { ImportAdds, ImportCount } from "@nabom/contract";
 import { Day } from "@nabom/domain";
 import { StoreFailed } from "@nabom/kernel";
-import { Effect, Schema } from "effect";
+import { Duration, Effect, Schema } from "effect";
 import type { JobKind, JobRow } from "../ports/data-store.ts";
 
 /** A bundle and a restore's preview are kept for seven days (ADR 0014 decision 5 and 7). */
-export const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+export const SEVEN_DAYS = Duration.days(7);
 /** The weekly copy is kept for eight weeks. */
-export const EIGHT_WEEKS_MS = 56 * 24 * 60 * 60 * 1000;
+export const EIGHT_WEEKS = Duration.weeks(8);
 /**
  * What one run of the Cron does at most. A Worker invocation may make about a thousand subrequests (D1, R2, Workflows);
  * a person's copy costs about four, an expired job about five, so the three together stay well inside it. What a run

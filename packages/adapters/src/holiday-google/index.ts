@@ -1,5 +1,5 @@
 import { HolidaySource, HolidaySourceFailed } from "@nabom/application";
-import { Effect, Layer } from "effect";
+import { Duration, Effect, Layer } from "effect";
 
 /** Google's public holiday calendar of South Korea (`ko.south_korea#holiday@group.v.calendar.google.com`): no account, no key. */
 export const HOLIDAY_CALENDAR_URL =
@@ -7,10 +7,10 @@ export const HOLIDAY_CALENDAR_URL =
 
 /** What one day's fetch may cost: the real calendar is about 100 KB and answers in a second, so more is not the calendar. */
 export interface FetchLimits {
-  readonly timeoutMs: number;
+  readonly timeout: Duration.Duration;
   readonly maxBytes: number;
 }
-export const FETCH_LIMITS: FetchLimits = { timeoutMs: 10_000, maxBytes: 512 * 1024 };
+export const FETCH_LIMITS: FetchLimits = { timeout: Duration.seconds(10), maxBytes: 512 * 1024 };
 
 /** What takes the calendar: the Worker's `fetch`. `signal` ends the request, and the reading of its body, when the time is up. */
 export type FetchCalendar = (
@@ -54,7 +54,7 @@ export const HolidaySourceGoogle = (
   Layer.succeed(HolidaySource, {
     calendar: Effect.tryPromise({
       try: async (): Promise<string | undefined> => {
-        const signal = AbortSignal.timeout(limits.timeoutMs);
+        const signal = AbortSignal.timeout(Duration.toMillis(limits.timeout));
         const response = await fetchText(HOLIDAY_CALENDAR_URL, { signal });
         if (!response.ok) throw new Error(`the holiday calendar answered ${response.status}`);
         return readBounded(response, limits.maxBytes);
@@ -62,7 +62,7 @@ export const HolidaySourceGoogle = (
       catch: (error) =>
         failed(
           error instanceof Error && error.name === "TimeoutError"
-            ? `the holiday calendar did not answer in ${limits.timeoutMs} ms`
+            ? `the holiday calendar did not answer in ${Duration.toMillis(limits.timeout)} ms`
             : `the holiday calendar could not be taken: ${error instanceof Error ? error.message : String(error)}`,
         ),
     }).pipe(

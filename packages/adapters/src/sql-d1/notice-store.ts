@@ -2,7 +2,7 @@ import { D1Client } from "@effect/sql-d1/D1Client";
 import { type NoticeState, NoticeStore } from "@nabom/application";
 import { eq } from "drizzle-orm";
 import * as SQLiteD1Drizzle from "drizzle-orm/effect-d1";
-import { Effect, Layer } from "effect";
+import { Duration, Effect, Layer } from "effect";
 import { SqlD1 } from "./client.ts";
 import { storeFailed } from "./errors.ts";
 import { rainNotices } from "./schema/weather.ts";
@@ -10,7 +10,7 @@ import { rainNotices } from "./schema/weather.ts";
 /** D1 binds at most 100 values to a statement: a notice binds four. */
 const ROWS_PER_STATEMENT = 20;
 /** A notice is about a day within ten days: a row older than this can never be asked about again, and is dropped as others are written. */
-const KEPT_MS = 60 * 24 * 60 * 60 * 1000;
+const KEPT = Duration.days(60);
 
 /** The SQL facade of the rain notices that were sent or left where they are: a row for each, by the plan, its day and its time. */
 export const NoticeStoreD1 = (db: D1Database): Layer.Layer<NoticeStore> =>
@@ -52,7 +52,7 @@ export const NoticeStoreD1 = (db: D1Database): Layer.Layer<NoticeStore> =>
             },
           );
           const old = client.unsafe("DELETE FROM rain_notices WHERE updated_at < ?", [
-            now - KEPT_MS,
+            now - Duration.toMillis(KEPT),
           ]);
           yield* client.batch([...inserts, old]).pipe(Effect.mapError(failed("keep the notices")));
         }),

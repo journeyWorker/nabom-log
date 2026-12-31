@@ -201,13 +201,14 @@ export interface Folded {
   readonly example: ReadonlyArray<string>;
 }
 
+const isFields = (value: unknown): value is Readonly<Record<string, Schema.Top>> =>
+  isRecord(value) && Object.values(value).every(Schema.isSchema);
+
 /** The input of `operation` as the arguments of the command of `route`. */
 export const foldInput = (operation: ContractOperation, routePath: string): Folded => {
   const { input } = operation.spec;
   const declared: Readonly<Record<string, Schema.Top>> =
-    "fields" in input && isRecord(input.fields)
-      ? (input.fields as Readonly<Record<string, Schema.Top>>)
-      : {};
+    "fields" in input && isFields(input.fields) ? input.fields : {};
   const params = [...routePath.matchAll(/\{(\w+)\}/g)].flatMap((match) => match[1] ?? []);
   const fields: Record<string, OptionSchema> = {};
   const operands: Array<AnyOperand> = [];

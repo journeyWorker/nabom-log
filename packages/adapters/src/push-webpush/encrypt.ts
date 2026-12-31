@@ -57,9 +57,10 @@ export const encryptPush = async (
   let asPrivate: CryptoKey;
   let salt: Uint8Array<ArrayBuffer>;
   if (ephemeral === undefined) {
-    const pair = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, [
+    const pair = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, [
       "deriveBits",
-    ])) as CryptoKeyPair;
+    ]);
+    if (!("publicKey" in pair)) throw new RangeError("an ECDH key is a pair");
     const raw = await crypto.subtle.exportKey("raw", pair.publicKey);
     if (!(raw instanceof ArrayBuffer)) throw new RangeError("a raw key is bytes");
     asPublic = new Uint8Array(raw);

@@ -1,14 +1,13 @@
 import { issueBody, issueTitle, labelsOf, markerOf } from "@nabom/domain";
-import { Clock, Effect } from "effect";
+import { Clock, Duration, Effect } from "effect";
 import { FeedbackStore } from "../ports/feedback-store.ts";
 import { IssueTracker } from "../ports/issue-tracker.ts";
 import { JobStarter } from "../ports/job-starter.ts";
 
-const HOUR_MS = 60 * 60 * 1000;
 /** A report the runner left `received` for an hour has no runner (it was never started, or it ended without a word): start one. */
-const RECEIVED_IDLE_MS = HOUR_MS;
+const RECEIVED_IDLE = Duration.hours(1);
 /** A report the runner gave up on is tried again after half a day: the Cron that finds it runs once a day. */
-const FAILED_IDLE_MS = 12 * HOUR_MS;
+const FAILED_IDLE = Duration.hours(12);
 /** What one run of the Cron starts at most: a Worker may make about a thousand subrequests. */
 export const FEEDBACK_RESUME_LIMIT = 50;
 
@@ -83,7 +82,11 @@ export const resumeFeedback = Effect.fn("App.resumeFeedback")(function* (
   const store = yield* FeedbackStore;
   const starter = yield* JobStarter;
   const now = yield* Clock.currentTimeMillis;
-  const rows = yield* store.stalled(now - RECEIVED_IDLE_MS, now - FAILED_IDLE_MS, limit);
+  const rows = yield* store.stalled(
+    now - Duration.toMillis(RECEIVED_IDLE),
+    now - Duration.toMillis(FAILED_IDLE),
+    limit,
+  );
   for (const row of rows) yield* starter.start({ owner: row.owner, id: row.id, kind: "feedback" });
   return rows.length;
 });

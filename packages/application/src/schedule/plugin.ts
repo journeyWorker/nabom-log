@@ -8,7 +8,7 @@ import {
 } from "@nabom/contract";
 import { type Command, decide, faceOf, occurrencesBetween, spanDays } from "@nabom/domain";
 import { InputInvalid, type Plugin } from "@nabom/kernel";
-import { Effect, Layer } from "effect";
+import { Duration, Effect, Layer } from "effect";
 import { AckSink } from "../ports/ack.ts";
 import { keyOf, viaOf } from "../ports/key.ts";
 import { Schedule } from "../ports/schedule.ts";
@@ -24,7 +24,7 @@ const seriesRegistry = ScheduleSpec.collections["plan-series"].query;
 const orderRegistry = ScheduleSpec.collections["list-orders"].query;
 
 /** The most days one expansion covers: a month and its edges, with room; not a way to ask for the calendar's whole history. */
-const MAX_EXPAND_DAYS = 400;
+const MAX_EXPAND = Duration.days(400);
 
 /** The `schedule` plugin: plan items and their chains, someday, monthly repeats and their occurrences. */
 export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore | DayStarts> => ({
@@ -281,9 +281,10 @@ export const schedule = (): Plugin<"schedule", Schedule, ScheduleStore | DayStar
         }),
         "plan-series.expand": Effect.fn("Schedule.expand")(function* (call, input) {
           const days = spanDays(input.from, input.to);
-          if (days < 0 || days > MAX_EXPAND_DAYS)
+          const most = Duration.toDays(MAX_EXPAND);
+          if (days < 0 || days > most)
             return yield* new InputInvalid({
-              message: `from is not after to, and they are at most ${MAX_EXPAND_DAYS} days apart`,
+              message: `from is not after to, and they are at most ${most} days apart`,
               field: "/to",
             });
           const { series, overrides } = yield* store.repeatsBetween(

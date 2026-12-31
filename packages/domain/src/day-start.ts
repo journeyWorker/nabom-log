@@ -1,5 +1,5 @@
 import { TZDate } from "@date-fns/tz";
-import { Schema } from "effect";
+import { Duration, Schema } from "effect";
 import { DEFAULT_ZONE } from "./bundle.ts";
 import { todayIn } from "./calendar.ts";
 
@@ -10,7 +10,7 @@ export type DayStart = typeof DayStart.Type;
 /** A day begins at six in the morning until the person chooses another hour (D65). */
 export const DEFAULT_DAY_START: DayStart = 6;
 
-const HOUR_MS = 3_600_000;
+const HOUR = Duration.hours(1);
 
 /**
  * The day a person is in at the instant `epochMs`: the calendar day of Korean time that many hours earlier, so that the
@@ -18,7 +18,7 @@ const HOUR_MS = 3_600_000;
  * on records stay the calendar dates they were; only what "today" is moves.
  */
 export const dayOf = (epochMs: number, dayStart: number): string =>
-  todayIn(DEFAULT_ZONE, epochMs - dayStart * HOUR_MS);
+  todayIn(DEFAULT_ZONE, epochMs - dayStart * Duration.toMillis(HOUR));
 
 /**
  * That day, and how many minutes into it the instant is, counted from its calendar midnight: a minute after midnight

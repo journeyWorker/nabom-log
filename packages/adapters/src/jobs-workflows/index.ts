@@ -1,13 +1,13 @@
 import { type JobRef, JobStarter } from "@nabom/application";
 import { StoreFailed } from "@nabom/kernel";
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Duration, Effect, Layer } from "effect";
 
 /** The Workflow binding as the Worker has it: the one call this adapter makes. */
 export interface JobWorkflow {
   readonly create: (options: { readonly id: string; readonly params: JobRef }) => Promise<unknown>;
 }
 
-const HOUR_MS = 60 * 60 * 1000;
+const HOUR = Duration.hours(1);
 const encoder = new TextEncoder();
 
 const hex = (digest: ArrayBuffer): string =>
@@ -24,7 +24,8 @@ export const JobStarterWorkflows = (workflow: JobWorkflow): Layer.Layer<JobStart
     JobStarter.of({
       start: Effect.fn("JobStarterWorkflows.start")(function* (job) {
         const now = yield* Clock.currentTimeMillis;
-        const seed = encoder.encode(`${job.owner}|${job.id}|${Math.floor(now / HOUR_MS)}`);
+        const hour = Math.floor(now / Duration.toMillis(HOUR));
+        const seed = encoder.encode(`${job.owner}|${job.id}|${hour}`);
         const id = yield* Effect.tryPromise({
           try: () => crypto.subtle.digest("SHA-256", seed),
           catch: () => new StoreFailed({ message: "make the id of a job's run" }),

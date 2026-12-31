@@ -3,7 +3,7 @@
  * `Error` level (a defect of an operation, a route that failed, a cron step that gave up) is also an `$exception` event
  * posted to PostHog's capture endpoint, with the stack, the id of the request it was in (`request_id`, the one the
  * client's answer carries as `meta.requestId`) and the operation it belonged to. The posting is a plain `fetch`, kept
- * alive past the answer with `waitUntil`; a failed post is dropped (it must not be a second error). It holds no
+ * alive past the answer with `waitUntil`; a failed post is only a warning (it must not be a second error). It holds no
  * person's words: the message of a defect is the library's, never the request's body, and is cut to 500 characters.
  */
 import { Cause, Logger, References } from "effect";
@@ -75,18 +75,25 @@ export const exceptionEventOf = (config: PostHogConfig, report: ExceptionReport)
   },
 });
 
+/**
+ * Reporting an error must never be an error: a post that fails is warned of in Workers Logs, where the line it was about
+ * already is. The warning goes to the console and not to the app's logger, whose `Error` lines are reported here.
+ */
+const post = async (config: PostHogConfig, report: ExceptionReport): Promise<void> => {
+  try {
+    await config.send(`${config.host}/capture/`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(exceptionEventOf(config, report)),
+    });
+  } catch (error) {
+    console.warn({ message: "an exception report was not posted", error: String(error) });
+  }
+};
+
 /** Posts the exception. */
 export const reportException = (config: PostHogConfig, report: ExceptionReport): void => {
-  config.waitUntil(
-    // failure-policy: reporting an error must never be an error: a post that fails is dropped, the line is in Workers Logs
-    config
-      .send(`${config.host}/capture/`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(exceptionEventOf(config, report)),
-      })
-      .catch(() => undefined),
-  );
+  config.waitUntil(post(config, report));
 };
 
 /** The reporter of a deployed Worker, or `undefined` without a key (the dev server and a test report nothing). */

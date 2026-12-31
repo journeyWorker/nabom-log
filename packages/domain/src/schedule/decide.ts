@@ -354,10 +354,13 @@ const occurrenceOf = (world: World, seriesId: string, date: string): SeriesState
 
 const subjectOfSeries = (seriesId: string) => seriesRef(seriesId);
 
-const decideOccurrence = (
-  world: World,
-  command: Command & { readonly kind: `occurrence-${string}` },
-): Decision => {
+/** The commands on one occurrence; `occurrence-revise` is a change of the repeat (`decideSeries`). */
+type OccurrenceCommand = Exclude<
+  Extract<Command, { readonly kind: `occurrence-${string}` }>,
+  { readonly kind: "occurrence-revise" }
+>;
+
+const decideOccurrence = (world: World, command: OccurrenceCommand): Decision => {
   const found = occurrenceOf(world, command.seriesId, command.date);
   if (typeof found === "string") return refused(found);
   const override: OverrideState | undefined = world.overrides.get(
@@ -436,8 +439,6 @@ const decideOccurrence = (
       if (blocked !== undefined) return refused(blocked);
       return accepted(revert(key, { kind: "date", on: command.date }, chain, command.correction));
     }
-    default:
-      return refused("missing");
   }
 };
 
@@ -509,7 +510,12 @@ export const decide = (world: World, command: Command): Decision => {
       return decideSeries(world, command);
     case "reorder-list":
       return decideListOrder(world, command);
-    default:
+    case "occurrence-complete":
+    case "occurrence-record-time":
+    case "occurrence-reopen":
+    case "occurrence-exclude":
+    case "occurrence-move":
+    case "occurrence-revert-move":
       return decideOccurrence(world, command);
   }
 };

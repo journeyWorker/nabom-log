@@ -68,16 +68,17 @@ const byDayOf = (text: string): Result.Result<RecurrenceRule["byDay"], string> =
   const days: Array<RecurrenceRule["byDay"][number]> = [];
   for (const each of text.split(",")) {
     const match = WEEKDAY_PART.exec(each);
-    if (match === null)
+    const weekday = WEEKDAYS.find((code) => code === match?.[2]);
+    if (match === null || weekday === undefined)
       return failed(
         /^[+-]?5/.test(each)
           ? "there is no fifth weekday: the last one is -1"
           : `${each} is not a weekday: MO TU WE TH FR SA SU, with 1 to 4 or -1 before it for the nth`,
       );
-    const [, ordinal, weekday] = match;
+    const [, ordinal] = match;
     days.push({
       ...(ordinal === undefined ? {} : { ordinal: Number(ordinal) }),
-      weekday: weekday as WeekdayCode,
+      weekday,
     });
   }
   return Result.succeed(days);

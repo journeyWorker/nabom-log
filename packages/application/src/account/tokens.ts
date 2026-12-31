@@ -1,19 +1,17 @@
 import type { AccessToken, IssuedToken } from "@nabom/contract";
 import { todayIn } from "@nabom/domain";
-import { Effect } from "effect";
+import { Duration, Effect } from "effect";
 import { sha256Hex } from "../hash.ts";
 import type { TokenRow } from "../ports/token-store.ts";
 
 /** Every value of an access token begins with this, so that a leaked one is found by it. */
 export const TOKEN_PREFIX = "nbm_";
 /** A token lasts ninety days from the day it was made; using it does not extend it. */
-export const TOKEN_DAYS = 90;
+export const TOKEN_LIFETIME = Duration.days(90);
 /** A person has at most this many tokens that are not past their day. */
 export const TOKEN_LIMIT = 5;
-const DAY_MS = 24 * 60 * 60 * 1000;
-export const TOKEN_LIFETIME_MS = TOKEN_DAYS * DAY_MS;
 /** How long before its day a token is shown as `expiring`. */
-const EXPIRING_MS = 7 * DAY_MS;
+const EXPIRING = Duration.days(7);
 /** The letters of a value shown in a list. */
 const SHOWN = 8;
 
@@ -50,7 +48,11 @@ export const viewOf = (row: TokenRow, now: number): AccessToken => ({
   expiresOn: todayIn("UTC", row.expiresAt),
   ...(row.lastUsedOn === undefined ? {} : { lastUsedOn: row.lastUsedOn }),
   state:
-    now >= row.expiresAt ? "expired" : now >= row.expiresAt - EXPIRING_MS ? "expiring" : "active",
+    now >= row.expiresAt
+      ? "expired"
+      : now >= row.expiresAt - Duration.toMillis(EXPIRING)
+        ? "expiring"
+        : "active",
 });
 
 export const issuedOf = (row: TokenRow, secret: string, now: number): IssuedToken => ({

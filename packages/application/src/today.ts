@@ -1,6 +1,6 @@
 import { dayOf, spanDays, todayIn } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
-import { Clock, Effect } from "effect";
+import { Clock, Duration, Effect } from "effect";
 import type { DayStartsShape } from "./ports/day-starts.ts";
 
 /**
@@ -12,7 +12,7 @@ import type { DayStartsShape } from "./ports/day-starts.ts";
  * day each rule judges it by (a plan is done on that day, a postponement cannot go before it, a sticker is for a day that
  * had come by it). A write is found out for a day too late only by the rules, with the state it meets.
  */
-const AHEAD_DAYS = 1;
+const MAX_AHEAD = Duration.days(1);
 
 /**
  * The device's "today" is checked against the person's own day (D65: it changes at the hour they chose). The day the person
@@ -30,7 +30,7 @@ export const checkToday = Effect.fn("Today.check")(function* (
   const now = yield* Clock.currentTimeMillis;
   if (today <= todayIn("UTC", now)) return;
   const day = dayOf(now, yield* days.of(owner));
-  if (spanDays(day, today) > AHEAD_DAYS)
+  if (spanDays(day, today) > Duration.toDays(MAX_AHEAD))
     return yield* new InputInvalid({
       message:
         "today is more than a day ahead of the day you are in: check the clock of the device",

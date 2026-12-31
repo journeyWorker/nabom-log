@@ -1,6 +1,6 @@
-import { previousDay, RECORD_RETENTION_DAYS, todayIn, weekdayOf } from "@nabom/domain";
+import { previousDay, RECORD_RETENTION, todayIn, weekdayOf } from "@nabom/domain";
 import { StoreFailed, StoreUnavailable } from "@nabom/kernel";
-import { Cause, Clock, Effect } from "effect";
+import { Cause, Clock, Duration, Effect } from "effect";
 import { Blobs } from "../ports/blobs.ts";
 import { DataStore, type JobRow } from "../ports/data-store.ts";
 import { JobStarter } from "../ports/job-starter.ts";
@@ -125,9 +125,6 @@ export const runDaily = Effect.fn("Data.runDaily")(function* (limits: DailyLimit
     }
   }
   // what a command answered is kept 90 days (architecture 4.2): the answers past them go, a batch a day until none is left
-  const keys = yield* store.expireKeys(
-    now - RECORD_RETENTION_DAYS * 24 * 60 * 60 * 1000,
-    keysLimit,
-  );
+  const keys = yield* store.expireKeys(now - Duration.toMillis(RECORD_RETENTION), keysLimit);
   return { expired, resumed: open.length, backups, keys };
 });

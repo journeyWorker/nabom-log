@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { addDaysTo, compareDays } from "../calendar.ts";
 import { feelsLike } from "./feel.ts";
 import type {
@@ -17,7 +18,7 @@ import type {
 import { liveUltra, overlayUltra } from "./ultra.ts";
 
 /** The days the weather is given for: today and the ten after it (the mid-term forecast reaches the tenth after the 18:00 issue). */
-export const WEATHER_DAYS = 11;
+export const WEATHER_SPAN = Duration.days(11);
 
 const key = (on: string, hour: number): string => `${on}T${String(hour).padStart(2, "0")}`;
 
@@ -131,7 +132,8 @@ export const weatherDays = (input: {
   const live = input.nowMs === undefined ? sources : liveUltra(sources, input.nowMs);
   const all = overlayUltra(short?.hours ?? [], live);
   const days: Array<WeatherDay> = [];
-  for (let ahead = 0; ahead < WEATHER_DAYS; ahead += 1) {
+  const span = Duration.toDays(WEATHER_SPAN);
+  for (let ahead = 0; ahead < span; ahead += 1) {
     const on = addDaysTo(today, ahead);
     const hours = all.filter((hour) => hour.on === on);
     if (hours.length > 0) {

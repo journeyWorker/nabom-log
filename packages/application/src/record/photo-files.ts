@@ -1,13 +1,13 @@
 import { PhotoConflict, PhotoInvalid, PhotoNotFound, PhotoTooLarge } from "@nabom/contract";
 import { checkJpeg, PHOTO_MAX_BYTES, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Duration, Effect, Layer } from "effect";
 import { sha256Hex as sha256Of } from "../hash.ts";
 import { Blobs } from "../ports/blobs.ts";
 import { PhotoFiles, type PhotoVariant } from "../ports/photo-files.ts";
 import { RecordStore } from "../ports/record-store.ts";
 
 /** How long an upload may wait to be put on a day before it is taken away. */
-export const UNATTACHED_MS = 24 * 60 * 60 * 1000;
+export const UNATTACHED = Duration.days(1);
 /** The most uploads one sweep takes, so it stays inside what a scheduled run may do. */
 const SWEEP_BATCH = 100;
 
@@ -85,12 +85,13 @@ export const PhotoFilesService: Layer.Layer<PhotoFiles, never, RecordStore | Blo
       }),
       sweepUploads: Effect.gen(function* () {
         const now = yield* Clock.currentTimeMillis;
-        const stale = yield* store.staleUploads(now - UNATTACHED_MS, SWEEP_BATCH);
+        const before = now - Duration.toMillis(UNATTACHED);
+        const stale = yield* store.staleUploads(before, SWEEP_BATCH);
         let swept = 0;
         for (const upload of stale) {
           // the row is taken first, by a statement that holds only while the upload is still unattached: one put on a day
           // since the list was read is left whole, files and all
-          if (!(yield* store.claimUpload(upload.owner, upload.id, now - UNATTACHED_MS))) continue;
+          if (!(yield* store.claimUpload(upload.owner, upload.id, before))) continue;
           yield* blobs.delete(photoKey(upload.owner, upload.id, "image"));
           yield* blobs.delete(photoKey(upload.owner, upload.id, "thumbnail"));
           swept += 1;

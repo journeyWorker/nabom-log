@@ -10,11 +10,13 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { Script } from "node:vm";
 import { afterAll, describe, expect, test } from "vite-plus/test";
 import { checkMessages, compile } from "../i18n-check.ts";
 
@@ -89,15 +91,29 @@ describe("i18n-paraglide: what the compiler lets through is stopped by the check
     const outdir = join(web, "src/shared/i18n/paraglide");
     const files = ["runtime.js", "runtime.d.ts", "messages/ko.js", "messages/_index.js"];
     expect(compile(web)).toEqual([]);
-    const before = files.map((file) => readFileSync(join(outdir, file), "utf8"));
-    // the runtime the page of a real-browser test runs is a classic script, which has no `import.meta`
-    expect(before[0]).not.toContain("import.meta");
     const dist = mkdtempSync(join(scratchRoot, "dist-"));
-    execFileSync(join(ROOT, "node_modules/.bin/vp"), ["build", "--outDir", dist, "--emptyOutDir"], {
-      cwd: web,
-      stdio: "pipe",
-      env: { ...process.env, NODE_ENV: "production" },
-    });
-    expect(files.map((file) => readFileSync(join(outdir, file), "utf8"))).toEqual(before);
+    // the page of a real-browser test runs the runtime in a classic script, built by `bun build`: it has to parse as one
+    const probe = join(dist, "probe.js");
+    const classic = join(dist, "classic.js");
+    writeFileSync(
+      probe,
+      `import * as runtime from ${JSON.stringify(join(outdir, "runtime.js"))};\nglobalThis.runtime = runtime;\n`,
+    );
+    execFileSync(
+      "bun",
+      ["build", probe, "--outfile", classic, "--target=browser", "--format=iife"],
+      { stdio: "pipe" },
+    );
+    expect(() => new Script(readFileSync(classic, "utf8"))).not.toThrow();
+    // a compile that changes nothing writes nothing: a file written again has a new time, whatever its bytes
+    const written = () =>
+      files.map((file) => statSync(join(outdir, file), { bigint: true }).mtimeNs);
+    const before = written();
+    execFileSync(
+      join(ROOT, "node_modules/.bin/vp"),
+      ["build", "--outDir", join(dist, "site"), "--emptyOutDir"],
+      { cwd: web, stdio: "pipe", env: { ...process.env, NODE_ENV: "production" } },
+    );
+    expect(written()).toEqual(before);
   }, 120_000);
 });

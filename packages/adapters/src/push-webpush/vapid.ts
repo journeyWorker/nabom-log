@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { importPrivateKey, toBase64Url } from "./keys.ts";
 
 export interface VapidKeys {
@@ -10,8 +11,8 @@ export interface VapidKeys {
 }
 
 /** A token is reused for an hour per push service, and is good for two: the service never gets one about to end. */
-export const TOKEN_REUSE_SECONDS = 60 * 60;
-export const TOKEN_LIFETIME_SECONDS = 2 * 60 * 60;
+export const TOKEN_REUSE = Duration.hours(1);
+export const TOKEN_LIFETIME = Duration.hours(2);
 
 const encoder = new TextEncoder();
 const header = toBase64Url(encoder.encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
@@ -35,7 +36,7 @@ export const vapidSigner = (keys: VapidKeys) => {
         encoder.encode(
           JSON.stringify({
             aud: audience,
-            exp: nowSeconds + TOKEN_LIFETIME_SECONDS,
+            exp: nowSeconds + Duration.toSeconds(TOKEN_LIFETIME),
             sub: keys.subject,
           }),
         ),
@@ -51,7 +52,7 @@ export const vapidSigner = (keys: VapidKeys) => {
       );
       signed = {
         token: `${input}.${toBase64Url(signature)}`,
-        reuseUntil: nowSeconds + TOKEN_REUSE_SECONDS,
+        reuseUntil: nowSeconds + Duration.toSeconds(TOKEN_REUSE),
       };
       tokens.set(audience, signed);
     }

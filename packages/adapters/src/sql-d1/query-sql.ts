@@ -42,31 +42,25 @@ const escapeLike = (text: string): string =>
 
 const like = (column: SQL, pattern: string): SQL => sql`${column} LIKE ${pattern} ESCAPE '\\'`;
 
+type CompareOperator = Extract<FilterNode, { readonly kind: "compare" }>["operator"];
+
+/** The SQL of each comparison of a column with one value. */
+const COMPARISONS = {
+  $eq: (column, value) => eq(column, value),
+  $ne: (column, value) => ne(column, value),
+  $lt: (column, value) => lt(column, value),
+  $lte: (column, value) => lte(column, value),
+  $gt: (column, value) => gt(column, value),
+  $gte: (column, value) => gte(column, value),
+  $contains: (column, value) => like(column, `%${escapeLike(String(value))}%`),
+  $startsWith: (column, value) => like(column, `${escapeLike(String(value))}%`),
+} satisfies Record<CompareOperator, (column: SQL, value: string | number) => SQL>;
+
 /** One condition of the filter, every value a bound parameter. `undefined` is "no condition" (an empty `and`). */
 const conditionOf = (columns: Columns, node: FilterNode): SQL | undefined => {
   switch (node.kind) {
-    case "compare": {
-      const column = columnOf(columns, node.field);
-      const value = bound(node.value);
-      switch (node.operator) {
-        case "$eq":
-          return eq(column, value);
-        case "$ne":
-          return ne(column, value);
-        case "$lt":
-          return lt(column, value);
-        case "$lte":
-          return lte(column, value);
-        case "$gt":
-          return gt(column, value);
-        case "$gte":
-          return gte(column, value);
-        case "$contains":
-          return like(column, `%${escapeLike(String(value))}%`);
-        case "$startsWith":
-          return like(column, `${escapeLike(String(value))}%`);
-      }
-    }
+    case "compare":
+      return COMPARISONS[node.operator](columnOf(columns, node.field), bound(node.value));
     case "member": {
       const column = columnOf(columns, node.field);
       const values = node.values.map(bound);
@@ -84,6 +78,9 @@ const conditionOf = (columns: Columns, node: FilterNode): SQL | undefined => {
       const inner = conditionOf(columns, node.node);
       return inner === undefined ? undefined : not(inner);
     }
+    default:
+      node satisfies never;
+      return undefined;
   }
 };
 

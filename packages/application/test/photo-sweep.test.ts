@@ -1,9 +1,9 @@
-import { Clock, Effect, Layer, ManagedRuntime } from "effect";
+import { Clock, Duration, Effect, Layer, ManagedRuntime } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { Blobs, type BlobsShape } from "../src/ports/blobs.ts";
 import { PhotoFiles } from "../src/ports/photo-files.ts";
 import { RecordStore, type RecordStoreShape } from "../src/ports/record-store.ts";
-import { PhotoFilesService, UNATTACHED_MS } from "../src/record/photo-files.ts";
+import { PhotoFilesService, UNATTACHED } from "../src/record/photo-files.ts";
 
 /** A store that knows only what the sweep asks of it; anything else is a bug of the test. */
 const storeOf = (stale: ReadonlyArray<{ owner: string; id: string }>, claimed: boolean) => {
@@ -62,7 +62,7 @@ const sweepWith = (store: RecordStoreShape, blobs: BlobsShape) => {
     .runPromise(
       Effect.gen(function* () {
         return yield* (yield* PhotoFiles).sweepUploads;
-      }).pipe(Effect.provideService(Clock.Clock, clockAt(UNATTACHED_MS * 3))),
+      }).pipe(Effect.provideService(Clock.Clock, clockAt(Duration.toMillis(UNATTACHED) * 3))),
     )
     .finally(() => runtime.dispose());
 };

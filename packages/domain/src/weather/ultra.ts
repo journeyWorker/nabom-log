@@ -1,11 +1,11 @@
+import { Duration } from "effect";
 import { addDaysTo } from "../calendar.ts";
 import type { ShortHour, UltraForecast, UltraNow } from "./model.ts";
 import { latestNcstBase, latestUltraBase } from "./schedule.ts";
 
-/** How old an observation (hours) and an ultra-short-term forecast may be and still be put over the short-term forecast: older says less than the next short-term issue will. */
-export const NCST_MAX_AGE_HOURS = 2;
-export const ULTRA_MAX_AGE_HOURS = 3;
-const HOUR_MS = 3_600_000;
+/** How old an observation and an ultra-short-term forecast may be and still be put over the short-term forecast: older says less than the next short-term issue will. */
+export const NCST_MAX_AGE = Duration.hours(2);
+export const ULTRA_MAX_AGE = Duration.hours(3);
 
 /** What is measured and what is forecast for the next hours, as the server keeps them. */
 export interface UltraSources {
@@ -16,11 +16,11 @@ export interface UltraSources {
 /** What of them is not too old at `epochMs` to be said (the cron failing for hours must not make an old hour the weather now). */
 export const liveUltra = (sources: UltraSources, epochMs: number): UltraSources => ({
   ...(sources.now !== undefined &&
-  sources.now.base >= latestNcstBase(epochMs - NCST_MAX_AGE_HOURS * HOUR_MS).base
+  sources.now.base >= latestNcstBase(epochMs - Duration.toMillis(NCST_MAX_AGE)).base
     ? { now: sources.now }
     : {}),
   ...(sources.ultra !== undefined &&
-  sources.ultra.base >= latestUltraBase(epochMs - ULTRA_MAX_AGE_HOURS * HOUR_MS).base
+  sources.ultra.base >= latestUltraBase(epochMs - Duration.toMillis(ULTRA_MAX_AGE)).base
     ? { ultra: sources.ultra }
     : {}),
 });

@@ -1,5 +1,5 @@
 import { IssueTracker, IssueTrackerFailed } from "@nabom/application";
-import { Clock, Effect, Layer, Ref, Schema } from "effect";
+import { Clock, Duration, Effect, Layer, Ref, Schema } from "effect";
 import { signAppJwt } from "./app-jwt.ts";
 
 /** What this adapter needs to talk to GitHub as an App. `fetch` is the Worker's; a test passes a fake GitHub. */
@@ -18,7 +18,7 @@ const PAGE = 100;
 /** Pages of issues one search for a marker reads at most: more than a thousand issues since the report is not a day of this app. */
 const MAX_PAGES = 10;
 /** An installation token is replaced when it has less than this left. */
-const TOKEN_MARGIN_MS = 5 * 60 * 1000;
+const TOKEN_MARGIN = Duration.minutes(5);
 
 const InstallationToken = Schema.Struct({ token: Schema.String, expires_at: Schema.String });
 const IssueRef = Schema.Struct({
@@ -94,7 +94,8 @@ export const IssueTrackerGithub = (config: GithubConfig): Layer.Layer<IssueTrack
       const tokenOf = Effect.fn("IssueTrackerGithub.token")(function* () {
         const now = yield* Clock.currentTimeMillis;
         const held = yield* Ref.get(cached);
-        if (held !== undefined && held.expiresAt - now > TOKEN_MARGIN_MS) return held.token;
+        if (held !== undefined && held.expiresAt - now > Duration.toMillis(TOKEN_MARGIN))
+          return held.token;
         const jwt = yield* signAppJwt(config.appId, config.privateKey, Math.floor(now / 1000));
         const minted = yield* send(
           "POST",

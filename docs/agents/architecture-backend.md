@@ -60,7 +60,7 @@ oqa의 결정을 그대로 쓴다(ADR 0001 결정 4).
 - **route는 spec의 fold이고 URL 규칙을 따른다.** 읽기는 `GET`·`QUERY`, 쓰기는 `POST`·`PATCH`·`DELETE`, 경로는 `/v1/...`에 콜론이 없고 kebab-case, collection은 복수다. 생성한 `docs/api/operations.json`을 검사한다(`routes-follow-url-rules`).
 - **웹 문구:** 화면 문구는 `apps/web/messages/**`에만 있다. `apps/web/src`의 문자열, template, JSX 글에 한글이 있으면 안 된다(`no-raw-korean`). `연체`, `실패`, `놓쳤`, `깨졌`은 메시지와 코드에 쓰지 않는다(`copy-denylist`). `ui/*.tsx`는 400줄을 넘지 않는다(`max-component-size`). 동작 줄이기는 `shared/ui/motion`의 `useReducedMotion`으로 읽고 Motion의 것을 가져오지 않는다(`reduced-motion-followed`, D128).
 - **줄 수:** 손으로 쓴 `.ts`와 `.tsx`는 600줄을 넘지 않는다. 생성물(`*.gen.ts`)은 대상이 아니다. 기준선 파일은 없다(`max-file-lines`).
-- **language service의 문이 열려 있지 않다.** `tsconfig.json`의 plugin이 `ignoreEffectErrorsInTscExitCode`를 켜거나 gate한 진단(`floatingEffect`, `outdatedApi`, `missingEffectContext`, `missingEffectError`, `runEffectInsideEffect`, `deterministicKeys`, `schemaNumber`)을 error가 아니게 두면 실패한다(`language-service-gate`).
+- **language service의 문이 열려 있지 않다.** `tsconfig.json`과 그것이 `extends`하는 파일의 plugin이 `ignoreEffectErrorsInTscExitCode`를 켜거나 gate한 진단(`floatingEffect`, `outdatedApi`, `missingEffectContext`, `missingEffectError`, `runEffectInsideEffect`, `deterministicKeys`, `schemaNumber`)을 error가 아니게 두면 실패한다(`language-service-gate`).
 - **import의 모양:** package는 `src/index.ts` 하나를 내보내고, package 안에서는 상대 `.ts` import를 쓴다.
 
 ## 3. 책임 나누기
@@ -73,7 +73,7 @@ module 하나는 일 하나다: 정책(domain), 순서(application use case), �
 
 | 검사 | 명령 | 어디에 있나 |
 |---|---|---|
-| type과 Effect 진단 | `bun run typecheck` | `tsconfig.json`의 language service plugin(`@effect/tsgo` patch) |
+| type과 Effect 진단 | `bun run typecheck` | `tsconfig.base.json`의 language service plugin(`@effect/tsgo` patch) |
 | oxlint | `bun run lint` (`--deny-warnings`) | `vite.config.ts` |
 | oxfmt | `bun run fmt:check` | `vite.config.ts` |
 | layer 규칙과 구조 규칙 | `bun run check:arch` | `.dependency-cruiser.cjs`(1장의 depcruise 규칙), `tools/arch-check/`(2장의 규칙) |

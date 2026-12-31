@@ -1,10 +1,7 @@
+import { Duration } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { fromBase64Url } from "../../src/push-webpush/keys.ts";
-import {
-  TOKEN_LIFETIME_SECONDS,
-  TOKEN_REUSE_SECONDS,
-  vapidSigner,
-} from "../../src/push-webpush/vapid.ts";
+import { TOKEN_LIFETIME, TOKEN_REUSE, vapidSigner } from "../../src/push-webpush/vapid.ts";
 import { makeVapidKeys } from "./support.ts";
 
 const NOW = Date.UTC(2026, 10, 28, 9, 0, 0) / 1000;
@@ -42,9 +39,9 @@ describe("the VAPID token (RFC 8292)", () => {
     expect(done.header).toEqual({ typ: "JWT", alg: "ES256" });
     expect(done.claims.aud).toBe("https://fcm.googleapis.com");
     expect(done.claims.sub).toBe(SUBJECT);
-    expect(done.claims.exp).toBe(NOW + TOKEN_LIFETIME_SECONDS);
+    expect(done.claims.exp).toBe(NOW + Duration.toSeconds(TOKEN_LIFETIME));
     // RFC 8292: a token lives at most 24 hours
-    expect(TOKEN_LIFETIME_SECONDS).toBeLessThanOrEqual(12 * 60 * 60);
+    expect(Duration.toHours(TOKEN_LIFETIME)).toBeLessThanOrEqual(12);
     expect(done.key).toBe(keys.publicKey);
     expect(done.signature.byteLength).toBe(64);
     const verifier = await crypto.subtle.importKey(
@@ -68,13 +65,14 @@ describe("the VAPID token (RFC 8292)", () => {
   test("push.webpush.05: a token is reused for the same origin for an hour, and a new origin or a new hour gets a new one", async () => {
     const sign = vapidSigner({ ...(await makeVapidKeys()), subject: SUBJECT });
     const first = parse(await sign("https://fcm.googleapis.com", NOW));
-    const again = parse(await sign("https://fcm.googleapis.com", NOW + TOKEN_REUSE_SECONDS - 1));
+    const reused = NOW + Duration.toSeconds(TOKEN_REUSE);
+    const again = parse(await sign("https://fcm.googleapis.com", reused - 1));
     expect(again.token).toBe(first.token);
     const other = parse(await sign("https://updates.push.services.mozilla.com", NOW));
     expect(other.token).not.toBe(first.token);
     expect(other.claims.aud).toBe("https://updates.push.services.mozilla.com");
-    const later = parse(await sign("https://fcm.googleapis.com", NOW + TOKEN_REUSE_SECONDS));
+    const later = parse(await sign("https://fcm.googleapis.com", reused));
     expect(later.token).not.toBe(first.token);
-    expect(later.claims.exp).toBe(NOW + TOKEN_REUSE_SECONDS + TOKEN_LIFETIME_SECONDS);
+    expect(later.claims.exp).toBe(reused + Duration.toSeconds(TOKEN_LIFETIME));
   });
 });

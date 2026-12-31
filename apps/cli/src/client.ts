@@ -1,6 +1,6 @@
 import { CommandFailure } from "@journeykit/atip";
 import { AuthRequiredCode, FailureEnvelope, InternalCode, SuccessEnvelope } from "@nabom/contract";
-import { Context, Effect, Result, Schema } from "effect";
+import { Context, Duration, Effect, Result, Schema } from "effect";
 import { ServerUnavailable, rowOf } from "./failures.ts";
 
 /**
@@ -27,7 +27,7 @@ export interface ApiRequest {
 }
 
 /** How long one request may take before the server counts as not answering. */
-const REQUEST_TIMEOUT_MS = 30_000;
+const REQUEST_TIMEOUT = Duration.seconds(30);
 
 const urlOf = (base: string, request: ApiRequest): string => {
   const search = new URLSearchParams(request.search.map(([name, value]) => [name, value]));
@@ -63,7 +63,7 @@ export const call = Effect.fn("Cli.call")(function* (request: ApiRequest) {
         method: request.method,
         headers,
         ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }),
-        signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(Duration.toMillis(REQUEST_TIMEOUT))]),
       }),
     // failure-policy: a transport failure is the CLI's own code, SERVER_UNAVAILABLE, with the cause in its message
     catch: (cause) => ServerUnavailable.make({ message: `cannot reach ${base}: ${String(cause)}` }),

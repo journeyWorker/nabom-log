@@ -11,7 +11,17 @@ import { InputInvalid } from "@nabom/kernel";
 import { orderFailureOf } from "../order-failure.ts";
 
 /** The failure of an operation for the reason its rule refused. One table. */
-export const routineFailureOf = (reason: RoutineRefusal, id: string) => {
+export const routineFailureOf = (
+  reason: RoutineRefusal,
+  id: string,
+):
+  | InputInvalid
+  | RoutineNotFound
+  | RoutineConflict
+  | StickerNotFound
+  | StickerConflict
+  | RestPeriodNotFound
+  | RestPeriodConflict => {
   switch (reason) {
     case "routine-exists":
       return new RoutineConflict({ message: `a routine ${id} is already written` });

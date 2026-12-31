@@ -9,7 +9,10 @@ import { InputInvalid } from "@nabom/kernel";
 import { orderFailureOf } from "../order-failure.ts";
 
 /** The failure of an operation for the reason its rule refused. One table: the words are the same for items and repeats. */
-export const failureOf = (reason: Refusal, id: string) => {
+export const failureOf = (
+  reason: Refusal,
+  id: string,
+): InputInvalid | PlanItemNotFound | PlanItemConflict | PlanSeriesNotFound | PlanSeriesConflict => {
   switch (reason) {
     case "exists":
       return new PlanItemConflict({

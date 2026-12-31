@@ -1,5 +1,5 @@
 import { HolidaySource } from "@nabom/application";
-import { Effect, ManagedRuntime, Result } from "effect";
+import { Duration, Effect, ManagedRuntime, Result } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import { FETCH_LIMITS, HolidaySourceGoogle } from "../../src/holiday-google/index.ts";
 
@@ -20,10 +20,10 @@ describe("the public calendar is taken within limits", () => {
       new Promise<Response>((_resolve, reject) => {
         init.signal.addEventListener("abort", () => reject(init.signal.reason));
       });
-    const done = await taken(silent, { ...FETCH_LIMITS, timeoutMs: 30 });
+    const done = await taken(silent, { ...FETCH_LIMITS, timeout: Duration.millis(30) });
     expect(failure(done)).toBe("the holiday calendar did not answer in 30 ms");
     // the real limit is ten seconds
-    expect(FETCH_LIMITS.timeoutMs).toBe(10_000);
+    expect(Duration.toMillis(FETCH_LIMITS.timeout)).toBe(10_000);
   });
 
   test("schedule.holiday.11: a body over the size limit is a failure whether it says its size or not, and one at the limit is taken", async () => {

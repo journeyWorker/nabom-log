@@ -11,7 +11,7 @@ import {
 } from "@nabom/contract";
 import { mayStay, normalizeEmail, todayIn } from "@nabom/domain";
 import type { Call, Plugin } from "@nabom/kernel";
-import { Clock, Context, Effect, Layer } from "effect";
+import { Clock, Context, Duration, Effect, Layer } from "effect";
 import { Account } from "../ports/account.ts";
 import { AccountStore } from "../ports/account-store.ts";
 import { Authenticator } from "../ports/authenticator.ts";
@@ -25,7 +25,7 @@ import {
   issuedOf,
   newSecret,
   prefixOf,
-  TOKEN_LIFETIME_MS,
+  TOKEN_LIFETIME,
   TOKEN_LIMIT,
   TOKEN_PREFIX,
   viewOf,
@@ -149,7 +149,7 @@ export const account = (): Plugin<
             mode: input.mode,
             prefix: prefixOf(secret),
             createdAt: now,
-            expiresAt: now + TOKEN_LIFETIME_MS,
+            expiresAt: now + Duration.toMillis(TOKEN_LIFETIME),
           };
           yield* tokens.create(row, yield* hashOf(secret), TOKEN_LIMIT, now);
           return issuedOf(row, secret, now);

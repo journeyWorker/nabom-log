@@ -89,18 +89,26 @@ export const requestLineOf = (request: Request, response: Response, durationMs: 
   };
 };
 
+/** The code of a failure answer. The answer goes out as it is, whatever this read comes to. */
+const failureCodeOf = async (response: Response): Promise<string | undefined> => {
+  try {
+    const body = await response.clone().json<{ readonly error?: { readonly code?: string } }>();
+    return body?.error?.code;
+  } catch (error) {
+    // an answer that is no JSON is not one of ours and has no code; any other failure to read it is worth a line
+    if (!(error instanceof Error && error.name === "SyntaxError"))
+      console.warn({ message: "the code of a refusal was not read", error: String(error) });
+    return undefined;
+  }
+};
+
 /**
  * What the line of a `401` adds, so a login that was lost is told apart from one that ended: the code of the answer, and
  * whether the request came with a session cookie. Nothing of the cookie itself.
  */
 const refusedLoginOf = async (request: Request, response: Response) => {
   if (response.status !== 401) return {};
-  // failure-policy: an answer that is no JSON (not one of ours) leaves the code off the line; the answer goes out as it is
-  const body = await response
-    .clone()
-    .json<{ readonly error?: { readonly code?: string } }>()
-    .catch(() => undefined);
-  const code = body?.error?.code;
+  const code = await failureCodeOf(response);
   return {
     session_cookie: (request.headers.get("cookie") ?? "").includes("session_token="),
     ...(code === undefined ? {} : { failure_code: code }),

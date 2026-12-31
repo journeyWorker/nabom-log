@@ -17,7 +17,7 @@ import {
   subjectsNamed,
 } from "@nabom/domain";
 import { InputInvalid, StoreFailed } from "@nabom/kernel";
-import { Clock, Effect, Result, Schema } from "effect";
+import { Clock, Duration, Effect, Result, Schema } from "effect";
 import { sha256Hex } from "../hash.ts";
 import { Blobs } from "../ports/blobs.ts";
 import { DataStore, type JobRow } from "../ports/data-store.ts";
@@ -30,7 +30,7 @@ import {
   prefixOf,
   RESTORE_CHUNK,
   restoreDetailOf,
-  SEVEN_DAYS_MS,
+  SEVEN_DAYS,
   stepKey,
 } from "./jobs.ts";
 
@@ -217,7 +217,7 @@ export const previewImport = Effect.fn("Data.previewImport")(function* (
     state: "previewed",
     reason: undefined,
     createdAt: now,
-    expiresAt: now + SEVEN_DAYS_MS,
+    expiresAt: now + Duration.toMillis(SEVEN_DAYS),
     detail: encodeDetail({
       digest,
       bundleOwner: bundle.success.owner,

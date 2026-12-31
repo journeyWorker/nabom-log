@@ -380,7 +380,7 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
                 .where(and(eq(photos.owner, owner), inArray(photos.id, [...ids]))),
             ),
           ]).pipe(Effect.mapError(failed("read which subjects are held")));
-          return held as ReadonlySet<string>;
+          return held;
         }),
         heldStickerSlots: Effect.fn("DataStoreD1.heldStickerSlots")(function* (owner, routineIds) {
           if (routineIds.length === 0) return new Set<string>();
@@ -437,7 +437,7 @@ export const DataStoreD1 = (db: D1Database): Layer.Layer<DataStore> =>
                   }
                   events.push({
                     id: each.id,
-                    type: each.fact.type as `${string}/${string}`,
+                    type: each.fact.type,
                     subject: { kind: each.fact.subjectKind, id: each.fact.subjectId },
                     ...(each.fact.occurredAt === undefined
                       ? {}

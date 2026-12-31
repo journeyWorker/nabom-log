@@ -7,19 +7,7 @@ import {
   monthBounds,
   occurrencesBetween,
 } from "@nabom/domain";
-import {
-  and,
-  asc,
-  between,
-  desc,
-  eq,
-  getTableColumns,
-  type InferSelectModel,
-  isNotNull,
-  lte,
-  or,
-  sql,
-} from "drizzle-orm";
+import { and, asc, between, desc, eq, getTableColumns, isNotNull, lte, or, sql } from "drizzle-orm";
 import type { SQLiteTable } from "drizzle-orm/sqlite-core";
 import * as SQLiteD1Drizzle from "drizzle-orm/effect-d1";
 import { Effect, Layer, Schema } from "effect";
@@ -34,6 +22,10 @@ import { restPeriods, routines, stickers } from "./schema/routine.ts";
 
 const MonthRow = Schema.Struct({ month: Schema.String });
 const decodeMonths = Schema.decodeUnknownEffect(Schema.Array(MonthRow));
+/** What a batch answers: the rows of each statement, by column name. */
+const decodeBatch = Schema.decodeUnknownEffect(
+  Schema.Array(Schema.Array(Schema.Record(Schema.String, Schema.Unknown))),
+);
 
 /**
  * What `insight` counts, read from the tables of the plugins and never written. A month reads only the rows its numbers
@@ -47,18 +39,15 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
       const client = yield* D1Client;
       const failed = (what: string) => (error: unknown) => storeFailed(`read ${what}`, error);
 
-      /** What a read of the batch gives back for a table: the rows of `select()`, keyed as drizzle keys them. */
-      const rowsOf = <T extends SQLiteTable>(
-        table: T,
-        raw: ReadonlyArray<Record<string, unknown>>,
-      ): Array<InferSelectModel<T>> => {
+      /** What a read of the batch gives back for a table, keyed as drizzle keys the rows of `select()`; the row readers decode them. */
+      const rowsOf = (
+        table: SQLiteTable,
+        raw: ReadonlyArray<Readonly<Record<string, unknown>>>,
+      ) => {
         const columns = Object.entries(getTableColumns(table));
         // every column of these tables is plain text or integer: the driver's value is the row's value
-        return raw.map(
-          (row) =>
-            Object.fromEntries(
-              columns.map(([key, column]) => [key, row[column.name]]),
-            ) as InferSelectModel<T>,
+        return raw.map((row) =>
+          Object.fromEntries(columns.map(([key, column]) => [key, row[column.name]])),
         );
       };
 
@@ -194,13 +183,11 @@ export const InsightReaderD1 = (db: D1Database): Layer.Layer<InsightReader> =>
             };
           });
 
-          const results = (yield* client
+          const results = yield* client
             .batch(
               statements.map((statement) => client.unsafe(statement.sql, [...statement.params])),
             )
-            .pipe(Effect.mapError(failed("the facts of the months")))) as ReadonlyArray<
-            ReadonlyArray<Record<string, unknown>>
-          >;
+            .pipe(Effect.flatMap(decodeBatch), Effect.mapError(failed("the facts of the months")));
           const at = (index: number | undefined): ReadonlyArray<Record<string, unknown>> =>
             index === undefined ? [] : (results[index] ?? []);
 

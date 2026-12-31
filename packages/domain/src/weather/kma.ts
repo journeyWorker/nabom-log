@@ -178,11 +178,15 @@ export const parseShort = (
     });
   }
   const days = [...new Set([...lows.keys(), ...highs.keys()])].toSorted();
-  const extremes: Array<DayExtremes> = days.map((on) => ({
-    on,
-    ...(lows.has(on) ? { min: lows.get(on) as number } : {}),
-    ...(highs.has(on) ? { max: highs.get(on) as number } : {}),
-  }));
+  const extremes: Array<DayExtremes> = days.map((on) => {
+    const min = lows.get(on);
+    const max = highs.get(on);
+    return {
+      on,
+      ...(min === undefined ? {} : { min }),
+      ...(max === undefined ? {} : { max }),
+    };
+  });
   return Result.succeed({ base, hours, extremes });
 };
 

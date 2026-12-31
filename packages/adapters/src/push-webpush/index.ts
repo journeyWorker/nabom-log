@@ -5,7 +5,7 @@ import {
   type PushOutcome,
   type PushTarget,
 } from "@nabom/application";
-import { Clock, Effect, Layer } from "effect";
+import { Clock, Duration, Effect, Layer } from "effect";
 import { encryptPush, MAX_PLAINTEXT_BYTES } from "./encrypt.ts";
 import { vapidSigner, type VapidKeys } from "./vapid.ts";
 
@@ -14,7 +14,7 @@ export interface PushSenderWebPushConfig extends VapidKeys {
   readonly fetch: (input: string, init: RequestInit) => Promise<Response>;
 }
 
-const REQUEST_TIMEOUT_MS = 10_000;
+const REQUEST_TIMEOUT = Duration.seconds(10);
 
 const encoder = new TextEncoder();
 
@@ -56,14 +56,14 @@ export const PushSenderWebPush = (config: PushSenderWebPushConfig): Layer.Layer<
               Urgency: "normal",
             },
             body,
-            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+            signal: AbortSignal.timeout(Duration.toMillis(REQUEST_TIMEOUT)),
           });
         },
         catch: (error) =>
           new PushFailed({
             message:
               error instanceof Error && error.name === "TimeoutError"
-                ? `${host} did not answer in ${REQUEST_TIMEOUT_MS} ms`
+                ? `${host} did not answer in ${Duration.toMillis(REQUEST_TIMEOUT)} ms`
                 : `the push to ${host} could not be made (${error instanceof Error ? error.name : "unknown"})`,
           }),
       });

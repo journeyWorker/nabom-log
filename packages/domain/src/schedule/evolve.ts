@@ -1,5 +1,5 @@
 import type { ScheduleEvent } from "./events.ts";
-import type { KeptWhen, PlaceChange, When } from "./values.ts";
+import type { DayTime, KeptWhen, PlaceChange, When } from "./values.ts";
 import { addDaysTo, spanDays } from "../calendar.ts";
 import { monthlyRrule } from "./recurrence.ts";
 import {
@@ -80,18 +80,14 @@ const changedFace = (
     readonly title?: string | undefined;
     readonly category?: SeriesFace["category"] | undefined;
     readonly rrule?: string | undefined;
-    readonly when?: { readonly kind: string } | undefined;
+    readonly when?: DayTime | undefined;
     readonly memo?: string | undefined;
     readonly place?: PlaceChange | undefined;
     readonly outdoor?: boolean | undefined;
   },
 ): SeriesFace => {
   const when =
-    data.when === undefined
-      ? face.when
-      : data.when.kind === "allDay"
-        ? undefined
-        : (data.when as SeriesFace["when"]);
+    data.when === undefined ? face.when : data.when.kind === "allDay" ? undefined : data.when;
   const memo = data.memo === undefined ? face.memo : data.memo === "" ? undefined : data.memo;
   const place = placeAfter(face.place, data.place);
   const outdoor = outdoorAfter(face.outdoor, data.outdoor);

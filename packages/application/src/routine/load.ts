@@ -39,5 +39,7 @@ export const loadRoutinesFor = (
       }
       case "extend-rest":
         return yield* reader.rest(command.id);
+      default:
+        command satisfies never;
     }
   });

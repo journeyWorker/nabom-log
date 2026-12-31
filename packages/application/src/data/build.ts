@@ -7,17 +7,17 @@ import {
   jsonText,
   toCloudEvent,
 } from "@nabom/domain";
-import { Clock, Effect, Result } from "effect";
+import { Clock, Duration, Effect, Result } from "effect";
 import { sha256Hex } from "../hash.ts";
 import { Blobs } from "../ports/blobs.ts";
 import { DataStore, type JobKind, type JobRow } from "../ports/data-store.ts";
 import {
   BUILD_CHUNK,
   buildDetailOf,
-  EIGHT_WEEKS_MS,
+  EIGHT_WEEKS,
   encodeDetail,
   prefixOf,
-  SEVEN_DAYS_MS,
+  SEVEN_DAYS,
 } from "./jobs.ts";
 
 const encoder = new TextEncoder();
@@ -43,7 +43,7 @@ export const newBuild = (kind: "export" | "backup", owner: string, id: string) =
       state: "pending",
       reason: undefined,
       createdAt: now,
-      expiresAt: now + (kind === "export" ? SEVEN_DAYS_MS : EIGHT_WEEKS_MS),
+      expiresAt: now + Duration.toMillis(kind === "export" ? SEVEN_DAYS : EIGHT_WEEKS),
       detail,
     });
   });

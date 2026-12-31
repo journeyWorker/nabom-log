@@ -15,13 +15,13 @@ import {
   regionOf,
   type RegionZones,
 } from "@nabom/domain";
-import { Clock, Effect } from "effect";
+import { Clock, Duration, Effect } from "effect";
 import { ForecastSource } from "../ports/forecast-source.ts";
 import { OutdoorReader } from "../ports/outdoor-reader.ts";
 import { WeatherStore } from "../ports/weather-store.ts";
 
 /** How far ahead an outdoor plan is looked at for the weather: ten days. */
-export const NOTICE_DAYS = 10;
+export const NOTICE_AHEAD = Duration.days(10);
 /**
  * The most calls to the weather service one run makes (a Worker may make 50 subrequests on the free plan): what is left is
  * taken by the next run, ten minutes later, the most perishable first (the ultra-short-term, then the short-term, the
@@ -45,7 +45,7 @@ export const MAX_CALLS_PER_RUN = 45;
 /** Calls in a row the weather service does not answer before the run stops asking. */
 export const UNANSWERED_STOP = 3;
 /** A grid whose ultra-short-term weather was taken longer ago than this is taken again when someone reads it (`weather-days`). */
-export const ULTRA_READ_MAX_AGE_MS = 3_600_000;
+export const ULTRA_READ_MAX_AGE = Duration.hours(1);
 
 /** What a run did: how many of each it took (an observation and a forecast are one each), and how many the service refused or did not answer. */
 export interface Weathered {
@@ -275,7 +275,7 @@ export const ensureUltra = Effect.fn("Weather.ensureUltra")(function* (region: R
   return yield* takeUltra(
     region,
     guard,
-    (kept) => kept === undefined || now - kept.takenAt > ULTRA_READ_MAX_AGE_MS,
+    (kept) => kept === undefined || now - kept.takenAt > Duration.toMillis(ULTRA_READ_MAX_AGE),
   );
 });
 
@@ -292,7 +292,7 @@ export const refreshForecasts = Effect.fn("Weather.refreshForecasts")(
     // the earliest day anyone is in is yesterday: before their day begins (D65) the calendar day is already the next
     const today = addDaysTo(koreanNow(now).day, -1);
     const homes = yield* store.homeRegions;
-    const outdoors = yield* reader.regions(today, addDaysTo(today, NOTICE_DAYS));
+    const outdoors = yield* reader.regions(today, addDaysTo(today, Duration.toDays(NOTICE_AHEAD)));
     const outdoorToday = yield* reader.regions(today, addDaysTo(today, 1));
     const done = yield* refreshFor([...homes, ...outdoors], "stale", [...homes, ...outdoorToday]);
     yield* Effect.logInfo(

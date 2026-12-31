@@ -14,7 +14,7 @@ const file = (path: string, text: string): SourceFile => ({
 
 test("a reason written above a clock read does not pass it, and an entry reads the clock freely", () => {
   const text =
-    "// the wall time is a log field, not a use case's clock\nexport const at = Date.now();\n";
+    "// ambient-time: the wall time is a log field, not a use case's clock\nexport const at = Date.now();\n";
   const found = noAmbientTime.run(
     [file("apps/api/src/request-log.ts", text), file("apps/api/src/main.ts", text)],
     { root: ROOT },

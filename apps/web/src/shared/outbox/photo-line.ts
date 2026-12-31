@@ -2,6 +2,7 @@
  * What the rows of the outbox say of photos. A photo's attach and detach are its rows, with files on the device or none;
  * every rule that asks "is this a photo's" or "which photo's" asks here.
  */
+import { Predicate } from "effect";
 import type { OutboxRow } from "./db.ts";
 
 type Named = Pick<OutboxRow, "operation" | "input">;
@@ -25,8 +26,10 @@ export const lineIdOf = (row: Named): string | undefined =>
 export const placeOfAttach = (
   row: Named & Pick<OutboxRow, "createdAt">,
 ): { readonly id: string; readonly day: string; readonly order: number } | undefined => {
+  const { input } = row;
   const id = photoIdOf(row);
-  const { day, order } = (row.input ?? {}) as { readonly day?: unknown; readonly order?: unknown };
+  const day = Predicate.hasProperty(input, "day") ? input.day : undefined;
+  const order = Predicate.hasProperty(input, "order") ? input.order : undefined;
   return id === undefined || typeof day !== "string"
     ? undefined
     : { id, day, order: typeof order === "number" ? order : row.createdAt };

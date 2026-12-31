@@ -14,6 +14,7 @@ import { useSyncExternalStore } from "react";
 import { REQUEST_TIMEOUT_MS, withTimeout } from "../api/call.ts";
 import { whenIdle } from "../pwa/in-flight.ts";
 import { registerServiceWorker } from "../pwa/index.ts";
+import { reportHandled } from "../telemetry/index.ts";
 
 const VIEWER = "nabom.lastViewer";
 const LOGOUT_WAITING = "nabom.logoutWaiting";
@@ -26,7 +27,9 @@ const notify = (): void => {
 const read = (key: string): string | null => {
   try {
     return localStorage.getItem(key);
-  } catch {
+  } catch (error) {
+    // a browser that keeps nothing for a page refuses with `SecurityError`
+    reportHandled("device-storage", error, ["SecurityError"]);
     return null;
   }
 };
@@ -216,7 +219,9 @@ const signOutOnServer = async (): Promise<boolean> => {
     // the server's answer clears what the browser kept of the origin, the worker and the app's files with it: they are asked for again now, so the files are kept again while the next person signs in
     registerServiceWorker();
     return true;
-  } catch {
+  } catch (error) {
+    // no connection or no answer in time: the sign-out waits and is asked again
+    reportHandled("sign-out", error, ["TypeError", "TimeoutError", "AbortError"]);
     return false;
   }
 };

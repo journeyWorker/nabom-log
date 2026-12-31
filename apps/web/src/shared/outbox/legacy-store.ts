@@ -24,9 +24,9 @@ import {
   connectStore,
   type CacheRow,
   type DraftRow,
-  type OutboxRow,
   type PhotoRow,
-  type RejectedRow,
+  type StoredOutboxRow,
+  type StoredRejectedRow,
 } from "./db.ts";
 import { photoBytes } from "./photos.ts";
 
@@ -39,17 +39,17 @@ type LegacyPhoto = Omit<PhotoRow, "image" | "thumbnail"> & {
   readonly thumbnail: Blob;
 };
 
-type LegacyDb = Dexie & {
-  outbox: EntityTable<OutboxRow, "seq">;
-  rejected: EntityTable<RejectedRow, "id">;
-  queryCache: EntityTable<CacheRow, "key">;
-  photos: EntityTable<LegacyPhoto, "id">;
-  drafts: Table<DraftRow, [string, string]>;
-};
+class LegacyDb extends Dexie {
+  declare outbox: EntityTable<StoredOutboxRow, "seq">;
+  declare rejected: EntityTable<StoredRejectedRow, "id">;
+  declare queryCache: EntityTable<CacheRow, "key">;
+  declare photos: EntityTable<LegacyPhoto, "id">;
+  declare drafts: Table<DraftRow, [string, string]>;
+}
 
 /** The old database as it was last shaped (its second version), so it opens as it is on the device. */
 const openLegacy = (): LegacyDb => {
-  const legacy = new Dexie(LEGACY) as LegacyDb;
+  const legacy = new LegacyDb(LEGACY);
   legacy.version(1).stores({
     outbox: "++seq, owner",
     rejected: "++id, owner",
@@ -71,8 +71,8 @@ const openLegacy = (): LegacyDb => {
 };
 
 interface Rows {
-  readonly outbox: Array<OutboxRow>;
-  readonly rejected: Array<RejectedRow>;
+  readonly outbox: Array<StoredOutboxRow>;
+  readonly rejected: Array<StoredRejectedRow>;
   readonly photos: Array<LegacyPhoto>;
   readonly drafts: Array<DraftRow>;
   readonly queryCache: Array<CacheRow>;
@@ -157,10 +157,10 @@ const moveTo = async (owner: string, rows: Rows, giveUp: AbortSignal): Promise<v
         await store.outbox.bulkPut(
           rows.outbox
             .filter((row) => !sent.has(row.key))
-            .map((row) => ({ ...row, seq: BEFORE_OWN_ROWS + (row.seq as number) })),
+            .map((row) => ({ ...row, seq: BEFORE_OWN_ROWS + row.seq })),
         );
         await store.rejected.bulkPut(
-          rows.rejected.map((row) => ({ ...row, id: BEFORE_OWN_ROWS + (row.id as number) })),
+          rows.rejected.map((row) => ({ ...row, id: BEFORE_OWN_ROWS + row.id })),
         );
         await store.photos.bulkPut(photos);
         await store.drafts.bulkPut(

@@ -1,4 +1,5 @@
 import type { Transaction } from "dexie";
+import { reportHandled } from "../telemetry/index.ts";
 import { StoreSilent } from "./db.ts";
 
 /** A store that did not answer in time must not keep a write it was too late to acknowledge. */
@@ -26,9 +27,10 @@ export const keepWithin = async <Kept>(
           givenUp = true;
           try {
             transaction?.abort();
-          } catch {
+          } catch (error) {
             // the store is already committing the row: it is kept, and `keeping` says so
             givenUp = false;
+            reportHandled("device-store", error, ["InvalidStateError"]);
             return;
           }
           reject(new StoreSilent(owner));

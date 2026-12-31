@@ -53,6 +53,7 @@ import {
   type AppliedWrite,
 } from "../outbox/settling.ts";
 import { holdWhile } from "../pwa/index.ts";
+import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
@@ -281,13 +282,15 @@ export const keepReadsOnDevice = (
   const waiting = new Map<string, AppliedRow>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   /* the page is not drawn again while they are being kept (`holdWhile`): drawn again, it brings them back */
-  // failure-policy: a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
-  const keepChange = (change: AppliedChange): Promise<void> =>
-    holdWhile(keepApplied(change, touches))
-      .then((still) => {
-        for (const write of still) waiting.set(write.key, write);
-      })
-      .catch(() => undefined);
+  const keepChange = async (change: AppliedChange): Promise<void> => {
+    try {
+      for (const write of await holdWhile(keepApplied(change, touches)))
+        waiting.set(write.key, write);
+    } catch (error) {
+      // a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
+      reportHandled("read-cache", error, STORE_GONE);
+    }
+  };
   const saveNow = async (): Promise<void> => {
     clearTimeout(timer);
     timer = undefined;

@@ -7,8 +7,8 @@
  * connection they cannot begin, they are not kept to be sent later (`WRITE_OPERATIONS` has none of them). The files are
  * not operations of the contract: the bundle, the two calendar files and the preview's upload are routes of their own.
  */
-import type { ApplyImport, Export, Import } from "@nabom/contract";
-import { read, write } from "./operation.ts";
+import { Export, Import, type ApplyImport } from "@nabom/contract";
+import { asText, read, write } from "./operation.ts";
 
 export type { Export, Import };
 
@@ -17,12 +17,14 @@ type Id = { readonly id: string };
 export const exportsGet = read<Id, Export>(
   "exports.get",
   "GET",
-  (input) => `/v1/exports/${input.id}`,
+  (input) => `/v1/exports/${asText(input.id)}`,
+  Export,
 );
 export const importsGet = read<Id, Import>(
   "imports.get",
   "GET",
-  (input) => `/v1/imports/${input.id}`,
+  (input) => `/v1/imports/${asText(input.id)}`,
+  Import,
 );
 
 export const DATA_WRITES = {
@@ -35,10 +37,14 @@ export const DATA_WRITES = {
   "imports.apply": write<ApplyImport>(
     "imports.apply",
     "POST",
-    (input) => `/v1/imports/${input.id}/apply`,
+    (input) => `/v1/imports/${asText(input.id)}/apply`,
     ({ planDigest, confirmOtherAccount, today }) => ({ planDigest, confirmOtherAccount, today }),
   ),
-  "imports.delete": write<Id>("imports.delete", "DELETE", (input) => `/v1/imports/${input.id}`),
+  "imports.delete": write<Id>(
+    "imports.delete",
+    "DELETE",
+    (input) => `/v1/imports/${asText(input.id)}`,
+  ),
 } as const;
 
 /** The three files of a ready export: the bundle (JSON), and the calendar and someday files (iCalendar). */

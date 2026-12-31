@@ -1,6 +1,7 @@
 import type { QueryKey } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useMemo, useRef } from "react";
+import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { deviceStore, type OutboxRow, type PhotoMeta, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
 import { lineIdOf, mergeDetached, photoIdOf } from "./photo-line.ts";
@@ -240,7 +241,8 @@ export const useRecordLists = (owner: string | undefined, attempt: number): Reco
           rejected,
           thumbnails: new Map(photos.map(({ id, thumbnail }) => [id, photoBlob(thumbnail)])),
         };
-      } catch {
+      } catch (error) {
+        reportHandled("device-read", error, STORE_GONE);
         drawn.current = { status: "unreadable" };
       }
       return drawn.current;

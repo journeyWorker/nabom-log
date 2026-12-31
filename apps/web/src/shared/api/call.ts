@@ -9,12 +9,19 @@ import type { ErrorBody, HttpMeta } from "@nabom/contract";
 import type UppyConstructor from "@uppy/core";
 import type { Body } from "@uppy/core";
 import type XhrUploadConstructor from "@uppy/xhr-upload";
-import { Schema } from "effect";
+import { Predicate, Schema } from "effect";
 import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { hearHead } from "./journal-head.ts";
 import { beforeRequest, reportFailure } from "./session-end.ts";
-import type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
+import {
+  asText,
+  type ListInput,
+  type Members,
+  type Page,
+  type ReadOperation,
+  type WriteOperation,
+} from "./operation.ts";
 
 type Envelope =
   | { readonly ok: true; readonly data: unknown; readonly meta: HttpMeta }
@@ -105,11 +112,12 @@ const answerOf = (status: number, body: unknown, signal?: AbortSignal): unknown 
 };
 
 /** `limit` and `cursor` are URL parameters; a cursor is the text the server gave, so anything else (no page before, a `null` a kept read brings back) is no cursor. */
-const withPaging = (path: string, input: object): string => {
-  const { limit, cursor } = input as ListInput;
+const withPaging = (path: string, input: unknown): string => {
   const params = new URLSearchParams();
-  if (limit !== undefined) params.set("limit", String(limit));
-  if (typeof cursor === "string") params.set("cursor", cursor);
+  if (Predicate.hasProperty(input, "limit") && input.limit !== undefined)
+    params.set("limit", asText(input.limit));
+  if (Predicate.hasProperty(input, "cursor") && typeof input.cursor === "string")
+    params.set("cursor", input.cursor);
   const text = params.toString();
   return text === "" ? path : `${path}?${text}`;
 };
@@ -120,21 +128,32 @@ export const call = async <In, Out>(
   input: In,
   signal?: AbortSignal,
 ): Promise<Out> => {
-  const paged = typeof input === "object" && input !== null;
-  const url = paged ? withPaging(operation.path(input), input) : operation.path(input);
+  const url = withPaging(operation.path(input), input);
   const init: RequestInit = {
     headers: { Accept: "application/json" },
     ...(signal === undefined ? {} : { signal }),
   };
-  if (operation.method === "GET") return (await request("GET", url, init)) as Out;
-  const { where, sort, include } = (paged ? input : {}) as ListInput;
-  return (await request("QUERY", url, {
-    ...init,
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify(
-      operation.body === undefined ? { where, sort, include } : operation.body(input),
-    ),
-  })) as Out;
+  const data =
+    operation.method === "GET"
+      ? await request("GET", url, init)
+      : await request("QUERY", url, {
+          ...init,
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify(
+            operation.body === undefined
+              ? // the condition of the list: a member that is `undefined` is not sent
+                {
+                  where: Predicate.hasProperty(input, "where") ? input.where : undefined,
+                  sort: Predicate.hasProperty(input, "sort") ? input.sort : undefined,
+                  include: Predicate.hasProperty(input, "include") ? input.include : undefined,
+                }
+              : operation.body(input),
+          ),
+        });
+  // the message says nothing of what was in the answer: it is told to PostHog as a read that failed
+  if (!Schema.is(operation.out)(data))
+    throw new Error(`the answer to ${operation.name} is not what the contract says`);
+  return data;
 };
 
 /**
@@ -159,7 +178,7 @@ export const callAll = async <Item>(
 /** A write. The same key on every retry makes the server apply it once. */
 export const send = async <In>(
   operation: WriteOperation<In>,
-  input: In,
+  input: Members<In>,
   key: string,
 ): Promise<unknown> => {
   const body = operation.body?.(input);

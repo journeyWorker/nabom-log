@@ -34,7 +34,12 @@ const readFile = async (file: File, signal: AbortSignal): Promise<PhotoFileBytes
   const reader = new FileReader();
   const { promise, resolve, reject } = Promise.withResolvers<ArrayBuffer>();
   const abort = () => reader.abort();
-  reader.onload = () => resolve(reader.result as ArrayBuffer);
+  reader.onload = () => {
+    const { result } = reader;
+    // read as an array buffer: a load has no other kind of result
+    if (result === null || typeof result === "string") reject(reader.error);
+    else resolve(result);
+  };
   reader.onerror = () => reject(reader.error);
   reader.onabort = () => reject(signal.reason);
   signal.addEventListener("abort", abort, { once: true });

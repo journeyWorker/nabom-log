@@ -56,7 +56,7 @@ const tablesOf = (store: NabomDb) => [
 
 const putRow = async (store: NabomDb, row: OutboxRow): Promise<OutboxRow> => ({
   ...row,
-  seq: (await store.outbox.add(row)) as number,
+  seq: await store.outbox.add(row),
 });
 
 const detachOf = (owner: string, id: string): OutboxRow => ({
@@ -92,8 +92,8 @@ const takeOff = async (
     return undefined;
   await store.photoSlots.delete(id);
   await store.photoIntake.delete(id);
-  await store.outbox.bulkDelete(attaches.map((row) => row.seq as number));
-  await store.rejected.bulkDelete(refused.map((row) => row.id as number));
+  await store.outbox.bulkDelete(attaches.map((row) => row.seq));
+  await store.rejected.bulkDelete(refused.map((row) => row.id));
   if (files === "delete") await store.photos.delete(id);
   else await store.photos.update(id, { droppedAt: Date.now() });
   const reached = attaches.some((row) => row.unsent !== true);
@@ -226,7 +226,7 @@ export const putBack = async (owner: string, taken: TakenOff, within: number): P
       // the detach that was put for it, when it has not gone: another one of the photo is none of this
       const waiting = await store.outbox.where("owner").equals(owner).toArray();
       const undone = waiting.filter((row) => row.ignoreMissing === true && lineIdOf(row) === id);
-      await store.outbox.bulkDelete(undone.map((row) => row.seq as number));
+      await store.outbox.bulkDelete(undone.map((row) => row.seq));
       const photo = await store.photos.get(id);
       if (photo !== undefined) {
         const { droppedAt: _, ...files } = photo;
@@ -261,7 +261,7 @@ export const readyLine = async (store: NabomDb, owner: string): Promise<void> =>
       rows = mergeDetached(line);
       const left = new Set(rows.map((row) => row.seq));
       const gone = line.filter((row) => !left.has(row.seq));
-      await store.outbox.bulkDelete(gone.map((row) => row.seq as number));
+      await store.outbox.bulkDelete(gone.map((row) => row.seq));
       await store.outbox.bulkPut(rows.filter((row) => row.ignoreMissing === true));
       // the files go with the last attach of their photo
       const going = new Set(rows.map(photoIdOf));

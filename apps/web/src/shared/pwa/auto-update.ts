@@ -28,6 +28,7 @@
  * worker serving files to a page that was drawn from the old build would be asked for names that changed, so the page
  * is drawn again by `reload` after the new worker is active, and it is the new worker's files it loads.
  */
+import { Data } from "effect";
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
@@ -244,15 +245,16 @@ const listenOnPage = (): void => {
 };
 
 /** The browser gave a worker up before it was installed, and says so by its state only. */
-class WorkerGivenUp extends Error {
-  override readonly name = "WorkerGivenUp";
-}
+class WorkerGivenUp extends Data.TaggedError("WorkerGivenUp")<{ readonly message: string }> {}
 
 const givenUp = async (registration: ServiceWorkerRegistration, update: boolean): Promise<void> => {
   const now = await registrationLater();
   // a sign-out takes the registration away with all its workers: that is no failure. A failed update leaves its registration; a first install that failed leaves none
   if (now !== registration && (update || now !== undefined)) return;
-  await tellUpdateFailed("install", new WorkerGivenUp("a worker was given up as it installed"));
+  await tellUpdateFailed(
+    "install",
+    new WorkerGivenUp({ message: "a worker was given up as it installed" }),
+  );
 };
 
 const followed = new WeakSet<ServiceWorker>();

@@ -16,6 +16,7 @@ import {
   type FailureParts,
   ORDER_REFUSAL_MESSAGES,
 } from "@nabom/contract";
+import { Data } from "effect";
 import {
   decide,
   eventScopes,
@@ -35,9 +36,12 @@ import {
 import type { MockState } from "./types.ts";
 
 /** A write the mock refuses with the failure the server would answer. */
-export class Failed extends Error {
-  constructor(readonly parts: FailureParts) {
-    super(parts.message);
+export class Failed extends Data.TaggedError("Failed")<{
+  readonly message: string;
+  readonly parts: FailureParts;
+}> {
+  constructor(parts: FailureParts) {
+    super({ message: parts.message, parts });
   }
 }
 

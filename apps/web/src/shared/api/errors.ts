@@ -1,7 +1,9 @@
 import type { ErrorBody } from "@nabom/contract";
+import { Data } from "effect";
 
 /** The server answered with a failure envelope. `code` is what the screen decides on, never `message`. */
-export class ApiError extends Error {
+export class ApiError extends Data.TaggedError("ApiError")<{
+  readonly message: string;
   readonly code: string;
   readonly hint: string;
   readonly retryable: boolean;
@@ -10,25 +12,28 @@ export class ApiError extends Error {
   readonly field: string | undefined;
   /** Why a refusal was made, when the code has more than one cause (a plan item conflict). A screen picks its sentence by it. */
   readonly reason: string | undefined;
-
+}> {
   constructor(body: ErrorBody, status: number, requestId: string) {
-    super(body.message);
-    this.name = "ApiError";
-    this.code = body.code;
-    this.hint = body.hint;
-    this.retryable = body.retryable;
-    this.status = status;
-    this.requestId = requestId;
-    this.field = body.field;
-    this.reason = body.details?.reason;
+    super({
+      message: body.message,
+      code: body.code,
+      hint: body.hint,
+      retryable: body.retryable,
+      status,
+      requestId,
+      field: body.field,
+      reason: body.details?.reason,
+    });
   }
 }
 
 /** The request never got an answer: offline, or the server is not reachable. Writes stay queued. */
-export class NetworkError extends Error {
+export class NetworkError extends Data.TaggedError("NetworkError")<{
+  readonly message: string;
+  readonly cause?: unknown;
+}> {
   constructor(options?: ErrorOptions) {
-    super("unreachable", options);
-    this.name = "NetworkError";
+    super({ message: "unreachable", ...options });
   }
 }
 

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Schema } from "effect";
+import { Data, Schema } from "effect";
 import {
   ApiError,
   call,
@@ -24,9 +24,12 @@ export type MadeToken = typeof MadeToken.Type;
 const decodeMade = Schema.decodeUnknownSync(MadeToken);
 
 /** Why a make or a revoke did not go, as the message that says it with what to do next. */
-export class TokenFailure extends Error {
-  constructor(readonly say: Say) {
-    super(say());
+export class TokenFailure extends Data.TaggedError("TokenFailure")<{
+  readonly message: string;
+  readonly say: Say;
+}> {
+  constructor(say: Say) {
+    super({ message: say(), say });
   }
 }
 

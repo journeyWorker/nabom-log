@@ -4,6 +4,7 @@
  * same account checks and idempotency keys as other writes. Files stay until the attach is applied or discarded.
  * A photo that cannot go now is passed over, and only what is behind it of the same photo waits for it.
  */
+import { Data } from "effect";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
@@ -44,6 +45,7 @@ import { readyLine } from "./photo-erase.ts";
 import { lineIdOf, photoIdOf, placeOfAttach } from "./photo-line.ts";
 import { notePhotoStopped, transferPhoto } from "./photo-transfer.ts";
 import { photoBytes, type PhotoFiles } from "./photos.ts";
+import { alone } from "./send-lock.ts";
 import type { AppliedWrite } from "./settling.ts";
 
 /** `elsewhere`: another window of the device sends this person's writes, so this one did not. `unreadable`: the store did not answer this window, which let go of the lock. */
@@ -67,10 +69,12 @@ export interface Refusal {
 export const UNREADABLE_CODE = "DEVICE_UNREADABLE";
 
 /** What went wrong on this device while a row was being made ready to send, as opposed to what the network or the server said. */
-class LocalFailure extends Error {
+class LocalFailure extends Data.TaggedError("LocalFailure")<{
+  readonly message: string;
+  readonly cause: unknown;
+}> {
   constructor(cause: unknown) {
-    super(cause instanceof Error ? cause.message : "unreadable", { cause });
-    this.name = "LocalFailure";
+    super({ message: cause instanceof Error ? cause.message : "unreadable", cause });
   }
 }
 
@@ -545,35 +549,6 @@ const run = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
   }
 };
 
-/** The name of the lock a window takes to send a person's writes: one window of the device at a time. */
-const lockOf = (owner: string): string => `nabom-send:${owner}`;
-
-/**
- * Runs `send` as the one window of this device that sends `owner`'s writes. The writes are the person's, not a window's:
- * several windows of the app (the installed app beside two browser tabs) would otherwise each send them, and each
- * refuse them. A window that finds another sending does not (`elsewhere`) and asks again later. The window that sends
- * can be one that never finishes (a tab the browser froze): `steal` takes the lock from it, which is safe because every
- * try of a write carries the same key and the server applies it once. A window that had the lock taken from it ends as
- * `elsewhere` too: the other sends now. A browser without the Web Locks API has every window send, as before.
- */
-const alone = async (
-  owner: string,
-  steal: boolean,
-  send: () => Promise<FlushStop>,
-): Promise<FlushStop> => {
-  if (typeof navigator === "undefined" || !("locks" in navigator)) return send();
-  try {
-    return await navigator.locks.request(
-      lockOf(owner),
-      steal ? { steal: true } : { ifAvailable: true },
-      (lock): FlushStop | Promise<FlushStop> => (lock === null ? "elsewhere" : send()),
-    );
-  } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") return "elsewhere";
-    throw error;
-  }
-};
-
 /** `steal`: the window that sends has not finished for too long, and this one sends in its place. */
 export const flush = (
   owner: string,
@@ -583,7 +558,7 @@ export const flush = (
   const running = flushing.get(owner);
   if (running !== undefined) return running;
   // failure-policy: the lock itself failed (a browser that has the API and will not give it): the same stop as a store that fails, told to PostHog once and tried again
-  const started = alone(owner, options.steal === true, () => run(owner, hooks))
+  const started = alone<FlushStop>(owner, options.steal === true, () => run(owner, hooks))
     .catch((error: unknown): FlushStop => {
       reportHandled("outbox", error);
       return "unreadable";

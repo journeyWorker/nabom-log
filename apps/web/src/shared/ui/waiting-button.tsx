@@ -29,6 +29,7 @@ export function Button({
   children,
   pending,
   onClick,
+  ref,
   ...props
 }: BaseProps & {
   /** Something begun by this button is being waited for. Leave it out on a button that begins nothing to wait for. */
@@ -46,8 +47,8 @@ export function Button({
       {...props}
       ref={(element) => {
         own.current = element;
-        if (typeof props.ref === "function") props.ref(element);
-        else if (props.ref !== undefined && props.ref !== null) props.ref.current = element;
+        if (typeof ref === "function") ref(element);
+        else if (ref !== undefined && ref !== null) ref.current = element;
       }}
       onClick={(event) => {
         if (waiting) {

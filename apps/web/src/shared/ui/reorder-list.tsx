@@ -68,6 +68,11 @@ export function ReorderList<T>({
   const [traded, setTraded] = useState<string | undefined>(undefined);
   const group = useRef<HTMLUListElement>(null);
   const carry = useRef<Carry>({ box: undefined, out: false, from: ids, grab: 0 });
+  /* what a reader is told after a move by a button (`물 마시기, 12개 중 4번째`), and the row to keep in sight: the row
+     moved, or the one that came into the list when it went out, whose 아래로 then has the focus. A row that comes in is
+     drawn once `items` brings it: it is followed until then */
+  const [said, setSaid] = useState("");
+  const followed = useRef<{ readonly id: string; readonly focus: boolean } | undefined>(undefined);
   if (!carrying && !sameOrder(seen, ids)) {
     setSeen(ids);
     setOrder(ids);
@@ -153,11 +158,6 @@ export function ReorderList<T>({
     const end = order.length + (rest.length > 0 ? 1 : 0);
     return isFixed(order[index] ?? "") || next < 0 || next >= end ? undefined : next;
   };
-  /* what a reader is told after a move by a button (`물 마시기, 12개 중 4번째`), and the row to keep in sight: the row
-     moved, or the one that came into the list when it went out, whose 아래로 then has the focus. A row that comes in is
-     drawn once `items` brings it: it is followed until then */
-  const [said, setSaid] = useState("");
-  const followed = useRef<{ readonly id: string; readonly focus: boolean } | undefined>(undefined);
   useLayoutEffect(() => {
     const wanted = followed.current;
     if (wanted === undefined) return;
@@ -225,7 +225,7 @@ export function ReorderList<T>({
                 canUp={stepOf(index, -1) !== undefined}
                 canDown={stepOf(index, 1) !== undefined}
                 className={typeof rowClassName === "function" ? rowClassName(item) : rowClassName}
-                carry={carry}
+                carryRef={carry}
                 outside={outside}
                 bounds={group}
                 onMove={(by) => move(index, by)}

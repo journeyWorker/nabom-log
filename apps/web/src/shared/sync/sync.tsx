@@ -15,6 +15,7 @@ import {
   useContext,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -151,14 +152,7 @@ export function SyncProvider({
   const client = useQueryClient();
   const [unsupported, setUnsupported] = useState(false);
   /* the one timer of the next try (`retry-schedule.ts`), and the flush that is running: every call while one runs waits on it and hears its answer, so what follows an answer (the next try, the wait that doubles) is done once and not once for each call */
-  const latestRun = useRef<() => void>(() => undefined);
-  const [retry] = useState(() =>
-    createRetrySchedule({
-      first: FIRST_WAIT,
-      longest: LONGEST_WAIT,
-      run: () => latestRun.current(),
-    }),
-  );
+  const [retry] = useState(() => createRetrySchedule({ first: FIRST_WAIT, longest: LONGEST_WAIT }));
   const running = useRef<Promise<FlushStop | undefined> | undefined>(undefined);
   /* the read that follows what the server changed: `run` waits for it, `sendAll` (a sign-out asking for the writes to be gone) does not */
   const refreshing = useRef<Promise<void>>(Promise.resolve());
@@ -241,7 +235,8 @@ export function SyncProvider({
     await refreshing.current;
     return reason;
   }, [flushOnce]);
-  latestRun.current = () => void run();
+  /* a try that comes due sends as the last commit would: for the person who is signed in now */
+  useLayoutEffect(() => retry.onDue(() => void run()), [retry, run]);
 
   useEffect(() => {
     void run();
@@ -400,19 +395,20 @@ export function SyncProvider({
     },
     [owner, onWrite, sendKept],
   );
-  const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal) => {
+  const resumePhotos = useEffectEvent((owner: string, signal: AbortSignal, again: () => void) => {
     void afterPhotos(signal, (onLine) =>
-      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, onLine, () => {
-        /* a window behind another does not look: `front` does as it comes to the front */
-        if (!signal.aborted && document.visibilityState === "visible") resumePhotos(owner, signal);
-      }),
+      resumePhotoIntake(owner, STORE_ANSWER_MS, signal, onLine, again),
     );
   });
   useEffect(() => {
     if (owner === undefined) return;
     const scope = new AbortController();
     photoScope.current = scope;
-    const look = (): void => resumePhotos(owner, scope.signal);
+    const look = (): void =>
+      resumePhotos(owner, scope.signal, () => {
+        /* a window behind another does not look: `front` does as it comes to the front */
+        if (!scope.signal.aborted && document.visibilityState === "visible") look();
+      });
     // the launch looks wherever the window is
     look();
     /* a window that closed while it read a picked photo leaves its place turning here: looked at again as this one comes to

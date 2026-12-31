@@ -14,7 +14,7 @@
  * `initial` leave no draft. The schema is a record of the page's fields: strings, booleans, `Schema.Finite` numbers,
  * arrays of them. What the device holds that is not that record is cleared and the page opens on `initial`.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Schema } from "effect";
 import { useViewer } from "../auth/viewer.ts";
 import { holdWhile } from "../pwa/index.ts";
@@ -83,8 +83,11 @@ export const usePageDraft = <T extends DraftFields>({
     /** Fields typed on this page before the device answered: put over what it had. */
     early: Partial<T> | undefined;
   }>({ initial, handed, held, id, early: undefined });
-  if (latest.current.id !== id) latest.current.early = undefined;
-  latest.current = { ...latest.current, initial, handed, id };
+  /* in the commit, before an effect below or a press on what it drew reads it */
+  useLayoutEffect(() => {
+    if (latest.current.id !== id) latest.current.early = undefined;
+    latest.current = { ...latest.current, initial, handed, id };
+  });
 
   const keeper = useMemo(
     () =>

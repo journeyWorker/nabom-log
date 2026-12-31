@@ -22,22 +22,22 @@ export const SHEET_MAX_SHARE = 0.9;
  * sheet starts to close, which takes the height back.
  *
  * `panel` is the sheet itself, bottom-anchored in a fixed viewport element that carries `--sheet-keyboard-inset`
- * (the frame `BottomSheet` puts it in), and `null` until it is in the page. Give `body` the returned value as its `height`
- * (`style={{ height }}`) with `overflow-y: auto` and `min-h-0`, so a sheet taller than its `max-height` still
- * scrolls. `content` is the one child of `body` that holds everything, with the padding on it.
+ * (the frame `BottomSheet` puts it in), and `null` until it is in the page. Give the element of `bodyRef` the returned
+ * value as its `height` (`style={{ height }}`) with `overflow-y: auto` and `min-h-0`, so a sheet taller than its
+ * `max-height` still scrolls. `contentRef`'s is the one child of the body that holds everything, with the padding on it.
  */
 export function useSheetFit(
   panel: HTMLElement | null,
-  body: RefObject<HTMLElement | null>,
-  content: RefObject<HTMLElement | null>,
+  bodyRef: RefObject<HTMLElement | null>,
+  contentRef: RefObject<HTMLElement | null>,
   active: boolean,
 ): MotionValue<number | "auto"> {
   const height = useMotionValue<number | "auto">("auto");
   const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
-    const bodyElement = body.current;
-    const contentElement = content.current;
+    const bodyElement = bodyRef.current;
+    const contentElement = contentRef.current;
     const viewport = panel?.parentElement;
     if (
       panel === null ||
@@ -92,7 +92,7 @@ export function useSheetFit(
       bodyElement.style.overflowY = "";
       setFootCover(owner, 0);
     };
-  }, [panel, body, content, active, reduce, height]);
+  }, [panel, bodyRef, contentRef, active, reduce, height]);
 
   return height;
 }

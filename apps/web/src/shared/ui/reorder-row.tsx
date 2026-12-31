@@ -63,7 +63,7 @@ export function Row<T>({
   canUp,
   canDown,
   className,
-  carry,
+  carryRef,
   outside,
   bounds,
   onMove,
@@ -83,7 +83,7 @@ export function Row<T>({
   readonly canUp: boolean;
   readonly canDown: boolean;
   readonly className: string | undefined;
-  readonly carry: RefObject<Carry>;
+  readonly carryRef: RefObject<Carry>;
   readonly outside: Outside<T> | undefined;
   /** The list: a row that can leave it is held inside it, and only the finger goes out. */
   readonly bounds: RefObject<HTMLUListElement | null>;
@@ -170,24 +170,24 @@ export function Row<T>({
       onDrag={(event) => {
         const at = point(event);
         if (at === undefined) return;
-        const box = carry.current.box;
+        const box = carryRef.current.box;
         if (outside !== undefined && box !== undefined) {
           const away = at.x < box.left || at.x > box.right || at.y < box.top || at.y > box.bottom;
-          if (away !== carry.current.out) {
-            carry.current.out = away;
+          if (away !== carryRef.current.out) {
+            carryRef.current.out = away;
             setOut(away);
             onOut(away);
           }
           outside.float(item, away ? at : undefined);
         }
-        if (!carry.current.out) onFollow(at.y);
+        if (!carryRef.current.out) onFollow(at.y);
       }}
       onDragEnd={(event) => {
         setLifted(false);
-        const wasOut = carry.current.out;
+        const wasOut = carryRef.current.out;
         const back = called.current;
         called.current = false;
-        carry.current.out = false;
+        carryRef.current.out = false;
         setOut(false);
         const at = point(event);
         if (outside !== undefined && wasOut) {

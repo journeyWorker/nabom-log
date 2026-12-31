@@ -14,11 +14,8 @@ afterEach(() => void vi.useRealTimers());
 describe("app.offline.46: one schedule of tries", () => {
   test("app.offline.46: five calls that found the server out of reach leave one timer, and the wait doubles once, not five times", () => {
     const tries: Array<number> = [];
-    const schedule = createRetrySchedule({
-      first: 1000,
-      longest: 30_000,
-      run: () => tries.push(Date.now()),
-    });
+    const schedule = createRetrySchedule({ first: 1000, longest: 30_000 });
+    schedule.onDue(() => void tries.push(Date.now()));
     for (let call = 0; call < 5; call += 1) schedule.backoff();
     vi.advanceTimersByTime(999);
     expect(tries).toHaveLength(0);
@@ -49,11 +46,8 @@ describe("app.offline.46: one schedule of tries", () => {
 
   test("app.offline.46: a timer for a recheck takes the place of the backoff's, and cancel leaves none", () => {
     const tries: Array<number> = [];
-    const schedule = createRetrySchedule({
-      first: 1000,
-      longest: 30_000,
-      run: () => tries.push(1),
-    });
+    const schedule = createRetrySchedule({ first: 1000, longest: 30_000 });
+    schedule.onDue(() => void tries.push(1));
     schedule.backoff();
     schedule.at(2000);
     vi.advanceTimersByTime(1000);

@@ -84,7 +84,9 @@ export function TimeColumn<Value extends string>({
   };
   /* a watch that was begun at one drawing chooses by what the column is given when it ends */
   const latest = useRef(choose);
-  latest.current = choose;
+  useLayoutEffect(() => {
+    latest.current = choose;
+  });
 
   const unwatch = (): void => {
     cancelAnimationFrame(watching.current);

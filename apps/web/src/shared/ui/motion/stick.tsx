@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useAnimate } from "motion/react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Burst } from "./burst.tsx";
 import { SPRINGS } from "./tokens.ts";
 import { useReducedMotion } from "./reduced-motion.ts";
@@ -9,14 +9,6 @@ export const tiltOf = (id: string): number => {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) % 997;
   return (hash % 13) - 6;
-};
-
-/** True from the render where `value` changed (not the first render) and false while it stays: what a sticker listens to. */
-export const useChanged = <Value,>(value: Value): boolean => {
-  const previous = useRef(value);
-  const changed = previous.current !== value;
-  previous.current = value;
-  return changed;
 };
 
 /** How far the pieces of a landing sticker fly: out of the sticker (it is 28px, so 14px to its edge) and 12px beyond it. */

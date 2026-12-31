@@ -5,6 +5,8 @@
  * `longest`). A try that went through, or the connection coming back, begins again at `first` (`reset`).
  */
 export interface RetrySchedule {
+  /** What a try runs from here on, in place of what was given before; a try that comes due with none runs nothing. */
+  readonly onDue: (run: () => void) => void;
   /** The next try after the current wait, which then doubles; a try already armed stays as it is. */
   readonly backoff: () => void;
   /** The next try after `ms`, in place of any armed (the recheck while another window sends). */
@@ -18,12 +20,11 @@ export interface RetrySchedule {
 export const createRetrySchedule = ({
   first,
   longest,
-  run,
 }: {
   readonly first: number;
   readonly longest: number;
-  readonly run: () => void;
 }): RetrySchedule => {
+  let run: () => void = () => undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let wait = first;
   const arm = (ms: number): void => {
@@ -34,6 +35,9 @@ export const createRetrySchedule = ({
     }, ms);
   };
   return {
+    onDue: (next) => {
+      run = next;
+    },
     backoff: () => {
       if (timer !== undefined) return;
       arm(wait);

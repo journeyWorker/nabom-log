@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffectEvent, useLayoutEffect, useRef } from "react";
 import { cx } from "~/shared/lib/classes/index.ts";
 
 /** What the mark was last put at (in the root's own pixels), so a render that changed nothing leaves a glide that is under way alone. */
@@ -37,15 +37,13 @@ export function GlideMark({
   const mark = useRef<HTMLSpanElement>(null);
   const placed = useRef<Placed | undefined>(undefined);
   const stood = useRef(false);
-  /* what the last render asked for, for the watch of the row's size (it stands without a glide) */
-  const asked = useRef({ target, still });
-  asked.current = { target, still };
 
-  const place = (glide: boolean): void => {
+  /* the watch of the row's size calls it too (it stands without a glide), and finds what the last commit asked for */
+  const place = useEffectEvent((glide: boolean): void => {
     const element = mark.current;
     const root = element?.parentElement;
     if (element === null || element === undefined || root === null || root === undefined) return;
-    const chosen = root.querySelector<HTMLElement>(asked.current.target);
+    const chosen = root.querySelector<HTMLElement>(target);
     if (chosen === null) {
       element.hidden = true;
       placed.current = undefined;
@@ -103,11 +101,11 @@ export function GlideMark({
     element.getBoundingClientRect();
     element.style.transition = "";
     element.style.transform = "none";
-  };
+  });
 
   useLayoutEffect(() => {
     const reduce = typeof matchMedia === "function" && matchMedia(REDUCED).matches;
-    place(stood.current && !asked.current.still && !reduce);
+    place(stood.current && !still && !reduce);
     stood.current = true;
   });
 
@@ -118,7 +116,6 @@ export function GlideMark({
     const watch = new ResizeObserver(() => place(false));
     watch.observe(root);
     return () => watch.disconnect();
-    // `place` reads only refs
   }, []);
 
   return (

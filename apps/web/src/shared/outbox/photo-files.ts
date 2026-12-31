@@ -15,11 +15,10 @@ export const usePendingPhotoUrl = (
   wanted: boolean,
 ): string | null | undefined => {
   const [url, setUrl] = useState<string | null | undefined>(undefined);
+  const asked = wanted && owner !== undefined;
+  if (!asked && url !== undefined) setUrl(undefined);
   useEffect(() => {
-    if (!wanted || owner === undefined) {
-      setUrl(undefined);
-      return undefined;
-    }
+    if (!wanted || owner === undefined) return undefined;
     let made: string | undefined;
     let gone = false;
     // failure-policy: a store that does not answer, or a photo that has gone up meanwhile, leaves the tile as a place held for it

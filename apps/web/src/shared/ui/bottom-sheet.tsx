@@ -42,14 +42,15 @@ watchPresses();
  */
 function useWindowPlace(open: boolean): CSSProperties {
   const [style, setStyle] = useState<CSSProperties>({});
-  const pressedAt = useRef<Box | undefined>(undefined);
-  if (open && pressedAt.current === undefined) pressedAt.current = lastPressedBox();
-  if (!open) pressedAt.current = undefined;
+  /* measured as the sheet is first drawn open, before what that drawing changes on the page */
+  const [pressed, setPressed] = useState<{ readonly at: Box | undefined }>();
+  if (open && pressed === undefined) setPressed({ at: lastPressedBox() });
+  if (!open && pressed !== undefined) setPressed(undefined);
   useEffect(() => {
     if (!open) return undefined;
     const place = (): void => {
       const where = placeBeside(
-        pressedAt.current,
+        pressed?.at,
         { width: window.innerWidth, height: window.innerHeight },
         WINDOW_WIDTH,
       );
@@ -63,7 +64,7 @@ function useWindowPlace(open: boolean): CSSProperties {
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [open]);
+  }, [open, pressed]);
   return style;
 }
 

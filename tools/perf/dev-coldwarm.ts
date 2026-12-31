@@ -4,6 +4,7 @@
  * observability tail` to measure (`tools/perf/tail-sequence.py` prints them in order). Refuses anything that is not the dev Worker.
  */
 import { readFileSync } from "node:fs";
+import { Schema } from "effect";
 
 const [base, cookieFile, idle] = process.argv.slice(2);
 if (base === undefined || cookieFile === undefined) {
@@ -18,8 +19,7 @@ const uuid7 = (): string => {
   return `${time.slice(0, 8)}-${time.slice(8)}-7${random.slice(0, 3)}-8${random.slice(3, 6)}-${random.slice(6, 18)}`;
 };
 const day = new Date().toISOString().slice(0, 10);
-// oxlint-disable-next-line typescript/no-explicit-any
-const get = async (path: string, init: RequestInit = {}): Promise<any> =>
+const get = async (path: string, init: RequestInit = {}): Promise<unknown> =>
   (await fetch(`${base}${path}`, init)).json();
 const as = { headers: { cookie } };
 const post = (path: string, body: unknown, key = true) =>
@@ -33,13 +33,17 @@ const post = (path: string, body: unknown, key = true) =>
     body: JSON.stringify(body),
   });
 
-const tokens = await get("/v1/tokens", as);
-for (const token of tokens.data.items as Array<{ id: string }>)
+const Tokens = Schema.Struct({
+  data: Schema.Struct({ items: Schema.Array(Schema.Struct({ id: Schema.String })) }),
+});
+const Token = Schema.Struct({
+  data: Schema.Struct({ id: Schema.String, secret: Schema.String }),
+});
+const tokens = Schema.decodeUnknownSync(Tokens)(await get("/v1/tokens", as));
+for (const token of tokens.data.items)
   await get(`/v1/tokens/${token.id}`, { method: "DELETE", headers: { cookie } });
-const made = await post(
-  "/v1/tokens",
-  { id: `tok_${uuid7()}`, name: "coldwarm", mode: "write" },
-  false,
+const made = Schema.decodeUnknownSync(Token)(
+  await post("/v1/tokens", { id: `tok_${uuid7()}`, name: "coldwarm", mode: "write" }, false),
 );
 const bearer = {
   authorization: `Bearer ${made.data.secret}`,

@@ -1,6 +1,7 @@
 import { FIXED_NOW, setNow, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { type FakeGithub, startFakeGithub } from "../../../tools/test-support/github.ts";
 import { testNow } from "../../../tools/test-support/api.ts";
+import type { AnswerOf } from "./answers.ts";
 import { as, type Body, type Reply, uuid7 } from "./support.ts";
 
 export const feedbackId = (): string => `fbk_${uuid7()}`;
@@ -25,7 +26,7 @@ export const context = (over: Record<string, unknown> = {}) => ({
 
 export interface Sent {
   readonly id: string;
-  readonly reply: Reply;
+  readonly reply: Reply<AnswerOf<"POST", "/v1/feedback-reports">>;
 }
 
 /** A report sent as the person whose cookie this is; the same `key` is a retry. */
@@ -51,7 +52,7 @@ export const send = async (
   return { id, reply };
 };
 
-export const listOf = (api: StartedApi, cookie: string): Promise<Reply> =>
+export const listOf = (api: StartedApi, cookie: string) =>
   as(api, cookie).get("/v1/feedback-reports");
 
 export interface Started {

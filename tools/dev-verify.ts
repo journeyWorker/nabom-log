@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { Schema } from "effect";
 
 const [base, cookieFile] = process.argv.slice(2);
 if (base === undefined || cookieFile === undefined) {
@@ -36,9 +37,26 @@ const uuid7 = (): string => {
 
 interface Answer {
   readonly status: number;
-  // oxlint-disable-next-line typescript/no-explicit-any
-  readonly body: any;
+  readonly body: unknown;
 }
+
+/** What this reads of the answers. */
+const Tokens = Schema.decodeUnknownSync(
+  Schema.Struct({
+    data: Schema.Struct({
+      items: Schema.Array(Schema.Struct({ id: Schema.String, name: Schema.String })),
+    }),
+  }),
+);
+const Token = Schema.Struct({ data: Schema.Struct({ secret: Schema.String }) });
+const Pending = Schema.Struct({ data: Schema.Struct({ state: Schema.Literal("pending") }) });
+const Job = Schema.decodeUnknownSync(
+  Schema.Struct({ data: Schema.Struct({ state: Schema.String }) }),
+);
+const Plans = Schema.decodeUnknownSync(
+  Schema.Struct({ data: Schema.Struct({ items: Schema.Array(Schema.Unknown) }) }),
+);
+
 const call = async (
   method: string,
   path: string,
@@ -93,7 +111,7 @@ const who = await call("GET", "/v1/whoami", cookie);
 expect("whoami with the session", who.status === 200);
 // a person has five tokens at most: the ones an earlier run left are revoked first
 const earlier = await call("GET", "/v1/tokens", cookie);
-for (const token of earlier.body.data.items as Array<{ id: string; name: string }>)
+for (const token of Tokens(earlier.body).data.items)
   if (token.name === "dev-verify")
     await call("DELETE", `/v1/tokens/${token.id}`, cookie, undefined, false);
 const made = await call(
@@ -103,8 +121,8 @@ const made = await call(
   { id: `tok_${uuid7()}`, name: "dev-verify", mode: "write" },
   false,
 );
-expect("a token is made", made.status === 200 && typeof made.body.data.secret === "string");
-const secret: string = made.body.data.secret;
+expect("a token is made", made.status === 200 && Schema.is(Token)(made.body));
+const { secret } = Schema.decodeUnknownSync(Token)(made.body).data;
 const day = new Date().toISOString().slice(0, 10);
 const client = new Client({ name: "dev-verify", version: "1" });
 await client.connect(
@@ -158,13 +176,10 @@ expect("the token reads over HTTP too", viaToken.status === 200);
 console.log("3. an export through the Workflow");
 const exportId = `exp_${uuid7()}`;
 const asked = await call("POST", "/v1/exports", cookie, { id: exportId }, false);
-expect(
-  "the export is asked for (pending)",
-  asked.status === 200 && asked.body.data.state === "pending",
-);
+expect("the export is asked for (pending)", asked.status === 200 && Schema.is(Pending)(asked.body));
 const tookMs = await until("the export is ready", async () => {
   const state = await call("GET", `/v1/exports/${exportId}`, cookie);
-  return state.body.data.state === "ready";
+  return Job(state.body).data.state === "ready";
 });
 console.log(`  the Workflow took ${tookMs} ms from asked to ready`);
 const bundle = await fetch(`${base}/v1/exports/${exportId}/bundle`, { headers: { cookie } });
@@ -208,13 +223,13 @@ if (secondFile !== undefined) {
   expect("the restore starts", applied.status === 200);
   const restoredMs = await until("the restore is done", async () => {
     const state = await call("GET", `/v1/imports/${importId}`, other);
-    return state.body.data.state === "done";
+    return Job(state.body).data.state === "done";
   });
   console.log(`  the Workflow took ${restoredMs} ms from apply to done`);
   const items = await call("QUERY", "/v1/plan-items", other, { where: {} });
   expect(
     "the other person has the plans",
-    (JSON.stringify(items.body.data.items).match(/dev \d/g) ?? []).length >= 3,
+    (JSON.stringify(Plans(items.body).data.items).match(/dev \d/g) ?? []).length >= 3,
   );
 }
 console.log(`export id ${exportId}`);

@@ -89,5 +89,7 @@ export const monthOf = async (
 ): Promise<Numbers> => {
   const got = await insights(api, p, { month: { $eq: month } }, { include });
   if (got.status !== 200) throw new Error(`the month was not read: ${JSON.stringify(got.body)}`);
-  return got.body.data.items[0];
+  const [found] = got.body.data.items;
+  if (found === undefined) throw new Error(`no numbers for ${month}`);
+  return found;
 };

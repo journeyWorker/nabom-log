@@ -66,7 +66,7 @@ interface Hour {
   pty: number;
   pop?: number;
   temp?: number;
-  source: string;
+  source?: string;
 }
 interface Day {
   on: string;

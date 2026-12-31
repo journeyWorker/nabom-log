@@ -40,8 +40,13 @@ const expand = async (cookie: string, from: string, to: string): Promise<Array<O
 
 const days = (list: ReadonlyArray<Occurrence>) => list.map((each) => each.originalDate);
 
-const act = (cookie: string, id: string, date: string, verb: string, body: unknown = {}) =>
-  as(api, cookie).write("POST", `/v1/plan-series/${id}/occurrences/${date}/${verb}`, body);
+const act = <const Verb extends string>(
+  cookie: string,
+  id: string,
+  date: string,
+  verb: Verb,
+  body: unknown = {},
+) => as(api, cookie).write("POST", `/v1/plan-series/${id}/occurrences/${date}/${verb}`, body);
 
 describe("the rule", () => {
   test("schedule.repeat.02: a repeat with no day chosen is not made", async () => {
@@ -121,7 +126,7 @@ describe("one occurrence", () => {
       movedFrom: { id: `${id}/2026-11-10`, on: "2026-11-10" },
       chainRootOn: "2026-11-10",
     });
-    expect((await as(api, p.cookie).get("/v1/plan-series")).body.data.items[0].rrule).toBe(
+    expect((await as(api, p.cookie).get("/v1/plan-series")).body.data.items[0]?.rrule).toBe(
       "FREQ=MONTHLY;BYMONTHDAY=10",
     );
     const again = await act(p.cookie, id, "2026-11-10", "move", {
@@ -177,9 +182,9 @@ describe("deleting", () => {
       "2026-10-10",
       "2026-12-10",
     ]);
-    expect(
-      (await as(api, p.cookie).get("/v1/plan-series")).body.data.items[0].until,
-    ).toBeUndefined();
+    const [series] = (await as(api, p.cookie).get("/v1/plan-series")).body.data.items;
+    expect(series).toBeDefined();
+    expect(series?.until).toBeUndefined();
     const again = await act(p.cookie, id, "2026-11-10", "exclude");
     expect(again.status).toBe(404);
   });

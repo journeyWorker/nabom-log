@@ -137,7 +137,7 @@ describe("the restore", () => {
     const view = (await as(api, t.cookie).get(`/v1/imports/${done.id}`)).body.data;
     expect(view).toMatchObject({
       state: "done",
-      progress: { done: view.progress.total, total: view.progress.total },
+      progress: { done: view.progress?.total, total: view.progress?.total },
       result: { added: source.bundle.events.length, notEntered: [] },
     });
     expect(await screens(api, t)).toEqual(await screens(api, source.who));

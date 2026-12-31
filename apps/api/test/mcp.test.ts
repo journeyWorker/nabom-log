@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { ErrorBody } from "@nabom/contract";
+import { Schema } from "effect";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
 import { signInAs, startApi, type StartedApi } from "../../../tools/test-support/api.ts";
 import { as, itemId, actorsOf, MONTH, person, TODAY, uuid7 } from "./support.ts";
@@ -20,22 +22,54 @@ const issued = async (cookie: string, mode: "read" | "write") => {
     name: "에이전트",
     mode,
   });
-  return made.body.data as { id: string; secret: string };
+  return made.body.data;
 };
 
-interface Reply {
-  readonly status: number;
-  // the tests read answers loosely
-  // oxlint-disable-next-line typescript/no-explicit-any
-  readonly body: any;
-}
+/** A JSON-RPC answer, or the HTTP envelope of a request refused before the protocol. */
+const Rpc = Schema.fromJsonString(
+  Schema.Struct({
+    result: Schema.optionalKey(Schema.Unknown),
+    error: Schema.optionalKey(
+      Schema.Struct({ code: Schema.Union([Schema.Int, Schema.String]), message: Schema.String }),
+    ),
+  }),
+);
+
+const ToolList = Schema.Struct({
+  tools: Schema.Array(
+    Schema.Struct({
+      name: Schema.String,
+      description: Schema.String,
+      inputSchema: Schema.Struct({
+        properties: Schema.Struct({ op: Schema.Struct({ enum: Schema.Array(Schema.String) }) }),
+      }),
+    }),
+  ),
+});
+
+const ToolResult = Schema.Struct({
+  isError: Schema.optionalKey(Schema.Boolean),
+  content: Schema.NonEmptyArray(Schema.Struct({ text: Schema.String })),
+});
+
+/** The HTTP document of an operation, which is the text of a tool's result. */
+const Document = Schema.fromJsonString(
+  Schema.Struct({
+    ok: Schema.Boolean,
+    data: Schema.optionalKey(Schema.Unknown),
+    error: Schema.optionalKey(ErrorBody),
+  }),
+);
+
+const Named = Schema.Struct({ id: Schema.String });
+const Titled = Schema.Struct({ items: Schema.Array(Schema.Struct({ title: Schema.String })) });
+
+/** The id of what an operation answered with. */
+const idOf = (answer: { readonly document: { readonly data?: unknown } }): string =>
+  Schema.decodeUnknownSync(Named)(answer.document.data).id;
 
 let rpcId = 0;
-const rpc = async (
-  secret: string | undefined,
-  method: string,
-  params?: unknown,
-): Promise<Reply> => {
+const rpc = async (secret: string | undefined, method: string, params?: unknown) => {
   const response = await fetch(`${api.url}/mcp`, {
     method: "POST",
     headers: {
@@ -51,7 +85,7 @@ const rpc = async (
     }),
   });
   const text = await response.text();
-  return { status: response.status, body: text === "" ? undefined : JSON.parse(text) };
+  return { status: response.status, text, body: Schema.decodeUnknownSync(Rpc)(text) };
 };
 
 /** Calls one operation of a tool; the answer of the operation is the HTTP document in the text of the result. */
@@ -62,13 +96,13 @@ const tool = async (
   args: Record<string, unknown> = {},
 ) => {
   const reply = await rpc(secret, "tools/call", { name, arguments: { op, args } });
-  const result = reply.body?.result;
+  const result = Schema.decodeUnknownSync(ToolResult)(reply.body.result);
+  const [{ text }] = result.content;
   return {
     status: reply.status,
-    error: reply.body?.error,
-    isError: (result?.isError ?? false) as boolean,
-    // oxlint-disable-next-line typescript/no-explicit-any
-    document: (result === undefined ? undefined : JSON.parse(result.content[0].text)) as any,
+    isError: result.isError ?? false,
+    text,
+    document: Schema.decodeUnknownSync(Document)(text),
   };
 };
 
@@ -96,11 +130,7 @@ describe("connecting", () => {
       serverInfo: { name: "nabom-log" },
     });
     const listed = await rpc(token.secret, "tools/list");
-    const tools: Array<{
-      name: string;
-      description: string;
-      inputSchema: { properties: { op: { enum: Array<string> } } };
-    }> = listed.body.result.tools;
+    const { tools } = Schema.decodeUnknownSync(ToolList)(listed.body.result);
     expect(tools.map((each) => each.name).toSorted()).toEqual([
       "account",
       "app",
@@ -136,7 +166,7 @@ describe("connecting", () => {
     // refused ways in
     const none = await rpc(undefined, "tools/list");
     expect(none.status).toBe(401);
-    expect(none.body.error.message).toContain("settings of the app");
+    expect(none.body.error?.message).toContain("settings of the app");
     expect((await rpc("nbm_" + "y".repeat(43), "tools/list")).status).toBe(401);
     const login = await fetch(`${api.url}/mcp`, {
       method: "POST",
@@ -183,9 +213,9 @@ describe("reading", () => {
     const month = await tool(token.secret, "schedule", "plan-items.list", MONTH);
     expect(month.isError).toBe(false);
     expect(month.document.ok).toBe(true);
-    expect(month.document.data.items.map((item: { title: string }) => item.title)).toEqual([
-      "내 일정",
-    ]);
+    expect(
+      Schema.decodeUnknownSync(Titled)(month.document.data).items.map((item) => item.title),
+    ).toEqual(["내 일정"]);
     await as(api, p.cookie).write("POST", "/v1/days/2026-11-20/line", {
       text: "한 줄 글",
       today: TODAY,
@@ -195,23 +225,22 @@ describe("reading", () => {
       today: TODAY,
     });
     const plain = await tool(token.secret, "record", "days.list");
-    expect(JSON.stringify(plain.document)).not.toContain("한 줄 글");
-    expect(plain.document.data.items[0]).toMatchObject({
-      day: "2026-11-20",
-      lineLength: 5,
-      diaryLength: 7,
-    });
+    expect(plain.text).not.toContain("한 줄 글");
+    expect(plain.document.data).toHaveProperty(
+      "items.0",
+      expect.objectContaining({ day: "2026-11-20", lineLength: 5, diaryLength: 7 }),
+    );
     const getPlain = await tool(token.secret, "record", "days.get", { id: "2026-11-20" });
-    expect(JSON.stringify(getPlain.document)).not.toContain("비밀 일기 글");
+    expect(getPlain.text).not.toContain("비밀 일기 글");
     expect(getPlain.document.data).toMatchObject({ lineLength: 5, diaryLength: 7 });
     const withLine = await tool(token.secret, "record", "days.list", { include: ["line"] });
-    expect(withLine.document.data.items[0].line).toBe("한 줄 글");
+    expect(withLine.document.data).toHaveProperty("items.0.line", "한 줄 글");
     const withDiary = await tool(token.secret, "record", "days.get", {
       id: "2026-11-20",
       include: ["diary"],
     });
-    expect(withDiary.document.data.diary).toBe("비밀 일기 글");
-    expect(withDiary.document.data.lineLength).toBe(5);
+    expect(withDiary.document.data).toHaveProperty("diary", "비밀 일기 글");
+    expect(withDiary.document.data).toHaveProperty("lineLength", 5);
     // a card of the month's moments is a text of the day too
     const moments = await tool(token.secret, "insight", "insights.list", {
       where: { month: { $eq: "2026-11" }, asOf: { $eq: TODAY } },
@@ -232,22 +261,22 @@ describe("reading", () => {
       today: TODAY,
     });
     const memo = await tool(token.secret, "record", "days.get", { id: "2026-11-20" });
-    expect(JSON.stringify(memo.document)).not.toContain("비밀 메모 글");
-    expect(memo.document.data.memoLength).toBe(7);
+    expect(memo.text).not.toContain("비밀 메모 글");
+    expect(memo.document.data).toHaveProperty("memoLength", 7);
     const withMemo = await tool(token.secret, "record", "days.get", {
       id: "2026-11-20",
       include: ["memo"],
     });
-    expect(withMemo.document.data.memo).toBe("비밀 메모 글");
+    expect(withMemo.document.data).toHaveProperty("memo", "비밀 메모 글");
     await as(api, p.cookie).write("POST", "/v1/plan-items", {
       id: itemId(),
       title: "메모 있는 일정",
       memo: "일정의 메모",
       placement: { kind: "date", on: "2026-11-13" },
     });
-    expect(
-      JSON.stringify((await tool(token.secret, "schedule", "plan-items.list", MONTH)).document),
-    ).toContain("일정의 메모");
+    expect((await tool(token.secret, "schedule", "plan-items.list", MONTH)).text).toContain(
+      "일정의 메모",
+    );
     // the HTTP contract is as it was
     expect((await as(api, p.cookie).get("/v1/days/2026-11-20")).body.data.diary).toBe(
       "비밀 일기 글",
@@ -263,7 +292,7 @@ describe("reading", () => {
     expect(bad.isError).toBe(true);
     expect(bad.document.error).toMatchObject({ code: "QUERY_INVALID", field: "/where/secret" });
     const wrong = await tool(token.secret, "record", "days.list", { include: ["mood"] });
-    expect(wrong.document.error.code).toBe("QUERY_INVALID");
+    expect(wrong.document.error?.code).toBe("QUERY_INVALID");
     // the state of an export is readable; no operation gives its bundle
     const exportId = `exp_${uuid7()}`;
     const asked = await tool((await issued(p.cookie, "write")).secret, "data", "exports.create", {
@@ -271,7 +300,7 @@ describe("reading", () => {
     });
     expect(asked.document.data).toMatchObject({ id: exportId, state: "pending" });
     const state = await tool(token.secret, "data", "exports.get", { id: exportId });
-    expect(state.document.data.state).toBe("pending");
+    expect(state.document.data).toHaveProperty("state", "pending");
   });
 });
 
@@ -284,7 +313,7 @@ describe("writing", () => {
     expect(first.isError).toBe(false);
     expect(first.document.ok).toBe(true);
     const again = await tool(token.secret, "schedule", "plan-items.create", {
-      id: first.document.data.id,
+      id: idOf(first),
       title: "에이전트가 적음",
       placement: { kind: "date", on: "2026-11-12" },
       operation: key,
@@ -315,10 +344,10 @@ describe("writing", () => {
       operation: uuid7(),
     });
     expect(noDay.isError).toBe(true);
-    expect(noDay.document.error.code).toBe("INPUT_INVALID");
+    expect(noDay.document.error?.code).toBe("INPUT_INVALID");
     expect((await as(api, p.cookie).query("/v1/days", {})).body.data.items).toEqual([]);
     // what cannot be undone, without the confirmation
-    const id = first.document.data.id;
+    const id = idOf(first);
     const bare = await tool(token.secret, "schedule", "plan-items.delete", {
       id,
       operation: uuid7(),
@@ -375,13 +404,15 @@ describe("writing", () => {
     const unknown = await tool(token.secret, "schedule", "plan-items.explode", {});
     expect(unknown.isError).toBe(true);
     expect(unknown.document.error).toMatchObject({ code: "QUERY_INVALID", field: "/op" });
-    expect(unknown.document.error.expected).toContain("plan-items.create");
+    expect(unknown.document.error?.expected).toContain("plan-items.create");
     const noTool = await rpc(token.secret, "tools/call", {
       name: "photos",
       arguments: { op: "x" },
     });
-    expect(JSON.stringify(noTool.body)).toMatch(/photos/);
-    expect(noTool.body.error ?? noTool.body.result.isError).toBeTruthy();
+    expect(noTool.text).toMatch(/photos/);
+    expect(
+      noTool.body.error ?? Schema.decodeUnknownSync(ToolResult)(noTool.body.result).isError,
+    ).toBeTruthy();
     const missing = await create(token.secret, "", "2026-11-12");
     expect(missing.isError).toBe(true);
     const strangeField = await tool(token.secret, "schedule", "plan-items.create", {
@@ -393,8 +424,8 @@ describe("writing", () => {
     });
     expect(strangeField.isError).toBe(true);
     for (const answer of [unknown, missing, strangeField])
-      expect(JSON.stringify(answer.document)).not.toMatch(/stack|at .*\.ts|sqlite|SELECT/i);
-    expect((await rpc(token.secret, "unknown/method")).body.error.code).toBe(-32601);
+      expect(answer.text).not.toMatch(/stack|at .*\.ts|sqlite|SELECT/i);
+    expect((await rpc(token.secret, "unknown/method")).body.error?.code).toBe(-32601);
   });
 });
 
@@ -405,17 +436,23 @@ describe("permissions", () => {
     const denied = await create(reader.secret, "읽기 token으로 씀");
     expect(denied.status).toBe(403);
     expect(denied.isError).toBe(true);
-    expect(denied.document.error.code).toBe("ACCESS_DENIED");
+    expect(denied.document.error?.code).toBe("ACCESS_DENIED");
     expect((await as(api, p.cookie).query("/v1/plan-items", MONTH)).body.data.items).toEqual([]);
     expect((await tool(reader.secret, "schedule", "plan-items.list", MONTH)).isError).toBe(false);
     const writer = await issued(p.cookie, "write");
-    expect((await tool(writer.secret, "account", "whoami")).document.data.id).toBe(p.id);
+    expect((await tool(writer.secret, "account", "whoami")).document.data).toHaveProperty(
+      "id",
+      p.id,
+    );
     // an operator's token is not an operator's: only his own records
     const bossToken = await issued(boss, "write");
-    expect((await tool(bossToken.secret, "account", "whoami")).document.data.operator).toBe(false);
+    expect((await tool(bossToken.secret, "account", "whoami")).document.data).toHaveProperty(
+      "operator",
+      false,
+    );
     expect(
-      (await tool(bossToken.secret, "schedule", "plan-items.list", MONTH)).document.data.items,
-    ).toEqual([]);
+      (await tool(bossToken.secret, "schedule", "plan-items.list", MONTH)).document.data,
+    ).toHaveProperty("items", []);
   });
 });
 
@@ -427,7 +464,7 @@ describe("revoking", () => {
     expect((await as(api, p.cookie).write("DELETE", `/v1/tokens/${token.id}`)).status).toBe(200);
     const after = await rpc(token.secret, "tools/list");
     expect(after.status).toBe(401);
-    expect(after.body.error.message).toContain("settings of the app");
+    expect(after.body.error?.message).toContain("settings of the app");
   });
 });
 
@@ -436,8 +473,8 @@ describe("the order of a list from an agent (D100)", () => {
     const p = await person(api, boss, "mclo");
     const token = await issued(p.cookie, "write");
     const [a, b] = [
-      (await create(token.secret, "가", "2026-11-26")).document.data.id as string,
-      (await create(token.secret, "나", "2026-11-26")).document.data.id as string,
+      idOf(await create(token.secret, "가", "2026-11-26")),
+      idOf(await create(token.secret, "나", "2026-11-26")),
     ];
     const put = await tool(token.secret, "schedule", "list-orders.reorder", {
       list: "day:2026-11-26",
@@ -449,14 +486,14 @@ describe("the order of a list from an agent (D100)", () => {
     const read = await tool(token.secret, "schedule", "list-orders.list", {
       where: { list: "day:2026-11-26" },
     });
-    expect(read.document.data.items).toEqual([{ list: "day:2026-11-26", order: [b, a] }]);
+    expect(read.document.data).toHaveProperty("items", [{ list: "day:2026-11-26", order: [b, a] }]);
     const twice = await tool(token.secret, "schedule", "list-orders.reorder", {
       list: "day:2026-11-26",
       order: [a, a],
       today: TODAY,
       operation: uuid7(),
     });
-    expect(twice.document.error.code).toBe("INPUT_INVALID");
+    expect(twice.document.error?.code).toBe("INPUT_INVALID");
     const cli = readFileSync(
       new URL("../../../docs/cli/nabom.cli.json", import.meta.url).pathname,
       "utf8",

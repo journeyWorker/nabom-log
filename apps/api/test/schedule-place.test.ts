@@ -144,7 +144,7 @@ describe("the place of a plan", () => {
   test("schedule.place.02: a hundred characters are a place and the hundred and first is refused; blanks are no place and text of no characters takes it off", async () => {
     const p = await person(api, boss, "pl2");
     const full = "가".repeat(100);
-    expect((await add(p, { place: { text: full } })).body.data.place.text).toBe(full);
+    expect((await add(p, { place: { text: full } })).body.data.place?.text).toBe(full);
     const before = (await journalOf(api, p.id)).length;
     const over = await add(p, { place: { text: `${full}나` } });
     expect(over.status).toBe(400);

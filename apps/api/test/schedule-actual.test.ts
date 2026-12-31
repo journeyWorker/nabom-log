@@ -269,7 +269,7 @@ describe("the time a plan really took", () => {
       when: EVENING,
     });
     expect(made.status).toBe(200);
-    const day = (date: string, verb: string, body: unknown = {}) =>
+    const day = <const Verb extends string>(date: string, verb: Verb, body: unknown = {}) =>
       as(api, p.cookie).write(
         "POST",
         `/v1/plan-series/${series}/occurrences/${date}/${verb}`,

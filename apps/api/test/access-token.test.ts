@@ -28,8 +28,8 @@ const issued = async (cookie: string, mode: "read" | "write" = "write", name = "
   return made.body.data as { id: string; secret: string; prefix: string; expiresOn: string };
 };
 
-const stateOf = async (cookie: string): Promise<string> =>
-  (await as(api, cookie).get("/v1/tokens")).body.data.items[0].state;
+const stateOf = async (cookie: string) =>
+  (await as(api, cookie).get("/v1/tokens")).body.data.items[0]?.state;
 
 const addItem = (call: ReturnType<typeof withToken>, on = "2026-11-12", title = "토큰으로 적음") =>
   call.write("POST", "/v1/plan-items", { id: itemId(), title, placement: { kind: "date", on } });
@@ -228,7 +228,7 @@ describe("a token's days", () => {
     await clockAt(FIXED_NOW + 89 * DAY_MS, async () => {
       expect((await withToken(token.secret).get("/v1/whoami")).status).toBe(200);
     });
-    expect((await as(api, p.cookie).get("/v1/tokens")).body.data.items[0].expiresOn).toBe(
+    expect((await as(api, p.cookie).get("/v1/tokens")).body.data.items[0]?.expiresOn).toBe(
       "2027-02-23",
     );
   });

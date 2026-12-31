@@ -23,19 +23,29 @@ export interface PublishedPort<Provided = never> {
 }
 
 /**
+ * Any plugin, for lists of them: what every `Plugin` is. No one `Plugin<Id, Provided, Needed>` can say it, since
+ * `Provided` goes both ways (a port's tag gives it out, a `Layer` takes it in: `in ROut`). So each member is the widest
+ * of its own: tags of anything, and a layer that provides nothing by name and may need anything.
+ */
+export interface AnyPlugin {
+  readonly id: string;
+  readonly ports: ReadonlyArray<PublishedPort<unknown>>;
+  readonly layer: Layer.Layer<never, never, unknown>;
+}
+
+/**
  * A domain module as the app takes it. `layer` builds the services of its published ports from the ports it needs
  * (`Needed`); an adapter or another plugin's published port is the only thing it may need.
  */
-export interface Plugin<Id extends string = string, Provided = never, Needed = never> {
+export interface Plugin<
+  Id extends string = string,
+  Provided = never,
+  Needed = never,
+> extends AnyPlugin {
   readonly id: Id;
   readonly ports: ReadonlyArray<PublishedPort<Provided>>;
   readonly layer: Layer.Layer<Provided, never, Needed>;
 }
-
-/** Any plugin, for lists of them. */
-// `any` only in the services a plugin provides and needs: the concrete plugins in `P` keep their precise types, and
-// a plugin with any services is a plugin.
-export type AnyPlugin = Plugin<string, any, any>;
 
 type Ids<P extends ReadonlyArray<AnyPlugin>> = P[number]["id"];
 type Missing<S extends Setup, P extends ReadonlyArray<AnyPlugin>> = Exclude<
@@ -101,7 +111,7 @@ export const defineApp = <
   const seen = new Map<string, string>();
   const operations = plugins.flatMap((plugin) =>
     plugin.ports.flatMap((port) =>
-      operationsOf(port.spec).map((operation): AppOperation<Layer.Success<P[number]["layer"]>> => {
+      operationsOf(port.spec).map((operation): AppOperation<unknown> => {
         const owner = seen.get(operation.name);
         if (owner !== undefined)
           throw new AppDefinitionError(
@@ -117,27 +127,41 @@ export const defineApp = <
     setup: config.setup,
     plugins,
     profile: config.profile,
-    operations,
+    operations: appOperationsOf<S, P>(operations),
     layer: appLayerOf<S, P>(Layer.mergeAll(...nonEmpty(layers))),
   };
 };
 
 /**
- * The merged layer is built from `AnyPlugin`s, whose provided and needed services are `unknown`. The precise types
- * are those of the concrete plugins in `P`, which `Layer.mergeAll` combines the same way, so the merged layer has the
- * type `App` states. A type predicate, not a cast; the one place the app's layer type is taken on trust.
+ * The merged layer and the operations are built from `AnyPlugin`s, which name no provided service. The precise types
+ * are those of the concrete plugins in `P`: `Layer.mergeAll` combines their layers the same way, and a plugin's ports
+ * carry the tags of what its layer provides, so both have the types `App` states. Type predicates, not casts; the one
+ * place the app's types are taken on trust.
  */
 function isAppLayer<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
-  _layer: Layer.Layer<never, never, never> | Layer.Layer<unknown, unknown, unknown>,
-): _layer is App<S, P>["layer"] & Layer.Layer<unknown, unknown, unknown> {
+  _layer: Layer.Layer<never, unknown, unknown>,
+): _layer is App<S, P>["layer"] & Layer.Layer<never, unknown, unknown> {
   return true;
 }
 
 function appLayerOf<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
-  layer: Layer.Layer<unknown, unknown, unknown>,
+  layer: Layer.Layer<never, unknown, unknown>,
 ): App<S, P>["layer"] {
   if (!isAppLayer<S, P>(layer)) throw new AppDefinitionError("unreachable");
   return layer;
+}
+
+function isAppOperations<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
+  _operations: ReadonlyArray<AppOperation<unknown>>,
+): _operations is App<S, P>["operations"] {
+  return true;
+}
+
+function appOperationsOf<S extends Setup, P extends ReadonlyArray<AnyPlugin>>(
+  operations: ReadonlyArray<AppOperation<unknown>>,
+): App<S, P>["operations"] {
+  if (!isAppOperations<S, P>(operations)) throw new AppDefinitionError("unreachable");
+  return operations;
 }
 
 const nonEmpty = <A>(items: ReadonlyArray<A>): [A, ...Array<A>] => {

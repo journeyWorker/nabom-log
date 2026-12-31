@@ -87,7 +87,9 @@ const countPlanned = (month: string): number =>
     .querySelector(`[role=group][aria-label='${gridOf(month)}']`)
     ?.querySelectorAll("[aria-label*='일정 ']").length ?? 0;
 
-const seed = (state: { items: Array<PlanItemState> }): void => {
+const seed = (state: { items: Array<PlanItemState>; series: Array<unknown> }): void => {
+  // the mock server's own rule for the day after today is a second plan on the 15th when today is the 14th
+  state.series = [];
   state.items.push(planOn(`${thisMonth}-05`, "이번 달 치과"), planOn(`${next}-15`, "다음 달 치과"));
 };
 

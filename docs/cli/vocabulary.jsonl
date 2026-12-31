@@ -1,0 +1,60 @@
+{"id":"after","valueName":"SEQ","concept":"Last observed journal position"}
+{"id":"all","concept":"Every page of a list"}
+{"id":"category","valueName":"CATEGORY","concept":"Plan category"}
+{"id":"collection","valueName":"COLLECTION","concept":"Collection to describe"}
+{"id":"color","valueName":"COLOR","concept":"Record color"}
+{"id":"commit","concept":"Apply a reviewed preview"}
+{"id":"confirm-other-account","concept":"Allow import from another account"}
+{"id":"confirmation","valueName":"CONFIRMATION","concept":"Explicit import confirmation"}
+{"id":"correction","concept":"Correct an existing record"}
+{"id":"cursor","valueName":"CURSOR","concept":"Page continuation token"}
+{"id":"day-start","valueName":"DAY_START","concept":"Hour that begins a day"}
+{"id":"days","valueName":"DAYS","concept":"Days of the week"}
+{"id":"emoji","valueName":"EMOJI","concept":"Custom emotion symbol"}
+{"id":"emotion","valueName":"EMOTION","concept":"Emotion identifier"}
+{"id":"end","valueName":"END","concept":"End of a range"}
+{"id":"error","valueName":"CODE","concept":"Error code to describe"}
+{"id":"errors","concept":"List error codes"}
+{"id":"fields","valueName":"FIELDS","concept":"Fields to keep"}
+{"id":"filter","valueName":"JSON","concept":"Collection filter"}
+{"id":"from","valueName":"FROM","concept":"Start of a range"}
+{"id":"full","concept":"Include the full guide"}
+{"id":"home-region","valueName":"HOME_REGION","concept":"Weather region"}
+{"id":"id","valueName":"ID","concept":"Record identifier"}
+{"id":"idempotency-key","valueName":"KEY","concept":"Idempotency key"}
+{"id":"include","valueName":"JSON","concept":"Relations to expand"}
+{"id":"input","valueName":"JSON|FILE|-","concept":"Input document as JSON"}
+{"id":"json","concept":"Emit the JSON report"}
+{"id":"limit","valueName":"LIMIT","concept":"Page size"}
+{"id":"limit","valueName":"N","concept":"Page size"}
+{"id":"list","valueName":"LIST","concept":"List identifier"}
+{"id":"memo","valueName":"MEMO","concept":"Record note"}
+{"id":"name","valueName":"NAME","concept":"Display name"}
+{"id":"new","valueName":"ID","concept":"New record identifier"}
+{"id":"on","valueName":"DAY","concept":"Placement day"}
+{"id":"on","valueName":"ON","concept":"Occurrence day"}
+{"id":"order","valueName":"ORDER","concept":"Record ordering"}
+{"id":"outdoor","concept":"Mark an outdoor plan"}
+{"id":"place","valueName":"JSON","concept":"Place reference"}
+{"id":"placement","valueName":"JSON","concept":"Placement to set"}
+{"id":"plan-digest","valueName":"DIGEST","concept":"Digest of the reviewed preview"}
+{"id":"review-on","valueName":"REVIEW_ON","concept":"Date to review a rest period"}
+{"id":"routine","valueName":"ROUTINE","concept":"Routine identifier"}
+{"id":"routines","valueName":"ROUTINES","concept":"Routine identifiers"}
+{"id":"rrule","valueName":"RRULE","concept":"Recurrence rule"}
+{"id":"schemas","concept":"Include command schemas"}
+{"id":"scope","valueName":"SCOPE","concept":"Affected recurrence range"}
+{"id":"search","valueName":"TASK","concept":"Task to search commands for"}
+{"id":"series","valueName":"SERIES","concept":"Series identifier"}
+{"id":"someday","concept":"Place without a scheduled day"}
+{"id":"sort","valueName":"PATHS","concept":"Collection sort order"}
+{"id":"start","valueName":"START","concept":"Start of a range"}
+{"id":"text","valueName":"TEXT","concept":"Record text"}
+{"id":"title","valueName":"TITLE","concept":"Plan title"}
+{"id":"to","valueName":"JSON","concept":"Destination placement"}
+{"id":"to","valueName":"TO","concept":"End of a range"}
+{"id":"today","valueName":"DAY","concept":"Current day override"}
+{"id":"under","valueName":"JSON","concept":"Item a plan hangs on"}
+{"id":"warning","valueName":"CODE","concept":"Warning code to describe"}
+{"id":"warnings","concept":"List warning codes"}
+{"id":"when","valueName":"JSON","concept":"Schedule timing"}

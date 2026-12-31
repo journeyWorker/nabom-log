@@ -7,7 +7,7 @@
  */
 import { arrange, orderRefusal } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   callAll,
   listOrdersList,
@@ -81,22 +81,21 @@ export const useListOrder = (list: string): ListOrdering => {
     queryFn: ({ signal }) => loadOrder(list, signal),
   });
   const pending = useShownWrites(owner, [queryKey]);
+  const next = useMemo(
+    () => pendingOrder(list, pending) ?? query.data ?? undefined,
+    [list, pending, query.data],
+  );
   /* a write of anything else (a check, a title) changes `pending`, not the order: the order stays the same array, so the
      lists drawn from it are not drawn again */
-  const kept = useRef<ReadonlyArray<string> | undefined>(undefined);
-  const order = useMemo(() => {
-    const next = pendingOrder(list, pending) ?? query.data ?? undefined;
-    const was = kept.current;
-    if (
-      was !== undefined &&
-      next !== undefined &&
-      was.length === next.length &&
-      was.every((name, at) => name === next[at])
-    )
-      return was;
-    kept.current = next;
-    return next;
-  }, [list, pending, query.data]);
+  const [order, setOrder] = useState(next);
+  if (
+    order !== next &&
+    (order === undefined ||
+      next === undefined ||
+      order.length !== next.length ||
+      order.some((name, at) => name !== next[at]))
+  )
+    setOrder(next);
   const reorder = useCallback(
     (next: ReadonlyArray<string>) =>
       write("list-orders.reorder", { list, order: [...next], today: todayOf() }),

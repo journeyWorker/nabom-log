@@ -1,5 +1,5 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { FEEDBACK_TEXT_MAX } from "@nabom/domain";
 import type { FeedbackKind } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
@@ -73,7 +73,9 @@ export function FeedbackForm({ online }: { readonly online: boolean }) {
   const { leave, ask } = useLeaveAsk({
     changed: form.ready && (form.kind !== "" || form.text !== ""),
   });
-  sent.current = leave;
+  useLayoutEffect(() => {
+    sent.current = leave;
+  });
   const kindLabel = useId();
   const limitId = useId();
   const words = useRef<HTMLTextAreaElement>(null);

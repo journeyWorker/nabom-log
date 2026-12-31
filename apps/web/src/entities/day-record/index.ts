@@ -2,6 +2,7 @@ export {
   useDayAsked,
   useDayPhotos,
   useDayRecord,
+  rereadEmotions,
   useEmotions,
   useMonthDays,
   type DayPhoto,

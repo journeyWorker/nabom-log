@@ -1,6 +1,6 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useMemo, useState, type ReactNode } from "react";
-import { rainNoticeText } from "@nabom/domain";
+import { rainNoticeText, type WeatherDay } from "@nabom/domain";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import type { RainNotice } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -140,6 +140,34 @@ function NoticeLine({ notices }: { readonly notices: ReadonlyArray<RainNotice> }
   );
 }
 
+/** The first outdoor plan of the day that has heat, cold or ultraviolet at its time and was not closed, with what is the matter. */
+const firstCaution = (
+  entries: ReadonlyArray<Entry>,
+  closed: ReadonlyArray<string>,
+  days: ReadonlyMap<string, WeatherDay>,
+  date: LocalDate,
+) => {
+  for (const entry of entries) {
+    if (entry.outdoor !== true || entry.state === "postponed" || closed.includes(entry.key))
+      continue;
+    if (entry.when?.kind === "span") continue;
+    const when = entry.when?.kind === "timed" ? entry.when : {};
+    /* a plan before the hour the day begins is the next morning's: its heat, cold and ultraviolet are that morning's forecast */
+    const line = outdoorCaution(
+      when,
+      days.get(
+        forecastDayOf(
+          date,
+          entry.when?.kind === "timed" ? entry.when.start : undefined,
+          dayStartHour(),
+        ),
+      ),
+    );
+    if (line !== undefined) return { entry, line };
+  }
+  return undefined;
+};
+
 /** The heat, the cold or the ultraviolet of the day's first outdoor plan that has some, with a `×` that closes it on this device. */
 function OutdoorLine({
   date,
@@ -151,27 +179,10 @@ function OutdoorLine({
   const days = useWeatherDays();
   const closed = usePrefs((state) => state.outdoorClosed);
   const close = usePrefs((state) => state.closeOutdoor);
-  const found = useMemo(() => {
-    for (const entry of entries) {
-      if (entry.outdoor !== true || entry.state === "postponed" || closed.includes(entry.key))
-        continue;
-      if (entry.when?.kind === "span") continue;
-      const when = entry.when?.kind === "timed" ? entry.when : {};
-      /* a plan before the hour the day begins is the next morning's: its heat, cold and ultraviolet are that morning's forecast */
-      const line = outdoorCaution(
-        when,
-        days.get(
-          forecastDayOf(
-            date,
-            entry.when?.kind === "timed" ? entry.when.start : undefined,
-            dayStartHour(),
-          ),
-        ),
-      );
-      if (line !== undefined) return { entry, line };
-    }
-    return undefined;
-  }, [entries, closed, days, date]);
+  const found = useMemo(
+    () => firstCaution(entries, closed, days, date),
+    [entries, closed, days, date],
+  );
   return (
     <Fade face={found?.entry.key ?? false}>
       {found !== undefined && (

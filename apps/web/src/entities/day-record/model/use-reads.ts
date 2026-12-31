@@ -3,7 +3,13 @@
  * server cannot answer now shows what was last read (`stale`); the shell reads everything again after the server has
  * applied writes, and a write cancels a read in flight, so none of these needs a hook of its own for that.
  */
-import { useIsFetching, useQuery, type QueryKey, type UseQueryResult } from "@tanstack/react-query";
+import {
+  useIsFetching,
+  useQuery,
+  type QueryClient,
+  type QueryKey,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import { useMemo } from "react";
 import {
   type DayState,
@@ -99,6 +105,10 @@ export const useEmotionList = () =>
     placeholderData: (previous) => previous,
     select: (page) => page.items,
   });
+
+/** Asks the server for the list again. Settles when that read is over, and at once with no connection. */
+export const rereadEmotions = (client: QueryClient): Promise<void> =>
+  client.refetchQueries({ queryKey: EMOTIONS_KEY });
 
 export interface Emotions extends ReadState {
   /** The list in order, excluding built-in duplicates. Hidden and deleted entries stay for existing records. */

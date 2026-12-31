@@ -1,5 +1,5 @@
 import { useRouter, type RouterHistory } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useDeferredValue, useLayoutEffect, useRef, useState } from "react";
 import { REVIEW_OPENER, useDayPhotos, useDayRecord } from "~/entities/day-record/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { screenBefore, screenIndex } from "~/shared/lib/history/index.ts";
@@ -120,6 +120,8 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
   const closing = useRef<Closing | undefined>(undefined);
   useLayoutEffect(() => () => closing.current?.letGo(), []);
   const [ready, setReady] = useState(false);
+  /* false in the first frame, which is drawn pending even with the place and the day at hand: the body comes in over it */
+  const mounted = useDeferredValue(true, false);
   const today = at?.today ?? stickers.length > 0;
   const order = today ? STEPS : WITHOUT_STICKERS;
   const first = record.record.mood !== undefined ? "card" : today ? "today" : "mood";
@@ -144,10 +146,11 @@ export function useReviewFlow(date: LocalDate, online: boolean): ReviewFlow {
       }),
     [history, pathname],
   );
+  if (!ready && mounted && !waiting && !failed && at !== undefined) setReady(true);
+  /* a visit that has no place in the history yet is given its entries as soon as the day is read */
   useLayoutEffect(() => {
     if (ready || waiting || failed || history.location.pathname !== pathname) return;
     if (keptAt(history.location.state) === undefined) openAt(history, order, first, date);
-    setReady(true);
   }, [ready, waiting, failed, history, pathname, order, first, date]);
 
   const index = order.indexOf(step);

@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
-import { contractOperations, setup, specsOf } from "@nabom/contract";
-import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
+import { contractOperations, IssuedToken, ScheduleSpec, setup, specsOf } from "@nabom/contract";
+import { Schema } from "effect";
+import { afterAll, assert, beforeAll, describe, expect, test } from "vite-plus/test";
 import {
   FIXED_NOW,
   setNow,
@@ -34,19 +35,23 @@ afterAll(async () => {
   await api.close();
 });
 
-interface Reply {
-  readonly status: number;
-  // the tests read answers loosely; the contract's schemas are checked by the server
-  // oxlint-disable-next-line typescript/no-explicit-any
-  readonly body: any;
-}
+/** The `data` of an HTTP answer, to be read with the Schema of its operation. A failure has none. */
+const Answered = Schema.Struct({ data: Schema.optionalKey(Schema.Unknown) });
+
+/** What the tests read of an answer a command printed. */
+const Listed = Schema.Struct({ items: Schema.Array(Schema.Struct({ title: Schema.String })) });
+const Named = Schema.Struct({ id: Schema.String });
+const Previewed = Schema.Struct({ planDigest: Schema.String });
+const Commands = Schema.Struct({
+  commands: Schema.Array(Schema.Struct({ command: Schema.String })),
+});
 
 const http = async (
   login: { readonly cookie?: string; readonly token?: string },
   method: string,
   path: string,
   body?: unknown,
-): Promise<Reply> => {
+) => {
   const response = await fetch(`${api.url}${path}`, {
     method,
     headers: {
@@ -57,7 +62,10 @@ const http = async (
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  return { status: response.status, body: await response.json() };
+  return {
+    status: response.status,
+    body: Schema.decodeUnknownSync(Answered)(await response.json()),
+  };
 };
 
 interface Invited {
@@ -79,7 +87,7 @@ const person = async (name: string, mode: "read" | "write" = "write"): Promise<I
     name: "터미널",
     mode,
   });
-  const token: string = made.body.data.secret;
+  const token = Schema.decodeUnknownSync(IssuedToken)(made.body.data).secret;
   return { id, cookie, token, env: { NABOM_URL: api.url, NABOM_TOKEN: token } };
 };
 
@@ -87,8 +95,11 @@ const itemId = (): string => `itm_${uuid7()}`;
 
 const DECEMBER = { where: { on: { $gte: "2026-12-01", $lte: "2026-12-31" } } };
 
-const month = async (who: Invited) =>
-  (await http({ token: who.token }, "QUERY", "/v1/plan-items?limit=200", DECEMBER)).body.data.items;
+const month = async (who: Invited) => {
+  const listed = await http({ token: who.token }, "QUERY", "/v1/plan-items?limit=200", DECEMBER);
+  const { output } = ScheduleSpec.collections["plan-items"].operations.list;
+  return Schema.decodeUnknownSync(output)(listed.body.data).items;
+};
 
 const write = (who: Invited, title: string, on: string) => {
   const id = itemId();
@@ -99,21 +110,26 @@ const write = (who: Invited, title: string, on: string) => {
   }).then((reply) => ({ id, reply }));
 };
 
-const failureOf = (ran: Ran) => {
-  const envelope = envelopeOf(ran);
-  if (typeof envelope !== "object" || envelope === null || !("error" in envelope))
-    throw new Error(`not a failure: ${ran.stdout}`);
-  // oxlint-disable-next-line typescript/no-explicit-any
-  return (envelope as any).error;
-};
+const Failed = Schema.Struct({
+  error: Schema.Struct({
+    code: Schema.String,
+    message: Schema.String,
+    hint: Schema.optionalKey(Schema.String),
+    field: Schema.optionalKey(Schema.String),
+  }),
+});
 
-const metaOf = (ran: Ran) => {
-  const envelope = envelopeOf(ran);
-  if (typeof envelope !== "object" || envelope === null || !("meta" in envelope))
-    throw new Error(`no meta: ${ran.stdout}`);
-  // oxlint-disable-next-line typescript/no-explicit-any
-  return (envelope as any).meta;
-};
+const failureOf = (ran: Ran) => Schema.decodeUnknownSync(Failed)(envelopeOf(ran)).error;
+
+const WithMeta = Schema.Struct({
+  meta: Schema.Struct({
+    page: Schema.optionalKey(Schema.Struct({ nextCursor: Schema.optionalKey(Schema.String) })),
+    next: Schema.optionalKey(Schema.Array(Schema.Struct({ argv: Schema.Array(Schema.String) }))),
+    "x-operation": Schema.optionalKey(Schema.String),
+  }),
+});
+
+const metaOf = (ran: Ran) => Schema.decodeUnknownSync(WithMeta)(envelopeOf(ran)).meta;
 
 describe("access", () => {
   test("cli.records.01: whoami shows the account of the token, the document the API gives", async () => {
@@ -173,21 +189,18 @@ describe("reading", () => {
       who.env,
     );
     expect(first.code).toBe(0);
-    const firstData = dataOf(first.stdout);
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const page: any = firstData;
+    const page = Schema.decodeUnknownSync(Listed)(dataOf(first.stdout));
     expect(page.items).toHaveLength(2);
-    const { nextCursor } = metaOf(first).page;
-    expect(typeof nextCursor).toBe("string");
+    const nextCursor = metaOf(first).page?.nextCursor;
+    assert(typeof nextCursor === "string");
     const second = await nabom(
       ["plan-item", "list", "--filter", filter, "--limit", "2", "--cursor", nextCursor, "--json"],
       who.env,
     );
     expect(second.code).toBe(0);
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const rest: any = dataOf(second.stdout);
+    const rest = Schema.decodeUnknownSync(Listed)(dataOf(second.stdout));
     expect(rest.items).toHaveLength(1);
-    const titles = [...page.items, ...rest.items].map((item: { title: string }) => item.title);
+    const titles = [...page.items, ...rest.items].map((item) => item.title);
     expect(titles).toEqual(["하나", "둘", "셋"]);
   });
 
@@ -320,7 +333,7 @@ describe("what cannot be undone", () => {
       ok: true,
       data: { committed: false, effects: [{ target: id }] },
     });
-    expect(metaOf(preview).next[0].argv).toContain("--commit");
+    expect(metaOf(preview).next?.[0]?.argv).toContain("--commit");
     expect(await month(who)).toHaveLength(1);
     const stale = await nabom(
       [
@@ -340,8 +353,7 @@ describe("what cannot be undone", () => {
     expect(bare.code).toBe(2);
     expect(await month(who)).toHaveLength(1);
     // the server's own schema checks the answer: the test reads only the number it sends back
-    const deletion = dataOf(preview.stdout) as { readonly planDigest: string };
-    const digest = deletion.planDigest;
+    const digest = Schema.decodeUnknownSync(Previewed)(dataOf(preview.stdout)).planDigest;
     const ran = await nabom(
       ["plan-item", "delete", id, "--commit", "--plan-digest", digest, "--json"],
       who.env,
@@ -361,8 +373,7 @@ describe("what cannot be undone", () => {
     const made = await nabom(["export", "create", "--json"], who.env);
     expect(made.code).toBe(0);
     await api.advanceAll();
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const exportId: string = (dataOf(made.stdout) as any).id;
+    const exportId = Schema.decodeUnknownSync(Named)(dataOf(made.stdout)).id;
     const bundle = await fetch(`${api.url}/v1/exports/${exportId}/bundle`, {
       headers: { cookie: who.cookie },
     });
@@ -376,8 +387,7 @@ describe("what cannot be undone", () => {
     const apply = ["import", "apply", importId, "--confirmation", "0".repeat(64)];
     const applyPreview = await nabom([...apply, "--json"], who.env);
     expect(applyPreview.code).toBe(0);
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const { planDigest } = dataOf(applyPreview.stdout) as any;
+    const { planDigest } = Schema.decodeUnknownSync(Previewed)(dataOf(applyPreview.stdout));
     const wrong = await nabom(
       [...apply, "--commit", "--plan-digest", planDigest, "--json"],
       who.env,
@@ -391,9 +401,8 @@ describe("discovery", () => {
   test("cli.records.11: nabom schema lists every command and the input of one", async () => {
     const ran = await nabom(["schema", "--json"], {});
     expect(ran.code).toBe(0);
-    // oxlint-disable-next-line typescript/no-explicit-any
-    const listed: ReadonlyArray<string> = (dataOf(ran.stdout) as any).commands.map(
-      (entry: { command: string }) => entry.command,
+    const listed = Schema.decodeUnknownSync(Commands)(dataOf(ran.stdout)).commands.map(
+      (entry) => entry.command,
     );
     const wanted = contractOperations(specsOf(setup))
       .filter((operation) => operation.spec.surfaces.includes("cli"))

@@ -23,8 +23,7 @@ const uuid7 = (): string => {
   return `${time.slice(0, 8)}-${time.slice(8)}-7${random.slice(0, 3)}-8${random.slice(3, 6)}-${random.slice(6, 18)}`;
 };
 const today = new Date().toISOString().slice(0, 10);
-// oxlint-disable-next-line typescript/no-explicit-any
-const call = async (method: string, path: string, body?: unknown): Promise<any> =>
+const call = async (method: string, path: string, body?: unknown): Promise<unknown> =>
   (
     await fetch(`${base}${path}`, {
       method,
@@ -74,6 +73,11 @@ const until = async (ask: () => Promise<boolean>) => {
   }
   throw new Error("did not end");
 };
+const decodeJob = Schema.decodeUnknownSync(
+  Schema.Struct({ data: Schema.Struct({ state: Schema.String }) }),
+);
+/** The state of an export or an import, as its `get` answers it. */
+const stateOf = async (path: string) => decodeJob(await call("GET", path)).data.state;
 
 // `COLD=1` profiles the very first requests of a fresh isolate; otherwise a first request is made before the profile
 // starts, so that what the profile shows is a warm Worker. `COUNT` repeats a request scenario.
@@ -154,14 +158,12 @@ if (scenario === "status") {
     confirmOtherAccount: true,
     today,
   });
-  await until(async () =>
-    ["done", "failed"].includes((await call("GET", `/v1/imports/${importId}`)).data.state),
-  );
-  console.log("restore", (await call("GET", `/v1/imports/${importId}`)).data.state);
+  await until(async () => ["done", "failed"].includes(await stateOf(`/v1/imports/${importId}`)));
+  console.log("restore", await stateOf(`/v1/imports/${importId}`));
 } else {
   const exportId = `exp_${uuid7()}`;
   await call("POST", "/v1/exports", { id: exportId });
-  await until(async () => (await call("GET", `/v1/exports/${exportId}`)).data.state === "ready");
+  await until(async () => (await stateOf(`/v1/exports/${exportId}`)) === "ready");
 }
 const stopped = (await send("Profiler.stop")) as { profile: unknown };
 writeFileSync(out, JSON.stringify(stopped.profile));

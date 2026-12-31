@@ -1,4 +1,5 @@
 import { signInAs, type StartedApi, testNow } from "../../../tools/test-support/api.ts";
+import type { AnswerOf } from "./answers.ts";
 
 /** A UUIDv7 made now: what a device or the CLI makes for each command. */
 let tick = 0;
@@ -13,16 +14,16 @@ export const uuid7 = (at = testNow() + tick++): string => {
 export const itemId = (): string => `itm_${uuid7()}`;
 export const inviteId = (): string => `inv_${uuid7()}`;
 
-export interface Body {
+export interface Body<Data = unknown> {
   readonly ok: boolean;
-  // the tests read answers loosely; the contract's schemas are checked by the server
-  // oxlint-disable-next-line typescript/no-explicit-any
-  readonly data: any;
+  /** What a success answers (`AnswerOf`); a failure has none. */
+  readonly data: Data;
   readonly error: {
     readonly code: string;
     readonly field?: string;
     readonly message: string;
     readonly retryable: boolean;
+    readonly details?: { readonly reason: string };
   };
   readonly meta: {
     readonly requestId: string;
@@ -31,22 +32,26 @@ export interface Body {
   };
 }
 
-export interface Reply {
+export interface Reply<Data = unknown> {
   readonly status: number;
-  readonly body: Body;
+  readonly body: Body<Data>;
 }
 
 export interface Caller {
   /** A write: `Idempotency-Key` is made unless one is given. */
-  write(
-    method: "POST" | "PATCH" | "DELETE",
-    path: string,
+  write<Method extends "POST" | "PATCH" | "DELETE", const Path extends string>(
+    method: Method,
+    path: Path,
     input?: unknown,
     key?: string,
-  ): Promise<Reply>;
+  ): Promise<Reply<AnswerOf<Method, Path>>>;
   /** A read with conditions. */
-  query(path: string, input?: unknown, search?: string): Promise<Reply>;
-  get(path: string): Promise<Reply>;
+  query<const Path extends string>(
+    path: Path,
+    input?: unknown,
+    search?: string,
+  ): Promise<Reply<AnswerOf<"QUERY", Path>>>;
+  get<const Path extends string>(path: Path): Promise<Reply<AnswerOf<"GET", Path>>>;
 }
 
 /** Calls the API as the person whose session cookie this is (none: nobody signed in). */
@@ -55,7 +60,7 @@ export const as = (
   cookie?: string,
   headers: Record<string, string> = {},
 ): Caller => {
-  const send = async (
+  const send = async <Data>(
     method: string,
     path: string,
     init: { body?: unknown; key?: string } = {},
@@ -70,7 +75,7 @@ export const as = (
       },
       ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
     });
-    return { status: response.status, body: await response.json<Body>() };
+    return { status: response.status, body: await response.json<Body<Data>>() };
   };
   return {
     write: (method, path, input, key = uuid7()) => send(method, path, { body: input, key }),

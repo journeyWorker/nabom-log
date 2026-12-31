@@ -7,6 +7,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { Schema } from "effect";
 
 const [base, cookieFile] = process.argv.slice(2);
 if (base === undefined || cookieFile === undefined) {
@@ -39,11 +40,25 @@ const uuid7 = (): string => {
   return `${time.slice(0, 8)}-${time.slice(8)}-7${random.slice(0, 3)}-8${random.slice(3, 6)}-${random.slice(6, 18)}`;
 };
 
+/** What this reads of an answer: a report, the list of them, or the code of a failure. */
+const Body = Schema.Struct({
+  data: Schema.optionalKey(
+    Schema.Struct({
+      id: Schema.optionalKey(Schema.String),
+      state: Schema.optionalKey(Schema.String),
+      items: Schema.optionalKey(
+        Schema.Array(Schema.Struct({ id: Schema.String, state: Schema.String })),
+      ),
+    }),
+  ),
+  error: Schema.optionalKey(Schema.Struct({ code: Schema.String })),
+});
+const decodeBody = Schema.decodeUnknownSync(Body);
+
 interface Answer {
   readonly status: number;
   readonly ms: number;
-  // oxlint-disable-next-line typescript/no-explicit-any
-  readonly body: any;
+  readonly body: typeof Body.Type;
   readonly retryAfter: string | null;
 }
 
@@ -68,7 +83,7 @@ const call = async (
   return {
     status: response.status,
     ms,
-    body: await response.json(),
+    body: decodeBody(await response.json()),
     retryAfter: response.headers.get("retry-after"),
   };
 };
@@ -80,13 +95,19 @@ const gh = (...args: ReadonlyArray<string>): string => {
   return ran.stdout;
 };
 
-interface Found {
-  readonly number: number;
-  readonly title: string;
-  readonly body: string;
-  readonly state: string;
-  readonly labels: Array<{ readonly name: string }>;
-}
+const decodeIssues = Schema.decodeUnknownSync(
+  Schema.fromJsonString(
+    Schema.Array(
+      Schema.Struct({
+        number: Schema.Int,
+        title: Schema.String,
+        body: Schema.String,
+        state: Schema.String,
+        labels: Schema.Array(Schema.Struct({ name: Schema.String })),
+      }),
+    ),
+  ),
+);
 
 const context = {
   screen: "/day/$date",
@@ -140,7 +161,7 @@ const sentAt = performance.now();
 let delivered: Answer | undefined;
 for (let n = 0; n < 45; n += 1) {
   const list = await call("GET", "/v1/feedback-reports");
-  const mine = list.body.data?.items?.find((item: { id: string }) => item.id === id);
+  const mine = list.body.data?.items?.find((item) => item.id === id);
   if (mine?.state === "delivered") {
     delivered = list;
     break;
@@ -156,8 +177,8 @@ say(
 if (delivered === undefined) process.exit(1);
 
 // GitHub's list lags a moment behind a new issue: ask again for a few seconds
-const issuesOf = (): Array<Found> =>
-  JSON.parse(
+const issuesOf = () =>
+  decodeIssues(
     gh(
       "issue",
       "list",
@@ -172,7 +193,7 @@ const issuesOf = (): Array<Found> =>
       "--json",
       "number,title,body,state,labels",
     ),
-  ).filter((issue: Found) => issue.body.includes(id));
+  ).filter((issue) => issue.body.includes(id));
 let found = issuesOf();
 for (let n = 0; n < 5 && found.length === 0; n += 1) {
   await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -197,7 +218,7 @@ gh(
 let done: Answer | undefined;
 for (let n = 0; n < 5; n += 1) {
   const list = await call("GET", "/v1/feedback-reports");
-  if (list.body.data?.items?.find((item: { id: string }) => item.id === id)?.state === "done") {
+  if (list.body.data?.items?.find((item) => item.id === id)?.state === "done") {
     done = list;
     break;
   }

@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { join } from "node:path";
+import { Schema } from "effect";
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
 import { startApi, type StartedApi } from "../test-support/api.ts";
 
@@ -50,13 +51,30 @@ const login = async (
     .join("; ");
 };
 
+/** What the assertions read of a listed record: each collection has its own few of these. */
+const decodeListed = Schema.decodeUnknownSync(
+  Schema.Struct({
+    data: Schema.Struct({
+      items: Schema.Array(
+        Schema.Struct({
+          name: Schema.optionalKey(Schema.String),
+          title: Schema.optionalKey(Schema.String),
+          outcome: Schema.optionalKey(Schema.String),
+          movedTo: Schema.optionalKey(Schema.Unknown),
+          diaryLength: Schema.optionalKey(Schema.Int),
+        }),
+      ),
+    }),
+  }),
+);
+
 const items = async (cookie: string, path: string, where: unknown = {}, url = api.url) => {
   const response = await fetch(`${url}${path}`, {
     method: "QUERY",
     headers: { cookie, "content-type": "application/json" },
     body: JSON.stringify({ where }),
   });
-  return (await response.json<{ data: { items: Array<Record<string, any>> } }>()).data.items;
+  return decodeListed(await response.json()).data.items;
 };
 
 test("account.qa-run.05 — the seed reports the registered addresses and fills only that run", async () => {
@@ -65,7 +83,9 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
 
   const a = await login("evidence", "user-a");
   const routines = await items(a, "/v1/routines");
-  expect(routines.map((routine) => routine.name).toSorted((a, b) => a.localeCompare(b))).toEqual(
+  expect(
+    routines.map((routine) => String(routine.name)).toSorted((a, b) => a.localeCompare(b)),
+  ).toEqual(
     ["물 마시기", "방 청소 십 분", "아침 스트레칭", "책 읽기", "산책"].toSorted((a, b) =>
       a.localeCompare(b),
     ),
@@ -79,7 +99,7 @@ test("account.qa-run.05 — the seed reports the registered addresses and fills 
     plans.some((plan) => plan.title === "집 사진 정리 마무리" && plan.outcome === "open"),
   ).toBe(true);
   const series = await items(a, "/v1/plan-series");
-  expect(series.map((each) => each.title).toSorted((a, b) => a.localeCompare(b))).toEqual([
+  expect(series.map((each) => String(each.title)).toSorted((a, b) => a.localeCompare(b))).toEqual([
     "관리비 이체 하기",
     "정기 점검",
   ]);

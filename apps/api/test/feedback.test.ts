@@ -222,7 +222,7 @@ describe("when GitHub cannot be reached", () => {
     const listed = (await listOf(api, mina.cookie)).body.data.items.find(
       (item: { id: string }) => item.id === sent.id,
     );
-    expect(listed.state).toBe("delivered");
+    expect(listed?.state).toBe("delivered");
   });
 
   test("app.feedback.08: when the runner gives up the report stays and reads as sent, and the Cron starts it again a day later", async () => {
@@ -234,7 +234,7 @@ describe("when GitHub cannot be reached", () => {
     const listed = (await listOf(api, mina.cookie)).body.data.items.find(
       (item: { id: string }) => item.id === sent.id,
     );
-    expect(listed.state).toBe("sent");
+    expect(listed?.state).toBe("sent");
     // the same morning it is left alone; a day later it is started again
     const before = api.started.length;
     setNow(FIXED_NOW + HOUR);
@@ -273,7 +273,7 @@ describe("the list of what was sent", () => {
       ["닫힌 제안", "done"],
       ["열려 있는 제안", "delivered"],
     ]);
-    expect(waiting.id).toBe(reply.body.data.items[0].id);
+    expect(waiting.id).toBe(reply.body.data.items[0]?.id);
     // a closed issue is not asked about again
     const calls = github.calls.length;
     await listOf(api, who.cookie);
@@ -292,7 +292,8 @@ describe("the list of what was sent", () => {
     expect(refused).toMatchObject({ id: sent.id, state: "delivered", unread: "refused" });
     github.answer = undefined;
     const read = (await listOf(api, who.cookie)).body.data.items[0];
-    expect(read.unread).toBeUndefined();
+    expect(read).toBeDefined();
+    expect(read?.unread).toBeUndefined();
   });
 
   test("app.feedback.11: another person's reports are not in the list, and without a login there is no list", async () => {

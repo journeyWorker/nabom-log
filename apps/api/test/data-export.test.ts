@@ -118,7 +118,7 @@ describe("an export", () => {
       state: "ready",
       events: await journalCount(p.id),
     });
-    expect(ready.body.data.expiresAt - ready.body.data.createdAt).toBe(7 * DAY_MS);
+    expect(ready.body.data.expiresAt).toBe(ready.body.data.createdAt + 7 * DAY_MS);
     expect(await jobsOf(p.id)).toMatchObject([{ id: first.id, kind: "export", state: "ready" }]);
   });
 

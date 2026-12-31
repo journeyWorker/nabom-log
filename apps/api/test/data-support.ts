@@ -1,8 +1,9 @@
 import { monthlyRrule } from "@nabom/domain";
 import { FIXED_NOW, setNow, type StartedApi } from "../../../tools/test-support/api.ts";
+import type { AnswerOf } from "./answers.ts";
 import { atDay, complete, plan, postpone } from "./insight-support.ts";
 import { cleanJpeg, photoId, upload } from "./record-support.ts";
-import { as, copyRows, itemId, TODAY, uuid7 } from "./support.ts";
+import { as, type Body, copyRows, itemId, TODAY, uuid7 } from "./support.ts";
 
 export type Who = { readonly id: string; readonly cookie: string };
 
@@ -49,9 +50,8 @@ export const previewFile = async (
     headers: { "content-type": "application/json", ...(cookie === undefined ? {} : { cookie }) },
     body: text,
   });
-  // the tests read answers loosely; the contract's schemas are checked by the server
-  // oxlint-disable-next-line typescript/no-explicit-any
-  const body: any = await response.json();
+  // the preview takes a file, so it is no operation of the contract; it answers the import as `imports.get` reads it
+  const body = await response.json<Body<AnswerOf<"GET", "/v1/imports/{id}">>>();
   return { id, status: response.status, body };
 };
 

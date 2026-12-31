@@ -101,7 +101,7 @@ describe("the someday list", () => {
       placement: { kind: "date", on: "2026-12-03" },
       movedFrom: { id },
     });
-    expect(raised.body.data.movedFrom.on).toBeUndefined();
+    expect(raised.body.data.movedFrom?.on).toBeUndefined();
     expect((await waiting(p.cookie)).items).toEqual([]);
     const december = (
       await as(api, p.cookie).query("/v1/plan-items", {

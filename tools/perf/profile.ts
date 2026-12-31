@@ -6,6 +6,7 @@
  * dev Worker (`docs/architecture/measurements/increment-9.md`). `--out <file>` keeps the bundle for `tools/perf/dev-preview.ts`.
  */
 import { writeFileSync } from "node:fs";
+import { Schema } from "effect";
 import { signInAs, startApi } from "../test-support/api.ts";
 
 const events = Number(process.argv[2] ?? 1000);
@@ -22,7 +23,7 @@ const uuid7 = (): string => {
 
 const api = await startApi();
 const boss = await signInAs(api.db, { id: "usr_boss", email: "boss@example.com" });
-const call = async (cookie: string, method: string, path: string, body?: unknown): Promise<any> => {
+const call = async (cookie: string, method: string, path: string, body?: unknown) => {
   const response = await fetch(`${api.url}${path}`, {
     method,
     headers: {
@@ -34,8 +35,7 @@ const call = async (cookie: string, method: string, path: string, body?: unknown
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  const text = await response.text();
-  return { status: response.status, body: text === "" ? undefined : JSON.parse(text) };
+  return { status: response.status, text: await response.text() };
 };
 const invite = async (name: string) => {
   const email = `${name}@example.com`;
@@ -67,7 +67,7 @@ while (written < events) {
     placement: { kind: "date", on: date },
   });
   written += 1;
-  if (made.status !== 200) throw new Error(JSON.stringify(made.body));
+  if (made.status !== 200) throw new Error(made.text);
   if (day % 3 === 0) {
     await call(source.cookie, "POST", `/v1/plan-items/${id}/complete`, { today });
     written += 1;
@@ -122,18 +122,19 @@ await fetch(`${api.url}/v1/imports?id=imp_${uuid7()}`, {
   headers: { cookie: warm.cookie, "content-type": "application/json" },
   body: bundle,
 });
-const preview: any = await cpu(
-  "preview",
-  async () =>
-    (
-      await fetch(`${api.url}/v1/imports?id=${importId}`, {
-        method: "POST",
-        headers: { cookie: target.cookie, "content-type": "application/json" },
-        body: bundle,
-      })
-    ).json() as Promise<any>,
+const isPreviewed = Schema.is(
+  Schema.Struct({ ok: Schema.Literal(true), data: Schema.Struct({ planDigest: Schema.String }) }),
 );
-if (preview.ok !== true) throw new Error(JSON.stringify(preview));
+const preview: unknown = await cpu("preview", async () =>
+  (
+    await fetch(`${api.url}/v1/imports?id=${importId}`, {
+      method: "POST",
+      headers: { cookie: target.cookie, "content-type": "application/json" },
+      body: bundle,
+    })
+  ).json(),
+);
+if (!isPreviewed(preview)) throw new Error(JSON.stringify(preview));
 await call(target.cookie, "POST", `/v1/imports/${importId}/apply`, {
   planDigest: preview.data.planDigest,
   confirmOtherAccount: true,

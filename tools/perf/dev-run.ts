@@ -5,6 +5,7 @@
  * of each and never a secret. Refuses anything that is not the dev Worker.
  */
 import { readFileSync } from "node:fs";
+import { Schema } from "effect";
 
 const [base, cookieAFile, cookieBFile, bundleFile] = process.argv.slice(2);
 if (
@@ -35,10 +36,8 @@ const uuid7 = (): string => {
   return `${time.slice(0, 8)}-${time.slice(8)}-7${random.slice(0, 3)}-8${random.slice(3, 6)}-${random.slice(6, 18)}`;
 };
 const today = new Date().toISOString().slice(0, 10);
-// oxlint-disable-next-line typescript/no-explicit-any
-const json = async (response: Response): Promise<any> => response.json();
 const call = async (method: string, path: string, cookie: string, body?: unknown) =>
-  json(
+  (
     await fetch(`${base}${path}`, {
       method,
       headers: {
@@ -48,8 +47,20 @@ const call = async (method: string, path: string, cookie: string, body?: unknown
           : { "content-type": "application/json", "idempotency-key": uuid7() }),
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    }),
-  );
+    })
+  ).json();
+const decodeJob = Schema.decodeUnknownSync(
+  Schema.Struct({ data: Schema.Struct({ state: Schema.String }) }),
+);
+/** The state of an export or an import, as its `get` answers it. */
+const stateOf = async (path: string, cookie: string) =>
+  decodeJob(await call("GET", path, cookie)).data.state;
+const isPreviewed = Schema.is(
+  Schema.Struct({
+    ok: Schema.Literal(true),
+    data: Schema.Struct({ planDigest: Schema.String, adds: Schema.Unknown }),
+  }),
+);
 const until = async (what: string, ask: () => Promise<boolean>): Promise<number> => {
   const started = performance.now();
   while (performance.now() - started < 280_000) {
@@ -61,14 +72,14 @@ const until = async (what: string, ask: () => Promise<boolean>): Promise<number>
 
 const importId = `imp_${uuid7()}`;
 let started = performance.now();
-const preview = await json(
+const preview: unknown = await (
   await fetch(`${base}/v1/imports?id=${importId}`, {
     method: "POST",
     headers: { cookie: cookieB, "content-type": "application/json" },
     body: bundle,
-  }),
-);
-if (preview.ok !== true) throw new Error(JSON.stringify(preview));
+  })
+).json();
+if (!isPreviewed(preview)) throw new Error(JSON.stringify(preview));
 console.log(
   `preview ${Math.round(performance.now() - started)} ms wall, adds ${JSON.stringify(preview.data.adds)}`,
 );
@@ -79,7 +90,7 @@ await call("POST", `/v1/imports/${importId}/apply`, cookieB, {
 });
 const restored = await until(
   "the restore",
-  async () => (await call("GET", `/v1/imports/${importId}`, cookieB)).data.state === "done",
+  async () => (await stateOf(`/v1/imports/${importId}`, cookieB)) === "done",
 );
 console.log(`restore: apply to done ${restored} ms wall`);
 
@@ -91,7 +102,7 @@ for (const [name, cookie] of [
   await call("POST", "/v1/exports", cookie, { id: exportId });
   const took = await until(
     "the export",
-    async () => (await call("GET", `/v1/exports/${exportId}`, cookie)).data.state === "ready",
+    async () => (await stateOf(`/v1/exports/${exportId}`, cookie)) === "ready",
   );
   console.log(`export of ${name}: ${took} ms wall`);
 }

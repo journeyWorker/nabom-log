@@ -92,7 +92,7 @@ describe("moments", () => {
       expect(got.status).toBe(200);
       for (const item of got.body.data.items) {
         seen.push(item.month);
-        expect(item.moments.length).toBe(1);
+        expect(item.moments?.length).toBe(1);
       }
       cursor = got.body.data.nextCursor;
       if (cursor === undefined) break;

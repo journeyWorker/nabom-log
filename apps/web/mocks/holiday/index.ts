@@ -3,15 +3,9 @@
  * everyone, so the table is not part of the mock's memory: it is written here once, as the server keeps it (names
  * tidied as the contract says: `새해 첫날`, `대체공휴일`, the calendar's own names for the rest).
  */
-import {
-  failureParts,
-  HolidaySpec,
-  parseQuery,
-  type Holiday,
-  type QueryRequest,
-} from "@nabom/contract";
+import { failureParts, HolidaySpec, parseQuery, type Holiday } from "@nabom/contract";
 import { Result } from "effect";
-import type { Implementation } from "../outcome.ts";
+import { implement, type Implementation } from "../outcome.ts";
 import { listOf } from "../query.ts";
 import { Failed } from "../schedule.ts";
 
@@ -61,14 +55,14 @@ export const HOLIDAYS: ReadonlyArray<Holiday> = [
   day("2027-12-25", "크리스마스"),
 ];
 
-const registry = HolidaySpec.collections.holidays.query;
+const { query: registry, operations } = HolidaySpec.collections.holidays;
 
 export const holidayImplementations: Readonly<Record<string, Implementation>> = {
-  "holidays.list": (_state, input) => {
-    const parsed = parseQuery(registry, input as QueryRequest);
+  "holidays.list": implement(operations.list, (_state, input) => {
+    const parsed = parseQuery(registry, input);
     if (Result.isFailure(parsed)) throw new Failed(failureParts(parsed.failure));
     return {
       data: listOf(HOLIDAYS, (holiday) => ({ id: holiday.id, on: holiday.on }), parsed.success),
     };
-  },
+  }),
 };

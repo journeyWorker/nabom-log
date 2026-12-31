@@ -4,6 +4,7 @@ import { emptyData } from "./data/state.ts";
 import { emptyAccount } from "./account/index.ts";
 import { emptyRecord } from "./record/seed.ts";
 import { emptyRoutine } from "./routine/index.ts";
+import { readKeptState } from "./kept-state.ts";
 import { seedState } from "./seed.ts";
 import { emptyWeather } from "./weather/index.ts";
 import type { MockState } from "./types.ts";
@@ -18,12 +19,18 @@ const hasStorage = (): boolean => typeof localStorage !== "undefined";
 export const getState = (today: string): MockState => {
   if (state !== undefined) return state;
   const stored = hasStorage() ? localStorage.getItem(KEY) : null;
-  state = stored === null ? seedState(today) : (JSON.parse(stored) as MockState);
-  // a state kept before the `data` plugin was mocked has none
-  state.data ??= emptyData();
-  state.account ??= emptyAccount();
-  state.weather ??= emptyWeather();
-  state.orders ??= [];
+  if (stored === null) state = seedState(today);
+  else {
+    const kept = readKeptState(stored);
+    // a state kept before the `data` plugin was mocked has none
+    state = {
+      ...kept,
+      data: kept.data ?? emptyData(),
+      account: kept.account ?? emptyAccount(),
+      weather: kept.weather ?? emptyWeather(),
+      orders: kept.orders ?? [],
+    };
+  }
   // a state kept before the six emotions came holds the first eight: the six stand where the server places them
   state.record.emotions = [...emotionsOf(state.record.emotions).values()];
   return state;

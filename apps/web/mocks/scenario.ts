@@ -1,3 +1,5 @@
+import type { FailureParts } from "@nabom/contract";
+
 /**
  * A scenario decides what the mock server does, so every state of a screen can be opened on purpose:
  * `?mock=<name>` in the address sets it (it stays until `?mock=default`).
@@ -47,6 +49,45 @@ const NAMES: ReadonlyArray<Scenario> = [
   "unsupported",
 ];
 const KEY = "nabom.mock.scenario";
+
+/** What a scenario does to a request for a file or for the notices, which are not the contract's JSON routes. */
+export interface Trouble {
+  /** The connection is down: the request ends as the browser ends one with no network. */
+  readonly offline?: true;
+  readonly slow?: true;
+  /** Why a file is not given, and why one is not taken. */
+  readonly refusesRead?: FailureParts;
+  readonly refusesWrite?: FailureParts;
+  /** The notices file is not there, with this status. */
+  readonly noticesStatus?: number;
+}
+
+const WITHDRAWN: FailureParts = { code: "MEMBER_DENIED", message: "the invite was withdrawn" };
+
+export const TROUBLES: Readonly<Record<Scenario, Trouble>> = {
+  default: {},
+  empty: {},
+  error: { noticesStatus: 503 },
+  slow: { slow: true },
+  "signed-out": {},
+  denied: {},
+  revoked: { refusesRead: WITHDRAWN, refusesWrite: WITHDRAWN },
+  operator: {},
+  reject: {},
+  expired: {},
+  limit: {},
+  "tracker-unset": {},
+  "github-down": {},
+  "github-denied": {},
+  offline: { offline: true },
+  "export-failed": {},
+  "import-other-account": {},
+  "import-failed": {},
+  "import-busy": {},
+  unsupported: {
+    refusesWrite: { code: "CLIENT_UNSUPPORTED", message: "this app is out of date" },
+  },
+};
 
 export const currentScenario = (): Scenario => {
   const stored = typeof localStorage === "undefined" ? null : localStorage.getItem(KEY);

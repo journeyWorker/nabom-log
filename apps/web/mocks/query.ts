@@ -17,8 +17,8 @@ const holds = (fields: Fields, node: FilterNode): Truth => {
     case "compare": {
       const value = fields[node.field];
       if (value === undefined) return null;
-      const against = node.value;
-      switch (node.operator) {
+      const { operator, value: against } = node;
+      switch (operator) {
         case "$eq":
           return value === against;
         case "$ne":
@@ -35,6 +35,9 @@ const holds = (fields: Fields, node: FilterNode): Truth => {
           return String(value).toLowerCase().includes(String(against).toLowerCase());
         case "$startsWith":
           return String(value).toLowerCase().startsWith(String(against).toLowerCase());
+        default:
+          operator satisfies never;
+          return null;
       }
     }
     case "member": {

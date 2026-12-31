@@ -5,6 +5,7 @@ import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { Schema } from "effect";
 import { defineConfig, type Plugin } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
 import { parseColor } from "../../tools/arch-check/rules-tokens.ts";
@@ -46,14 +47,16 @@ const needed = (found: string | undefined, what: string): string => {
   return found;
 };
 
+const decodeMessages = Schema.decodeUnknownSync(
+  Schema.fromJsonString(Schema.Record(Schema.String, Schema.String)),
+);
+
 /** A word of the page that could not open, from the app's messages (the guard runs before the app's code). */
 const word = (file: string, key: string): string =>
   needed(
-    (
-      JSON.parse(
-        readFileSync(new URL(`./messages/ko/${file}.json`, import.meta.url), "utf8"),
-      ) as Readonly<Record<string, string | undefined>>
-    )[key],
+    decodeMessages(readFileSync(new URL(`./messages/ko/${file}.json`, import.meta.url), "utf8"))[
+      key
+    ],
     `the message ${key}`,
   );
 

@@ -6,10 +6,10 @@
 import { ExportNotFound, failureParts, ImportId } from "@nabom/contract";
 import { calendarFiles } from "@nabom/domain";
 import { Schema } from "effect";
-import { delay, http, HttpResponse, type HttpHandler } from "msw";
+import { http, HttpResponse, type HttpHandler } from "msw";
 import { todayOf } from "../../src/shared/lib/dates.ts";
 import { failure, ok } from "../envelope.ts";
-import { currentScenario } from "../scenario.ts";
+import { fileGate } from "../file-gate.ts";
 import { Failed } from "../schedule.ts";
 import { getState, save } from "../store.ts";
 import { bundleOf, snapshotOf } from "./bundle.ts";
@@ -18,22 +18,8 @@ import { previewOf } from "./imports.ts";
 
 const isImportId = Schema.is(ImportId);
 
-/** What the scenario and the session do to a request before the route sees it. */
-const gate = async (isWrite: boolean): Promise<Response | undefined> => {
-  const scenario = currentScenario();
-  if (scenario === "offline") return HttpResponse.error();
-  if (scenario === "slow") await delay(1500);
-  if (getState(todayOf()).session === "none")
-    return failure({ code: "AUTH_REQUIRED", message: "sign in first" });
-  if (scenario === "revoked")
-    return failure({ code: "MEMBER_DENIED", message: "the invite was withdrawn" });
-  if (isWrite && scenario === "unsupported")
-    return failure({ code: "CLIENT_UNSUPPORTED", message: "this app is out of date" });
-  return undefined;
-};
-
 const upload = async (request: Request): Promise<Response> => {
-  const gated = await gate(true);
+  const gated = await fileGate(true);
   if (gated !== undefined) return gated;
   if (!(request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json"))
     return failure({ code: "MEDIA_UNSUPPORTED", message: "a bundle is sent as application/json" });
@@ -63,7 +49,7 @@ const FILES = {
 const download =
   (file: keyof typeof FILES) =>
   async (context: { params: Record<string, unknown> }): Promise<Response> => {
-    const gated = await gate(false);
+    const gated = await fileGate(false);
     if (gated !== undefined) return gated;
     const state = getState(todayOf());
     try {

@@ -14,17 +14,8 @@ import {
   failureParts,
   ORDER_REFUSAL_MESSAGES,
   parseQuery,
-  type ArchiveRoutine,
-  type EndRestPeriod,
-  type ExtendRestPeriod,
   type FailureParts,
-  type NewRestPeriod,
-  type NewRoutine,
-  type NewSticker,
   type QueryRequest,
-  type ReorderRoutines,
-  type RoutineChange,
-  type StickerRef,
 } from "@nabom/contract";
 import {
   decideRoutine,
@@ -38,7 +29,7 @@ import {
   type RoutineWorld,
 } from "@nabom/domain";
 import { Result } from "effect";
-import type { Implementation, Outcome } from "../outcome.ts";
+import { implement, type Implementation, type Outcome } from "../outcome.ts";
 import { listOf } from "../query.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
@@ -174,6 +165,9 @@ const parsed = (registry: Parameters<typeof parseQuery>[0], input: QueryRequest)
 };
 
 const { routines, stickers, "rest-periods": restPeriods } = RoutineSpec.collections;
+const routineOps = routines.operations;
+const stickerOps = stickers.operations;
+const restOps = restPeriods.operations;
 
 const routineAnswer = ({ world, scopes }: Written, id: string): Outcome => {
   const found = world.routines.get(id);
@@ -186,20 +180,15 @@ const restAnswer = ({ world, scopes }: Written, id: string): Outcome => ({
   scopes,
 });
 
-const impl =
-  <Input>(fn: (state: MockState, input: Input) => Outcome): Implementation =>
-  (state, input) =>
-    fn(state, input);
-
 export const routineImplementations: Readonly<Record<string, Implementation>> = {
-  "routines.list": impl((state, input: QueryRequest) => ({
+  "routines.list": implement(routineOps.list, (state, input) => ({
     data: listOf(
       state.routine.routines,
       (row) => ({ id: row.id, order: row.order }),
       parsed(routines.query, { ...input, sort: input.sort ?? [{ field: "order", dir: "asc" }] }),
     ),
   })),
-  "routines.create": impl((state, input: NewRoutine) =>
+  "routines.create": implement(routineOps.create, (state, input) =>
     routineAnswer(
       run(
         state,
@@ -216,7 +205,7 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
       input.id,
     ),
   ),
-  "routines.update": impl((state, input: RoutineChange) =>
+  "routines.update": implement(routineOps.update, (state, input) =>
     routineAnswer(
       run(
         state,
@@ -233,13 +222,13 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
       input.id,
     ),
   ),
-  "routines.archive": impl((state, input: ArchiveRoutine) =>
+  "routines.archive": implement(routineOps.archive, (state, input) =>
     routineAnswer(
       run(state, { kind: "archive", id: input.id, today: input.today }, input.id),
       input.id,
     ),
   ),
-  "routines.reorder": impl((state, input: ReorderRoutines) => {
+  "routines.reorder": implement(routineOps.reorder, (state, input) => {
     const written = run(
       state,
       { kind: "reorder", order: input.order, today: input.today },
@@ -252,14 +241,14 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
     return { data: { order }, scopes: written.scopes };
   }),
 
-  "stickers.list": impl((state, input: QueryRequest) => ({
+  "stickers.list": implement(stickerOps.list, (state, input) => ({
     data: listOf(
       state.routine.stickers,
       (row) => ({ id: row.id, on: row.on, routineId: row.routineId }),
       parsed(stickers.query, { ...input, sort: input.sort ?? [{ field: "on", dir: "asc" }] }),
     ),
   })),
-  "stickers.create": impl((state, input: NewSticker) => {
+  "stickers.create": implement(stickerOps.create, (state, input) => {
     const written = run(
       state,
       {
@@ -275,19 +264,19 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
     if (placed === undefined) throw new Error(`the write left no sticker ${input.id}`);
     return { data: placed, scopes: written.scopes };
   }),
-  "stickers.delete": impl((state, input: StickerRef) => ({
+  "stickers.delete": implement(stickerOps.delete, (state, input) => ({
     data: { id: input.id },
     scopes: run(state, { kind: "remove-sticker", id: input.id }, input.id).scopes,
   })),
 
-  "rest-periods.list": impl((state, input: QueryRequest) => ({
+  "rest-periods.list": implement(restOps.list, (state, input) => ({
     data: listOf(
       state.routine.rests,
       (row) => ({ id: row.restId, routineId: row.routineId, from: row.from }),
       parsed(restPeriods.query, { ...input, sort: input.sort ?? [{ field: "from", dir: "asc" }] }),
     ),
   })),
-  "rest-periods.create": impl((state, input: NewRestPeriod) =>
+  "rest-periods.create": implement(restOps.create, (state, input) =>
     restAnswer(
       run(
         state,
@@ -305,13 +294,13 @@ export const routineImplementations: Readonly<Record<string, Implementation>> = 
       input.id,
     ),
   ),
-  "rest-periods.end": impl((state, input: EndRestPeriod) =>
+  "rest-periods.end": implement(restOps.end, (state, input) =>
     restAnswer(
       run(state, { kind: "end-rest", id: input.id, today: input.today }, input.id),
       input.id,
     ),
   ),
-  "rest-periods.extend": impl((state, input: ExtendRestPeriod) =>
+  "rest-periods.extend": implement(restOps.extend, (state, input) =>
     restAnswer(
       run(
         state,

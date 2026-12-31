@@ -9,7 +9,7 @@ import lgpl from "../notices/licenses/libheif.txt?raw";
 import posthog from "../notices/licenses/posthog-browser-common.txt?raw";
 import mit from "../notices/licenses/shadcn-ui.txt?raw";
 import { NOTICES_FILE, type Notice } from "../src/shared/pwa/notices-file.ts";
-import { currentScenario } from "./scenario.ts";
+import { currentScenario, TROUBLES } from "./scenario.ts";
 
 const radix = (name: string, version: string): Notice => ({
   name: `@radix-ui/${name}`,
@@ -68,9 +68,10 @@ const NOTICES: ReadonlyArray<Notice> = [
 ];
 
 export const noticesHandler: HttpHandler = http.get(`*/${NOTICES_FILE}`, async () => {
-  const scenario = currentScenario();
-  if (scenario === "offline") return HttpResponse.error();
-  if (scenario === "slow") await delay(1500);
-  if (scenario === "error") return new HttpResponse(null, { status: 503 });
+  const trouble = TROUBLES[currentScenario()];
+  if (trouble.offline) return HttpResponse.error();
+  if (trouble.slow) await delay(1500);
+  if (trouble.noticesStatus !== undefined)
+    return new HttpResponse(null, { status: trouble.noticesStatus });
   return HttpResponse.json(NOTICES);
 });

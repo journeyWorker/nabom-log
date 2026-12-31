@@ -31,6 +31,7 @@ import {
   within,
   type Opened,
 } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { acceptPhotoUpload, picture } from "./support/photo-pick.ts";
 import { jpeg } from "./support/photos.ts";
 import { toReviewStep } from "./support/review.ts";
@@ -216,8 +217,7 @@ const holdUploads = (): (() => void) => {
 
 /** jsdom has no address for a file in memory: the device's pictures are drawn from one of this. */
 const drawFromDevice = (): void => {
-  // oxlint-disable-next-line typescript/unbound-method -- Put back as they were, and not called from here.
-  const [make, revoke] = [URL.createObjectURL, URL.revokeObjectURL];
+  const [make, revoke] = [methodOf(URL, "createObjectURL"), methodOf(URL, "revokeObjectURL")];
   URL.createObjectURL = () => "blob:from-device";
   URL.revokeObjectURL = () => undefined;
   onTestFinished(() => {

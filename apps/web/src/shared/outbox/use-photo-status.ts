@@ -3,7 +3,7 @@
  * something with one. What a person does is written and sent by the sync, which is over this folder: it gives its
  * `PhotoActions` here (`PhotoActionsContext`).
  */
-import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import { createContext, useContext, useMemo, useRef, useSyncExternalStore } from "react";
 import { useViewer } from "../auth/index.ts";
 import type { LocalDate } from "../lib/dates.ts";
 import { useOnline } from "../lib/window/index.ts";
@@ -56,6 +56,31 @@ export const photoFactsOf = (owner: string): PhotoFacts => ({
   online: navigator.onLine,
 });
 
+/**
+ * `facts`, which read this window as they are asked, as another object each time `told` says another thing: what is made
+ * of them is made again then, and not for what `told` does not say.
+ */
+const useFactsOf = <Facts extends object>(
+  subscribe: (listener: () => void) => () => void,
+  told: () => unknown,
+  facts: Facts,
+): Facts => {
+  const last = useRef<{ readonly said: unknown; readonly facts: Facts }>(undefined);
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const said = told();
+      if (last.current === undefined || !Object.is(last.current.said, said))
+        last.current = { said, facts: { ...facts } };
+      return last.current.facts;
+    },
+    () => facts,
+  );
+};
+
+const UPLOADS = { failureOf: uploadFailureOf, progressOf };
+const WORK = { workOf };
+
 const usePhotoRows = () => {
   const owner = useViewer().data?.id;
   const rows = usePendingRows(owner);
@@ -85,22 +110,17 @@ export const useDayPhotoStatus = (date: LocalDate): DayPhotoStatus => {
     [known, date],
   );
   /* a day is drawn again for its own photos only, and for each whole percent of them */
-  const moved = useSyncExternalStore(
+  const uploads = useFactsOf(
     onUploads,
     () => sending.map((id) => `${uploadFailureOf(id)?.kind ?? ""}${progressOf(id) ?? ""}`).join(),
-    () => "",
+    UPLOADS,
   );
-  const work = useSyncExternalStore(
-    onWork,
-    () => workOf(date),
-    () => undefined,
-  );
+  const work = useFactsOf(onWork, () => workOf(date), WORK);
   return useMemo(() => {
-    const facts = { ...known, slots };
+    const facts = { ...known, ...uploads, ...work, slots };
     const places = placesOfDay(facts, date);
     return { ready, places, summary: summaryOf(facts, date, places) };
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `moved` and `work` are what the facts read of this window
-  }, [known, slots, ready, date, moved, work]);
+  }, [known, slots, ready, date, uploads, work]);
 };
 
 /**
@@ -119,23 +139,18 @@ export const usePhotoStatus = ({
   const known = usePhotoRows();
   const { ready, rows: slots } = usePhotoSlots(owner);
   const taken = useSettlingRows(owner).some((row) => photoIdOf(row) === id);
-  const moved = useSyncExternalStore(
+  const uploads = useFactsOf(
     onUploads,
     () => `${uploadFailureOf(id)?.kind ?? ""}${progressOf(id) ?? ""}`,
-    () => "",
+    UPLOADS,
   );
-  const work = useSyncExternalStore(
-    onWork,
-    () => workOf(day),
-    () => undefined,
-  );
+  const work = useFactsOf(onWork, () => workOf(day), WORK);
   return useMemo(() => {
-    const status = statusOfPhoto({ ...known, slots }, day, id);
+    const status = statusOfPhoto({ ...known, ...uploads, ...work, slots }, day, id);
     if (status !== undefined) return status;
     if (taken) return { kind: "sent" };
     return ready && owner !== undefined && deviceRowsAnswered(owner) ? { kind: "gone" } : undefined;
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `moved` and `work` are what the facts read of this window
-  }, [known, slots, ready, owner, day, id, taken, moved, work]);
+  }, [known, slots, ready, owner, day, id, taken, uploads, work]);
 };
 
 /**
@@ -170,20 +185,22 @@ export const useDevicePhotos = (): {
   const owner = useViewer().data?.id;
   const known = usePhotoRows();
   const { ready, rows: slots } = usePhotoSlots(owner);
-  const failing = useSyncExternalStore(
+  const uploads = useFactsOf(
     onUploads,
     () => known.rows.map((row) => uploadFailureOf(photoIdOf(row) ?? "")?.kind ?? "").join(),
-    () => "",
+    UPLOADS,
   );
-  const work = useSyncExternalStore(
+  const work = useFactsOf(
     onWork,
     () => known.rows.map((row) => workOf(placeOfAttach(row)?.day ?? "")?.taken.size ?? 0).join(),
-    () => "",
+    WORK,
   );
   const photos = useMemo(
-    () => devicePhotosOf({ ...known, slots }).filter((each) => each.status.kind !== "sent"),
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `failing` and `work` are what the facts read of this window
-    [known, slots, failing, work],
+    () =>
+      devicePhotosOf({ ...known, ...uploads, ...work, slots }).filter(
+        (each) => each.status.kind !== "sent",
+      ),
+    [known, slots, uploads, work],
   );
   return { ready, photos };
 };
@@ -193,16 +210,12 @@ export const usePhotoFailures = (): ReadonlyArray<PhotoFailureAt> => {
   const owner = useViewer().data?.id;
   const known = usePhotoRows();
   const slots = usePlaces(owner);
-  const failing = useSyncExternalStore(
+  const uploads = useFactsOf(
     onUploads,
     () => known.rows.map((row) => uploadFailureOf(photoIdOf(row) ?? "")?.kind ?? "").join(),
-    () => "",
+    UPLOADS,
   );
-  return useMemo(
-    () => failuresOf({ ...known, slots }),
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `failing` is what the facts read of this window
-    [known, slots, failing],
-  );
+  return useMemo(() => failuresOf({ ...known, ...uploads, slots }), [known, slots, uploads]);
 };
 
 export const PhotoActionsContext = createContext<PhotoActions | undefined>(undefined);

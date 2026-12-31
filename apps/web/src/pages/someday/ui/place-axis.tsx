@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef } from "react";
 import {
   blockBox,
   blockOf,
@@ -151,15 +151,15 @@ export function PlaceAxis({
 
   /* the day opens as the day tab opens (`firstSight`): on the line of the hour an hour before the plan that was put, else
      an hour before now (today), before the first plan, or at 8, so that hour's name is whole at the top */
-  useEffect(() => {
+  const openOnSight = useEffectEvent((): void => {
     const element = scroller.current;
     if (element === null) return;
     const sight =
       first === undefined ? firstSight(today, now, blocks) : Math.max(axisStart(), first - 60);
     element.scrollTop = toPx(Math.floor(sight / 60) * 60);
-    // the scroll is set when the day is chosen, not as the plan or the clock moves
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [day]);
+  });
+  // the scroll is set when the day is chosen, not as the plan or the clock moves
+  useEffect(() => openOnSight(), [day]);
 
   return (
     <div

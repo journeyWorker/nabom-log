@@ -230,15 +230,16 @@ export function useDayScroll({
     return () => watch.disconnect();
   }, [box]);
 
-  useLayoutEffect(() => {
+  /* once for each place the scroll is put in */
+  const putIn = useEffectEvent((to: Placing): void => {
     const element = box.current;
-    if (element === null || (placing.top === undefined && placing.anchor === undefined)) return;
-    settle(element, placing);
+    if (element === null || (to.top === undefined && to.anchor === undefined)) return;
+    settle(element, to);
     const band = currentBand.current;
     pressed.current = undefined;
-    if (band === null || placing.opens === undefined) return;
-    if (placing.focuses === true) focusIn(band);
-    if (placing.opens === "there")
+    if (band === null || to.opens === undefined) return;
+    if (to.focuses === true) focusIn(band);
+    if (to.opens === "there")
       element.scrollTo({ top: topIn(element, band), behavior: reduce ? "auto" : "smooth" });
     else if (!reduce && typeof band.animate === "function")
       band.animate(
@@ -248,10 +249,11 @@ export function useDayScroll({
         ],
         { duration: DURATIONS.base * 1000, easing: "ease-out" },
       );
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once for each place it is put in
-  }, [placing]);
+  });
+  useLayoutEffect(() => putIn(placing), [placing]);
 
-  useLayoutEffect(() => {
+  /* a day is put in its place once, when it is read: nothing read after moves it */
+  const placeDay = useEffectEvent((): void => {
     const element = box.current;
     if (element === null || placed.current === at) return;
     /* the day before is not in its place any more: come back to before this one is read, it is put there again */
@@ -295,12 +297,12 @@ export function useDayScroll({
     /* the hours are looked for once the band is drawn open over them: the day before may have left it folded */
     const own = head ? { top: 0 } : { anchor: { find: AXIS, offset: -lead } };
     setPlacing(saved === undefined ? { ...own, fold: undefined } : comeBack(saved));
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- a day is put in its place once, when it is read: nothing read after moves it
-  }, [at, ready]);
+  });
+  useLayoutEffect(() => placeDay(), [at, ready]);
 
   /* another box scrolls (a fold, an unfold): what stood first stands first */
   const scrolls = useRef(arrangement);
-  useLayoutEffect(() => {
+  const boxChanged = useEffectEvent((): void => {
     if (scrolls.current === arrangement) return;
     scrolls.current = arrangement;
     setAbove(aboveIn());
@@ -308,16 +310,14 @@ export function useDayScroll({
     if (placed.current !== at || saved === undefined || (box.current?.clientHeight ?? 0) === 0)
       return;
     setPlacing(comeBack(saved));
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once for each change of the boxes
-  }, [arrangement]);
+  });
+  useLayoutEffect(() => boxChanged(), [arrangement]);
 
   /* folded, what the head covers of the top is what the focus is brought clear of */
-  useLayoutEffect(() => {
-    setCovered(
-      fold === undefined ? 0 : aboveIn() + (over.current?.offsetHeight ?? 0) + PASSED_LINE_PX,
-    );
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- measured as it is folded
-  }, [fold, arrangement]);
+  const measureCovered = useEffectEvent((): void =>
+    setCovered(fold === undefined ? 0 : headEnd() + PASSED_LINE_PX),
+  );
+  useLayoutEffect(() => measureCovered(), [fold, arrangement]);
 
   /* the scroll is hidden while a row's page is the whole screen (under 600px) and its place goes with it: when it is drawn again it is put back where it was */
   const shownAgain = useEffectEvent((element: HTMLElement): void => {

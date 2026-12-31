@@ -1,6 +1,7 @@
 import { cn } from "../lib/classes/index.ts";
 import {
   useEffect,
+  useEffectEvent,
   useId,
   useLayoutEffect,
   useRef,
@@ -127,11 +128,11 @@ export function TimeColumn<Value extends string>({
   };
 
   /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */
-  useLayoutEffect(() => {
+  const bringToMiddle = useEffectEvent((line: number): void => {
     const element = list.current;
     if (element === null) return;
     halt();
-    const to = at * LINE;
+    const to = line * LINE;
     if (Math.abs(element.scrollTop - to) >= 1) {
       if (!drawn.current) element.scrollTop = to;
       else {
@@ -150,8 +151,8 @@ export function TimeColumn<Value extends string>({
       }
     }
     drawn.current = true;
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once for each line that is chosen
-  }, [at]);
+  });
+  useLayoutEffect(() => bringToMiddle(at), [at]);
   useEffect(() => {
     if (autoFocus) list.current?.focus({ preventScroll: true });
   }, [autoFocus]);
@@ -160,7 +161,7 @@ export function TimeColumn<Value extends string>({
       halt();
       unwatch();
     },
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- as the column goes; both read the refs alone
+    // as the column goes; both read the refs alone
     [],
   );
 

@@ -19,6 +19,7 @@ import {
   waitFor,
   waitingWrites,
 } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { rowsInTable, SEED_OWNER } from "./support/device-store.ts";
 import { watchPlace } from "./support/flicker.ts";
 import {
@@ -202,8 +203,7 @@ test("record.photo.20: when the device cannot write the places, the photos still
   await startDiary();
   const down = new Set(["b"]);
   takeUploads(down);
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const add = IDBObjectStore.prototype.add;
+  const add = methodOf(IDBObjectStore.prototype, "add");
   const full = vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,
     ...asked
@@ -228,8 +228,7 @@ test("record.photo.20: when the device cannot write the places, the photos still
 
 test("record.photo.32: with no connection, a photo added is one tile from the pick until it is drawn from the device", async () => {
   // jsdom has no address for a file in memory
-  // oxlint-disable-next-line typescript/unbound-method -- Put back as it was, and not called from here.
-  const address = URL.createObjectURL;
+  const address = methodOf(URL, "createObjectURL");
   URL.createObjectURL = () => "blob:from-device";
   onTestFinished(() => {
     URL.createObjectURL = address;

@@ -1,5 +1,12 @@
 import { byPlace } from "@nabom/domain";
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { formatFullDate, type LocalDate } from "~/shared/lib/dates.ts";
@@ -79,16 +86,17 @@ function Gone({
   readonly drawn: RefObject<Drawn>;
   readonly run: RefObject<() => void>;
 }) {
+  const wentAway = useEffectEvent((): void => run.current());
   useEffect(() => {
     const there = drawn.current;
     there.sheets += 1;
     return () => {
       window.setTimeout(() => {
         there.sheets -= 1;
-        run.current();
+        wentAway();
       });
     };
-  }, [drawn, run]);
+  }, [drawn]);
   return null;
 }
 

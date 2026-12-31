@@ -54,20 +54,23 @@ export const repeatDaysFor = async (rows: ReadonlyArray<OutboxRow>): Promise<voi
     await (waited ??= waitForIt());
 };
 
+export type RepeatDays = typeof expandRrule;
+
+const startAlone: RepeatDays = (_rrule, start, from, to) =>
+  start >= from && start <= to ? [start] : [];
+
+const daysNow = (): RepeatDays => expand ?? startAlone;
+
 /**
  * The days a rule makes between `from` and `to`. Before the library has come it is the day the repeat starts on, which
- * is always its first (`useRepeatDaysCome` tells the screen when it has).
+ * is always its first (`useRepeatDays` gives the screen the library's once it has).
  */
-export const repeatDays: typeof expandRrule = (rrule, start, from, to) => {
-  if (expand !== undefined) return expand(rrule, start, from, to);
-  return start >= from && start <= to ? [start] : [];
-};
+export const repeatDays: RepeatDays = (rrule, start, from, to) => daysNow()(rrule, start, from, to);
 
 const subscribe = (listener: () => void): (() => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
-const hasCome = (): boolean => expand !== undefined;
 
-/** Whether `repeatDays` gives every day: a screen that draws repeats draws them again when it turns true. */
-export const useRepeatDaysCome = (): boolean => useSyncExternalStore(subscribe, hasCome, hasCome);
+/** `repeatDays` as it is now, another function once the library has come: a screen that draws repeats draws them again then. */
+export const useRepeatDays = (): RepeatDays => useSyncExternalStore(subscribe, daysNow, daysNow);

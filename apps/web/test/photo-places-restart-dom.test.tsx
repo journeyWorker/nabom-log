@@ -23,6 +23,7 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { rowsInTable, storeNameOf, SEED_OWNER } from "./support/device-store.ts";
 // after the support: dexie takes the IndexedDB the page has when it is first imported
 import Dexie from "dexie";
@@ -123,10 +124,8 @@ test("record.photo.27: a kept original that fails again stays marked when the de
   await waitFor(async () => expect(await rowsInTable("photoIntake")).toHaveLength(1), PICK_WAIT);
   reducing();
   // the storage is full from here on: neither the made photo nor the mark of its failure is kept
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const add = IDBObjectStore.prototype.add;
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const put = IDBObjectStore.prototype.put;
+  const add = methodOf(IDBObjectStore.prototype, "add");
+  const put = methodOf(IDBObjectStore.prototype, "put");
   const full = () => new DOMException("the storage is full", "QuotaExceededError");
   const adds = vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,

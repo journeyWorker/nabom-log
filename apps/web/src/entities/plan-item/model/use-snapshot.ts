@@ -13,7 +13,7 @@ import { useShownWrites } from "~/shared/outbox/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { applyPending } from "./overlay.ts";
 import { stretchInput } from "./queries.ts";
-import { useRepeatDaysCome } from "./repeat-days.ts";
+import { useRepeatDays } from "./repeat-days.ts";
 import { EMPTY_SNAPSHOT, type Snapshot } from "./snapshot.ts";
 
 export interface SnapshotResult {
@@ -59,7 +59,7 @@ export const usePlanSnapshot = (
   const pending = useShownWrites(viewer.data?.id, [itemsKey, occurrencesKey]);
 
   /* a repeat that is not in the reads yet has all its days once the library that counts them has come */
-  const repeatDaysCome = useRepeatDaysCome();
+  const repeatDays = useRepeatDays();
 
   const snapshot = useMemo(() => {
     if (items.data === undefined || occurrences.data === undefined) return EMPTY_SNAPSHOT;
@@ -68,8 +68,8 @@ export const usePlanSnapshot = (
       occurrences: occurrences.data.items,
       series: [],
     };
-    return applyPending(base, pending, { today: todayOf(), from, to });
-  }, [items.data, occurrences.data, pending, from, to, repeatDaysCome]);
+    return applyPending(base, pending, { today: todayOf(), from, to, repeatDays });
+  }, [items.data, occurrences.data, pending, from, to, repeatDays]);
 
   const failed = items.isError || occurrences.isError;
   const status =

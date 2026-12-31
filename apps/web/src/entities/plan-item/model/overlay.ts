@@ -20,7 +20,7 @@ import {
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 import type { Occurrence, PlanItem, PlanSeries, Placement } from "~/shared/api/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
-import { repeatDays } from "./repeat-days.ts";
+import { repeatDays, type RepeatDays } from "./repeat-days.ts";
 import type { Snapshot } from "./snapshot.ts";
 
 export interface OverlayContext {
@@ -28,6 +28,8 @@ export interface OverlayContext {
   /** The stretch the snapshot covers, to expand a new rule inside it. */
   readonly from: LocalDate;
   readonly to: LocalDate;
+  /** The days a new rule makes, for a screen that draws them (`useRepeatDays`); `repeatDays` where none is given. */
+  readonly repeatDays?: RepeatDays;
 }
 
 type Input = Record<string, unknown>;
@@ -374,7 +376,8 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         ...(origin.memo === undefined ? {} : { memo: origin.memo }),
         ...placeAndOutdoor(origin, {}),
       };
-      const days = repeatDays(made.rrule, made.start, context.from, context.to).filter(
+      const daysOf = context.repeatDays ?? repeatDays;
+      const days = daysOf(made.rrule, made.start, context.from, context.to).filter(
         (date) =>
           !occurrences.some((each) => each.seriesId === made.id && each.originalDate === date),
       );
@@ -422,7 +425,8 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         ...(memo === undefined ? {} : { memo }),
         ...placeAndOutdoor({}, input),
       };
-      const made = repeatDays(created.rrule, created.start, context.from, context.to)
+      const daysOf = context.repeatDays ?? repeatDays;
+      const made = daysOf(created.rrule, created.start, context.from, context.to)
         .filter(
           (date) =>
             !occurrences.some((each) => each.seriesId === created.id && each.originalDate === date),

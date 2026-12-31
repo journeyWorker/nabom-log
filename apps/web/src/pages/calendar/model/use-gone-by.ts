@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 
 type Box = RefObject<HTMLDivElement | null>;
 
@@ -48,18 +48,15 @@ export function useGoneBy({
     );
   };
   /* the date line can go by with no scroll (what is over it folds away), so it is watched, not read from the scroll */
+  const dateLineMoved = useEffectEvent((line: HTMLElement): void => {
+    if (box.current !== null && line.offsetHeight > 0) lookAtDate(box.current);
+  });
   useEffect(() => {
     const line = dateLine.current;
     if (line === null || box.current === null) return undefined;
-    const watch = new IntersectionObserver(
-      () => {
-        if (box.current !== null && line.offsetHeight > 0) lookAtDate(box.current);
-      },
-      { root: box.current },
-    );
+    const watch = new IntersectionObserver(() => dateLineMoved(line), { root: box.current });
     watch.observe(line);
     return () => watch.disconnect();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `lookAtDate` reads the refs alone
   }, [box, dateLine]);
   /** The day is at its head, whatever stood in the box before it. */
   const none = (): void => {

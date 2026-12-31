@@ -7,6 +7,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@effect/platform-bun": "catalog:",
     "@journeykit/atip": "catalog:",
     "@nabom/contract": "workspace:*",
     "@nabom/domain": "workspace:*",

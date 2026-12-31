@@ -39,7 +39,7 @@ export const systemOf = (
 /** A tab opened from the home screen, not a browser tab. */
 const isInstalledApp = (): boolean =>
   window.matchMedia("(display-mode: standalone)").matches ||
-  (navigator as Navigator & { readonly standalone?: boolean }).standalone === true;
+  ("standalone" in navigator && navigator.standalone === true);
 
 export const buildContext = (input: {
   /** The pattern of the screen the person was on. */

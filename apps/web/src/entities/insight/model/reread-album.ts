@@ -5,6 +5,7 @@
  */
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { byPlace, momentCards, type MomentCard } from "@nabom/domain";
+import { Option, Schema } from "effect";
 import { insightsList, type Insight } from "~/shared/api/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import {
@@ -50,19 +51,26 @@ export const unseenWrites = (
   return unseen.length === 0 ? undefined : unseen;
 };
 
-/** What the writes of a day say, as the web wrote them (`operations-record.ts`). */
-const inputOf = (row: AppliedRow) =>
-  row.input as {
-    readonly id: string;
-    readonly day?: string;
-    readonly text?: string;
-    readonly emotionId?: string;
-    readonly order?: number;
-  };
+/** What the writes of a day and of a photo say, as the web wrote them (`operations-record.ts`). */
+const Written = Schema.Struct({
+  id: Schema.String,
+  day: Schema.optional(Schema.String),
+  text: Schema.optional(Schema.String),
+  emotionId: Schema.optional(Schema.String),
+  order: Schema.optional(Schema.Finite),
+});
+const decodeWritten = Schema.decodeUnknownOption(Written);
+/* none when the device's copy of the write cannot be read: what it changed has to be read from the server */
+const inputOf = (row: AppliedRow): typeof Written.Type | undefined =>
+  Option.getOrUndefined(decodeWritten(row.input));
 
 /** The card after a write of its day's words or face; none when the card cannot be told from what is held. */
-const written = (card: MomentCard, row: AppliedRow): MomentCard | undefined => {
-  const { text = "", emotionId } = inputOf(row);
+const written = (
+  card: MomentCard,
+  row: AppliedRow,
+  input: typeof Written.Type,
+): MomentCard | undefined => {
+  const { text = "", emotionId } = input;
   if (row.operation === "days.mood" && emotionId !== undefined) return { ...card, mood: emotionId };
   if (row.operation === "days.clear-mood") {
     const { mood: _, ...rest } = card;
@@ -104,31 +112,33 @@ interface Cards {
  * photos on a day with fewer than three: the server has those, so they are on the card at once. None when they change
  * more (a photo taken off, one put on a day of three or more, a card of words that comes or goes): that has to be read.
  */
-export const cardsWith = <Month extends Cards>(
-  months: ReadonlyArray<Month>,
+export const cardsWith = (
+  months: ReadonlyArray<Cards>,
   writes: ReadonlyArray<AppliedRow>,
   upTo: YearMonth,
   hasMore: boolean,
-): ReadonlyArray<Month> | undefined => {
+): ReadonlyArray<Cards> | undefined => {
   let laid = months;
   for (const row of writes) {
     if (collectionOf(row) === "emotions") continue;
     if (row.operation === "photos.attach") {
-      const { id, day, order } = inputOf(row);
-      if (day === undefined) return undefined;
+      const input = inputOf(row);
+      if (input?.day === undefined) return undefined;
+      const { id, day, order } = input;
       const card = laid.flatMap((each) => each.cards).find((each) => each.day === day);
       if (card?.photos.includes(id) === true) continue;
       // a card of three counts the rest without naming them: whether this one is among them already cannot be told
       if (card !== undefined && card.photos.length >= 3) return undefined;
       const put = (to: MomentCard): MomentCard => withPhoto(to, id, order);
-      // a month made for the card is made as `Month`: it has the two things a month of cards has
-      laid = withCard(laid, day, put, upTo, hasMore) as typeof laid;
+      laid = withCard(laid, day, put, upTo, hasMore);
       continue;
     }
     if (collectionOf(row) !== "days") return undefined;
     // a memo is on no card
     if (row.operation === "days.memo") continue;
-    const { id: day, text = "" } = inputOf(row);
+    const input = inputOf(row);
+    if (input === undefined) return undefined;
+    const { id: day, text = "" } = input;
     const month = monthOf(day);
     const oldest = laid.at(-1)?.month;
     // a day after the list's head, or in a month not read yet, is not drawn from what is held
@@ -138,7 +148,7 @@ export const cardsWith = <Month extends Cards>(
       if (row.operation === "days.diary" && text.trim() !== "") return undefined;
       continue;
     }
-    const next = written(card, row);
+    const next = written(card, row, input);
     if (next === undefined) return undefined;
     laid = laid.map((each) =>
       each.month === month
@@ -166,7 +176,9 @@ export const insightStands = (
       row.operation === "days.memo"
     )
       return true;
-    const { id, day, text = "" } = inputOf(row);
+    const input = inputOf(row);
+    if (input === undefined) return false;
+    const { id, day, text = "" } = input;
     if (row.operation === "photos.attach") return day === undefined || monthOf(day) !== month;
     // a photo taken off says no day
     if (collectionOf(row) === "photos") return false;

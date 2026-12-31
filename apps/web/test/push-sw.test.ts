@@ -1,13 +1,14 @@
-import { readFileSync } from "node:fs";
-import { runInNewContext } from "node:vm";
-import { describe, expect, test, vi } from "vite-plus/test";
+import { createRequire } from "node:module";
+import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
-/** The worker's script run against a stand-in for its global scope: the listeners it adds are what the browser calls. */
-const worker = () => {
-  const listeners = new Map<string, (event: unknown) => void>();
-  const shown: Array<{ title: string; options: { body?: string; data: { url: string } } }> = [];
-  const opened: Array<string> = [];
-  const self = {
+const listeners = new Map<string, (event: unknown) => void>();
+const shown: Array<{ title: string; options: { body?: string; data: { url: string } } }> = [];
+const opened: Array<string> = [];
+
+/* the worker's script is loaded as it is shipped, over a stand-in for its global scope: the listeners it adds are what
+   the browser calls. It adds them once, as a worker does when it starts */
+beforeAll(() => {
+  vi.stubGlobal("self", {
     location: { origin: "https://nabom.example" },
     addEventListener: (name: string, listener: (event: unknown) => void) =>
       listeners.set(name, listener),
@@ -19,11 +20,19 @@ const worker = () => {
       matchAll: async () => [],
       openWindow: async (url: string) => void opened.push(url),
     },
-  };
-  runInNewContext(readFileSync(new URL("../public/push-sw.js", import.meta.url), "utf8"), {
-    self,
-    URL,
   });
+  createRequire(import.meta.url)("../public/push-sw.js");
+});
+afterAll(() => {
+  vi.unstubAllGlobals();
+});
+beforeEach(() => {
+  shown.length = 0;
+  opened.length = 0;
+});
+
+/** What the browser does with an event: calls the worker's listener and waits for what it asks to be waited for. */
+const worker = () => {
   const waits: Array<Promise<unknown>> = [];
   const fire = async (name: string, event: object): Promise<void> => {
     listeners.get(name)?.({ ...event, waitUntil: (work: Promise<unknown>) => waits.push(work) });

@@ -10,53 +10,61 @@
  */
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { Predicate, Schema } from "effect";
 import license, { type Dependency } from "rollup-plugin-license";
-import type { Plugin } from "vite-plus";
+import type { PluginOption } from "vite-plus";
 import { NOTICES_FILE, type Notice } from "../src/shared/pwa/notices-file.ts";
 
 /** A file of an installed package. */
-interface PackageFile {
-  readonly package: string;
-  readonly path: string;
-}
+const PackageFile = Schema.Struct({ package: Schema.String, path: Schema.String });
 
 /** `notices.json`. A `textFile` is relative to it. */
-interface Listed {
+const Listed = Schema.Struct({
   /** Installed packages the bundle does not show; `from` is the package that depends on one the app does not. */
-  readonly installed: ReadonlyArray<{ readonly package: string; readonly from?: string }>;
+  installed: Schema.Array(
+    Schema.Struct({ package: Schema.String, from: Schema.optionalKey(Schema.String) }),
+  ),
   /** What is no installed package. `{version}` in `source` is filled in. */
-  readonly written: ReadonlyArray<{
-    readonly name: string;
-    readonly version?: string;
-    /** The version a field of an installed package's `package.json` gives (`version` unless said). */
-    readonly versionFrom?: { readonly package: string; readonly field?: string };
-    readonly license: string;
-    readonly source: string;
-    readonly textFile: string;
-    /** A shipped file that must say the version, so that an upgrade cannot leave the entry behind. */
-    readonly inFile?: PackageFile;
-  }>;
+  written: Schema.Array(
+    Schema.Struct({
+      name: Schema.String,
+      version: Schema.optionalKey(Schema.String),
+      /** The version a field of an installed package's `package.json` gives (`version` unless said). */
+      versionFrom: Schema.optionalKey(
+        Schema.Struct({ package: Schema.String, field: Schema.optionalKey(Schema.String) }),
+      ),
+      license: Schema.String,
+      source: Schema.String,
+      textFile: Schema.String,
+      /** A shipped file that must say the version, so that an upgrade cannot leave the entry behind. */
+      inFile: Schema.optionalKey(PackageFile),
+    }),
+  ),
   /** Texts of packages published without a licence file, for as long as they declare this licence. */
-  readonly missingTexts: Readonly<
-    Record<
-      string,
-      {
-        readonly license: string;
-        readonly textFile: string;
-        /** The text is the file of the package's whole source repository, where other licences than its own stand too. */
-        readonly wholeRepository?: true;
-      }
-    >
-  >;
-}
+  missingTexts: Schema.Record(
+    Schema.String,
+    Schema.Struct({
+      license: Schema.String,
+      textFile: Schema.String,
+      /** The text is the file of the package's whole source repository, where other licences than its own stand too. */
+      wholeRepository: Schema.optionalKey(Schema.Literal(true)),
+    }),
+  ),
+});
+const decodeListed = Schema.decodeUnknownSync(Schema.fromJsonString(Listed));
 
-interface Manifest {
-  readonly name: string;
-  readonly version: string;
-  readonly license?: unknown;
-  readonly repository?: unknown;
-  readonly homepage?: unknown;
-}
+/** A `package.json`: what the notices read by name, and every other field for `versionFrom`. */
+const Manifest = Schema.StructWithRest(
+  Schema.Struct({
+    name: Schema.optionalKey(Schema.String),
+    version: Schema.optionalKey(Schema.String),
+    license: Schema.optionalKey(Schema.Unknown),
+    repository: Schema.optionalKey(Schema.Unknown),
+    homepage: Schema.optionalKey(Schema.Unknown),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+);
+const decodeManifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest));
 
 /** What is known of a package before it is checked. */
 interface Found {
@@ -78,8 +86,8 @@ const packageDir = (name: string, from: string): string => {
   }
 };
 
-const manifestOf = (dir: string): Manifest =>
-  JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as Manifest;
+const manifestOf = (dir: string): typeof Manifest.Type =>
+  decodeManifest(readFileSync(join(dir, "package.json"), "utf8"));
 
 const fileText = (dir: string, pattern: RegExp): string | null => {
   const file = readdirSync(dir)
@@ -92,8 +100,8 @@ const installed = (name: string, from: string): Found => {
   const dir = packageDir(name, from);
   const manifest = manifestOf(dir);
   return {
-    name: manifest.name,
-    version: manifest.version,
+    name: manifest.name ?? "",
+    version: manifest.version ?? "",
     license: manifest.license,
     repository: manifest.repository,
     homepage: manifest.homepage,
@@ -105,7 +113,11 @@ const installed = (name: string, from: string): Found => {
 /** The page of a package's source, from the forms `package.json` allows for `repository`. */
 const sourceUrl = (repository: unknown, homepage: unknown): string | undefined => {
   const given =
-    typeof repository === "string" ? repository : (repository as { url?: string } | null)?.url;
+    typeof repository === "string"
+      ? repository
+      : Predicate.hasProperty(repository, "url") && typeof repository.url === "string"
+        ? repository.url
+        : undefined;
   const url = given
     ?.replace(/^git\+/, "")
     .replace(/^(git|ssh):\/\/(git@)?/, "https://")
@@ -127,7 +139,7 @@ const gather = (
   shipped: Iterable<string>,
 ): { readonly notices: ReadonlyArray<Notice>; readonly problems: ReadonlyArray<string> } => {
   const listDir = join(appRoot, "notices");
-  const listed = JSON.parse(readFileSync(join(listDir, "notices.json"), "utf8")) as Listed;
+  const listed = decodeListed(readFileSync(join(listDir, "notices.json"), "utf8"));
   const textOf = (file: string): string => readFileSync(join(listDir, file), "utf8");
   const notices = new Map<string, Notice>();
   const seen = new Set<string>();
@@ -216,7 +228,7 @@ const gather = (
       const { package: name, field = "version" } = entry.versionFrom;
       let value: unknown = manifestOf(packageDir(name, appRoot));
       for (const step of field.split("."))
-        value = (value as Record<string, unknown> | undefined)?.[step];
+        value = Predicate.hasProperty(value, step) ? value[step] : undefined;
       if (typeof value !== "string") {
         problems.push(`${entry.name}: ${name}'s package.json has no ${field}`);
         continue;
@@ -266,10 +278,11 @@ const gather = (
 };
 
 /** The notices of the app at `appRoot`, which holds `notices/notices.json` and `package.json`. */
-export const thirdPartyNotices = (appRoot: string): Array<Plugin> => {
+export const thirdPartyNotices = (appRoot: string): Array<PluginOption> => {
   const bundled = new Map<string, Dependency>();
   const shipped = new Set<string>();
-  const scan = (): Array<Plugin> => [
+  const scan = (): Array<PluginOption> => [
+    // written against Rollup's types; Rolldown runs the same hooks
     {
       ...license({
         cwd: appRoot,
@@ -283,8 +296,7 @@ export const thirdPartyNotices = (appRoot: string): Array<Plugin> => {
         },
       }),
       apply: "build",
-      // written against Rollup's types; Rolldown runs the same hooks
-    } as unknown as Plugin,
+    },
     {
       name: "nabom-notices-shipped",
       apply: "build",

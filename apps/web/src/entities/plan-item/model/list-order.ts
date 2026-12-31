@@ -7,6 +7,7 @@
  */
 import { arrange, orderRefusal } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
+import { Option, Schema } from "effect";
 import { useCallback, useMemo, useState } from "react";
 import {
   callAll,
@@ -40,6 +41,11 @@ const loadOrder = readTogether(
   (byList, list): ReadonlyArray<string> | null => byList.get(list) ?? null,
 );
 
+/** A waiting `list-orders.reorder`, as the device's store kept it: names that are no text are passed over. */
+const decodeReorder = Schema.decodeUnknownOption(
+  Schema.Struct({ list: Schema.String, order: Schema.Array(Schema.Unknown) }),
+);
+
 /** The order the writes still on the device give a list: the last one waiting that the rule takes. */
 export const pendingOrder = (
   list: string,
@@ -48,8 +54,8 @@ export const pendingOrder = (
   let order: ReadonlyArray<string> | undefined;
   for (const row of pending) {
     if (row.operation !== "list-orders.reorder") continue;
-    const input = row.input as { readonly list?: unknown; readonly order?: unknown };
-    if (input.list !== list || !Array.isArray(input.order)) continue;
+    const input = Option.getOrUndefined(decodeReorder(row.input));
+    if (input === undefined || input.list !== list) continue;
     const names = input.order.filter((name): name is string => typeof name === "string");
     if (orderRefusal(names) === undefined) order = names;
   }

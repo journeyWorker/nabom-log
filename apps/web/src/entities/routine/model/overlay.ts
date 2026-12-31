@@ -9,15 +9,23 @@ import {
   decideRoutine,
   evolveRoutines,
   restKey,
+  RoutineColor,
   type RestRow,
   type RoutineCommand,
   type RoutineState,
   type RoutineWorld,
   type StickerState,
 } from "@nabom/domain";
+import { Option, Schema } from "effect";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 
 type Input = Readonly<Record<string, unknown>>;
+
+/* a row's input is what the device's store kept: a part its Schema cannot read counts as not written */
+const decodeInput = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown));
+const decodeColor = Schema.decodeUnknownOption(RoutineColor);
+const decodeWeekdays = Schema.decodeUnknownOption(Schema.Array(Schema.Finite));
+const decodeIds = Schema.decodeUnknownOption(Schema.Array(Schema.String));
 
 const worldOf = (
   routines: ReadonlyArray<RoutineState>,
@@ -32,38 +40,44 @@ const worldOf = (
 const text = (input: Input, key: string): string => String(input[key]);
 const optionalText = (input: Input, key: string): string | undefined =>
   typeof input[key] === "string" ? input[key] : undefined;
-const weekdays = (input: Input, key: string): ReadonlyArray<number> => input[key] as number[];
 
 /** The command a waiting write is, or nothing for a write of another plugin. */
 const commandOf = (row: OutboxRow): RoutineCommand | undefined => {
-  const input = row.input as Input;
+  const input: Input = Option.getOrElse(decodeInput(row.input), () => ({}));
   const today = text(input, "today");
   switch (row.operation) {
-    case "routines.create":
+    case "routines.create": {
+      const color = Option.getOrUndefined(decodeColor(input["color"]));
+      const days = Option.getOrUndefined(decodeWeekdays(input["days"]));
+      if (color === undefined || days === undefined) return undefined;
       return {
         kind: "add",
         id: text(input, "id"),
         name: text(input, "name"),
-        color: input["color"] as RoutineState["color"],
-        days: weekdays(input, "days"),
+        color,
+        days,
         today,
       };
+    }
     case "routines.update": {
       const name = optionalText(input, "name");
-      const color = optionalText(input, "color");
+      const color = Option.getOrUndefined(decodeColor(input["color"]));
+      const days = Option.getOrUndefined(decodeWeekdays(input["days"]));
       return {
         kind: "revise",
         id: text(input, "id"),
         ...(name === undefined ? {} : { name }),
-        ...(color === undefined ? {} : { color: color as RoutineState["color"] }),
-        ...(Array.isArray(input["days"]) ? { days: weekdays(input, "days") } : {}),
+        ...(color === undefined ? {} : { color }),
+        ...(days === undefined ? {} : { days }),
         today,
       };
     }
     case "routines.archive":
       return { kind: "archive", id: text(input, "id"), today };
-    case "routines.reorder":
-      return { kind: "reorder", order: input["order"] as string[], today };
+    case "routines.reorder": {
+      const order = Option.getOrUndefined(decodeIds(input["order"]));
+      return order === undefined ? undefined : { kind: "reorder", order, today };
+    }
     case "stickers.create":
       return {
         kind: "place-sticker",
@@ -77,10 +91,12 @@ const commandOf = (row: OutboxRow): RoutineCommand | undefined => {
     case "rest-periods.create": {
       const to = optionalText(input, "to");
       const reviewOn = optionalText(input, "reviewOn");
+      const routines = Option.getOrUndefined(decodeIds(input["routines"]));
+      if (routines === undefined) return undefined;
       return {
         kind: "start-rest",
         id: text(input, "id"),
-        routines: input["routines"] as string[],
+        routines,
         from: text(input, "from"),
         ...(to === undefined ? {} : { to }),
         ...(reviewOn === undefined ? {} : { reviewOn }),

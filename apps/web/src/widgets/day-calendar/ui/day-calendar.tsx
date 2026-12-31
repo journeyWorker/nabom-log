@@ -203,7 +203,10 @@ export function DayCalendar(props: DayCalendarProps) {
 
   /* the arrow keys move between days, PageUp and PageDown between months; the day is scrolled to and then focused */
   const onKeyDown = (event: KeyboardEvent): void => {
-    const here = (event.target as HTMLElement).closest("[data-date]")?.getAttribute("data-date");
+    const here =
+      event.target instanceof Element
+        ? event.target.closest("[data-date]")?.getAttribute("data-date")
+        : undefined;
     if (here === null || here === undefined) {
       if (SCROLL_KEYS.has(event.key)) scroll.takeOver();
       return;

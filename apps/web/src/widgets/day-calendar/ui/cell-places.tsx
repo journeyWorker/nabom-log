@@ -1,5 +1,5 @@
 import type { RoutineColor } from "@nabom/domain";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { KIND_CHIP, KindCircle } from "~/entities/plan-item/index.ts";
@@ -34,6 +34,22 @@ function LandingSticker({
     />
   );
 }
+
+/** What stands in one place of a cell. */
+const placeOf = (slot: Slot, delays: ReadonlyMap<string, number>): ReactElement => {
+  switch (slot.kind) {
+    case "open":
+      return <KindCircle category={slot.category} size={CELL} />;
+    case "done":
+      return <LandingSticker slot={slot} delay={delays.get(slot.key)} />;
+    case "acorn":
+      return (
+        <StickerStick tilt={tiltOf(slot.key)} play={false}>
+          <AcornSticker size={CELL} />
+        </StickerStick>
+      );
+  }
+};
 
 /** A routine's color is one of the five of the category stickers (docs/design/system/tokens.md), as a dot's own token. */
 const DOT: Readonly<Record<RoutineColor, string>> = {
@@ -159,13 +175,7 @@ export function CellPlaces({
       >
         {shown.map((slot) => (
           <span key={slot.key} className={PLACE}>
-            {slot.kind === "open" && <KindCircle category={slot.category} size={CELL} />}
-            {slot.kind === "done" && <LandingSticker slot={slot} delay={delays.get(slot.key)} />}
-            {slot.kind === "acorn" && (
-              <StickerStick tilt={tiltOf(slot.key)} play={false}>
-                <AcornSticker size={CELL} />
-              </StickerStick>
-            )}
+            {placeOf(slot, delays)}
           </span>
         ))}
         {more > 0 && (

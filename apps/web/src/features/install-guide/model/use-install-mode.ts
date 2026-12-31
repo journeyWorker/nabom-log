@@ -10,6 +10,13 @@ interface InstallPromptEvent extends Event {
   userChoice: Promise<unknown>;
 }
 
+/* Chrome's own event, which the DOM library does not list */
+declare global {
+  interface WindowEventMap {
+    beforeinstallprompt: InstallPromptEvent;
+  }
+}
+
 export type InstallMode = "none" | "prompt" | "steps";
 
 let waiting: InstallPromptEvent | null = null;
@@ -19,7 +26,7 @@ const emit = (): void => listeners.forEach((listener) => listener());
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
-    waiting = event as InstallPromptEvent;
+    waiting = event;
     emit();
   });
   window.addEventListener("appinstalled", () => {
@@ -49,7 +56,7 @@ export const promptInstall = async (): Promise<void> => {
 
 const isInstalled = (): boolean =>
   window.matchMedia("(display-mode: standalone)").matches ||
-  (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  ("standalone" in navigator && navigator.standalone === true);
 
 /** Safari on an iPhone or iPad (an iPad can say it is a Mac): other iOS browsers are not offered the steps. */
 const isIosSafari = (): boolean => {

@@ -45,7 +45,8 @@ export function AppPending() {
   const [known] = useState(() => knownViewer(queryClient) !== undefined);
   const { pathname, month } = useRouterState({
     select: (state) => {
-      const asked = (state.location.search as { m?: unknown }).m;
+      const { search } = state.location;
+      const asked = "m" in search ? search.m : undefined;
       return {
         pathname: state.location.pathname,
         month: typeof asked === "string" && isYearMonth(asked) ? asked : monthOf(todayOf()),

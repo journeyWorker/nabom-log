@@ -18,9 +18,16 @@ const keyBytes = (publicKey: string): Uint8Array<ArrayBuffer> => {
   return Uint8Array.from(text, (char) => char.charCodeAt(0));
 };
 
-/** The subscription this device has with the app's worker, if it has one. */
-export const currentSubscription = async (): Promise<PushSubscription | null> =>
-  (await navigator.serviceWorker.ready).pushManager.getSubscription();
+/** The subscription this device has with the app's worker, if it has one; rejects with `signal`'s reason once it aborts. */
+export const currentSubscription = async (
+  signal?: AbortSignal,
+): Promise<PushSubscription | null> => {
+  const registration = await navigator.serviceWorker.ready;
+  signal?.throwIfAborted();
+  const subscription = await registration.pushManager.getSubscription();
+  signal?.throwIfAborted();
+  return subscription;
+};
 
 /** What the contract takes of a subscription: its address and its two keys. */
 export interface SubscriptionParts {

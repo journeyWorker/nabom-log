@@ -1,6 +1,6 @@
 /** What a pick of photos is worked on with, and the read of a picked file: the first thing done with it. */
 import { Data, Effect } from "effect";
-import { photoErrorName, PhotoUnreadable } from "../lib/image/jpeg.ts";
+import { photoErrorName, PhotoUnreadable } from "../lib/image/index.ts";
 import { type BrowserOperationError, runBrowser, tryPromise } from "../runtime/index.ts";
 import { reportPhotoFailure } from "../telemetry/index.ts";
 import { openStoreOf, type NabomDb, type PhotoFileBytes, type PhotoIntakeRow } from "./db.ts";

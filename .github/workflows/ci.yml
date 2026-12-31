@@ -1,10 +1,10 @@
 # nabom-log checks, on GitHub-hosted runners (ubuntu-latest). Every pull request: `bun run check` (typecheck + Effect
 # diagnostics, oxlint, oxfmt, check:arch, check:workerd, gen:check), the web build, and only the tests related to what the
 # pull request changed (`--changed`: the test files that import a changed file), none for a change of text only. The whole
-# suite, the real-Chrome tests (`e2e`) and the web tests on the dawn clocks (`web-dawn`) run only for a release: a pull
-# request whose title starts with `release ` (tools/pr/land.sh), the nightly on main, and a manual run (D95).
-# The tests run in the jobs of `tests`, split by the time each file takes; `check` holds them, and `tools/pr/ff.sh`
-# puts nothing on main without it and `atip` (GitHub itself does not require them yet: issue 149).
+# suite, the real-Chrome tests (`e2e`) and the web tests on the dawn clocks (`web-dawn`) run for a release (a pull request
+# whose title starts with `release `), for what has come onto main, in the nightly on main, and in a manual run (D95).
+# The tests run in the jobs of `tests`, split by the time each file takes; `check` holds them. GitHub merges nothing into
+# main without `check` and `atip` (the ruleset "main: required checks").
 # The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
 # The Effect and structure rules run as our own code: layers in .dependency-cruiser.cjs, the rest in tools/arch-check
@@ -17,8 +17,10 @@
 name: CI
 
 on:
-  # main is only fast-forwarded to a commit whose pull request already passed, so a push to main does not run again
   pull_request:
+  # what was merged, whole: its pull request ran only the tests related to it, on another commit
+  push:
+    branches: [main]
   # the nightly, 03:30 KST, on main's tip
   schedule:
     - cron: "30 18 * * *"
@@ -28,9 +30,9 @@ permissions:
   contents: read
 
 # A newer push of a pull request, and a newer manual run of a branch other than main, cancel the one before: its commit is
-# no longer the branch's head, which is all that `tools/pr/ff.sh` puts on main. A running manual run of main and the
-# nightly are never cancelled: each is the full run of a commit on main, which `evidence:refresh --from-run` records, and
-# landings that follow each other would leave none of them finished.
+# no longer the branch's head. A running run of main (after a merge, by hand, the nightly) is never cancelled: each is the
+# full run of a commit on main, which `evidence:refresh --from-run` records, and merges that follow each other would leave
+# none of them finished.
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
@@ -152,7 +154,7 @@ jobs:
           # a re-run of this job uploads this name again
           overwrite: true
 
-  # What tools/pr/ff.sh asks for before main moves, with `atip`: every job of `tests` ended
+  # What GitHub asks for before a merge, with `atip`: every job of `tests` ended
   # in success, and together they ran what had to run, each file once. GitHub counts a skipped required check as passed, and skips a
   # job whose needed job failed: `always()` runs this one whatever they did, and it reads their result itself. It writes
   # the reports as one, `unit-junit`, which `evidence:refresh --from-run` records.
@@ -298,8 +300,7 @@ jobs:
           retention-days: 30
           overwrite: true
 
-  # A run on main (the nightly, or the one tools/pr/ff.sh starts after a PR whose release-only jobs were skipped and whose
-  # commit no manual run had passed) has no PR to show its failure on, and two nightlies failed unseen (runs 46911946846
+  # A run on main (after a merge, or the nightly) has no PR to show its failure on, and two nightlies failed unseen (runs 46911946846
   # and 47188628152). Its failure opens one issue, or comments on the one still open, so it is in the issue list that is
   # read between releases.
   main-failed:

@@ -26,6 +26,10 @@ fi
 if leaked=$(git log --name-only --format= public/main..HEAD | grep -E "$private") && [ -n "$leaked" ]; then
   echo "PRIVATE-PATH-IN-A-COMMIT (not pushed):"; echo "$leaked" | sort -u; exit 1
 fi
+# a machine whose npm settings name another registry writes that host into bun.lock: the names stay on the machine
+if leaked=$(git log -p --format= public/main..HEAD | grep -E '^\+' | grep -oE '[A-Za-z0-9.-]+\.(k8s\.|intranet\.|moelive\.tech|rhodeve\.com)[A-Za-z0-9.-]*' | sort -u) && [ -n "$leaked" ]; then
+  echo "PRIVATE-HOST-IN-A-COMMIT (not pushed):"; echo "$leaked"; exit 1
+fi
 sha=$(git rev-parse HEAD)
 git push -q -f public HEAD:refs/heads/land/"$b" || exit 1
 # this repository's open PR of the branch, or a new one: `gh pr view <branch>` also finds a closed or merged PR of the same

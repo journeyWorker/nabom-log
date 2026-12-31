@@ -102,6 +102,7 @@ if (verb === "list") {
   process.exit(0);
 }
 if (verb === "create") {
+  if (flag("--repo") === undefined) { console.error("USAGE: use forca pr create"); process.exit(2); }
   const number = Math.max(0, ...world.prs.map((pr) => pr.number)) + 1;
   world.prs.push({ number, head: flag("--head"), state: "OPEN", oid: world.pushed[flag("--head")] });
   writeFileSync(dir + "/world.json", JSON.stringify(world));
@@ -156,6 +157,8 @@ const stubbed = (world: World, sha: string) => {
   writeFileSync(join(dir, "calls.log"), "");
   for (const [name, source] of [
     ["gh", GH],
+    /* `forca pr create` opens a PR in the same world; `gh pr create` is refused where the scripts run */
+    ["forca", GH.replace('"gh "', '"forca "')],
     ["git", GIT],
     ["sleep", "#!/bin/sh\nexit 0\n"],
   ] as const) {
@@ -406,7 +409,7 @@ test("land.sh opens its own PR when a fork has an open PR of the same branch nam
   if (!existsSync(worktree)) spawnSync("mkdir", ["-p", worktree]);
   expect(gh.run("land.sh", worktree, "emotions", "title", "body")).toContain("FF-PUSHED");
   expect(gh.calls()).toContain(
-    "gh pr create -R journeyWorker/nabom-log --base main --head land/emotions",
+    "forca pr create --repo journeyWorker/nabom-log --base main --head land/emotions",
   );
   expect(gh.main()).toBe(LANDED);
 });
@@ -426,7 +429,7 @@ test("land.sh opens a new PR when the branch's only PR is merged, and main waits
   if (!existsSync(worktree)) spawnSync("mkdir", ["-p", worktree]);
   const said = gh.run("land.sh", worktree, "emotions", "title", "body");
   expect(gh.calls()).toContain(
-    "gh pr create -R journeyWorker/nabom-log --base main --head land/emotions",
+    "forca pr create --repo journeyWorker/nabom-log --base main --head land/emotions",
   );
   expect(said).toContain("NOT-MERGED");
   expect(gh.main()).toBeUndefined();

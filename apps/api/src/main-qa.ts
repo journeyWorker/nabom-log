@@ -3,18 +3,14 @@
  * `app-layer-qa.ts`. The production Worker's entry is `main.ts`, which does not reach any of it.
  */
 import { env, waitUntil } from "cloudflare:workers";
+import { fetchOf, postHogReporterOf } from "./app-layer.ts";
 import { elapsedMs, qaWebHandler } from "./app-layer-qa.ts";
-import { exceptionReporterOf } from "./exception-report.ts";
 import { withAppPage } from "./app-page.ts";
-import { logged } from "./request-log.ts";
 import { jobsOf, scheduledOf } from "./worker.ts";
 
 const web = qaWebHandler(env, {
   waitUntil,
-  reportException: exceptionReporterOf(env, {
-    send: (url, init) => fetch(url, init),
-    waitUntil,
-  }),
+  reportException: postHogReporterOf(env, waitUntil),
 });
 
 export const DataJobs = jobsOf(web);
@@ -23,6 +19,6 @@ export const DataJobs = jobsOf(web);
 const serve = withAppPage(env.ASSETS, web.handler);
 
 export default {
-  fetch: (request: Request): Promise<Response> => logged(request, serve, elapsedMs),
+  fetch: fetchOf(serve, elapsedMs),
   scheduled: scheduledOf(web, elapsedMs),
 } satisfies ExportedHandler<Env>;

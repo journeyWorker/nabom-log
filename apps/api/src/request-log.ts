@@ -6,6 +6,8 @@
  * browser and the system are the kinds the user agent names.
  */
 import { CLIENT_HEADER, REQUEST_ID_HEADER, SESSION_HEADER } from "@nabom/contract";
+import { Console, Effect, Option, Schema } from "effect";
+import { ServeFailed } from "./edge-http/serve-failed.ts";
 
 export type Browser = "edge" | "opera" | "samsung" | "firefox" | "chrome" | "safari" | "other";
 export type System = "ios" | "android" | "windows" | "macos" | "chromeos" | "linux" | "other";
@@ -89,44 +91,60 @@ export const requestLineOf = (request: Request, response: Response, durationMs: 
   };
 };
 
+const decodeRefusal = Schema.decodeOption(
+  Schema.fromJsonString(
+    Schema.Struct({
+      error: Schema.optionalKey(Schema.Struct({ code: Schema.optionalKey(Schema.String) })),
+    }),
+  ),
+);
+
+class RefusalUnread extends Schema.TaggedError<RefusalUnread>()("RefusalUnread", {
+  cause: Schema.Defect(),
+}) {}
+
 /** The code of a failure answer. The answer goes out as it is, whatever this read comes to. */
-const failureCodeOf = async (response: Response): Promise<string | undefined> => {
-  try {
-    const body = await response.clone().json<{ readonly error?: { readonly code?: string } }>();
-    return body?.error?.code;
-  } catch (error) {
-    // an answer that is no JSON is not one of ours and has no code; any other failure to read it is worth a line
-    if (!(error instanceof Error && error.name === "SyntaxError"))
-      console.warn({ message: "the code of a refusal was not read", error: String(error) });
-    return undefined;
-  }
-};
+const failureCodeOf = (response: Response) =>
+  Effect.tryPromise({
+    try: () => response.clone().text(),
+    catch: (cause) => new RefusalUnread({ cause }),
+  }).pipe(
+    // an answer that is no JSON of ours has no code
+    Effect.map((text) => Option.getOrUndefined(decodeRefusal(text))?.error?.code),
+    // failure-policy: the request's line is logged without the code, and the failed read is a line of its own
+    Effect.catchTag("RefusalUnread", ({ cause }) =>
+      Console.warn({
+        message: "the code of a refusal was not read",
+        error: String(cause),
+      }).pipe(Effect.as(undefined)),
+    ),
+  );
 
 /**
  * What the line of a `401` adds, so a login that was lost is told apart from one that ended: the code of the answer, and
  * whether the request came with a session cookie. Nothing of the cookie itself.
  */
-const refusedLoginOf = async (request: Request, response: Response) => {
-  if (response.status !== 401) return {};
-  const code = await failureCodeOf(response);
-  return {
-    session_cookie: (request.headers.get("cookie") ?? "").includes("session_token="),
-    ...(code === undefined ? {} : { failure_code: code }),
-  };
-};
+const refusedLoginOf = (request: Request, response: Response) =>
+  response.status !== 401
+    ? Effect.succeed({})
+    : Effect.map(failureCodeOf(response), (code) => ({
+        session_cookie: (request.headers.get("cookie") ?? "").includes("session_token="),
+        ...(code === undefined ? {} : { failure_code: code }),
+      }));
 
 /** The Worker's `fetch` with its line logged after it: the answer is the app's own, whatever the log does. */
-export const logged = async (
+export const logged = Effect.fnUntraced(function* (
   request: Request,
   serve: (request: Request) => Promise<Response>,
   now: () => number,
-): Promise<Response> => {
+) {
   const started = now();
-  const response = await serve(request);
-  const durationMs = Math.round(now() - started);
-  console.log({
-    ...requestLineOf(request, response, durationMs),
-    ...(await refusedLoginOf(request, response)),
+  const response = yield* Effect.tryPromise({
+    try: () => serve(request),
+    catch: (cause) => new ServeFailed({ cause }),
   });
+  const durationMs = Math.round(now() - started);
+  const refused = yield* refusedLoginOf(request, response);
+  yield* Console.log({ ...requestLineOf(request, response, durationMs), ...refused });
   return response;
-};
+});

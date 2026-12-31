@@ -53,10 +53,8 @@ export const CloudEvent = Schema.Struct({
 export type CloudEvent = typeof CloudEvent.Type;
 
 const decodeData = Schema.decodeResult(Schema.fromJsonString(Schema.Unknown));
-const encodeUnknown = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
-
-/** The text of a JSON value, the one way the bundle writes it. */
-export const jsonText = (value: unknown): string => encodeUnknown(value);
+/** The text of a JSON value, the one way the bundle writes it; a value that JSON cannot hold is a failure. */
+export const jsonText = Schema.encodeResult(Schema.fromJsonString(Schema.Unknown));
 
 const isoOf = (epochMs: number): string => formatISO(new TZDate(epochMs, "UTC"));
 
@@ -115,21 +113,24 @@ export const factOfCloudEvent = (
   const recordedAt = getTime(parseISO(event.time));
   if (Number.isNaN(recordedAt)) return Result.fail(`the time of ${event.id} is not a time`);
   const actorId = event.nabomactor.replace(/^(member|token)\//, "");
-  return Result.succeed({
-    id: event.id,
-    module,
-    schemaVersion: event.nabomschemaversion,
-    recordedAt,
-    actor: actorId === bundleOwner ? owner : actorId,
-    fact: {
-      type,
-      subjectKind: event.subject.slice(0, slash),
-      subjectId: event.subject.slice(slash + 1),
-      occurredAt: event.nabomoccurredat,
-      cause: event.nabomcause,
-      payload: jsonText(event.data),
-    },
-  });
+  return Result.map(
+    Result.mapError(jsonText(event.data), () => `the data of ${event.id} is not JSON`),
+    (payload) => ({
+      id: event.id,
+      module,
+      schemaVersion: event.nabomschemaversion,
+      recordedAt,
+      actor: actorId === bundleOwner ? owner : actorId,
+      fact: {
+        type,
+        subjectKind: event.subject.slice(0, slash),
+        subjectId: event.subject.slice(slash + 1),
+        occurredAt: event.nabomoccurredat,
+        cause: event.nabomcause,
+        payload,
+      },
+    }),
+  );
 };
 
 /** What the file says of itself and its events; the rest of an export (its snapshot, its photos) is for people and other tools. */
@@ -178,11 +179,21 @@ export const bundleHead = (input: {
   readonly exportedAt: number;
   readonly zone: string;
   readonly owner: string;
-}): string =>
-  `{"format":${jsonText(BUNDLE_FORMAT)},"exportedAt":${jsonText(isoOf(input.exportedAt))},"zone":${jsonText(input.zone)},"owner":${jsonText(input.owner)},"events":[`;
+}) =>
+  Result.map(
+    jsonText({
+      format: BUNDLE_FORMAT,
+      exportedAt: isoOf(input.exportedAt),
+      zone: input.zone,
+      owner: input.owner,
+      events: [],
+    }),
+    // the object and its `events` stay open: the events follow
+    (text) => text.slice(0, -"]}".length),
+  );
 
 /** The text after the last event: `events` is closed, then the snapshot and the photos, and the object is closed. */
-export const bundleTail = (snapshot: ExportSnapshot, photos: ReadonlyArray<BundlePhoto>): string =>
-  `],"snapshot":${jsonText(snapshot)},"photos":${jsonText(photos)}}`;
+export const bundleTail = (snapshot: ExportSnapshot, photos: ReadonlyArray<BundlePhoto>) =>
+  Result.map(jsonText({ snapshot, photos }), (text) => `],${text.slice("{".length)}`);
 
 export const isoOfEpoch = isoOf;

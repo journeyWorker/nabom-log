@@ -9,6 +9,7 @@ import {
 import { PhotoId } from "@nabom/domain";
 import { InputInvalid } from "@nabom/kernel";
 import { Cause, Effect, Result, Schema } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 import { checkClient, failureResponse, logFailure, respond } from "./respond.ts";
 
@@ -43,29 +44,32 @@ const textOf = (form: FormData, name: string): string | undefined => {
   return typeof part === "string" ? part : undefined;
 };
 
-/** Failures of these routes end as the envelope every other route answers with; anything else is `INTERNAL`. */
-const enveloped = <R>(
-  requestId: string,
-  program: Effect.Effect<HttpServerResponse.HttpServerResponse, unknown, R>,
+/**
+ * A request of these routes under an id of its own. Its failures end as the envelope every other route answers with;
+ * anything else is `INTERNAL`.
+ */
+const enveloped = <E, R>(
+  program: (requestId: string) => Effect.Effect<HttpServerResponse.HttpServerResponse, E, R>,
 ) =>
-  program.pipe(
-    // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
-    Effect.catchCause((cause) => {
-      const failure = Cause.squash(cause);
-      const parts = isKnownFailure(failure)
-        ? failureParts(failure)
-        : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
-      return logFailure("photo route failed", cause).pipe(
-        Effect.as(failureResponse(parts, requestId, false)),
-      );
-    }),
-  );
+  Effect.gen(function* () {
+    const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
+    return yield* program(requestId).pipe(
+      // failure-policy: the HTTP edge is where every failure becomes an envelope: a known failure by its code, a defect as INTERNAL
+      Effect.catchCause((cause) => {
+        const failure = Cause.squash(cause);
+        const parts = isKnownFailure(failure)
+          ? failureParts(failure)
+          : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
+        return logFailure("photo route failed", cause).pipe(
+          Effect.as(failureResponse(parts, requestId, false)),
+        );
+      }),
+    );
+  });
 
 /** `POST /v1/photos`: the two JPEGs a device made, as multipart (`id`, `image`, `thumbnail`, and their SHA-256 when it has them). */
-const upload = (request: HttpServerRequest.HttpServerRequest) => {
-  const requestId = `req_${crypto.randomUUID()}`;
-  return enveloped(
-    requestId,
+const upload = (request: HttpServerRequest.HttpServerRequest) =>
+  enveloped((requestId) =>
     Effect.gen(function* () {
       yield* checkClient(request);
       // the same door every operation goes through: a token that only reads puts no file on the server
@@ -106,13 +110,10 @@ const upload = (request: HttpServerRequest.HttpServerRequest) => {
       return respond(200, successOf({ id }, requestId, {}), false);
     }),
   );
-};
 
 /** `GET /v1/photos/{id}/image` and `/thumbnail`: the file to its owner only; no login or another person's photo is an envelope, never bytes. */
-const open = (variant: PhotoVariant) => (request: HttpServerRequest.HttpServerRequest) => {
-  const requestId = `req_${crypto.randomUUID()}`;
-  return enveloped(
-    requestId,
+const open = (variant: PhotoVariant) => (request: HttpServerRequest.HttpServerRequest) =>
+  enveloped(() =>
     Effect.gen(function* () {
       const who = yield* admit(
         { effect: "read", audience: ["member"] },
@@ -133,7 +134,6 @@ const open = (variant: PhotoVariant) => (request: HttpServerRequest.HttpServerRe
       });
     }),
   );
-};
 
 /** The routes that carry a file, not JSON: they cannot be operations of a port, so they are here, once (ADR 0010). */
 export const photoRoutes = [

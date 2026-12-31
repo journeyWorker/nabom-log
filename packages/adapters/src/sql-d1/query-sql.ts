@@ -19,16 +19,20 @@ import {
   type SQL,
 } from "drizzle-orm";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import { Schema } from "effect";
 
 /** The columns a query may name: the registry's fields of a collection, and the id every order ends with. */
 export type Columns = Readonly<Record<string, AnySQLiteColumn | SQL>>;
 
 /** A field the registry allowed but this table has no column for is a bug of the registry or of this map. */
-export class UnknownColumn extends Error {}
+export class UnknownColumn extends Schema.TaggedError<UnknownColumn>()("UnknownColumn", {
+  message: Schema.String,
+}) {}
 
 const columnOf = (columns: Columns, field: string): SQL => {
   const column = columns[field];
-  if (column === undefined) throw new UnknownColumn(`the table has no column for ${field}`);
+  if (column === undefined)
+    throw new UnknownColumn({ message: `the table has no column for ${field}` });
   return sql`${column}`;
 };
 
@@ -110,7 +114,9 @@ const afterCondition = (
 ): SQL | undefined => {
   const keys = orderKeys(query);
   if (after.length !== keys.length)
-    throw new UnknownColumn(`the cursor holds ${after.length} values for ${keys.length} sort keys`);
+    throw new UnknownColumn({
+      message: `the cursor holds ${after.length} values for ${keys.length} sort keys`,
+    });
   const branches = keys.map((key, index) => {
     const equal = keys
       .slice(0, index)

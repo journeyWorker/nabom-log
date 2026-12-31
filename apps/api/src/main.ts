@@ -1,17 +1,12 @@
 import { env, waitUntil } from "cloudflare:workers";
-import { webHandler } from "./app-layer.ts";
-import { exceptionReporterOf } from "./exception-report.ts";
+import { fetchOf, postHogReporterOf, webHandler } from "./app-layer.ts";
 import { withAppPage } from "./app-page.ts";
-import { logged } from "./request-log.ts";
 import { jobsOf, scheduledOf } from "./worker.ts";
 
 // Built once per isolate, at module scope: Effect's fibers belong to the layer, not to one request.
 const web = webHandler(env, {
   waitUntil,
-  reportException: exceptionReporterOf(env, {
-    send: (url, init) => fetch(url, init),
-    waitUntil,
-  }),
+  reportException: postHogReporterOf(env, waitUntil),
 });
 
 export const DataJobs = jobsOf(web);
@@ -23,6 +18,6 @@ const serve = withAppPage(env.ASSETS, web.handler);
 const now = (): number => performance.now();
 
 export default {
-  fetch: (request: Request): Promise<Response> => logged(request, serve, now),
+  fetch: fetchOf(serve, now),
   scheduled: scheduledOf(web, now),
 } satisfies ExportedHandler<Env>;

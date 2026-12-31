@@ -18,7 +18,7 @@ export class CaseFailure extends Schema.TaggedError<CaseFailure>()("CaseFailure"
 /** One scenario: its name starts with the scenario id; `run` answers a line of what it measured, or fails. */
 export interface Case {
   readonly name: string;
-  readonly run: Effect.Effect<string, unknown, D1Client>;
+  readonly run: Effect.Effect<string, { readonly _tag: string }, D1Client>;
 }
 
 export interface CaseReport {

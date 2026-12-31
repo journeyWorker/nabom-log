@@ -8,21 +8,24 @@
  * This module imports nothing of the Workers runtime so a test can run it.
  */
 import { isDailyRun } from "@nabom/domain";
+import type { OperationFailure } from "@nabom/kernel";
+import { Cause, Effect } from "effect";
 
-/** The work a run asks of the app; each is a Promise of what it did. */
-export interface CronWork {
-  readonly sweepUploads: () => Promise<unknown>;
-  readonly runDaily: () => Promise<unknown>;
-  readonly resumeFeedback: () => Promise<unknown>;
-  readonly refreshHolidays: () => Promise<unknown>;
-  readonly refreshZones: () => Promise<unknown>;
-  readonly refreshWeather: () => Promise<unknown>;
-  readonly sendRainNotices: () => Promise<unknown>;
+/** One piece of a run: it answers what it did. */
+type CronTask<R> = Effect.Effect<unknown, OperationFailure, R>;
+
+/** The work a run asks of the app. */
+export interface CronWork<R = never> {
+  readonly sweepUploads: CronTask<R>;
+  readonly runDaily: CronTask<R>;
+  readonly resumeFeedback: CronTask<R>;
+  readonly refreshHolidays: CronTask<R>;
+  readonly refreshZones: CronTask<R>;
+  readonly refreshWeather: CronTask<R>;
+  readonly sendRainNotices: CronTask<R>;
   /** The run begins and ends: the outgoing requests are counted between the two. */
   readonly begin: () => void;
   readonly end: () => void;
-  /** Tells the error log (and PostHog) that a task failed. */
-  readonly cronFailed: (task: string, error: unknown) => Promise<void>;
 }
 
 export interface CronLine {
@@ -34,34 +37,37 @@ export interface CronLine {
   readonly result?: unknown;
 }
 
-export const runCron = async (
-  work: CronWork,
+export const runCron = <R>(
+  work: CronWork<R>,
   scheduledTime: number,
   now: () => number,
-  log: (line: CronLine) => void,
-): Promise<void> => {
-  const task = async (name: string, run: () => Promise<unknown>): Promise<boolean> => {
-    const started = now();
-    const line = (ok: boolean, result?: unknown): CronLine => ({
-      message: "cron task",
-      cron_task: name,
-      ok,
-      scheduled_time: scheduledTime,
-      duration_ms: now() - started,
-      ...(result === undefined ? {} : { result }),
+  log: (line: CronLine) => Effect.Effect<void>,
+): Effect.Effect<void, never, R> => {
+  const task = (name: string, run: CronTask<R>) =>
+    Effect.suspend(() => {
+      const started = now();
+      const line = (ok: boolean, result?: unknown): CronLine => ({
+        message: "cron task",
+        cron_task: name,
+        ok,
+        scheduled_time: scheduledTime,
+        duration_ms: now() - started,
+        ...(result === undefined ? {} : { result }),
+      });
+      return run.pipe(
+        Effect.flatMap((result) => log(line(true, result))),
+        // failure-policy: the other tasks of the run go on; this one is in the error log and PostHog, and the next run asks again
+        Effect.catchCause((cause) =>
+          log(line(false)).pipe(
+            Effect.andThen(
+              Effect.logError("a cron task failed", Cause.die(Cause.squash(cause))).pipe(
+                Effect.annotateLogs({ cron_task: name }),
+              ),
+            ),
+          ),
+        ),
+      );
     });
-    try {
-      log(line(true, await run()));
-      return true;
-    } catch (error) {
-      log(line(false));
-      // failure-policy: the other tasks of the run go on; this one is in the error log and PostHog, and the next run asks again
-      await work.cronFailed(name, error).catch(() => undefined);
-      return false;
-    }
-  };
-  // the outgoing requests are counted from here: the tasks below start at once
-  work.begin();
   const daily = isDailyRun(scheduledTime)
     ? [
         task("sweep-uploads", work.sweepUploads),
@@ -72,12 +78,12 @@ export const runCron = async (
       ]
     : [];
   // the notices are sent from the forecasts that are kept: a run that could not take new ones still tells of the rain the old ones say
-  const weather = task("weather", work.refreshWeather).then(() =>
-    task("rain-notices", work.sendRainNotices),
+  const weather = task("weather", work.refreshWeather).pipe(
+    Effect.andThen(task("rain-notices", work.sendRainNotices)),
   );
-  try {
-    await Promise.allSettled([weather, ...daily]);
-  } finally {
-    work.end();
-  }
+  // the outgoing requests are counted from here: the tasks start at once
+  return Effect.sync(work.begin).pipe(
+    Effect.andThen(Effect.all([...daily, weather], { concurrency: "unbounded", discard: true })),
+    Effect.ensuring(Effect.sync(work.end)),
+  );
 };

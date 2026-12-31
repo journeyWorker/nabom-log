@@ -16,6 +16,7 @@ import {
 } from "@nabom/contract";
 import { type AppOperation, type Call, IdempotencyKey, InputInvalid } from "@nabom/kernel";
 import { Cause, Effect, Layer, Result, Schema } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { HttpRouter, HttpServer, HttpServerRequest } from "effect/http";
 import { bundleRoutes } from "./bundle-files.ts";
 import { mcpRoutes } from "./mcp/index.ts";
@@ -111,7 +112,7 @@ const handler =
   <R>(operation: AppOperation<R>, route: HttpRoute) =>
   (request: HttpServerRequest.HttpServerRequest) =>
     Effect.gen(function* () {
-      const requestId = `req_${crypto.randomUUID()}`;
+      const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
       const query = route.method === "QUERY";
       const hasBody = route.method !== "GET";
       const program = Effect.gen(function* () {
@@ -167,8 +168,8 @@ const handler =
     });
 
 const notFound = (request: HttpServerRequest.HttpServerRequest) =>
-  Effect.sync(() => {
-    const requestId = `req_${crypto.randomUUID()}`;
+  Effect.gen(function* () {
+    const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
     const failure = new RouteNotFound({
       message: `no route ${request.method} ${request.url.split("?")[0] ?? ""}`,
     });
@@ -206,7 +207,13 @@ const httpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) =>
 export const webHandlerOf = <R, E>(
   operations: ReadonlyArray<AppOperation<R | Authenticator>>,
   services: Layer.Layer<
-    R | Authenticator | PhotoFiles | BundleFiles | PromiseBridge | JournalReader,
+    | R
+    | Authenticator
+    | PhotoFiles
+    | BundleFiles
+    | PromiseBridge
+    | JournalReader
+    | SecureRandom.SecureRandom,
     E
   >,
 ) =>

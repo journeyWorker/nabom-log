@@ -9,7 +9,7 @@
  */
 import { isCalendarDate } from "@nabom/domain";
 import type { QueryOperator, QueryRegistry } from "@nabom/kernel";
-import { Hash, Result, Schema } from "effect";
+import { Formatter, Hash, Result, Schema } from "effect";
 import * as Base64Url from "effect/encoding/Base64Url";
 import { QueryInvalid } from "./failures.ts";
 import { isRecord } from "./guards.ts";
@@ -279,12 +279,12 @@ const CursorBody = Schema.Struct({
   d: Schema.String,
   v: Schema.Array(Schema.Union([Schema.String, Schema.Finite, Schema.Boolean])),
 });
-const encodeCursorBody = Schema.encodeSync(Schema.fromJsonString(CursorBody));
 const decodeCursorBody = Schema.decodeUnknownResult(Schema.fromJsonString(CursorBody));
 
 /** The cursor of the page that follows an item: the sort values of that item, then its id, bound to the query. */
 export const encodeCursor = (digest: string, last: ReadonlyArray<Scalar>): string =>
-  Base64Url.encode(encodeCursorBody({ d: digest, v: last }));
+  // `formatJson` cannot fail, so a page that was read never fails on the way to its cursor
+  Base64Url.encode(Formatter.formatJson({ d: digest, v: last } satisfies typeof CursorBody.Type));
 
 const cursorOf = (
   text: string,
@@ -323,7 +323,7 @@ export const parseQuery = (
         return Result.fail(refuse(`${include} cannot be included`, "/include", registry.include));
       if (!Number.isSafeInteger(limit) || limit < 1 || limit > registry.maxLimit)
         return Result.fail(refuse(`limit is 1 to ${registry.maxLimit}`, "/limit"));
-      const digest = Hash.string(JSON.stringify({ parsedFilter, parsedSort })).toString(36);
+      const digest = Hash.string(Formatter.formatJson({ parsedFilter, parsedSort })).toString(36);
       const after =
         request.cursor === undefined
           ? Result.succeed(undefined)

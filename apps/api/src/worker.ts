@@ -1,4 +1,15 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
+import {
+  fileIssue,
+  PhotoFiles,
+  refreshForecasts,
+  refreshHolidays,
+  refreshZones,
+  resumeFeedback,
+  runDaily,
+  sendRainNotices,
+} from "@nabom/application";
+import { Console, Effect, Schema } from "effect";
 import { runCron } from "./cron.ts";
 import type { webHandler } from "./app-layer.ts";
 
@@ -6,22 +17,26 @@ import type { webHandler } from "./app-layer.ts";
 export type Web = Pick<
   ReturnType<typeof webHandler>,
   | "advanceJob"
-  | "beginRun"
-  | "cronFailed"
-  | "endRun"
-  | "failJob"
   | "authorizeTracker"
+  | "beginRun"
+  | "endRun"
   | "failFeedback"
-  | "fileIssue"
+  | "failJob"
   | "keepIssue"
-  | "resumeFeedback"
-  | "runDaily"
-  | "refreshHolidays"
-  | "refreshWeather"
-  | "refreshZones"
-  | "sendRainNotices"
-  | "sweepUploads"
+  | "run"
 >;
+
+/** The work of one Cron run, a piece for each use case it asks. */
+const cronTasks = {
+  sweepUploads: Effect.flatMap(PhotoFiles, (files) => files.sweepUploads),
+  runDaily: runDaily(),
+  resumeFeedback: resumeFeedback(),
+  refreshHolidays: refreshHolidays(),
+  refreshZones: refreshZones(),
+  refreshWeather: refreshForecasts(),
+  sendRainNotices: sendRainNotices(),
+};
+type CronServices = Effect.Services<(typeof cronTasks)[keyof typeof cronTasks]>;
 
 /** Steps one run takes before it hands on: a Workflow has a limit of steps, and the Cron starts the next run from the job's row. */
 const STEPS_PER_RUN = 900;
@@ -32,6 +47,70 @@ interface JobParams {
   readonly kind: "export" | "backup" | "import" | "feedback";
 }
 
+/** A step of a Workflow was not done within its tries: `cause` is what the platform threw. */
+class WorkflowStepFailed extends Schema.TaggedError<WorkflowStepFailed>()("WorkflowStepFailed", {
+  cause: Schema.Defect(),
+}) {}
+
+const stepped = <A>(step: () => Promise<A>) =>
+  Effect.tryPromise({ try: step, catch: (cause) => new WorkflowStepFailed({ cause }) });
+
+/** What one run of the Workflow does with its job, step by step. */
+const jobRun = (web: Web, { owner, id, kind }: JobParams, step: WorkflowStep) =>
+  Effect.gen(function* () {
+    if (kind === "feedback") {
+      const retries = { limit: 5, delay: "30 seconds", backoff: "exponential" } as const;
+      return yield* Effect.gen(function* () {
+        // three steps, each with the CPU of its own work: the token (an RSA signature), the issue (GitHub), the write. The
+        // number is the second step's result, so a failed write is tried again without making another issue. The token is
+        // never a step's result (Workflow state is stored): it stays in the isolate's memory, and a step that does not find it gets it again.
+        yield* stepped(() => step.do("authorize", { retries }, () => web.authorizeTracker()));
+        const { number } = yield* stepped(() =>
+          step.do("file the issue", { retries }, () =>
+            web.run(Effect.map(fileIssue(owner, id), (filed) => ({ number: filed ?? null }))),
+          ),
+        );
+        if (number !== null)
+          yield* stepped(() =>
+            step.do(
+              "keep the issue",
+              { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
+              () => web.keepIssue(owner, id, number),
+            ),
+          );
+      }).pipe(
+        // failure-policy: the tries are used up: the report is marked with why, and the Cron starts it again later
+        Effect.catchTag("WorkflowStepFailed", ({ cause }) => {
+          const reason = cause instanceof Error ? cause.message : "the filing failed";
+          return stepped(() =>
+            step.do("mark the report", () => web.failFeedback(owner, id, reason)),
+          );
+        }),
+      );
+    }
+    return yield* Effect.gen(function* () {
+      for (let n = 0; n < STEPS_PER_RUN; n += 1) {
+        // a step that the store would not answer is tried again with growing pauses (`advanceJob` lets that failure out)
+        const more = yield* stepped(() =>
+          step.do(
+            `step ${n}`,
+            { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
+            () => web.advanceJob(owner, id),
+          ),
+        );
+        if (!more) return;
+      }
+    }).pipe(
+      // failure-policy: the tries are used up: the job ends as failed, for the person to ask again (the step's failure is in the log)
+      Effect.catchTag("WorkflowStepFailed", () =>
+        stepped(() => step.do("give up the job", () => web.failJob(owner, id))),
+      ),
+    );
+  }).pipe(
+    // the last step failed too: the platform is thrown what it threw
+    Effect.catchTag("WorkflowStepFailed", ({ cause }) => Effect.die(cause)),
+  );
+
 /**
  * The durable runner of exports, restores and the weekly copy (ADR 0014 decision 9, 0012). Each step does one step of the
  * job, whose state is in its row, so a step that is retried does what it did before; the run ends when the job has no more.
@@ -40,51 +119,8 @@ interface JobParams {
  */
 export const jobsOf = (web: Web) =>
   class DataJobs extends WorkflowEntrypoint<Env, JobParams> {
-    override async run(event: WorkflowEvent<JobParams>, step: WorkflowStep): Promise<void> {
-      const { owner, id, kind } = event.payload;
-      if (kind === "feedback") {
-        const retries = { limit: 5, delay: "30 seconds", backoff: "exponential" } as const;
-        try {
-          // three steps, each with the CPU of its own work: the token (an RSA signature), the issue (GitHub), the write. The
-          // number is the second step's result, so a failed write is tried again without making another issue. The token is
-          // never a step's result (Workflow state is stored): it stays in the isolate's memory, and a step that does not find it gets it again.
-          await step.do("authorize", { retries }, async () => {
-            await web.authorizeTracker();
-          });
-          const issue = await step.do("file the issue", { retries }, async () => ({
-            number: (await web.fileIssue(owner, id)) ?? null,
-          }));
-          const { number } = issue;
-          if (number !== null)
-            await step.do(
-              "keep the issue",
-              { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
-              async () => {
-                await web.keepIssue(owner, id, number);
-              },
-            );
-        } catch (error) {
-          const reason = error instanceof Error ? error.message : "the filing failed";
-          await step.do("mark the report", async () => {
-            await web.failFeedback(owner, id, reason);
-          });
-        }
-        return;
-      }
-      try {
-        for (let n = 0; n < STEPS_PER_RUN; n += 1) {
-          // a step that the store would not answer is tried again with growing pauses (`advanceJob` lets that failure out)
-          const more = await step.do(
-            `step ${n}`,
-            { retries: { limit: 3, delay: "5 seconds", backoff: "exponential" } },
-            () => web.advanceJob(owner, id),
-          );
-          if (!more) return;
-        }
-      } catch {
-        // failure-policy: the tries are used up: the job ends as failed, for the person to ask again (the step's failure is in the log)
-        await step.do("give up the job", () => web.failJob(owner, id));
-      }
+    override run(event: WorkflowEvent<JobParams>, step: WorkflowStep): Promise<void> {
+      return web.run(jobRun(web, event.payload, step));
     }
   };
 
@@ -100,22 +136,13 @@ export const scheduledOf =
   (web: Web, now: () => number) =>
   (controller: ScheduledController, _env: Env, ctx: ExecutionContext): void => {
     ctx.waitUntil(
-      runCron(
-        {
-          sweepUploads: () => web.sweepUploads(),
-          runDaily: () => web.runDaily(),
-          resumeFeedback: () => web.resumeFeedback(),
-          refreshHolidays: () => web.refreshHolidays(),
-          refreshZones: () => web.refreshZones(),
-          refreshWeather: () => web.refreshWeather(),
-          sendRainNotices: () => web.sendRainNotices(),
-          begin: () => web.beginRun(),
-          end: () => web.endRun(),
-          cronFailed: (task, error) => web.cronFailed(task, error),
-        },
-        controller.scheduledTime,
-        now,
-        (line) => console.log(line),
+      web.run(
+        runCron<CronServices>(
+          { ...cronTasks, begin: web.beginRun, end: web.endRun },
+          controller.scheduledTime,
+          now,
+          Console.log,
+        ),
       ),
     );
   };

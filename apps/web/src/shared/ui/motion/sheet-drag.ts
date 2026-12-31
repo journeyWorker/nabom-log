@@ -125,7 +125,8 @@ export function useSheetDrag({
       if (event.target instanceof Element && event.target.closest(`[${SHEET_NO_DRAG}]`) !== null)
         return;
       if (scrolledUnder(event.target, event.currentTarget)) return;
-      const onHandle = handle.current?.contains(event.target as Node) === true;
+      const onHandle =
+        event.target instanceof Node && handle.current?.contains(event.target) === true;
       if (event.pointerType === "touch" && !onHandle) {
         waiting.current = event.nativeEvent;
         return;

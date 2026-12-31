@@ -35,13 +35,17 @@ const WINDOW_WIDTH = 360;
 
 watchPresses();
 
+/** A style with the sheet's own custom properties. */
+type SheetStyle = CSSProperties &
+  Partial<Record<`--sheet-${"left" | "top" | "bottom" | "max" | "keyboard-inset"}`, string>>;
+
 /**
  * Where the small window stands, as the custom properties the style reads (`--sheet-left`, `--sheet-top`,
  * `--sheet-bottom`, `--sheet-max`): beside what was pressed when the sheet opened, and again when the window is folded,
  * unfolded or turned while it is open. Under 600px the properties are not read.
  */
-function useWindowPlace(open: boolean): CSSProperties {
-  const [style, setStyle] = useState<CSSProperties>({});
+function useWindowPlace(open: boolean): SheetStyle {
+  const [style, setStyle] = useState<SheetStyle>({});
   /* measured as the sheet is first drawn open, before what that drawing changes on the page */
   const [pressed, setPressed] = useState<{ readonly at: Box | undefined }>();
   if (open && pressed === undefined) setPressed({ at: lastPressedBox() });
@@ -59,7 +63,7 @@ function useWindowPlace(open: boolean): CSSProperties {
         "--sheet-top": where.top === undefined ? "auto" : `${where.top}px`,
         "--sheet-bottom": where.bottom === undefined ? "auto" : `${where.bottom}px`,
         "--sheet-max": `${where.maxHeight}px`,
-      } as CSSProperties);
+      });
     };
     place();
     window.addEventListener("resize", place);
@@ -144,6 +148,7 @@ export function BottomSheet({
   const leave = { duration: reduce ? DURATIONS.instant : DURATIONS.fast, ease: EASES.exit };
   const fades = wide || reduce;
   const away = fades ? { opacity: 0, transition: leave } : { y: "100%", transition: leave };
+  const placed: SheetStyle = { ...window_, "--sheet-keyboard-inset": `${keyboard}px` };
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -162,7 +167,7 @@ export function BottomSheet({
             </DialogPrimitive.Overlay>
             <div
               data-top-layer=""
-              style={{ ...window_, "--sheet-keyboard-inset": `${keyboard}px` } as CSSProperties}
+              style={placed}
               className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center two:block"
             >
               <DialogPrimitive.Content

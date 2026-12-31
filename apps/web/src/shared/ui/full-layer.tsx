@@ -48,6 +48,9 @@ export function FullLayer({
   /* open from the first draw: no way in is played until it has closed once */
   const [there, setThere] = useState(open && !appear);
   if (!open && there) setThere(false);
+  const seen: CSSProperties & { "--visual-viewport-height": string } = {
+    "--visual-viewport-height": height === undefined ? "100dvh" : `${height}px`,
+  };
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
@@ -62,7 +65,9 @@ export function FullLayer({
           aria-describedby={undefined}
           onOpenAutoFocus={(event) => {
             /* a reader starts at the name of the screen; Tab goes on to the way back */
-            const title = (event.currentTarget as HTMLElement).querySelector<HTMLElement>("h1");
+            const layer = event.currentTarget;
+            const title =
+              layer instanceof HTMLElement ? layer.querySelector<HTMLElement>("h1") : null;
             if (title === null) return;
             event.preventDefault();
             title.focus({ preventScroll: true });
@@ -70,11 +75,7 @@ export function FullLayer({
           onCloseAutoFocus={giveBack}
           /* there is nothing outside it to press (and a toast over it is not outside it) */
           onInteractOutside={(event) => event.preventDefault()}
-          style={
-            {
-              "--visual-viewport-height": height === undefined ? "100dvh" : `${height}px`,
-            } as CSSProperties
-          }
+          style={seen}
           className={cn(
             "fixed top-0 left-0 h-(--visual-viewport-height) w-full outline-none",
             above ? "z-45" : "z-35",

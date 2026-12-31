@@ -61,7 +61,7 @@ export function ReorderList<T>({
 }) {
   const ids = items.map(keyOf);
   const byId = new Map(items.map((item) => [keyOf(item), item]));
-  const [order, setOrder] = useState<ReadonlyArray<string>>(ids);
+  const [order, setOrder] = useState<Array<string>>(ids);
   const [seen, setSeen] = useState<ReadonlyArray<string>>(ids);
   const [carrying, setCarrying] = useState(false);
   /* the row last traded out of the list with the first of `rest`: it leaves at once, not folding shut (`Row`) */
@@ -84,11 +84,7 @@ export function ReorderList<T>({
   };
   /* the order given; drawn at once, or, when a row comes into the list from `rest`, once `items` brings it, so the row
      going out and the one coming in change places in one frame */
-  const give = (
-    next: ReadonlyArray<string>,
-    after: ReadonlyArray<string> = rest,
-    draw = true,
-  ): void => {
+  const give = (next: Array<string>, after: ReadonlyArray<string> = rest, draw = true): void => {
     if (draw) setOrder(next);
     const kept = onReorder([...next, ...after]);
     if (kept !== undefined)
@@ -202,7 +198,7 @@ export function ReorderList<T>({
         ref={group}
         as="ul"
         axis="y"
-        values={order as Array<string>}
+        values={order}
         /* where a carried row goes is `follow`'s alone (its own rule, at every frame of the carry): Reorder's own, which
            moves it only while the pointer moves, is not a second say over the same order */
         onReorder={() => undefined}

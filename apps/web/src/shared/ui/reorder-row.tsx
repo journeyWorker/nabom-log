@@ -50,7 +50,7 @@ export interface Outside<T> {
 export interface Carry {
   box: DOMRect | undefined;
   out: boolean;
-  from: ReadonlyArray<string>;
+  from: Array<string>;
   grab: number;
 }
 

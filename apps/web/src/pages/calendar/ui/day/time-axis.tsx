@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import {
   axisHours,
@@ -15,6 +16,7 @@ import {
   type TimeBlock as Block,
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
 import { useAxisDraft } from "../../model/use-axis-draft.ts";
@@ -170,15 +172,21 @@ export function TimeAxis({
             title={draft.title}
             onTitle={(title) => setDraft({ ...draft, title })}
             onCancel={() => setDraft(undefined)}
-            onKeep={async (title) => {
-              const kept = await onCreate({
-                title,
-                start: toTime(draft.start),
-                end: toTime(draft.end),
-              });
-              if (kept) setDraft(undefined);
-              return kept;
-            }}
+            onKeep={(title) =>
+              runBrowser(
+                Effect.gen(function* () {
+                  const kept = yield* tryPromise(() =>
+                    onCreate({
+                      title,
+                      start: toTime(draft.start),
+                      end: toTime(draft.end),
+                    }),
+                  );
+                  if (kept) setDraft(undefined);
+                  return kept;
+                }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+              )
+            }
           />
         </div>
       )}

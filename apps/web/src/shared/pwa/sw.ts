@@ -40,10 +40,11 @@ new Serwist({
         plugins: [
           {
             // an error of the server, or a page in the file's place, is no answer: it is not kept, and the kept one is given
-            fetchDidSucceed: async ({ response }) => {
+            fetchDidSucceed: ({ response }) => {
               const type = response.headers.get("Content-Type") ?? "";
-              if (response.ok && type.startsWith("application/json")) return response;
-              throw new Error("the server did not answer with the notices");
+              if (response.ok && type.startsWith("application/json"))
+                return Promise.resolve(response);
+              return Promise.reject(new Error("the server did not answer with the notices"));
             },
           },
         ],

@@ -4,22 +4,24 @@
  * in this worker to keep large images off the page's main thread and free decoder memory when it is terminated.
  */
 import { PHOTO_MAX_BYTES, THUMBNAIL_MAX_BYTES } from "@nabom/domain";
+import { Cause, Effect } from "effect";
 import { createReader, tagFilter } from "exifreader/core";
 import { jpeg, png, webp } from "exifreader/formats";
 import { Orientation } from "exifreader/tags/exif";
+import { BrowserOperationError, runBrowser, tryPromise } from "../../runtime/index.ts";
+import { decodeHeifEffect } from "./heif.ts";
 import {
-  assertServerJpeg,
+  assertServerJpegEffect,
   fitWithin,
   IMAGE_SIDE,
   photoErrorName,
   type PhotoProcessingFailure,
   PhotoUnreadable,
   THUMBNAIL_SIDE,
-  withinLimit,
-  withoutMetadata,
+  withinLimitEffect,
+  withoutMetadataEffect,
   type UnreadableWhy,
 } from "./jpeg.ts";
-import { decodeHeif } from "./heif.ts";
 
 export interface ReduceRequest {
   readonly file: Blob;
@@ -76,20 +78,23 @@ interface PhotoHeader {
   readonly size?: { readonly width: number; readonly height: number } | undefined;
 }
 
-const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
-  if (isHeif(header)) return { format: "heif" };
-  try {
-    const { file, exif, png, riff } = await reader.load(header, {
-      expanded: true,
-      includeTags: {
-        file: ["FileType", "Image Width", "Image Height"],
-        exif: ["Orientation"],
-        png: ["Image Width", "Image Height"],
-        riff: ["ImageWidth", "ImageHeight"],
-      },
-    });
+const photoHeader = (header: DataView): Effect.Effect<PhotoHeader> =>
+  Effect.gen(function* () {
+    if (isHeif(header)) return { format: "heif" as const };
+    const { file, exif, png, riff } = yield* tryPromise(() =>
+      reader.load(header, {
+        expanded: true,
+        includeTags: {
+          file: ["FileType", "Image Width", "Image Height"],
+          exif: ["Orientation"],
+          png: ["Image Width", "Image Height"],
+          riff: ["ImageWidth", "ImageHeight"],
+        },
+      }),
+    );
     const kind = file?.FileType?.value;
-    const format = kind === "jpeg" || kind === "png" || kind === "webp" ? kind : "unknown";
+    const format: PhotoFormat =
+      kind === "jpeg" || kind === "png" || kind === "webp" ? kind : "unknown";
     const width =
       file?.["Image Width"]?.value ?? png?.["Image Width"]?.value ?? riff?.ImageWidth?.value;
     const height =
@@ -102,107 +107,145 @@ const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
           : { width, height }
         : undefined;
     return { format, size };
-  } catch (error) {
-    // Truncated or unsupported metadata gives no dimensions; the browser still validates the pixels.
-    const name = photoErrorName(error);
-    if (name !== "MetadataMissingError" && name !== "UnsupportedFormatError")
-      console.warn("the photo's header could not be read", error);
-    return { format: "unknown" };
-  }
-};
+  }).pipe(
+    Effect.catchTag("BrowserOperationError", ({ cause: error }) =>
+      Effect.gen(function* () {
+        // Truncated or unsupported metadata gives no dimensions; the browser still validates the pixels.
+        const name = photoErrorName(error);
+        if (name !== "MetadataMissingError" && name !== "UnsupportedFormatError")
+          yield* Effect.logWarning("the photo's header could not be read").pipe(
+            Effect.annotateLogs({ cause: error }),
+          );
+        return { format: "unknown" as const };
+      }),
+    ),
+  );
 
 /** The picture, at the size it is sent at: asked of the browser at that size when the file says how big it is. */
-const decode = (file: Blob, { size: seen, format }: PhotoHeader): Promise<ImageBitmap> => {
-  if (format === "heif") return decodeHeif(file);
+const decode = (
+  file: Blob,
+  { size: seen, format }: PhotoHeader,
+): Effect.Effect<ImageBitmap, PhotoUnreadable | BrowserOperationError> => {
+  if (format === "heif") return decodeHeifEffect(file);
   const target = seen === undefined ? undefined : fitWithin(seen.width, seen.height, IMAGE_SIDE);
   if (
     target !== undefined &&
     seen !== undefined &&
     (target.width < seen.width || target.height < seen.height)
   ) {
-    return createImageBitmap(file, {
-      imageOrientation: "from-image",
-      resizeWidth: target.width,
-      resizeHeight: target.height,
-      resizeQuality: "high",
-    });
+    return tryPromise(() =>
+      createImageBitmap(file, {
+        imageOrientation: "from-image",
+        resizeWidth: target.width,
+        resizeHeight: target.height,
+        resizeQuality: "high",
+      }),
+    );
   }
-  return createImageBitmap(file, { imageOrientation: "from-image" });
+  return tryPromise(() => createImageBitmap(file, { imageOrientation: "from-image" }));
 };
 
 /** One JPEG of the bitmap fitted to `side`: drawn on a white matte (a PNG with a clear background would turn black), written, cleaned and checked. */
-const jpegOf = async (source: ImageBitmap, side: number, limit: number): Promise<Blob> => {
-  const size = fitWithin(source.width, source.height, side);
-  const canvas = new OffscreenCanvas(size.width, size.height);
-  try {
-    const context = canvas.getContext("2d");
-    if (context === null) throw new PhotoUnreadable("the browser has no 2d canvas");
-    context.fillStyle = "white";
-    context.fillRect(0, 0, size.width, size.height);
-    context.imageSmoothingQuality = "high";
-    context.drawImage(source, 0, 0, size.width, size.height);
-    const blob = await withinLimit(limit, async (quality) =>
-      withoutMetadata(await canvas.convertToBlob({ type: "image/jpeg", quality })),
-    );
-    await assertServerJpeg(blob);
-    return blob;
-  } finally {
-    // a canvas keeps its pixels until it is let go
-    canvas.width = 0;
-    canvas.height = 0;
-  }
-};
+const jpegOf = (
+  source: ImageBitmap,
+  side: number,
+  limit: number,
+): Effect.Effect<Blob, PhotoUnreadable | BrowserOperationError> =>
+  Effect.acquireUseRelease(
+    Effect.sync(() => {
+      const size = fitWithin(source.width, source.height, side);
+      return { size, canvas: new OffscreenCanvas(size.width, size.height) };
+    }),
+    ({ size, canvas }) =>
+      Effect.gen(function* () {
+        const context = canvas.getContext("2d");
+        if (context === null)
+          return yield* Effect.fail(new PhotoUnreadable("the browser has no 2d canvas"));
+        context.fillStyle = "white";
+        context.fillRect(0, 0, size.width, size.height);
+        context.imageSmoothingQuality = "high";
+        context.drawImage(source, 0, 0, size.width, size.height);
+        const blob = yield* withinLimitEffect(limit, (quality) =>
+          tryPromise(() => canvas.convertToBlob({ type: "image/jpeg", quality })).pipe(
+            Effect.flatMap(withoutMetadataEffect),
+          ),
+        );
+        yield* assertServerJpegEffect(blob);
+        return blob;
+      }),
+    ({ canvas }) =>
+      Effect.sync(() => {
+        // a canvas keeps its pixels until it is let go
+        canvas.width = 0;
+        canvas.height = 0;
+      }),
+  );
 
-const encode = async (decoded: ImageBitmap): Promise<ReduceReply> => {
-  try {
-    const image = await jpegOf(decoded, IMAGE_SIDE, PHOTO_MAX_BYTES);
-    const size = fitWithin(decoded.width, decoded.height, THUMBNAIL_SIDE);
-    // the thumbnail is made from the bitmap that is held: the file is not decoded again
-    const small = await createImageBitmap(decoded, {
-      resizeWidth: size.width,
-      resizeHeight: size.height,
-      resizeQuality: "high",
-    });
-    try {
-      return {
-        ok: true,
-        image,
-        thumbnail: await jpegOf(small, THUMBNAIL_SIDE, THUMBNAIL_MAX_BYTES),
-      };
-    } finally {
-      small.close();
-    }
-  } finally {
-    decoded.close();
-  }
-};
+const encode = (
+  decoded: ImageBitmap,
+): Effect.Effect<ReduceReply, PhotoUnreadable | BrowserOperationError> =>
+  Effect.acquireUseRelease(
+    Effect.succeed(decoded),
+    (bitmap) =>
+      Effect.gen(function* () {
+        const image = yield* jpegOf(bitmap, IMAGE_SIDE, PHOTO_MAX_BYTES);
+        const size = fitWithin(bitmap.width, bitmap.height, THUMBNAIL_SIDE);
+        // the thumbnail is made from the bitmap that is held: the file is not decoded again
+        return yield* Effect.acquireUseRelease(
+          tryPromise(() =>
+            createImageBitmap(bitmap, {
+              resizeWidth: size.width,
+              resizeHeight: size.height,
+              resizeQuality: "high",
+            }),
+          ),
+          (small) =>
+            Effect.gen(function* () {
+              const thumbnail = yield* jpegOf(small, THUMBNAIL_SIDE, THUMBNAIL_MAX_BYTES);
+              return { ok: true as const, image, thumbnail };
+            }),
+          (small) => Effect.sync(() => small.close()),
+        );
+      }),
+    (bitmap) => Effect.sync(() => bitmap.close()),
+  );
 
-const reduce = async (file: Blob): Promise<ReduceReply> => {
+const reduce = (file: Blob): Effect.Effect<ReduceReply> => {
   let stage: PhotoProcessingFailure["stage"] = "read";
   let format: PhotoFormat | undefined;
-  try {
-    const header = await photoHeader(new DataView(await file.slice(0, HEADER_BYTES).arrayBuffer()));
+  return Effect.gen(function* () {
+    const headerBuffer = yield* tryPromise(() => file.slice(0, HEADER_BYTES).arrayBuffer());
+    const header = yield* photoHeader(new DataView(headerBuffer));
     format = header.format;
     stage = "decode";
-    const decoded = await decode(file, header);
+    const decoded = yield* decode(file, header);
     stage = "encode";
-    return await encode(decoded);
-  } catch (error) {
-    const errorName = photoErrorName(error);
-    const known = error instanceof PhotoUnreadable ? error : undefined;
-    const cannotDecode =
-      stage === "decode" &&
-      (errorName === "InvalidStateError" ||
-        errorName === "EncodingError" ||
-        errorName === "NotSupportedError");
-    return {
-      ok: false,
-      why: known?.why ?? (error instanceof RangeError ? "size" : cannotDecode ? "format" : "other"),
-      failure: { stage, errorName, ...known?.failure, format },
-    };
-  }
+    return yield* encode(decoded);
+  }).pipe(
+    // failure-policy: worker boundary replies with structured { ok: false, why, failure } for typed failures and browser defects so the caller receives stage and errorName
+    Effect.catchCause((cause) =>
+      Effect.sync((): ReduceReply => {
+        const raw = Cause.squash(cause);
+        const error = raw instanceof BrowserOperationError ? raw.cause : raw;
+        const errorName = photoErrorName(error);
+        const known = error instanceof PhotoUnreadable ? error : undefined;
+        const cannotDecode =
+          stage === "decode" &&
+          (errorName === "InvalidStateError" ||
+            errorName === "EncodingError" ||
+            errorName === "NotSupportedError");
+        return {
+          ok: false,
+          why:
+            known?.why ??
+            (error instanceof RangeError ? "size" : cannotDecode ? "format" : "other"),
+          failure: { stage, errorName, ...known?.failure, format },
+        };
+      }),
+    ),
+  );
 };
 
 self.onmessage = (event: MessageEvent<ReduceRequest>): void => {
-  void reduce(event.data.file).then((reply) => self.postMessage(reply));
+  void runBrowser(reduce(event.data.file)).then((reply) => self.postMessage(reply));
 };

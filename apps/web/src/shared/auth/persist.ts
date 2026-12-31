@@ -40,7 +40,7 @@ import {
   type QueryClient,
   type QueryKey,
 } from "@tanstack/react-query";
-import { Result, Schema } from "effect";
+import { Duration, Effect, Result, Schema } from "effect";
 import { hearHead } from "../api/journal-head.ts";
 import { openStore, openStoreOf, type CacheRow, type NabomDb } from "../outbox/db.ts";
 import {
@@ -53,13 +53,21 @@ import {
   type AppliedWrite,
 } from "../outbox/settling.ts";
 import { holdWhile } from "../pwa/index.ts";
+import {
+  afterDelay,
+  type BrowserOperationError,
+  encodeJsonSync,
+  monotonicMillis,
+  nowMillis,
+  runBrowser,
+  tryPromise,
+} from "../runtime/index.ts";
 import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
-const DAY = 24 * 60 * 60 * 1000;
 /** How long a copy that nothing was sent from stays on a device nobody opens. */
-export const KEEP_FOR = 30 * DAY;
+export const KEEP_FOR = Duration.toMillis(Duration.days(30));
 
 /** The row of a read is `q:<queryHash>`. */
 const READ_ROW = "q:";
@@ -84,9 +92,9 @@ const decodeApplied = Schema.decodeUnknownResult(
   ),
 );
 /** The reads that land are saved together, at most once in this long. */
-const SAVE_WAIT_MS = 1000;
+const SAVE_WAIT = Duration.seconds(1);
 /** The longest a restore holds the thread of the screen before it lets it draw. */
-const SLICE_MS = 8;
+const SLICE = Duration.millis(8);
 
 const decodeMeta = Schema.decodeUnknownResult(
   Schema.fromJsonString(
@@ -100,15 +108,17 @@ type Meta = typeof decodeMeta extends (input: never) => infer R
     : never
   : never;
 
-const readMeta = async (store: NabomDb): Promise<Meta | undefined> => {
-  const row = await store.queryCache.get(META_KEY);
-  if (row === undefined) return undefined;
-  const decoded = decodeMeta(row.value);
-  return Result.isSuccess(decoded) ? decoded.success : undefined;
-};
+const readMetaEffect = (store: NabomDb): Effect.Effect<Meta | undefined, BrowserOperationError> =>
+  tryPromise(() => store.queryCache.get(META_KEY)).pipe(
+    Effect.map((row) => {
+      if (row === undefined) return undefined;
+      const decoded = decodeMeta(row.value);
+      return Result.isSuccess(decoded) ? decoded.success : undefined;
+    }),
+  );
 
 const writeMeta = (store: NabomDb, meta: Meta): Promise<unknown> =>
-  store.queryCache.put({ key: META_KEY, value: JSON.stringify(meta) });
+  store.queryCache.put({ key: META_KEY, value: encodeJsonSync(meta) });
 
 const readRowKey = (queryHash: string): string => `${READ_ROW}${queryHash}`;
 
@@ -120,7 +130,7 @@ export const rowOf = (query: Query): CacheRow => ({
   key: readRowKey(query.queryHash),
   at: query.state.dataUpdatedAt,
   head: readHead(query),
-  value: JSON.stringify({
+  value: encodeJsonSync({
     queryKey: query.queryKey,
     queryHash: query.queryHash,
     state: {
@@ -161,7 +171,7 @@ const readOf = (value: string): DehydratedState["queries"][number] | undefined =
   const decoded = decodeRow(value);
   if (!Result.isSuccess(decoded)) return undefined;
   const saved = decoded.success;
-  const madeAt = Math.min(saved.state.dataUpdatedAt, Date.now());
+  const madeAt = Math.min(saved.state.dataUpdatedAt, nowMillis());
   return {
     queryKey: saved.queryKey,
     queryHash: saved.queryHash,
@@ -183,20 +193,27 @@ const readOf = (value: string): DehydratedState["queries"][number] | undefined =
 };
 
 /** Puts the reads that changed into their rows, each only when it is the latest made, and stamps the copy as opened now. */
-const saveRows = async (queries: ReadonlyArray<Query>): Promise<void> => {
-  // nobody is signed in (a sign-out, the server's 401/403): a read still on its way is not kept for no one; and only
-  // into the store of the person it is read for, never into one the device has open for someone else
-  const owner = lastViewer()?.id;
-  const store = owner === undefined ? undefined : openStoreOf(owner);
-  if (owner === undefined || store === undefined) return;
-  const mine = queries.map(rowOf);
-  await store.transaction("rw", store.queryCache, async () => {
-    const held = await store.queryCache.bulkGet(mine.map((row) => row.key));
-    const latest = mine.filter((row, index) => keeps(held[index], row));
-    if (latest.length > 0) await store.queryCache.bulkPut(latest);
-    await writeMeta(store, { owner, version: CACHE_VERSION, openedAt: Date.now() });
-  });
-};
+const saveRows = (queries: ReadonlyArray<Query>): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      // nobody is signed in (a sign-out, the server's 401/403): a read still on its way is not kept for no one; and only
+      // into the store of the person it is read for, never into one the device has open for someone else
+      const owner = lastViewer()?.id;
+      const store = owner === undefined ? undefined : openStoreOf(owner);
+      if (owner === undefined || store === undefined) return;
+      const mine = queries.map(rowOf);
+      yield* tryPromise(() =>
+        store.transaction("rw", store.queryCache, () =>
+          store.queryCache.bulkGet(mine.map((row) => row.key)).then((held) => {
+            const latest = mine.filter((row, index) => keeps(held[index], row));
+            const stamp = (): Promise<unknown> =>
+              writeMeta(store, { owner, version: CACHE_VERSION, openedAt: nowMillis() });
+            return latest.length > 0 ? store.queryCache.bulkPut(latest).then(stamp) : stamp();
+          }),
+        ),
+      ).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)));
+    }),
+  );
 
 /** Whether the write `operation` can change what a read (named by its query key) shows (`touches`, `shared/sync/touched.ts`). */
 export type Touches = (operation: string, read: { readonly queryKey: QueryKey }) => boolean;
@@ -217,46 +234,59 @@ const nameOfReadRow = (key: string): string | undefined => READ_NAME.exec(key)?.
  * reach their rows a moment later (`SAVE_WAIT_MS`), or never from a window that holds none of them. A page drawn again
  * meanwhile brings the write back with the older reads. Returns the ones let go whose rows stay, to be asked again.
  */
-const keepApplied = async (
+const keepApplied = (
   { kept, gone }: AppliedChange,
   touches: Touches,
-): Promise<ReadonlyArray<AppliedRow>> => {
-  const owner = lastViewer()?.id;
-  const store = owner === undefined ? undefined : openStoreOf(owner);
-  if (owner === undefined || store === undefined) return [];
-  const now = Date.now();
-  const rows = kept
-    .filter((row) => row.owner === owner)
-    .map(({ appliedIn: _place, ...row }) => ({
-      key: appliedRowKey(row.key),
-      value: JSON.stringify(row),
-      at: now,
-    }));
-  return store.transaction("rw", store.queryCache, async () => {
-    const waiting: Array<AppliedRow> = [];
-    if (gone.length > 0) {
-      /* how far the journal had reached for the oldest saved read of each name: a write lacks a name read before it */
-      const oldest = new Map<string, number>();
-      for (const row of await store.queryCache.where("key").startsWith(READ_ROW).toArray()) {
-        const name = nameOfReadRow(row.key);
-        if (name !== undefined)
-          oldest.set(name, Math.min(oldest.get(name) ?? Infinity, row.head ?? 0));
-      }
-      const lacking = (write: AppliedWrite): boolean =>
-        [...oldest].some(
-          ([name, head]) => head < write.head && touches(write.operation, { queryKey: [name] }),
-        );
-      const going: Array<string> = [];
-      for (const write of gone) {
-        if (lacking(write)) waiting.push(write);
-        else going.push(appliedRowKey(write.key));
-      }
-      if (going.length > 0) await store.queryCache.bulkDelete(going);
-    }
-    if (rows.length > 0) await store.queryCache.bulkPut(rows);
-    return waiting;
-  });
-};
+): Promise<ReadonlyArray<AppliedRow>> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const owner = lastViewer()?.id;
+      const store = owner === undefined ? undefined : openStoreOf(owner);
+      if (owner === undefined || store === undefined) return [];
+      const now = nowMillis();
+      const rows = kept
+        .filter((row) => row.owner === owner)
+        .map(({ appliedIn: _place, ...row }) => ({
+          key: appliedRowKey(row.key),
+          value: encodeJsonSync(row),
+          at: now,
+        }));
+      return yield* tryPromise(() =>
+        store.transaction("rw", store.queryCache, () => {
+          const waiting: Array<AppliedRow> = [];
+          const putRows = (): Promise<ReadonlyArray<AppliedRow>> | ReadonlyArray<AppliedRow> =>
+            rows.length > 0 ? store.queryCache.bulkPut(rows).then(() => waiting) : waiting;
+          if (gone.length === 0) return putRows();
+          return store.queryCache
+            .where("key")
+            .startsWith(READ_ROW)
+            .toArray()
+            .then((savedRows) => {
+              /* how far the journal had reached for the oldest saved read of each name: a write lacks a name read before it */
+              const oldest = new Map<string, number>();
+              for (const row of savedRows) {
+                const name = nameOfReadRow(row.key);
+                if (name !== undefined)
+                  oldest.set(name, Math.min(oldest.get(name) ?? Infinity, row.head ?? 0));
+              }
+              const lacking = (write: AppliedWrite): boolean =>
+                [...oldest].some(
+                  ([name, head]) =>
+                    head < write.head && touches(write.operation, { queryKey: [name] }),
+                );
+              const going: Array<string> = [];
+              for (const write of gone) {
+                if (lacking(write)) waiting.push(write);
+                else going.push(appliedRowKey(write.key));
+              }
+              return going.length > 0
+                ? store.queryCache.bulkDelete(going).then(() => putRows())
+                : putRows();
+            });
+        }),
+      ).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)));
+    }),
+  );
 
 export interface KeptReads {
   /** Saves what changed at once: for the moment the app goes to the back or away, when there may be no later save. */
@@ -280,44 +310,57 @@ export const keepReadsOnDevice = (
   const changed = new Map<string, Query>();
   /* the writes let go of whose rows stay for the saved reads that lack them, by key */
   const waiting = new Map<string, AppliedRow>();
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancelTimer: (() => void) | undefined;
   /* the page is not drawn again while they are being kept (`holdWhile`): drawn again, it brings them back */
-  const keepChange = async (change: AppliedChange): Promise<void> => {
-    try {
-      for (const write of await holdWhile(keepApplied(change, touches)))
-        waiting.set(write.key, write);
-    } catch (error) {
-      // a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
-      reportHandled("read-cache", error, STORE_GONE);
-    }
-  };
-  const saveNow = async (): Promise<void> => {
-    clearTimeout(timer);
-    timer = undefined;
-    const queries = [...changed.values()].filter(
-      (query) => query.state.data !== undefined && kept(query),
+  const keepChange = (change: AppliedChange): Promise<void> =>
+    runBrowser(
+      tryPromise(() => holdWhile(keepApplied(change, touches))).pipe(
+        Effect.tap((keptWaiting) =>
+          Effect.sync(() => {
+            for (const write of keptWaiting) waiting.set(write.key, write);
+          }),
+        ),
+        Effect.asVoid,
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          Effect.sync(() => {
+            // a write whose row did not go is not brought back by a page drawn again, which reads it as a page of before D82 did
+            reportHandled("read-cache", cause, STORE_GONE);
+          }),
+        ),
+      ),
     );
-    changed.clear();
-    if (queries.length === 0) return;
-    // failure-policy: a save that did not go leaves the rows as they were; the next read that lands saves it again
-    const saved = await saveRows(queries).then(
-      () => true,
-      () => false,
+  const saveNow = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        cancelTimer?.();
+        cancelTimer = undefined;
+        const queries = [...changed.values()].filter(
+          (query) => query.state.data !== undefined && kept(query),
+        );
+        changed.clear();
+        if (queries.length === 0) return;
+        const saved = yield* tryPromise(() => saveRows(queries)).pipe(
+          Effect.as(true),
+          // failure-policy: a save that did not go leaves the rows as they were; the next read that lands saves it again
+          Effect.catchTag("BrowserOperationError", () => Effect.succeed(false)),
+        );
+        if (!saved) return;
+        /* the reads saved now may be the last that lacked a write this window let go of: only the writes they touch are
+           asked of the device again */
+        const gone = [...waiting.values()].filter((write) =>
+          queries.some((query) => touches(write.operation, query)),
+        );
+        if (gone.length === 0) return;
+        for (const write of gone) waiting.delete(write.key);
+        yield* tryPromise(() => keepChange({ kept: [], gone })).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        );
+      }),
     );
-    if (!saved) return;
-    /* the reads saved now may be the last that lacked a write this window let go of: only the writes they touch are
-       asked of the device again */
-    const gone = [...waiting.values()].filter((write) =>
-      queries.some((query) => touches(write.operation, query)),
-    );
-    if (gone.length === 0) return;
-    for (const write of gone) waiting.delete(write.key);
-    await keepChange({ kept: [], gone });
-  };
   const stopReads = client.getQueryCache().subscribe((event) => {
     if (event.type !== "updated" || event.action.type !== "success") return;
     changed.set(event.query.queryHash, event.query);
-    timer ??= setTimeout(() => void saveNow(), SAVE_WAIT_MS);
+    cancelTimer ??= afterDelay(SAVE_WAIT, () => void saveNow());
   });
   const stopApplied = onAppliedChange((change) => {
     /* a write kept again is not this window's to let go of from the device */
@@ -356,37 +399,41 @@ const decodeOldCopy = Schema.decodeUnknownResult(
  * rows there are not (nothing says how far the journal had reached when they were asked). A copy that cannot be read is
  * let go, as a copy of another version is.
  */
-const splitOldCopy = async (store: NabomDb): Promise<void> => {
-  const old = await store.queryCache.get(OLD_COPY_KEY);
-  if (old === undefined) return;
-  const rows: Array<CacheRow> = [];
-  const copy = decodeOldCopy(old.value);
-  for (const each of Result.isSuccess(copy) ? copy.success.clientState.queries : []) {
-    const read = decodeOldRead(each);
-    if (!Result.isSuccess(read)) continue;
-    const saved = read.success;
-    rows.push({
-      key: readRowKey(saved.queryHash),
-      at: saved.state.dataUpdatedAt,
-      value: JSON.stringify({
-        queryKey: saved.queryKey,
-        queryHash: saved.queryHash,
-        state: {
-          data: saved.state.data,
-          dataUpdateCount: saved.state.dataUpdateCount ?? 1,
-          dataUpdatedAt: saved.state.dataUpdatedAt,
-        },
-      }),
-    });
-  }
-  await store.transaction("rw", store.queryCache, async () => {
-    const held = await store.queryCache.bulkGet(rows.map((row) => row.key));
-    await store.queryCache.bulkPut(rows.filter((_row, index) => held[index] === undefined));
-    await store.queryCache.delete(OLD_COPY_KEY);
+const splitOldCopyEffect = (store: NabomDb): Effect.Effect<void, BrowserOperationError> =>
+  Effect.gen(function* () {
+    const old = yield* tryPromise(() => store.queryCache.get(OLD_COPY_KEY));
+    if (old === undefined) return;
+    const rows: Array<CacheRow> = [];
+    const copy = decodeOldCopy(old.value);
+    for (const each of Result.isSuccess(copy) ? copy.success.clientState.queries : []) {
+      const read = decodeOldRead(each);
+      if (!Result.isSuccess(read)) continue;
+      const saved = read.success;
+      rows.push({
+        key: readRowKey(saved.queryHash),
+        at: saved.state.dataUpdatedAt,
+        value: encodeJsonSync({
+          queryKey: saved.queryKey,
+          queryHash: saved.queryHash,
+          state: {
+            data: saved.state.data,
+            dataUpdateCount: saved.state.dataUpdateCount ?? 1,
+            dataUpdatedAt: saved.state.dataUpdatedAt,
+          },
+        }),
+      });
+    }
+    yield* tryPromise(() =>
+      store.transaction("rw", store.queryCache, () =>
+        store.queryCache
+          .bulkGet(rows.map((row) => row.key))
+          .then((held) =>
+            store.queryCache.bulkPut(rows.filter((_row, index) => held[index] === undefined)),
+          )
+          .then(() => store.queryCache.delete(OLD_COPY_KEY)),
+      ),
+    );
   });
-};
-
-const slice = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
 /**
  * Brings the reads back from their rows into `client`, a slice of a few milliseconds at a time so the screen is drawn
@@ -394,61 +441,80 @@ const slice = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 
  * is: whatever the clocks say, it is not older than a copy kept before the page opened. The rows say how far the
  * journal had reached when they were asked: every read asked from now on has at least that.
  */
-export const bringReadsBack = async (client: QueryClient): Promise<void> => {
-  const store = openStore()?.store;
-  if (store === undefined) return;
-  await splitOldCopy(store);
-  /* the writes the reads may lack are held before any read is asked: every read this page asks has them, in the order
-     they were put on the device; a row that cannot be read as one is no write and goes, and so does one kept longer than
-     a read is (`KEEP_FOR`): the reads it was kept for have gone too */
-  const owner = lastViewer()?.id;
-  const now = Date.now();
-  const brought: Array<AppliedWrite> = [];
-  const dropped: Array<string> = [];
-  for (const row of await store.queryCache.where("key").startsWith(APPLIED_ROW).toArray()) {
-    const decoded = decodeApplied(row.value);
-    if (Result.isFailure(decoded) || now - (row.at ?? 0) > KEEP_FOR) dropped.push(row.key);
-    else if (decoded.success.owner === owner) brought.push(decoded.success);
-  }
-  if (dropped.length > 0) await store.queryCache.bulkDelete(dropped);
-  holdBroughtBack(
-    brought.toSorted(
-      (one, other) =>
-        (one.seq ?? Infinity) - (other.seq ?? Infinity) || one.createdAt - other.createdAt,
-    ),
+export const bringReadsBack = (client: QueryClient): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const store = openStore()?.store;
+      if (store === undefined) return;
+      yield* splitOldCopyEffect(store);
+      /* the writes the reads may lack are held before any read is asked: every read this page asks has them, in the order
+         they were put on the device; a row that cannot be read as one is no write and goes, and so does one kept longer than
+         a read is (`KEEP_FOR`): the reads it was kept for have gone too */
+      const owner = lastViewer()?.id;
+      const now = nowMillis();
+      const brought: Array<AppliedWrite> = [];
+      const dropped: Array<string> = [];
+      const appliedRows = yield* tryPromise(() =>
+        store.queryCache.where("key").startsWith(APPLIED_ROW).toArray(),
+      );
+      for (const row of appliedRows) {
+        const decoded = decodeApplied(row.value);
+        if (Result.isFailure(decoded) || now - (row.at ?? 0) > KEEP_FOR) dropped.push(row.key);
+        else if (decoded.success.owner === owner) brought.push(decoded.success);
+      }
+      if (dropped.length > 0) yield* tryPromise(() => store.queryCache.bulkDelete(dropped));
+      holdBroughtBack(
+        brought.toSorted(
+          (one, other) =>
+            (one.seq ?? Infinity) - (other.seq ?? Infinity) || one.createdAt - other.createdAt,
+        ),
+      );
+      const rows = yield* tryPromise(() =>
+        store.queryCache.where("key").startsWith(READ_ROW).toArray(),
+      );
+      const gone = new Set(
+        rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key),
+      );
+      if (gone.size > 0) yield* tryPromise(() => store.queryCache.bulkDelete([...gone]));
+      const cache = client.getQueryCache();
+      const sliceBudget = Duration.toMillis(SLICE);
+      let from = monotonicMillis();
+      for (const row of rows) {
+        if (gone.has(row.key)) continue;
+        hearHead(row.head);
+        const read = readOf(row.value);
+        if (read !== undefined && cache.get(read.queryHash)?.state.data === undefined) {
+          hydrate(client, { mutations: [], queries: [read] });
+          const query = cache.get(read.queryHash);
+          if (query !== undefined) readBroughtBack(query, row.head ?? 0);
+        }
+        if (monotonicMillis() - from > sliceBudget) {
+          yield* Effect.sleep(Duration.zero);
+          from = monotonicMillis();
+        }
+      }
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
   );
-  const rows = await store.queryCache.where("key").startsWith(READ_ROW).toArray();
-  const gone = new Set(rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key));
-  if (gone.size > 0) await store.queryCache.bulkDelete([...gone]);
-  const cache = client.getQueryCache();
-  let from = performance.now();
-  for (const row of rows) {
-    if (gone.has(row.key)) continue;
-    hearHead(row.head);
-    const read = readOf(row.value);
-    if (read !== undefined && cache.get(read.queryHash)?.state.data === undefined) {
-      hydrate(client, { mutations: [], queries: [read] });
-      const query = cache.get(read.queryHash);
-      if (query !== undefined) readBroughtBack(query, row.head ?? 0);
-    }
-    if (performance.now() - from > SLICE_MS) {
-      await slice();
-      from = performance.now();
-    }
-  }
-};
 
 /** Lets go of every row (and the copy of before) and the mark of whose they are. */
-export const forgetSavedReads = async (): Promise<void> => {
-  const store = openStore()?.store;
-  if (store === undefined) return;
-  await store.transaction("rw", store.queryCache, async () => {
-    await store.queryCache.where("key").startsWith(READ_ROW).delete();
-    await store.queryCache.delete(OLD_COPY_KEY);
-    await store.queryCache.delete(META_KEY);
-    await store.queryCache.where("key").startsWith(APPLIED_ROW).delete();
-  });
-};
+export const forgetSavedReads = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const store = openStore()?.store;
+      if (store === undefined) return;
+      yield* tryPromise(() =>
+        store.transaction("rw", store.queryCache, () =>
+          store.queryCache
+            .where("key")
+            .startsWith(READ_ROW)
+            .delete()
+            .then(() => store.queryCache.delete(OLD_COPY_KEY))
+            .then(() => store.queryCache.delete(META_KEY))
+            .then(() => store.queryCache.where("key").startsWith(APPLIED_ROW).delete()),
+        ),
+      ).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)));
+    }),
+  );
 
 export type CacheVerdict = "restore" | "drop";
 
@@ -471,17 +537,26 @@ export const verdictOf = (input: {
  * Decides what to do with the copy on the device before the first screen asks for anything, drops it when it is not to
  * be read and otherwise stamps it as opened now. Returns what was decided.
  */
-export const prepareCache = async (): Promise<CacheVerdict> => {
-  const store = openStore()?.store;
-  if (store === undefined) return "drop";
-  const meta = await readMeta(store);
-  const waiting =
-    meta !== undefined &&
-    (await store.outbox.where("owner").equals(meta.owner).count()) +
-      (await store.photos.where("owner").equals(meta.owner).count()) >
-      0;
-  const verdict = verdictOf({ meta, viewer: lastViewer()?.id, now: Date.now(), waiting });
-  if (verdict === "drop") await forgetSavedReads();
-  else if (meta !== undefined) await writeMeta(store, { ...meta, openedAt: Date.now() });
-  return verdict;
-};
+export const prepareCache = (): Promise<CacheVerdict> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const store = openStore()?.store;
+      if (store === undefined) return "drop" as const;
+      const meta = yield* readMetaEffect(store);
+      let waiting = false;
+      if (meta !== undefined) {
+        const outboxCount = yield* tryPromise(() =>
+          store.outbox.where("owner").equals(meta.owner).count(),
+        );
+        const photoCount = yield* tryPromise(() =>
+          store.photos.where("owner").equals(meta.owner).count(),
+        );
+        waiting = outboxCount + photoCount > 0;
+      }
+      const verdict = verdictOf({ meta, viewer: lastViewer()?.id, now: nowMillis(), waiting });
+      if (verdict === "drop") yield* tryPromise(() => forgetSavedReads());
+      else if (meta !== undefined)
+        yield* tryPromise(() => writeMeta(store, { ...meta, openedAt: nowMillis() }));
+      return verdict;
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+  );

@@ -8,6 +8,8 @@
  * (`boot-guard.ts`: read again once, then the card with `다시 시도`): the app is then never drawn.
  */
 
+import { fromEventCallback, runBrowser } from "../runtime/index.ts";
+
 /** The mark of the app's style sheet in the built page. */
 export const APP_SHEET = "data-app-sheet";
 
@@ -23,12 +25,15 @@ export const appSheetOn = (): Promise<void> => {
   if (link === null) throw new Error("the built page links no app style sheet");
   const on = (): boolean => link.rel === "stylesheet" && link.sheet !== null;
   if (on()) return Promise.resolve();
-  return new Promise((resolve) => {
-    const look = (): void => {
-      if (!on()) return;
-      link.removeEventListener("load", look);
-      resolve();
-    };
-    link.addEventListener("load", look);
-  });
+  return runBrowser(
+    fromEventCallback<void>((resolve) => {
+      const look = (): void => {
+        if (!on()) return;
+        link.removeEventListener("load", look);
+        resolve();
+      };
+      link.addEventListener("load", look);
+      return () => link.removeEventListener("load", look);
+    }),
+  );
 };

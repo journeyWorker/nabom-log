@@ -7,7 +7,9 @@
  */
 import { TZDate, tz } from "@date-fns/tz";
 import { format } from "date-fns";
+import { DateTime, Duration } from "effect";
 import { m } from "../i18n/index.ts";
+import { nowDate } from "../runtime/index.ts";
 import { dayStartHour } from "./day/start.ts";
 
 export type LocalDate = string;
@@ -18,14 +20,14 @@ export const PROFILE_ZONE = "Asia/Seoul";
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
 const DATE_PATTERN = "yyyy-MM-dd";
-const HOUR_MS = 3_600_000;
+const HOUR = Duration.hours(1);
 
 const pad = (value: number): string => String(value).padStart(2, "0");
 
 /** Midnight of the day on the UTC day line. A month or a day past its end rolls over; what is not a date is invalid. */
 const dayOf = (date: LocalDate): Date => {
   const match = DATE.exec(date);
-  const day = new Date(0);
+  const day = DateTime.toDateUtc(DateTime.makeUnsafe(0));
   day.setUTCFullYear(Number(match?.[1]), Number(match?.[2]) - 1, Number(match?.[3]));
   return day;
 };
@@ -93,15 +95,20 @@ export const lastDayOf = (month: YearMonth): LocalDate => dateString(monthEndOf(
  * Today's date in the profile's zone, as the person's day has it: the hours before the hour the day begins at belong to
  * yesterday (D65). A date that is only the calendar date of a moment (`dateOf`) does not move.
  */
-export const todayOf = (now: Date = new Date(), zone: string = PROFILE_ZONE): LocalDate =>
-  dateOf(new Date(now.getTime() - dayStartHour() * HOUR_MS), zone);
+export const todayOf = (now: Date = nowDate(), zone: string = PROFILE_ZONE): LocalDate =>
+  dateOf(
+    DateTime.toDateUtc(
+      DateTime.makeUnsafe(now.getTime() - dayStartHour() * Duration.toMillis(HOUR)),
+    ),
+    zone,
+  );
 
 /** The calendar date of a moment in the profile's zone: what a report, an export or a clock shows, whatever hour the day begins at. */
 export const dateOf = (moment: Date, zone: string = PROFILE_ZONE): LocalDate =>
   format(moment, DATE_PATTERN, { in: tz(zone) });
 
 /** Milliseconds from `now` to the moment the person's next day begins: when today changes. */
-export const msUntilNextDay = (now: Date = new Date(), zone: string = PROFILE_ZONE): number => {
+export const msUntilNextDay = (now: Date = nowDate(), zone: string = PROFILE_ZONE): number => {
   const { year, month, day } = partsOf(todayOf(now, zone));
   return new TZDate(year, month - 1, day + 1, dayStartHour(), 0, 0, zone).getTime() - now.getTime();
 };

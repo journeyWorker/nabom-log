@@ -1,4 +1,6 @@
+import { Duration } from "effect";
 import { useEffect, useEffectEvent, useRef } from "react";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { DURATIONS, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import type { Entry } from "~/entities/plan-item/index.ts";
 
@@ -40,7 +42,7 @@ export function useFollowPlaced(
     if (reduce) {
       /* a reduced motion fades nothing: the face is lit at once and let go at once when the time is out */
       row.style.backgroundColor = "var(--accent)";
-      setTimeout(unmark, length);
+      afterDelay(Duration.seconds(DURATIONS.arrive), unmark);
       return;
     }
     row

@@ -1,15 +1,17 @@
 import type { EmotionState } from "@nabom/domain";
+import { Duration } from "effect";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { EmotionFace } from "~/entities/day-record/index.ts";
 import { cn } from "~/shared/lib/classes/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { DURATIONS, EASES, useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** The big face in its tile: 160 of the tile's 208px, whatever height the tile has (D132). */
 const FACE_IN_TILE = "size-[calc(var(--tile)*10/13)]";
 
-/** ms the face before goes on standing at the longest, from when the name beside it became another's. */
-const PICTURE_WAIT = 500;
+/** How long the face before goes on standing at the longest, from when the name beside it became another's. */
+const PICTURE_WAIT = Duration.millis(500);
 
 /**
  * The big face of the emotion's step, filling a grid cell. Another emotion's face is drawn unseen over the one standing
@@ -49,8 +51,7 @@ export function BigFace({
   const giveUp = useEffectEvent(() => takePlace(false));
   useEffect(() => {
     if (!waiting) return undefined;
-    const late = setTimeout(giveUp, PICTURE_WAIT);
-    return () => clearTimeout(late);
+    return afterDelay(PICTURE_WAIT, giveUp);
   }, [waiting, standing.id]);
 
   return (

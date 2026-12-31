@@ -9,6 +9,7 @@ import {
   type PhotoCause,
   type PhotoReplaced,
 } from "~/shared/outbox/index.ts";
+import { encodeJsonSync } from "~/shared/runtime/index.ts";
 import { IconChevronRight, IconPhoto } from "~/shared/ui/art/index.ts";
 import {
   BottomSheet,
@@ -155,7 +156,7 @@ export function PhotoSheet({
         }
       : undefined;
   const [held, setHeld] = useState(now);
-  if (now !== undefined && JSON.stringify(now) !== JSON.stringify(held)) setHeld(now);
+  if (now !== undefined && encodeJsonSync(now) !== encodeJsonSync(held)) setHeld(now);
   const shown = now ?? (held?.id === openId ? held : undefined);
   const stale = status === undefined || status.kind === "sent";
   /* it has gone up meanwhile, and the sheet stops saying it did not (one taken off in another window has no tile) */

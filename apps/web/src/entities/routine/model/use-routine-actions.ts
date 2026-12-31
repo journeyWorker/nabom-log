@@ -4,9 +4,11 @@
  * the server. Every write carries `today` of the profile's zone.
  */
 import type { RoutineColor } from "@nabom/domain";
+import { Effect } from "effect";
 import { useMemo } from "react";
 import { newId } from "~/shared/lib/ids.ts";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 export interface RoutineActions {
@@ -61,18 +63,23 @@ export const useRoutineActions = (): RoutineActions => {
       stick: (routineId, on) =>
         write("stickers.create", { id: newId("stk"), routineId, on, today: todayOf() }),
       unstick: (stickerId) => write("stickers.delete", { id: stickerId }),
-      rest: async ({ routines, from, to, reviewOn }) => {
-        const id = newId("rst");
-        const sent = await write("rest-periods.create", {
-          id,
-          routines: [...routines],
-          from,
-          ...(to === undefined ? {} : { to }),
-          ...(reviewOn === undefined ? {} : { reviewOn }),
-          today: todayOf(),
-        });
-        return sent ? id : undefined;
-      },
+      rest: ({ routines, from, to, reviewOn }) =>
+        runBrowser(
+          Effect.gen(function* () {
+            const id = newId("rst");
+            const sent = yield* tryPromise(() =>
+              write("rest-periods.create", {
+                id,
+                routines: [...routines],
+                from,
+                ...(to === undefined ? {} : { to }),
+                ...(reviewOn === undefined ? {} : { reviewOn }),
+                today: todayOf(),
+              }),
+            );
+            return sent ? id : undefined;
+          }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+        ),
       endRest: (restId) => write("rest-periods.end", { id: restId, today: todayOf() }),
       extendRest: (restId, reviewOn) =>
         write("rest-periods.extend", { id: restId, reviewOn, today: todayOf() }),

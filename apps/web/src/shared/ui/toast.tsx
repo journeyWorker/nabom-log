@@ -1,7 +1,9 @@
+import { Duration } from "effect";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../i18n/index.ts";
+import { afterDelay, nowMillis } from "../runtime/index.ts";
 import { DURATIONS, EASES, useFootCover, useReducedMotion } from "./motion/index.ts";
 
 export interface ToastMessage {
@@ -12,8 +14,8 @@ export interface ToastMessage {
   readonly timeout?: number;
 }
 
-const DEFAULT_TIMEOUT = 5000;
-const ACTION_TIMEOUT = 6000;
+const DEFAULT_TIMEOUT = Duration.seconds(5);
+const ACTION_TIMEOUT = Duration.seconds(6);
 /** How many are seen at once; the next waits for one of them to go. */
 const SHOWN = 2;
 
@@ -25,7 +27,7 @@ interface Toast extends ToastMessage {
   /** ms left to stay; the clock stands while the finger or the focus is on the region. */
   left: number;
   since: number;
-  timer: ReturnType<typeof setTimeout> | undefined;
+  stop: (() => void) | undefined;
 }
 
 /*
@@ -44,13 +46,13 @@ const publish = (list: ReadonlyArray<Toast>): void => {
 
 const dismiss = (id: number): void => {
   const toast = toasts.find((each) => each.id === id);
-  if (toast !== undefined) clearTimeout(toast.timer);
+  toast?.stop?.();
   publish(toasts.filter((each) => each.id !== id));
 };
 
 const run = (toast: Toast): void => {
-  toast.since = Date.now();
-  toast.timer = setTimeout(() => dismiss(toast.id), toast.left);
+  toast.since = nowMillis();
+  toast.stop = afterDelay(Duration.millis(toast.left), () => dismiss(toast.id));
 };
 
 /** The clocks stand while the region is held (a finger, a pointer or the focus on it) and go on from where they were. */
@@ -59,9 +61,9 @@ const hold = (on: boolean): void => {
   held = on;
   for (const toast of toasts) {
     if (on) {
-      clearTimeout(toast.timer);
-      toast.timer = undefined;
-      toast.left = Math.max(0, toast.left - (Date.now() - toast.since));
+      toast.stop?.();
+      toast.stop = undefined;
+      toast.left = Math.max(0, toast.left - (nowMillis() - toast.since));
     } else run(toast);
   }
 };
@@ -71,9 +73,11 @@ export const showToast = (content: ToastMessage): void => {
   const toast: Toast = {
     ...content,
     id: next,
-    left: content.timeout ?? (content.action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT),
-    since: Date.now(),
-    timer: undefined,
+    left:
+      content.timeout ??
+      Duration.toMillis(content.action === undefined ? DEFAULT_TIMEOUT : ACTION_TIMEOUT),
+    since: nowMillis(),
+    stop: undefined,
   };
   if (!held) run(toast);
   publish([toast, ...toasts]);
@@ -126,7 +130,7 @@ export function Toasts() {
     return () => {
       window.removeEventListener("keydown", key);
       /* a toast lives in the region: with the region gone (the app is gone) so are they */
-      for (const toast of toasts) clearTimeout(toast.timer);
+      for (const toast of toasts) toast.stop?.();
       held = false;
       publish([]);
     };

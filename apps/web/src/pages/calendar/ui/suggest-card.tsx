@@ -1,7 +1,9 @@
+import { Duration, Effect } from "effect";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { useEffect, useRef, useState } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { afterDelay, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Accordion,
   AccordionContent,
@@ -21,6 +23,7 @@ import { CARD_LIMIT, useSuggestion } from "../model/use-suggestion.ts";
 
 /** The one fold of the card: the list of what waits. */
 const LIST = "list";
+const REVEAL_AFTER = Duration.millis(220);
 
 /**
  * On the first open of a new week or month, one `Alert` of the squirrel's under the calendar: what waits in 언젠가, as the
@@ -41,19 +44,19 @@ export function SuggestCard({
   /* the list opens below the tabs: once it has opened (200ms), bring its last line, the date button, on screen */
   useEffect(() => {
     if (!open) return;
-    const timer = setTimeout(
-      () =>
-        footer.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }),
-      220,
+    return afterDelay(REVEAL_AFTER, () =>
+      footer.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }),
     );
-    return () => clearTimeout(timer);
   }, [open, reduce]);
   const listed = waiting.slice(0, CARD_LIMIT);
   const rest = waiting.length - listed.length;
-  const send = async (to: LocalDate) => {
-    setPicking(false);
-    if (await onPromote(chosen, to)) hide();
-  };
+  const send = (to: LocalDate): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        setPicking(false);
+        if (yield* tryPromise(() => onPromote(chosen, to))) hide();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
   return (
     <>
       <Collapse show={visible}>

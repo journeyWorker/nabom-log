@@ -11,6 +11,7 @@
  * typed in, which is empty and does not hold the focus, follows what the server says (a text written on another device).
  * The memo stands on a page that stays open (`follows`): once the server has what was typed in it, it follows again.
  */
+import { Duration } from "effect";
 import {
   useCallback,
   useEffect,
@@ -32,21 +33,23 @@ import {
   useSettlingRows,
 } from "~/shared/outbox/index.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 
+const SAVE_AFTER = Duration.millis(1500);
 /** How long the typing rests before the text is saved. */
-export const SAVE_AFTER_MS = 1500;
+export const SAVE_AFTER_MS = Duration.toMillis(SAVE_AFTER);
 
-const DRAFT_AFTER_MS = 400;
+const DRAFT_AFTER = Duration.millis(400);
 
 /** Keep only the last draft operation waiting behind a write already in IndexedDB. */
 const draftQueue = (owner: string, key: string) => {
   let waiting: string | null | undefined;
-  let timer: number | undefined;
+  let cancelTimer: (() => void) | undefined;
   let writing = false;
   let release: (() => void) | undefined;
   const flush = (): void => {
-    clearTimeout(timer);
-    timer = undefined;
+    cancelTimer?.();
+    cancelTimer = undefined;
     if (writing || waiting === undefined) return;
     const next = waiting;
     waiting = undefined;
@@ -60,7 +63,7 @@ const draftQueue = (owner: string, key: string) => {
         if (waiting === undefined) {
           release?.();
           release = undefined;
-        } else if (timer === undefined) flush();
+        } else if (cancelTimer === undefined) flush();
       });
   };
   const queue = (next: string | null): void => {
@@ -70,9 +73,10 @@ const draftQueue = (owner: string, key: string) => {
       release = resolve;
       void holdWhile(promise);
     }
-    clearTimeout(timer);
+    cancelTimer?.();
+    cancelTimer = undefined;
     if (next === null) flush();
-    else timer = window.setTimeout(flush, DRAFT_AFTER_MS);
+    else cancelTimer = afterDelay(DRAFT_AFTER, flush);
   };
   return { queue, flush };
 };
@@ -152,7 +156,7 @@ export const useAutosavedText = ({
     latest.current.save = save;
   });
   const dirty = useRef(false);
-  const saveTimer = useRef<number | undefined>(undefined);
+  const cancelSave = useRef<(() => void) | undefined>(undefined);
   const saving = useRef(0);
   const draftQueueForField = useMemo(
     () => (owner === undefined ? undefined : draftQueue(owner, draftKey)),
@@ -160,7 +164,8 @@ export const useAutosavedText = ({
   );
 
   const flush = useCallback((): void => {
-    clearTimeout(saveTimer.current);
+    cancelSave.current?.();
+    cancelSave.current = undefined;
     if (!dirty.current) return;
     dirty.current = false;
     setTyping(false);
@@ -190,8 +195,8 @@ export const useAutosavedText = ({
   const arm = useCallback((): void => {
     dirty.current = true;
     setTyping(true);
-    clearTimeout(saveTimer.current);
-    saveTimer.current = window.setTimeout(flush, SAVE_AFTER_MS);
+    cancelSave.current?.();
+    cancelSave.current = afterDelay(SAVE_AFTER, flush);
   }, [flush]);
 
   const take = useCallback((next: string | undefined): void => {

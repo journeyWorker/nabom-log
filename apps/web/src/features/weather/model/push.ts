@@ -3,7 +3,13 @@
  * service worker. On an iPhone the browser has a `PushManager` only for an app opened from the home screen, so what cannot
  * take them is told by the browser itself: there is nothing to detect by the name of a device.
  */
+import { Data, Effect } from "effect";
 import { newId } from "~/shared/lib/ids.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
+
+class PushSubscriptionKeysError extends Data.TaggedError("PushSubscriptionKeysError")<{
+  readonly message: string;
+}> {}
 
 export const pushSupported = (): boolean =>
   typeof window !== "undefined" &&
@@ -19,15 +25,16 @@ const keyBytes = (publicKey: string): Uint8Array<ArrayBuffer> => {
 };
 
 /** The subscription this device has with the app's worker, if it has one; rejects with `signal`'s reason once it aborts. */
-export const currentSubscription = async (
-  signal?: AbortSignal,
-): Promise<PushSubscription | null> => {
-  const registration = await navigator.serviceWorker.ready;
-  signal?.throwIfAborted();
-  const subscription = await registration.pushManager.getSubscription();
-  signal?.throwIfAborted();
-  return subscription;
-};
+export const currentSubscription = (signal?: AbortSignal): Promise<PushSubscription | null> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const registration = yield* tryPromise(() => navigator.serviceWorker.ready);
+      signal?.throwIfAborted();
+      const subscription = yield* tryPromise(() => registration.pushManager.getSubscription());
+      signal?.throwIfAborted();
+      return subscription;
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+  );
 
 /** What the contract takes of a subscription: its address and its two keys. */
 export interface SubscriptionParts {
@@ -38,18 +45,26 @@ export interface SubscriptionParts {
 }
 
 /** Subscribes this device (the permission is already given) and names what the server keeps of it. */
-export const subscribe = async (publicKey: string): Promise<SubscriptionParts> => {
-  const registration = await navigator.serviceWorker.ready;
-  const subscription =
-    (await registration.pushManager.getSubscription()) ??
-    (await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: keyBytes(publicKey),
-    }));
-  const json = subscription.toJSON();
-  const p256dh = json.keys?.["p256dh"];
-  const auth = json.keys?.["auth"];
-  if (json.endpoint === undefined || p256dh === undefined || auth === undefined)
-    throw new Error("the browser's subscription has no keys");
-  return { id: newId("psb"), endpoint: json.endpoint, p256dh, auth };
-};
+export const subscribe = (publicKey: string): Promise<SubscriptionParts> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const registration = yield* tryPromise(() => navigator.serviceWorker.ready);
+      const existing = yield* tryPromise(() => registration.pushManager.getSubscription());
+      const subscription =
+        existing ??
+        (yield* tryPromise(() =>
+          registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: keyBytes(publicKey),
+          }),
+        ));
+      const json = subscription.toJSON();
+      const p256dh = json.keys?.["p256dh"];
+      const auth = json.keys?.["auth"];
+      if (json.endpoint === undefined || p256dh === undefined || auth === undefined)
+        return yield* Effect.fail(
+          new PushSubscriptionKeysError({ message: "the browser's subscription has no keys" }),
+        );
+      return { id: newId("psb"), endpoint: json.endpoint, p256dh, auth };
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+  );

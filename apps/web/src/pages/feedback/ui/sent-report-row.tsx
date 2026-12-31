@@ -1,3 +1,4 @@
+import { DateTime } from "effect";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { FeedbackState } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
@@ -67,7 +68,10 @@ export function SentReportRow({ report }: { readonly report: ShownReport }) {
           <span className="font-medium text-foreground">
             {(report.kind === "idea" ? m.feedback_kind_idea : m.feedback_kind_bug)()}
           </span>
-          <span className="tabular"> · {formatShort(dateOf(new Date(report.createdAt)))}</span>
+          <span className="tabular">
+            {" "}
+            · {formatShort(dateOf(DateTime.toDateUtc(DateTime.makeUnsafe(report.createdAt))))}
+          </span>
         </span>
         {!open && (
           <span ref={preview} className="line-clamp-2 block break-words text-body">

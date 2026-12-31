@@ -1,7 +1,9 @@
+import { Effect } from "effect";
 import { upload } from "../api/call.ts";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { photoForm } from "../api/files.ts";
 import { PHOTO_UPLOAD_PATH } from "../api/operations-record.ts";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { reportPhotoFailure } from "../telemetry/index.ts";
 import { openStoreOf, type PhotoRow } from "./db.ts";
 import { failedOnWay } from "./photo-batches.ts";
@@ -36,25 +38,33 @@ export const notePhotoStopped = (id: string, error: unknown): void => {
   failedOnWay(id);
 };
 
-export const transferPhoto = async (photo: PhotoRow): Promise<void> => {
-  noteProgress(photo.id, 0);
-  try {
-    const form = await photoForm(photo.id, {
-      image: photoBlob(photo.image),
-      thumbnail: photoBlob(photo.thumbnail),
-    });
-    await upload(
-      PHOTO_UPLOAD_PATH,
-      form,
-      (fraction) => noteProgress(photo.id, fraction * BYTES_SHARE),
-      undefined,
-      () => openStoreOf(photo.owner) !== undefined,
-    );
-  } catch (error) {
-    if (openStoreOf(photo.owner) === undefined) throw error;
-    reportPhotoFailure(error);
-    // said now: the photos sent beside it may be on their way for a while yet
-    notePhotoStopped(photo.id, error);
-    throw error;
-  }
-};
+export const transferPhoto = (photo: PhotoRow): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      noteProgress(photo.id, 0);
+      const form = yield* tryPromise(() =>
+        photoForm(photo.id, {
+          image: photoBlob(photo.image),
+          thumbnail: photoBlob(photo.thumbnail),
+        }),
+      );
+      yield* tryPromise(() =>
+        upload(
+          PHOTO_UPLOAD_PATH,
+          form,
+          (fraction) => noteProgress(photo.id, fraction * BYTES_SHARE),
+          undefined,
+          () => openStoreOf(photo.owner) !== undefined,
+        ),
+      );
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => {
+        if (openStoreOf(photo.owner) !== undefined) {
+          reportPhotoFailure(cause);
+          // said now: the photos sent beside it may be on their way for a while yet
+          notePhotoStopped(photo.id, cause);
+        }
+        return Effect.die(cause);
+      }),
+    ),
+  );

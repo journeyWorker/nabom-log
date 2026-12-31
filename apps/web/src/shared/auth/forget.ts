@@ -17,12 +17,14 @@
  */
 import type { Whoami } from "@nabom/contract";
 import type { QueryClient } from "@tanstack/react-query";
+import { Effect } from "effect";
 import { eraseDeviceStore, openDeviceStore, openStore } from "../outbox/db.ts";
 import { forgetSessionDrafts } from "../outbox/drafts.ts";
 import { forgetWatchedRows } from "../outbox/hooks.ts";
 import { forgetLineDraftsAhead } from "../outbox/line-drafts-ahead.ts";
 import { releaseApplied } from "../outbox/settling.ts";
 import { holdWhile } from "../pwa/index.ts";
+import { type BrowserOperationError, runBrowser, tryPromise } from "../runtime/index.ts";
 import { drawnViewer, forgetViewer, lastViewer, rememberViewer, viewerReplaced } from "./device.ts";
 import { forgetPersonalKeys } from "./personal.ts";
 import { forgetSavedReads } from "./persist.ts";
@@ -30,14 +32,18 @@ import { forgetSavedReads } from "./persist.ts";
 const PHOTO_FILES = "/v1/photos/";
 
 /** The files of photos the browser's Cache Storage holds (a service worker may keep them). */
-const forgetPhotoFiles = async (): Promise<void> => {
+const forgetPhotoFilesEffect: Effect.Effect<void, BrowserOperationError> = Effect.gen(function* () {
   if (typeof caches === "undefined") return;
-  for (const name of await caches.keys()) {
-    const cache = await caches.open(name);
-    for (const request of await cache.keys())
-      if (new URL(request.url).pathname.startsWith(PHOTO_FILES)) await cache.delete(request);
+  const names = yield* tryPromise(() => caches.keys());
+  for (const name of names) {
+    const cache = yield* tryPromise(() => caches.open(name));
+    const requests = yield* tryPromise(() => cache.keys());
+    for (const request of requests) {
+      if (new URL(request.url).pathname.startsWith(PHOTO_FILES))
+        yield* tryPromise(() => cache.delete(request));
+    }
   }
-};
+});
 
 /** What is drawn in memory of the person's writes: the writes the server applied that the reads lack, the rows the screens keep of the store, and the words of the writing lines read ahead. */
 const forgetDrawn = (): void => {
@@ -52,7 +58,7 @@ const forgetDrawn = (): void => {
  * `keepViewer` leaves the answer to "who am I" in place: it is the read that is in flight when another account is
  * noticed.
  */
-export const forgetReads = async (
+export const forgetReads = (
   client: QueryClient,
   options: { readonly keepViewer?: boolean } = {},
 ): Promise<void> => {
@@ -60,7 +66,14 @@ export const forgetReads = async (
     predicate: (query) => options.keepViewer !== true || query.queryKey[0] !== "whoami",
   });
   forgetDrawn();
-  await Promise.all([forgetSavedReads(), forgetPhotoFiles()]);
+  return runBrowser(
+    Effect.all([tryPromise(() => forgetSavedReads()), forgetPhotoFilesEffect], {
+      concurrency: "unbounded",
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+      Effect.asVoid,
+    ),
+  );
 };
 
 /**
@@ -95,10 +108,18 @@ export const wipeDevice = (client: QueryClient): Promise<void> => {
   client.removeQueries();
   forgetDrawn();
   for (const owner of owners) forgetPersonalKeys(owner);
-  return Promise.all([
-    forgetPhotoFiles(),
-    ...Array.from(owners, (owner) => eraseDeviceStore(owner)),
-  ]).then(() => undefined);
+  return runBrowser(
+    Effect.all(
+      [
+        forgetPhotoFilesEffect,
+        ...Array.from(owners, (owner) => tryPromise(() => eraseDeviceStore(owner))),
+      ],
+      { concurrency: "unbounded" },
+    ).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+      Effect.asVoid,
+    ),
+  );
 };
 
 /**
@@ -106,11 +127,18 @@ export const wipeDevice = (client: QueryClient): Promise<void> => {
  * the device opens. When it is not the one the device had, whatever was read for that one is let go before the new one
  * reads anything (their writes stay in their store, which is closed).
  */
-export const noteViewer = async (client: QueryClient, viewer: Whoami): Promise<void> => {
-  // an answer that was on its way while another window signed another account in: the mark is theirs, and stays
-  if (viewerReplaced()) return;
-  const last = lastViewer()?.id;
-  if (last !== undefined && last !== viewer.id) await forgetReads(client, { keepViewer: true });
-  rememberViewer(viewer);
-  openDeviceStore(viewer.id);
-};
+export const noteViewer = (client: QueryClient, viewer: Whoami): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      // an answer that was on its way while another window signed another account in: the mark is theirs, and stays
+      if (viewerReplaced()) return;
+      const last = lastViewer()?.id;
+      if (last !== undefined && last !== viewer.id) {
+        yield* tryPromise(() => forgetReads(client, { keepViewer: true })).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        );
+      }
+      rememberViewer(viewer);
+      openDeviceStore(viewer.id);
+    }),
+  );

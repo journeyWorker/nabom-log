@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useRef, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
@@ -5,6 +6,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { anHourAfter, formatClock, type ClockTime } from "~/shared/lib/clock.ts";
 import { formatFullDate, formatShortWeekday, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Button,
   DraftNote,
@@ -56,28 +58,35 @@ function ScheduleForm() {
   if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
   else {
     const title = draft.value.title.trim();
-    const make = async (start?: ClockTime): Promise<void> => {
-      if (title === "" || waiting) return;
-      setWaiting(true);
-      const kept = await add({
-        title,
-        category: "appointment",
-        on: day,
-        ...(start === undefined ? {} : { when: { kind: "timed", start, end: anHourAfter(start) } }),
-      });
-      setWaiting(false);
-      if (!kept) return;
-      draft.discard();
-      showToast({
-        message: m.someday_wrote_toast({
-          when:
-            start === undefined
-              ? formatShortWeekday(day)
-              : `${formatShortWeekday(day)} ${formatClock(start)}`,
-        }),
-      });
-      leave();
-    };
+    const make = (start?: ClockTime): Promise<void> =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (title === "" || waiting) return;
+          setWaiting(true);
+          const kept = yield* tryPromise(() =>
+            add({
+              title,
+              category: "appointment",
+              on: day,
+              ...(start === undefined
+                ? {}
+                : { when: { kind: "timed", start, end: anHourAfter(start) } }),
+            }),
+          );
+          setWaiting(false);
+          if (!kept) return;
+          draft.discard();
+          showToast({
+            message: m.someday_wrote_toast({
+              when:
+                start === undefined
+                  ? formatShortWeekday(day)
+                  : `${formatShortWeekday(day)} ${formatClock(start)}`,
+            }),
+          });
+          leave();
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      );
 
     /** The title is done: its field lets the focus go, and the soft keyboard goes with it. */
     const doneTyping = (): void => {

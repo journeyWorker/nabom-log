@@ -1,8 +1,9 @@
+import { Duration } from "effect";
 import { useMemo, useState } from "react";
 
 /** The first sticker lands after the day page has left; the next ones follow 30ms apart. */
-const LEAVE_MS = 150;
-const STEP_MS = 30;
+const LEAVE = Duration.millis(150);
+const STEP = Duration.millis(30);
 
 interface Track {
   readonly dayOpen: boolean;
@@ -69,7 +70,13 @@ export const useReturnedStickers = (
     [covered, baseline, done],
   );
   const delays = useMemo(
-    () => new Map(current.landing.map((key, index) => [key, LEAVE_MS + index * STEP_MS] as const)),
+    () =>
+      new Map(
+        current.landing.map(
+          (key, index) =>
+            [key, Duration.toMillis(LEAVE) + index * Duration.toMillis(STEP)] as const,
+        ),
+      ),
     [current.landing],
   );
   return { held, delays };

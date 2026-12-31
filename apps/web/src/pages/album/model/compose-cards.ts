@@ -9,6 +9,7 @@ import type { MomentCard } from "@nabom/domain";
 import { isRead, withCard } from "~/entities/insight/index.ts";
 import { monthOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
 import type { DevicePhoto } from "~/shared/outbox/index.ts";
+import { encodeJsonSync } from "~/shared/runtime/index.ts";
 
 /** How many pictures a card holds (`momentCards`). */
 const SHOWN = 3;
@@ -120,7 +121,7 @@ const next = (
     added = [];
   }
   const after = { ...state, own: kept, added, met: [...met] };
-  return JSON.stringify(after) === JSON.stringify(state) ? state : after;
+  return encodeJsonSync(after) === encodeJsonSync(state) ? state : after;
 };
 
 /** The pile of a card: the three the person picked first that can be told apart, and how many more. */

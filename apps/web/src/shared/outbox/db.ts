@@ -11,7 +11,8 @@
  * draft written as their page closes, a write that was in flight) fails instead of making their database again.
  */
 import Dexie, { type EntityTable, type Table } from "dexie";
-import { Data } from "effect";
+import { Data, Duration, Effect } from "effect";
+import { type BrowserOperationError, runBrowser, tryPromise } from "../runtime/index.ts";
 
 /** A write waiting to go: it was put here before the screen said it was received. */
 export interface OutboxRow {
@@ -265,34 +266,38 @@ export const closeDeviceStore = (): void => {
   open = undefined;
 };
 
+const ERASE_WAIT = Duration.seconds(4);
+
 /**
  * How long a sign-out waits for the browser to delete a database. The browser deletes it once every window has let go of
  * it, and a window that does not answer never does: the sign-out must not wait for that, and does not need to (`erase`
  * has emptied the database by then).
  */
-export const ERASE_WAIT_MS = 4000;
+export const ERASE_WAIT_MS = Duration.toMillis(ERASE_WAIT);
 
 /**
  * Takes the database of `owner` off the device: emptied, then deleted. Emptying is one transaction of the connection
  * this window has, so it does not depend on any other window letting go, and nothing of the person can be read from the
  * database from then on; deleting waits for every other window to close theirs.
  */
-const erase = async (owner: string): Promise<void> => {
-  if (open?.owner !== owner) {
-    await Dexie.delete(storeNameOf(owner));
-    return;
-  }
-  const { store } = open;
-  open = undefined;
-  try {
-    await store.transaction("rw", store.tables, () =>
-      Promise.all(store.tables.map((table) => table.clear())),
+const eraseEffect = (owner: string): Effect.Effect<void, BrowserOperationError> =>
+  Effect.gen(function* () {
+    if (open?.owner !== owner) {
+      yield* tryPromise(() => Dexie.delete(storeNameOf(owner)));
+      return;
+    }
+    const { store } = open;
+    open = undefined;
+    yield* tryPromise(() =>
+      store.transaction("rw", store.tables, () =>
+        Promise.all(store.tables.map((table) => table.clear())),
+      ),
+    ).pipe(
+      // failure-policy: a store that cannot be emptied here (another window deleted it already) is deleted below all the same
+      Effect.catchTag("BrowserOperationError", () => Effect.void),
     );
-  } catch {
-    // failure-policy: a store that cannot be emptied here (another window deleted it already) is deleted below all the same
-  }
-  await store.delete();
-};
+    yield* tryPromise(() => store.delete());
+  });
 
 /**
  * Deletes the database of `owner` whole, and closes it first when it is the open one: it is nobody's store from the
@@ -300,12 +305,11 @@ const erase = async (owner: string): Promise<void> => {
  * answer keeps it from deleting (the database is empty by then, and the browser deletes it when that window lets go or
  * is closed). A person who signs in again after it has a new, empty database.
  */
-export const eraseDeviceStore = async (owner: string): Promise<void> => {
-  const { promise: late, resolve } = Promise.withResolvers<void>();
-  const timer = setTimeout(resolve, ERASE_WAIT_MS);
-  try {
-    await Promise.race([erase(owner), late]);
-  } finally {
-    clearTimeout(timer);
-  }
-};
+export const eraseDeviceStore = (owner: string): Promise<void> =>
+  runBrowser(
+    eraseEffect(owner).pipe(
+      Effect.timeoutOption(ERASE_WAIT),
+      Effect.asVoid,
+      Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause)),
+    ),
+  );

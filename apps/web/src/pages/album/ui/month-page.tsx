@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { Fade, ImageFade } from "~/shared/ui/motion/index.ts";
 import { animate } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import { RoutineDot, useMonthRoutineStickers } from "~/entities/routine/index.ts
 import { m } from "~/shared/i18n/index.ts";
 import { lastDayOf, partsOf, type YearMonth } from "~/shared/lib/dates.ts";
 import { characters } from "~/shared/brand/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { AcornSticker, StickerDisc } from "~/shared/ui/art/index.ts";
 import { AppBar, Card, FullLayer, MemoriesStack, ReadError, Skeleton } from "~/shared/ui/index.ts";
 import { tiltOf, useReducedMotion } from "~/shared/ui/motion/index.ts";
@@ -22,7 +24,7 @@ const PILE = 36;
 const PILE_COLOR = 12;
 /** The pair jumps once, 400ms (docs/design/system/motion.md: 기뻐 뛰기), after the page has come in (it slides in 200ms). */
 const JUMP = { duration: 0.4, ease: "easeOut" } as const;
-const SETTLE_MS = 200;
+const SETTLE = Duration.millis(200);
 
 type Done = ReadonlyArray<{ readonly key: string; readonly category: Category }>;
 
@@ -150,14 +152,14 @@ function Pair({ first }: { readonly first: boolean }) {
   useEffect(() => {
     if (!moving) return;
     let controls: ReturnType<typeof animate> | undefined;
-    const timer = setTimeout(() => {
+    const cancel = afterDelay(SETTLE, () => {
       if (jumper.current === null) return;
       setJumping(true);
       controls = animate(jumper.current, { y: [0, -12, 0] }, JUMP);
       void controls.then(() => setJumping(false));
-    }, SETTLE_MS);
+    });
     return () => {
-      clearTimeout(timer);
+      cancel();
       controls?.stop();
     };
   }, [moving]);

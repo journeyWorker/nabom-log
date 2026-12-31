@@ -11,7 +11,15 @@
  */
 import type { CaptureOptions, PostHog } from "posthog-js";
 import { CONTRACT_VERSION } from "@nabom/contract";
+import { Effect } from "effect";
 import { loadSpare } from "../pwa/spare-load.ts";
+import {
+  BrowserOperationError,
+  logWarn,
+  nowDate,
+  runBrowser,
+  tryPromise,
+} from "../runtime/index.ts";
 import {
   appBuild,
   configureBuild,
@@ -55,67 +63,82 @@ export const superPropsNow = (): SuperProps => ({
 /** The way to stop hearing the errors nobody caught (`hearUncaught`): PostHog hears them itself once it has begun with its part for that. */
 let stopHearing: (() => void) | undefined;
 
-const startPostHog = async (given: TelemetryConfig): Promise<PostHog | undefined> => {
-  try {
-    // with the part that hears errors there as it begins, PostHog hears them from `init` on, not once it has fetched that part itself
-    const [{ default: posthog }, hears] = await Promise.all([
-      loadSpare(() => import("posthog-js")),
-      loadSpare(() => import("posthog-js/dist/exception-autocapture")).then(
-        () => true,
-        (error: unknown) => {
-          // failure-policy: without this part alone PostHog begins all the same, and the errors nobody caught are still told by `hearUncaught`
-          console.warn("analytics began without its part that hears errors", error);
-          return false;
+const startPostHog = (given: TelemetryConfig): Promise<PostHog | undefined> =>
+  runBrowser(
+    Effect.gen(function* () {
+      // with the part that hears errors there as it begins, PostHog hears them from `init` on, not once it has fetched that part itself
+      const loadPostHog = tryPromise(() => loadSpare(() => import("posthog-js")));
+      const loadHears: Effect.Effect<boolean> = tryPromise(() =>
+        loadSpare(() => import("posthog-js/dist/exception-autocapture")),
+      ).pipe(
+        Effect.as(true),
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          Effect.sync(() => {
+            // failure-policy: without this part alone PostHog begins all the same, and the errors nobody caught are still told by `hearUncaught`
+            logWarn("analytics began without its part that hears errors", cause);
+            return false;
+          }),
+        ),
+      );
+      const [{ default: posthog }, hears] = yield* Effect.all([loadPostHog, loadHears], {
+        concurrency: "unbounded",
+      });
+      return yield* Effect.try({
+        try: () => {
+          posthog.init(given.key, {
+            api_host: given.apiHost,
+            ui_host: POSTHOG_UI_HOST,
+            defaults: "2025-11-30",
+            // a person has a profile only once they are identified (every signed-in person is)
+            person_profiles: "identified_only",
+            cross_subdomain_cookie: false,
+            autocapture: false,
+            rageclick: false,
+            capture_dead_clicks: false,
+            capture_heatmaps: false,
+            // a page view is a change of the route (`app/telemetry.ts`), not a load of the document: the app is one page
+            capture_pageview: false,
+            capture_pageleave: true,
+            capture_exceptions: hears && {
+              capture_unhandled_errors: true,
+              capture_unhandled_rejections: true,
+              capture_console_errors: false,
+            },
+            capture_performance: { web_vitals: true, network_timing: false },
+            disable_surveys: true,
+            disable_conversations: true,
+            session_recording: {
+              maskAllInputs: true,
+              // a diary, a line, a title, a name: all text on a recorded page is replaced by stars
+              maskTextSelector: "*",
+              blockSelector: "img, picture, canvas, video, svg image",
+            },
+          });
+          if (hears) stopHearing?.();
+          posthog.register({ ...superPropsNow() });
+          noteSession(posthog.get_session_id());
+          posthog.onSessionId((id) => noteSession(id));
+          let screen = screenClass();
+          window.addEventListener("resize", () => {
+            const now = screenClass();
+            if (now === screen) return;
+            screen = now;
+            posthog.register({ screen_class: now });
+          });
+          return posthog;
         },
+        catch: (cause) => new BrowserOperationError({ cause }),
+      });
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) =>
+        Effect.sync(() => {
+          // failure-policy: telemetry is not the app: when PostHog cannot be loaded (a blocker, no connection) the app runs as it did and says so in the console
+          logWarn("analytics did not start", cause);
+          return undefined;
+        }),
       ),
-    ]);
-    posthog.init(given.key, {
-      api_host: given.apiHost,
-      ui_host: POSTHOG_UI_HOST,
-      defaults: "2025-11-30",
-      // a person has a profile only once they are identified (every signed-in person is)
-      person_profiles: "identified_only",
-      cross_subdomain_cookie: false,
-      autocapture: false,
-      rageclick: false,
-      capture_dead_clicks: false,
-      capture_heatmaps: false,
-      // a page view is a change of the route (`app/telemetry.ts`), not a load of the document: the app is one page
-      capture_pageview: false,
-      capture_pageleave: true,
-      capture_exceptions: hears && {
-        capture_unhandled_errors: true,
-        capture_unhandled_rejections: true,
-        capture_console_errors: false,
-      },
-      capture_performance: { web_vitals: true, network_timing: false },
-      disable_surveys: true,
-      disable_conversations: true,
-      session_recording: {
-        maskAllInputs: true,
-        // a diary, a line, a title, a name: all text on a recorded page is replaced by stars
-        maskTextSelector: "*",
-        blockSelector: "img, picture, canvas, video, svg image",
-      },
-    });
-    if (hears) stopHearing?.();
-    posthog.register({ ...superPropsNow() });
-    noteSession(posthog.get_session_id());
-    posthog.onSessionId((id) => noteSession(id));
-    let screen = screenClass();
-    window.addEventListener("resize", () => {
-      const now = screenClass();
-      if (now === screen) return;
-      screen = now;
-      posthog.register({ screen_class: now });
-    });
-    return posthog;
-  } catch (error) {
-    // failure-policy: telemetry is not the app: when PostHog cannot be loaded (a blocker, no connection) the app runs as it did and says so in the console
-    console.warn("analytics did not start", error);
-    return undefined;
-  }
-};
+    ),
+  );
 
 export interface Telemetry {
   /** PostHog may be loaded from now on; what was told before goes to it then. An error does not wait for this. */
@@ -150,7 +173,7 @@ export const createTelemetry = (
       loaded = true;
       return posthog;
     });
-    const told = loaded ? undefined : { timestamp: new Date() };
+    const told = loaded ? undefined : { timestamp: nowDate() };
     void loading.then((posthog) => {
       if (posthog !== undefined) call(posthog, told);
     });

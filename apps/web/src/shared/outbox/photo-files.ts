@@ -1,4 +1,6 @@
+import { Effect } from "effect";
 import { useEffect, useState } from "react";
+import { BrowserOperationError, forkBrowser, tryPromise } from "../runtime/index.ts";
 import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { openStoreOf } from "./db.ts";
 import { photoBlob } from "./photos.ts";
@@ -23,25 +25,30 @@ export const usePendingPhotoUrl = (
     let made: string | undefined;
     let gone = false;
     /* a store that does not answer leaves the tile as a place held for the photo */
-    const show = async (): Promise<void> => {
-      try {
+    const cancel = forkBrowser(
+      Effect.gen(function* () {
         const store = openStoreOf(owner);
         if (store === undefined) return;
-        const row = await store.photos.get(id);
+        const row = yield* tryPromise(() => store.photos.get(id));
         if (gone) return;
         if (row === undefined) {
           setUrl(null);
           return;
         }
-        made = URL.createObjectURL(photoBlob(row[file]));
+        made = yield* Effect.try({
+          try: () => URL.createObjectURL(photoBlob(row[file])),
+          catch: (cause) => new BrowserOperationError({ cause }),
+        });
         setUrl(made);
-      } catch (error) {
-        reportHandled("photo-file", error, STORE_GONE);
-      }
-    };
-    void show();
+      }).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          Effect.sync(() => reportHandled("photo-file", cause, STORE_GONE)),
+        ),
+      ),
+    );
     return () => {
       gone = true;
+      cancel();
       if (made !== undefined) URL.revokeObjectURL(made);
     };
   }, [owner, id, file, wanted]);

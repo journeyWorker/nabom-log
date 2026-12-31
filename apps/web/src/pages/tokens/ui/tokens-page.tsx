@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
@@ -6,6 +7,7 @@ import type { AccessToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   AddLine,
   Alert,
@@ -58,21 +60,32 @@ export function TokensPage() {
     setRevoking(undefined);
     setRevokeError(undefined);
     // held in the handler too: a second press can come before the first is drawn as waiting
-    void once(`revoke:${token.id}`, async () => {
-      setRevokingIds((was) => new Set(was).add(token.id));
-      try {
-        await revoke(token.id);
-      } catch (failure: unknown) {
-        // failure-policy: a refused revoke is told on the screen in words (`revokeError`), nothing is lost
-        setRevokeError(failure instanceof TokenFailure ? failure.say() : m.tokens_error_revoke());
-      } finally {
-        setRevokingIds((was) => {
-          const next = new Set(was);
-          next.delete(token.id);
-          return next;
-        });
-      }
-    });
+    void once(`revoke:${token.id}`, () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setRevokingIds((was) => new Set(was).add(token.id));
+          yield* tryPromise(() => revoke(token.id)).pipe(
+            // failure-policy: a refused revoke is told on the screen in words (`revokeError`), nothing is lost
+            Effect.catchTag("BrowserOperationError", ({ cause }) =>
+              Effect.sync(() => {
+                setRevokeError(
+                  cause instanceof TokenFailure ? cause.say() : m.tokens_error_revoke(),
+                );
+              }),
+            ),
+            Effect.ensuring(
+              Effect.sync(() => {
+                setRevokingIds((was) => {
+                  const next = new Set(was);
+                  next.delete(token.id);
+                  return next;
+                });
+              }),
+            ),
+          );
+        }),
+      ),
+    );
   };
 
   return (

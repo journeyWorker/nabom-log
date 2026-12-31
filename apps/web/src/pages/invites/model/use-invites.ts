@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Option, Schema } from "effect";
+import { Effect, Option, Schema } from "effect";
 import { useEffect, useMemo, useRef } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
@@ -7,6 +7,7 @@ import { call, queryKeyOf } from "~/shared/api/index.ts";
 import { invitesList, type Invite } from "~/shared/api/index.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { usePendingRows } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
 /** What a waiting invite write holds, as the device kept it: a make has the address, a cancel the id alone. */
 const decodeWaiting = Schema.decodeUnknownOption(
@@ -55,15 +56,23 @@ export const useInvites = () => {
     invites,
     isError: query.isError,
     retry: () => void query.refetch(),
-    add: async (email: string): Promise<boolean> => {
-      const sent = await write("invites.create", { id: newId("inv"), email });
-      if (sent) reread();
-      return sent;
-    },
-    revoke: async (id: string): Promise<boolean> => {
-      const sent = await write("invites.delete", { id });
-      if (sent) reread();
-      return sent;
-    },
+    add: (email: string): Promise<boolean> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const sent = yield* tryPromise(() =>
+            write("invites.create", { id: newId("inv"), email }),
+          );
+          if (sent) reread();
+          return sent;
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      ),
+    revoke: (id: string): Promise<boolean> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const sent = yield* tryPromise(() => write("invites.delete", { id }));
+          if (sent) reread();
+          return sent;
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      ),
   };
 };

@@ -6,11 +6,13 @@
  * connection returns.
  */
 import type { QueryClient, QueryFilters } from "@tanstack/react-query";
+import { Duration, Effect } from "effect";
 import { NetworkError } from "~/shared/api/index.ts";
 import { sayRereading } from "~/shared/lib/window/index.ts";
+import { afterDelay, runBrowser, tryPromise } from "../runtime/index.ts";
 
-export const FIRST_REREAD_MS = 2000;
-export const LONGEST_REREAD_MS = 30_000;
+export const FIRST_REREAD_MS = Duration.toMillis(Duration.seconds(2));
+export const LONGEST_REREAD_MS = Duration.toMillis(Duration.seconds(30));
 
 /** The reads a screen has open whose last try ended for want of a connection (not one the server answered with a refusal). */
 const failedForWantOfConnection: QueryFilters = {
@@ -27,40 +29,55 @@ export interface Rereading {
 
 /** `canReach` says whether the device is online: the schedule goes on only while it is. */
 export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rereading => {
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancelTimer: (() => void) | undefined;
+  let generation = 0;
   let wait = FIRST_REREAD_MS;
   let stopped = false;
 
-  const reread = async (): Promise<void> => {
-    clearTimeout(timer);
-    if (stopped || !canReach()) {
-      sayRereading(false);
-      return;
-    }
-    sayRereading(true);
-    // a read already on its way is not started over: it is the one that is waited for
-    await client.refetchQueries(failedForWantOfConnection, { cancelRefetch: false });
-    if (
-      stopped ||
-      !canReach() ||
-      client.getQueryCache().findAll(failedForWantOfConnection).length === 0
-    ) {
-      wait = FIRST_REREAD_MS;
-      sayRereading(false);
-      return;
-    }
-    timer = setTimeout(() => void reread(), wait);
-    wait = Math.min(wait * 2, LONGEST_REREAD_MS);
+  const reread = (): void => {
+    cancelTimer?.();
+    cancelTimer = undefined;
+    const token = ++generation;
+    void runBrowser(
+      Effect.gen(function* () {
+        if (stopped || !canReach()) {
+          sayRereading(false);
+          return;
+        }
+        sayRereading(true);
+        // a read already on its way is not started over: it is the one that is waited for
+        yield* tryPromise(() =>
+          client.refetchQueries(failedForWantOfConnection, { cancelRefetch: false }),
+        );
+        if (token !== generation) return;
+        if (
+          stopped ||
+          !canReach() ||
+          client.getQueryCache().findAll(failedForWantOfConnection).length === 0
+        ) {
+          wait = FIRST_REREAD_MS;
+          sayRereading(false);
+          return;
+        }
+        const delay = wait;
+        wait = Math.min(wait * 2, LONGEST_REREAD_MS);
+        cancelTimer = afterDelay(Duration.millis(delay), () => {
+          if (token === generation && !stopped) reread();
+        });
+      }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+    );
   };
 
   return {
     now: () => {
       wait = FIRST_REREAD_MS;
-      void reread();
+      reread();
     },
     stop: () => {
       stopped = true;
-      clearTimeout(timer);
+      generation += 1;
+      cancelTimer?.();
+      cancelTimer = undefined;
       sayRereading(false);
     },
   };

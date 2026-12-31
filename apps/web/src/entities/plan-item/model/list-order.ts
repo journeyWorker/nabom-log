@@ -7,7 +7,7 @@
  */
 import { arrange, orderRefusal } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
-import { Option, Schema } from "effect";
+import { Effect, Option, Schema } from "effect";
 import { useCallback, useMemo, useState } from "react";
 import {
   callAll,
@@ -21,6 +21,7 @@ import type { ListOrder } from "@nabom/contract";
 import { useViewer } from "~/shared/auth/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { useShownWrites, type OutboxRow } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 /** What `list-orders.list` is asked for the orders of some lists. */
@@ -34,10 +35,15 @@ export const ordersInput = (lists: ReadonlyArray<string>): ListInput => ({
  * and its plans' to-dos is one read). `null` is a list no order was given.
  */
 const loadOrder = readTogether(
-  async (lists: ReadonlyArray<string>, signal) => {
-    const page: Page<ListOrder> = await callAll(listOrdersList, ordersInput(lists), signal);
-    return new Map(page.items.map((each) => [each.list, each.order] as const));
-  },
+  (lists: ReadonlyArray<string>, signal) =>
+    runBrowser(
+      Effect.gen(function* () {
+        const page: Page<ListOrder> = yield* tryPromise(() =>
+          callAll(listOrdersList, ordersInput(lists), signal),
+        );
+        return new Map(page.items.map((each) => [each.list, each.order] as const));
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    ),
   (byList, list): ReadonlyArray<string> | null => byList.get(list) ?? null,
 );
 

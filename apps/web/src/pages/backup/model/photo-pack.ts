@@ -6,8 +6,9 @@
  * press; several at once is asked about).
  */
 import { BundlePhoto } from "@nabom/domain";
-import { Result, Schema } from "effect";
+import { Effect, Result, Schema } from "effect";
 import { fitsPack, PACK_MAX_BYTES, packedSize, type PackEntry } from "~/shared/lib/zip.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
 export type { BundlePhoto };
 
@@ -47,7 +48,7 @@ export interface PackMade {
  * fetched does not take the zip with it: the result says what stopped it (`failure`) with the entries fetched so far, and
  * a call with them (`entries`, `used`) from `next` goes on, so a long zip is not begun again for one bad request.
  */
-export const makePack = async (input: {
+export const makePack = (input: {
   readonly photos: ReadonlyArray<BundlePhoto>;
   readonly from: number;
   readonly carried: Carried | undefined;
@@ -57,30 +58,49 @@ export const makePack = async (input: {
   readonly fetchPhoto: (photo: BundlePhoto) => Promise<Blob | undefined>;
   readonly onPhoto: (done: number) => void;
   readonly max?: number;
-}): Promise<PackMade> => {
-  const { photos, from, fetchPhoto, onPhoto, max = PACK_MAX_BYTES } = input;
-  const entries: Array<PackEntry> = [...(input.entries ?? [])];
-  let used = input.used ?? 0;
-  let missing = 0;
-  for (let index = from; index < photos.length; index += 1) {
-    const photo = photos[index];
-    if (photo === undefined) continue;
-    let file: Blob | undefined;
-    try {
-      file = input.carried?.index === index ? input.carried.file : await fetchPhoto(photo);
-    } catch (failure) {
-      return { entries, used, next: index, carried: undefined, missing, failure };
-    }
-    if (file === undefined) {
-      missing += 1;
-      onPhoto(index + 1);
-      continue;
-    }
-    if (!fitsPack(used, file.size, max))
-      return { entries, used, next: index, carried: { index, file }, missing };
-    entries.push({ name: photo.file, file });
-    used += packedSize(file.size);
-    onPhoto(index + 1);
-  }
-  return { entries, used, next: photos.length, carried: undefined, missing };
-};
+}): Promise<PackMade> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const { photos, from, fetchPhoto, onPhoto, max = PACK_MAX_BYTES } = input;
+      const entries: Array<PackEntry> = [...(input.entries ?? [])];
+      let used = input.used ?? 0;
+      let missing = 0;
+      for (let index = from; index < photos.length; index += 1) {
+        const photo = photos[index];
+        if (photo === undefined) continue;
+        let file: Blob | undefined;
+        if (input.carried?.index === index) {
+          file = input.carried.file;
+        } else {
+          const fetched = yield* tryPromise(() => fetchPhoto(photo)).pipe(
+            Effect.map((blob) => ({ ok: true as const, blob })),
+            Effect.catchTag("BrowserOperationError", ({ cause }) =>
+              Effect.succeed({ ok: false as const, failure: cause }),
+            ),
+          );
+          if (!fetched.ok) {
+            return {
+              entries,
+              used,
+              next: index,
+              carried: undefined,
+              missing,
+              failure: fetched.failure,
+            };
+          }
+          file = fetched.blob;
+        }
+        if (file === undefined) {
+          missing += 1;
+          onPhoto(index + 1);
+          continue;
+        }
+        if (!fitsPack(used, file.size, max))
+          return { entries, used, next: index, carried: { index, file }, missing };
+        entries.push({ name: photo.file, file });
+        used += packedSize(file.size);
+        onPhoto(index + 1);
+      }
+      return { entries, used, next: photos.length, carried: undefined, missing };
+    }),
+  );

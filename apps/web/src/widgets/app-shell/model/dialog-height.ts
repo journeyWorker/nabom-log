@@ -1,5 +1,6 @@
-import { Result, Schema } from "effect";
+import { Duration, Result, Schema } from "effect";
 import { useEffect, useLayoutEffect, type RefObject } from "react";
+import { afterDelay, encodeJsonSync } from "~/shared/runtime/index.ts";
 import { DURATIONS, EASING } from "~/shared/ui/motion/index.ts";
 
 /**
@@ -11,7 +12,7 @@ import { DURATIONS, EASING } from "~/shared/ui/motion/index.ts";
 const KEY = "nabom.dialog-heights.v1";
 
 /** How long a dialog's height has to stay the same before it is kept: what is read has come in, and an opening has ended. */
-const SETTLE_MS = 500;
+const SETTLE = Duration.millis(500);
 
 /** The address without its last `/`: `/settings/` and `/settings` are one dialog. */
 const pathOf = (pathname: string): string =>
@@ -48,7 +49,7 @@ const keepDialogHeight = (pathname: string, height: number): void => {
   const px = Math.round(height);
   if (heights[path] === px) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...heights, [path]: px }));
+    localStorage.setItem(KEY, encodeJsonSync({ ...heights, [path]: px }));
   } catch {
     // failure-policy: the next open draws the dialog at its floor and grows it, as on a first visit
   }
@@ -89,18 +90,17 @@ export function useDialogHeight(
   useEffect(() => {
     const element = panel.current;
     if (!active || element === null || typeof ResizeObserver === "undefined") return undefined;
-    let settle: ReturnType<typeof setTimeout> | undefined;
+    let stop: (() => void) | undefined;
     const watch = new ResizeObserver(() => {
-      clearTimeout(settle);
-      settle = setTimeout(
-        () => keepDialogHeight(pathname, element.getBoundingClientRect().height),
-        SETTLE_MS,
+      stop?.();
+      stop = afterDelay(SETTLE, () =>
+        keepDialogHeight(pathname, element.getBoundingClientRect().height),
       );
     });
     watch.observe(element);
     return () => {
       watch.disconnect();
-      clearTimeout(settle);
+      stop?.();
     };
   }, [active, pathname, panel]);
 }

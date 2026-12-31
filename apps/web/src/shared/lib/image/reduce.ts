@@ -4,6 +4,8 @@
  * is done by a worker made for each photo (`reduce.worker.ts`), which is ended when the photo is done, or when it has had
  * `REDUCE_TIMEOUT_MS` and is not: a photo that is too much for the device does not hold the page or its memory.
  */
+import { Duration } from "effect";
+import { afterDelay } from "../../runtime/index.ts";
 import { photoErrorName, PhotoUnreadable } from "./jpeg.ts";
 import type { ReduceReply, ReduceRequest } from "./reduce.worker.ts";
 
@@ -12,8 +14,9 @@ export interface ReducedPhoto {
   readonly thumbnail: Blob;
 }
 
+const REDUCE_TIMEOUT = Duration.seconds(40);
 /** The longest a photo is given to be made small: past it the worker is ended, the person is told, and the rest of the photos go on. */
-export const REDUCE_TIMEOUT_MS = 40_000;
+export const REDUCE_TIMEOUT_MS = Duration.toMillis(REDUCE_TIMEOUT);
 
 /**
  * The two JPEGs of a picked file. A file that is not a picture, that is too large, or that cannot be made small enough, is `PhotoUnreadable` (with its `why`).
@@ -33,15 +36,13 @@ export const reducePhoto = (file: Blob, signal?: AbortSignal): Promise<ReducedPh
       }),
     );
   }
-  const timer = setTimeout(
-    () =>
-      reject(
-        new PhotoUnreadable("the photo took too long to make small", "size", {
-          stage: "timeout",
-          errorName: "TimeoutError",
-        }),
-      ),
-    REDUCE_TIMEOUT_MS,
+  const stopTimer = afterDelay(REDUCE_TIMEOUT, () =>
+    reject(
+      new PhotoUnreadable("the photo took too long to make small", "size", {
+        stage: "timeout",
+        errorName: "TimeoutError",
+      }),
+    ),
   );
   worker.onmessage = (event: MessageEvent<ReduceReply>) => {
     const reply = event.data;
@@ -61,7 +62,7 @@ export const reducePhoto = (file: Blob, signal?: AbortSignal): Promise<ReducedPh
   signal?.addEventListener("abort", stop, { once: true });
   worker.postMessage({ file } satisfies ReduceRequest);
   return promise.finally(() => {
-    clearTimeout(timer);
+    stopTimer();
     signal?.removeEventListener("abort", stop);
     worker.terminate();
   });

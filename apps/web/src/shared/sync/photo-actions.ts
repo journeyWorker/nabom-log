@@ -3,8 +3,10 @@
  * the photo is decides what there is to do, and that is judged as it is done (`shared/outbox/photo-erase.ts`): a photo
  * another window or a try on its own has dealt with meanwhile is left alone.
  */
+import { Effect } from "effect";
 import { useMemo } from "react";
 import type { WriteName } from "~/shared/api/index.ts";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import {
   clearUploadFailed,
@@ -90,42 +92,69 @@ export const usePhotoActionsOf = ({
         const day = row === undefined ? undefined : placeOfAttach(row)?.day;
         if (row?.id === undefined || day === undefined) return;
         const refused = row.id;
-        void keep("photos.attach", async (mine) => {
-          if (!(await resendRejected(mine, refused))) return;
-          goTogether(day, [id]);
-          send("photos.attach");
-        });
-      },
-      erase: (id) =>
-        keep("photos.slot", async (mine) => {
-          const taken = await erasePhoto(mine, id, within);
-          if (taken?.detach !== undefined) send("photos.detach");
-        }),
-      detach: async ({ id, day, order }) => {
-        let undo: (() => void) | undefined;
-        await keep("photos.detach", async (mine) => {
-          const { taken, detach } = await detachPhoto(mine, { id, day }, within);
-          if (detach !== undefined) send("photos.detach");
-          if (taken === undefined) {
-            trackWrite("photos.detach", { id, today: todayOf() });
-            undo = () =>
-              void write("photos.attach", {
-                id,
-                day,
-                today: todayOf(),
-                ...(order === undefined ? {} : { order }),
-              });
-            return;
-          }
-          undo = () =>
-            void keep("photos.attach", async (still) => {
-              await putBack(still, taken, within);
-              if (taken.attaches.length === 0) return;
+        void keep("photos.attach", (mine) =>
+          runBrowser(
+            Effect.gen(function* () {
+              if (!(yield* tryPromise(() => resendRejected(mine, refused)))) return;
               goTogether(day, [id]);
               send("photos.attach");
-            });
-        });
-        return undo;
+            }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+          ),
+        );
       },
+      erase: (id) =>
+        keep("photos.slot", (mine) =>
+          runBrowser(
+            Effect.gen(function* () {
+              const taken = yield* tryPromise(() => erasePhoto(mine, id, within));
+              if (taken?.detach !== undefined) send("photos.detach");
+            }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+          ),
+        ),
+      detach: ({ id, day, order }) =>
+        runBrowser(
+          Effect.gen(function* () {
+            let undo: (() => void) | undefined;
+            yield* tryPromise(() =>
+              keep("photos.detach", (mine) =>
+                runBrowser(
+                  Effect.gen(function* () {
+                    const { taken, detach } = yield* tryPromise(() =>
+                      detachPhoto(mine, { id, day }, within),
+                    );
+                    if (detach !== undefined) send("photos.detach");
+                    if (taken === undefined) {
+                      trackWrite("photos.detach", { id, today: todayOf() });
+                      undo = () =>
+                        void write("photos.attach", {
+                          id,
+                          day,
+                          today: todayOf(),
+                          ...(order === undefined ? {} : { order }),
+                        });
+                      return;
+                    }
+                    undo = () =>
+                      void keep("photos.attach", (still) =>
+                        runBrowser(
+                          Effect.gen(function* () {
+                            yield* tryPromise(() => putBack(still, taken, within));
+                            if (taken.attaches.length === 0) return;
+                            goTogether(day, [id]);
+                            send("photos.attach");
+                          }).pipe(
+                            Effect.catchTag("BrowserOperationError", (err) =>
+                              Effect.die(err.cause),
+                            ),
+                          ),
+                        ),
+                      );
+                  }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+                ),
+              ),
+            );
+            return undo;
+          }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+        ),
     };
   }, [owner, keep, send, write, makeAgain, within]);

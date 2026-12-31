@@ -6,6 +6,7 @@
  */
 import { ApiError, NetworkError, rememberError } from "../api/errors.ts";
 import { photoErrorName, PhotoUnreadable } from "../lib/image/jpeg.ts";
+import { randomUuid } from "../runtime/index.ts";
 import { Event } from "./events.ts";
 import { telemetry } from "./telemetry.ts";
 
@@ -29,7 +30,7 @@ export const reportPhotoFailure = (error: unknown, file?: Pick<Blob, "size" | "t
   } else {
     const photo = error instanceof PhotoUnreadable ? error : undefined;
     const failure = photo?.failure;
-    const clientFailureId = file === undefined ? undefined : crypto.randomUUID();
+    const clientFailureId = file === undefined ? undefined : randomUuid();
     if (clientFailureId !== undefined) {
       rememberError({
         code: `PHOTO_${(failure?.stage ?? "reduce").toUpperCase()}_FAILED`,

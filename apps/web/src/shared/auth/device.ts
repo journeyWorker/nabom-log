@@ -9,19 +9,26 @@
  *   `shared/api` calls before every request).
  */
 import type { Whoami } from "@nabom/contract";
-import { Result, Schema } from "effect";
+import { Effect, Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
 import { REQUEST_TIMEOUT_MS, withTimeout } from "../api/call.ts";
 import { whenIdle } from "../pwa/in-flight.ts";
 import { registerServiceWorker } from "../pwa/index.ts";
+import {
+  encodeJsonSync,
+  fetchEffect,
+  nowMillis,
+  runBrowser,
+  tryPromise,
+} from "../runtime/index.ts";
 import { reportHandled } from "../telemetry/index.ts";
 
 const VIEWER = "nabom.lastViewer";
 const LOGOUT_WAITING = "nabom.logoutWaiting";
+const LOGOUT_EVENT = "nabom:logout-waiting";
 
-const listeners = new Set<() => void>();
 const notify = (): void => {
-  for (const listener of listeners) listener();
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(LOGOUT_EVENT));
 };
 
 const read = (key: string): string | null => {
@@ -63,7 +70,7 @@ const draw = (id: string | undefined): void => {
 
 export const rememberViewer = (viewer: Whoami): void => {
   try {
-    localStorage.setItem(VIEWER, JSON.stringify(viewer));
+    localStorage.setItem(VIEWER, encodeJsonSync(viewer));
     draw(viewer.id);
   } catch {
     // failure-policy: the mark is what lets a closed app open with no connection; without it the next open asks the server
@@ -175,7 +182,7 @@ export const logoutWaiting = (): boolean => read(LOGOUT_WAITING) !== null;
 
 const setLogoutWaiting = (waiting: boolean): void => {
   try {
-    if (waiting) localStorage.setItem(LOGOUT_WAITING, String(Date.now()));
+    if (waiting) localStorage.setItem(LOGOUT_WAITING, String(nowMillis()));
     else localStorage.removeItem(LOGOUT_WAITING);
   } catch {
     // failure-policy: the sign-out is then only as waiting as the page that asked for it
@@ -184,10 +191,10 @@ const setLogoutWaiting = (waiting: boolean): void => {
 };
 
 const subscribe = (listener: () => void): (() => void) => {
-  listeners.add(listener);
+  window.addEventListener(LOGOUT_EVENT, listener);
   window.addEventListener("storage", listener);
   return () => {
-    listeners.delete(listener);
+    window.removeEventListener(LOGOUT_EVENT, listener);
     window.removeEventListener("storage", listener);
   };
 };
@@ -208,23 +215,36 @@ export const useLogoutWaiting = (): boolean =>
  * answer no longer than any request does (`REQUEST_TIMEOUT_MS`): every other request waits for this one, so one that is
  * never answered would hold them all.
  */
-const signOutOnServer = async (): Promise<boolean> => {
-  // the browser knows it has no connection: asking would only fail, and nothing else may leave in the meantime
-  if (!navigator.onLine) return false;
-  try {
-    const response = await withTimeout(REQUEST_TIMEOUT_MS, undefined, (signal) =>
-      fetch("/api/auth/sign-out", { method: "POST", credentials: "same-origin", signal }),
-    );
-    if (response.status >= 500) return false;
-    // the server's answer clears what the browser kept of the origin, the worker and the app's files with it: they are asked for again now, so the files are kept again while the next person signs in
-    registerServiceWorker();
-    return true;
-  } catch (error) {
-    // no connection or no answer in time: the sign-out waits and is asked again
-    reportHandled("sign-out", error, ["TypeError", "TimeoutError", "AbortError"]);
-    return false;
-  }
-};
+const signOutOnServer = (): Promise<boolean> =>
+  runBrowser(
+    Effect.gen(function* () {
+      // the browser knows it has no connection: asking would only fail, and nothing else may leave in the meantime
+      if (!navigator.onLine) return false;
+      const response = yield* tryPromise(() =>
+        withTimeout(REQUEST_TIMEOUT_MS, undefined, (signal) =>
+          runBrowser(
+            fetchEffect("/api/auth/sign-out", {
+              method: "POST",
+              credentials: "same-origin",
+              signal,
+            }).pipe(Effect.catchTag("BrowserFetchError", ({ cause }) => Effect.die(cause))),
+          ),
+        ),
+      );
+      if (response.status >= 500) return false;
+      // the server's answer clears what the browser kept of the origin, the worker and the app's files with it: they are asked for again now, so the files are kept again while the next person signs in
+      registerServiceWorker();
+      return true;
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) =>
+        Effect.sync(() => {
+          // no connection or no answer in time: the sign-out waits and is asked again
+          reportHandled("sign-out", cause, ["TypeError", "TimeoutError", "AbortError"]);
+          return false;
+        }),
+      ),
+    ),
+  );
 
 let settling: Promise<boolean> | undefined;
 
@@ -233,35 +253,52 @@ let settling: Promise<boolean> | undefined;
  * another account than the one this window draws (`viewerReplaced`). False while the server cannot be reached for the
  * sign-out, or once another account has the browser: the request that asked must not go.
  */
-export const settleLogout = async (): Promise<boolean> => {
-  if (logoutWaiting()) {
-    settling ??= signOutOnServer()
-      .then((done) => {
-        if (done) setLogoutWaiting(false);
-        return done;
-      })
-      .finally(() => {
-        settling = undefined;
-      });
-    if (!(await settling)) return false;
-  }
-  // asked last, after anything that was waited for: the request leaves right after this
-  return !viewerReplaced();
-};
+export const settleLogout = (): Promise<boolean> =>
+  runBrowser(
+    Effect.gen(function* () {
+      if (logoutWaiting()) {
+        const current = (settling ??= signOutOnServer()
+          .then((done) => {
+            if (done) setLogoutWaiting(false);
+            return done;
+          })
+          .finally(() => {
+            settling = undefined;
+          }));
+        const done = yield* tryPromise(() => current).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        );
+        if (!done) return false;
+      }
+      // asked last, after anything that was waited for: the request leaves right after this
+      return !viewerReplaced();
+    }),
+  );
 
 /**
  * Signs out on the server, now if it can be reached and when it can be if not. The wait is put down first, so no
  * other request goes out in between. `pending` is a sign-out the server has not heard yet. Pressed in a window another
  * account has taken over, the server is not asked and nothing is left waiting: the cookie is theirs.
  */
-export const startLogout = async (): Promise<"done" | "pending"> => {
-  if (viewerReplaced()) return "done";
-  asking = true;
-  setLogoutWaiting(true);
-  try {
-    return (await settleLogout()) ? "done" : "pending";
-  } finally {
-    asking = false;
-    notify();
-  }
-};
+export const startLogout = (): Promise<"done" | "pending"> =>
+  runBrowser(
+    Effect.gen(function* () {
+      if (viewerReplaced()) return "done" as const;
+      return yield* Effect.acquireUseRelease(
+        Effect.sync(() => {
+          asking = true;
+          setLogoutWaiting(true);
+        }),
+        () =>
+          tryPromise(() => settleLogout()).pipe(
+            Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+            Effect.map((done): "done" | "pending" => (done ? "done" : "pending")),
+          ),
+        () =>
+          Effect.sync(() => {
+            asking = false;
+            notify();
+          }),
+      );
+    }),
+  );

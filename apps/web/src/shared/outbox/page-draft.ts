@@ -10,7 +10,8 @@
  * typed until the device has it, the keeping is one piece of work handed to `hold` (`holdWhile`): a page that is drawn
  * again by itself waits for it, and what was typed is not cut by the reload (D82, code review 2026.12.04-1 arch-041-02).
  */
-import { Result, Schema } from "effect";
+import { Duration, Effect, Result, Schema } from "effect";
+import { afterDelay, runBrowser, tryPromise } from "../runtime/index.ts";
 import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 
 /** The device's rows of a draft: its text, under an owner and a key. */
@@ -24,7 +25,7 @@ export interface DraftStore {
 export type DraftFields = Readonly<Record<string, unknown>>;
 
 /** How long the typing rests before the draft is written. */
-export const PAGE_DRAFT_AFTER_MS = 400;
+export const PAGE_DRAFT_AFTER_MS = Duration.toMillis(Duration.millis(400));
 
 /** The key of the draft of a page; the `page:` in front keeps it apart from the day's `line:`, `diary:` and `memo:`. */
 export const pageDraftKey = (page: string): string => `page:${page}`;
@@ -63,7 +64,8 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   const encode = Schema.encodeUnknownResult(text);
   /* what the device is to hold when the timer runs: a text, `null` for none, `undefined` when nothing waits */
   let waiting: string | null | undefined;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancelTimer: (() => void) | undefined;
+  let generation = 0;
   let finished = false;
   /* the end of the work handed to `hold` for what waits and its write: called once the device has it */
   let held: (() => void) | undefined;
@@ -84,8 +86,9 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   };
 
   const write = (): void => {
-    clearTimeout(timer);
-    timer = undefined;
+    generation += 1;
+    cancelTimer?.();
+    cancelTimer = undefined;
     if (waiting === undefined) return;
     const next = waiting;
     waiting = undefined;
@@ -93,22 +96,24 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   };
 
   return {
-    load: async (initial) => {
-      let row: { readonly text: string } | undefined;
-      try {
-        row = await store.load(owner, key);
-      } catch (error) {
-        reportHandled("page-draft", error, STORE_GONE);
-        return undefined;
-      }
-      if (row === undefined) return undefined;
-      const read = decode(row.text);
-      const same = Result.isSuccess(read) && sameFields(encode(read.success), encode(initial));
-      if (Result.isSuccess(read) && !same) return read.success;
-      // failure-policy: a draft that is no draft stays on the device until the next one is written over it
-      void store.clear(owner, key).catch(() => undefined);
-      return undefined;
-    },
+    load: (initial) =>
+      runBrowser(
+        Effect.gen(function* () {
+          const row = yield* tryPromise(() => store.load(owner, key)).pipe(
+            Effect.catchTag("BrowserOperationError", (err) => {
+              reportHandled("page-draft", err.cause, STORE_GONE);
+              return Effect.succeed(undefined);
+            }),
+          );
+          if (row === undefined) return undefined;
+          const read = decode(row.text);
+          const same = Result.isSuccess(read) && sameFields(encode(read.success), encode(initial));
+          if (Result.isSuccess(read) && !same) return read.success;
+          // failure-policy: a draft that is no draft stays on the device until the next one is written over it
+          void store.clear(owner, key).catch(() => undefined);
+          return undefined;
+        }),
+      ),
     keep: (value, initial) => {
       if (finished) return;
       const now = encode(value);
@@ -116,15 +121,19 @@ export const createPageDraftKeeper = <T extends DraftFields>({
       if (Result.isFailure(now)) return;
       const first = encode(initial);
       waiting = sameFields(now, first) ? null : now.success;
-      clearTimeout(timer);
-      timer = setTimeout(write, delay);
+      cancelTimer?.();
+      const token = ++generation;
+      cancelTimer = afterDelay(Duration.millis(delay), () => {
+        if (token === generation) write();
+      });
       holding();
     },
     flush: write,
     drop: () => {
       finished = true;
-      clearTimeout(timer);
-      timer = undefined;
+      generation += 1;
+      cancelTimer?.();
+      cancelTimer = undefined;
       waiting = undefined;
       settle(store.clear(owner, key));
     },

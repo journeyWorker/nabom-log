@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
+import { monotonicMillis } from "~/shared/runtime/index.ts";
 import { Pressable } from "~/shared/ui/index.ts";
 import { Collapse, DURATIONS } from "~/shared/ui/motion/index.ts";
 import { lengthPx, toPx, toTime } from "../model/day-axis.ts";
@@ -73,12 +74,12 @@ export function EndGhost({
       return undefined;
     if (mark.getBoundingClientRect().top > scroller.getBoundingClientRect().bottom)
       return undefined;
-    const until = performance.now() + DURATIONS.base * 1000 + 100;
+    const until = monotonicMillis() + DURATIONS.base * 1000 + 100;
     let frame = 0;
     const keep = (): void => {
       const over = mark.getBoundingClientRect().top - place.getBoundingClientRect().top;
       if (over > 0.5) scroller.scrollTop += over;
-      if (performance.now() < until) frame = requestAnimationFrame(keep);
+      if (monotonicMillis() < until) frame = requestAnimationFrame(keep);
     };
     keep();
     return () => cancelAnimationFrame(frame);

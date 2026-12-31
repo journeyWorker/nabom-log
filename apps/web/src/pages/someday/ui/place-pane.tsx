@@ -1,5 +1,6 @@
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useRouter } from "@tanstack/react-router";
+import { Effect } from "effect";
 import { useMemo, useState } from "react";
 import {
   datedEntries,
@@ -15,6 +16,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatFullDate, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { minutesNow } from "~/shared/lib/day/index.ts";
 import { holdScreen } from "~/shared/lib/history/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { Button, ErrorState, PageShell, Skeleton, usePageBack } from "~/shared/ui/index.ts";
 import { useHeldItems } from "../model/use-held-items.ts";
 import { relationOf } from "../model/relation.ts";
@@ -85,26 +87,31 @@ function PlaceBody({
     if (items === undefined || index + 1 >= items.length) onFinished();
     else setIndex(index + 1);
   };
-  const putAt = async (span: Span | undefined): Promise<void> => {
-    if (item === undefined || items === undefined || waiting) return;
-    setWaiting(true);
-    /* asked before the write: after the last one the screen is left, but not one the person has gone to meanwhile */
-    const stayed = holdScreen(router.history);
-    const at =
-      span === undefined ? undefined : { start: toTime(span.start), end: toTime(span.end) };
-    try {
-      if (placed !== undefined) {
-        if (await put.move(placed.id, day, at)) setPlaced({ id: placed.id, day, span });
-        return;
-      }
-      const id = await put.place(item, day, at, from !== undefined);
-      if (id === undefined) return;
-      if (items.length === 1) setPlaced({ id, day, span });
-      else if (stayed()) advance();
-    } finally {
-      setWaiting(false);
-    }
-  };
+  const putAt = (span: Span | undefined): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (item === undefined || items === undefined || waiting) return;
+        setWaiting(true);
+        /* asked before the write: after the last one the screen is left, but not one the person has gone to meanwhile */
+        const stayed = holdScreen(router.history);
+        const at =
+          span === undefined ? undefined : { start: toTime(span.start), end: toTime(span.end) };
+        yield* Effect.ensuring(
+          Effect.gen(function* () {
+            if (placed !== undefined) {
+              if (yield* tryPromise(() => put.move(placed.id, day, at)))
+                setPlaced({ id: placed.id, day, span });
+              return;
+            }
+            const id = yield* tryPromise(() => put.place(item, day, at, from !== undefined));
+            if (id === undefined) return;
+            if (items.length === 1) setPlaced({ id, day, span });
+            else if (stayed()) advance();
+          }),
+          Effect.sync(() => setWaiting(false)),
+        );
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   const pending = ids.length > 0 && items === undefined;
   return (

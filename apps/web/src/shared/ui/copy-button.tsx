@@ -1,9 +1,11 @@
+import { Duration } from "effect";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { afterDelay } from "../runtime/index.ts";
 import { IconCheck, IconCopy } from "./art/index.ts";
 import { Button } from "./waiting-button.tsx";
 
 /** How long the button says it has copied before it is the copy button again (Avara's 2s). */
-const COPIED_MS = 2000;
+const COPIED = Duration.seconds(2);
 
 /**
  * Avara's `copy-button` on the app's button: the mark of a copy and its word; once the value is on the clipboard the
@@ -23,8 +25,8 @@ export function CopyButton({
   readonly onCopy?: (ok: boolean) => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const stop = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => stop.current?.(), []);
   return (
     <Button
       {...button}
@@ -38,8 +40,8 @@ export function CopyButton({
         void navigator.clipboard.writeText(value).then(
           () => {
             setCopied(true);
-            clearTimeout(timer.current);
-            timer.current = setTimeout(() => setCopied(false), COPIED_MS);
+            stop.current?.();
+            stop.current = afterDelay(COPIED, () => setCopied(false));
             onCopy?.(true);
           },
           // failure-policy: the clipboard refused; the caller says how to copy by hand

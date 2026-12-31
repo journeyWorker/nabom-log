@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Schema } from "effect";
+import { Effect, Schema } from "effect";
 import { download } from "~/shared/api/index.ts";
 import { NOTICES_FILE, type Notice } from "~/shared/pwa/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { groupNotices } from "./notices.ts";
 
-const readNotices: (text: string) => ReadonlyArray<Notice> = Schema.decodeUnknownSync(
+const readNotices = Schema.decodeUnknownEffect(
   Schema.fromJsonString(
     Schema.Array(
       Schema.Struct({
@@ -27,8 +28,15 @@ const readNotices: (text: string) => ReadonlyArray<Notice> = Schema.decodeUnknow
 export const useNotices = () => {
   const query = useQuery({
     queryKey: [NOTICES_FILE],
-    queryFn: async ({ signal }) =>
-      readNotices(await (await download(`/${NOTICES_FILE}`, signal)).text()),
+    queryFn: ({ signal }): Promise<ReadonlyArray<Notice>> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const response = yield* tryPromise(() => download(`/${NOTICES_FILE}`, signal));
+          const text = yield* tryPromise(() => response.text());
+          return yield* readNotices(text);
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+        { signal },
+      ),
     select: groupNotices,
     staleTime: 0,
   });

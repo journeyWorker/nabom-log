@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { TITLE_MAX } from "@nabom/domain";
 import { useId, useState } from "react";
@@ -5,6 +6,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { MemoField, placeAddress, useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { IconTrash } from "~/shared/ui/art/index.ts";
 import {
   Button,
@@ -53,7 +55,7 @@ function ItemLoader({ id }: { readonly id: string }) {
   /* the to-do stays on the page while it leaves: a placed or discarded one is no longer in the list, and the page is
      not "gone" for that. The read hands out new objects at every render, so a to-do is the same one when its fields are. */
   const [shown, setShown] = useState(item);
-  if (item !== undefined && JSON.stringify(item) !== JSON.stringify(shown)) setShown(item);
+  if (item !== undefined && encodeJsonSync(item) !== encodeJsonSync(shown)) setShown(item);
 
   const body = () => {
     if (shown !== undefined) return <Detail key={shown.id} item={shown} />;
@@ -105,17 +107,20 @@ function Detail({ item }: { readonly item: SomedayItem }) {
   const savable = changed && trimmed !== "";
   const { leave, ask } = useLeaveAsk({ changed });
 
-  const save = async (): Promise<void> => {
-    if (!savable || saving) return;
-    setSaving(true);
-    /* a write the device could not keep says so and leaves what was typed where it is */
-    if (!(await update(item.id, { title: trimmed, memo }))) {
-      setSaving(false);
-      return;
-    }
-    draft.discard();
-    leave();
-  };
+  const save = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (!savable || saving) return;
+        setSaving(true);
+        /* a write the device could not keep says so and leaves what was typed where it is */
+        if (!(yield* tryPromise(() => update(item.id, { title: trimmed, memo })))) {
+          setSaving(false);
+          return;
+        }
+        draft.discard();
+        leave();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   let body;
   if (!draft.ready) body = <LocalWait className="h-40 w-full" />;

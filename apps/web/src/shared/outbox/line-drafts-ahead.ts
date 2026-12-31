@@ -8,7 +8,8 @@
  * line or wipe them off after they were read: a line with no words read ahead waits for the device, and words read ahead
  * give way to the device's answer (`AddLine`), which is what is read ahead after it (code review 2026.12.04-4 arch-044-01).
  */
-import { Result, Schema } from "effect";
+import { Effect, Result, Schema } from "effect";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { openStore } from "./db.ts";
 import { pageDraftKey } from "./page-draft.ts";
 
@@ -27,24 +28,29 @@ const aheadOfOpen = (): Map<string, string> | undefined =>
  * Reads the words of every writing line the open store keeps. A store that cannot be read for them leaves none read
  * ahead: the lines take their words as the device answers each, and the opening of the app does not stop for it.
  */
-export const bringLineDraftsAhead = async (): Promise<void> => {
-  const open = openStore();
-  if (open === undefined) return;
-  try {
-    const rows = await open.store.drafts
-      .where("[owner+key]")
-      .between([open.owner, LINE_KEY], [open.owner, `${LINE_KEY}\uffff`])
-      .toArray();
-    const words = new Map<string, string>();
-    for (const row of rows) {
-      const read = decodeLine(row.text);
-      if (Result.isSuccess(read) && read.success.text !== "") words.set(row.key, read.success.text);
-    }
-    ahead = { owner: open.owner, words };
-  } catch {
-    // failure-policy: the words read ahead save a frame; without them each line is filled as the device answers it
-  }
-};
+export const bringLineDraftsAhead = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const open = openStore();
+      if (open === undefined) return;
+      const rows = yield* tryPromise(() =>
+        open.store.drafts
+          .where("[owner+key]")
+          .between([open.owner, LINE_KEY], [open.owner, `${LINE_KEY}\uffff`])
+          .toArray(),
+      );
+      const words = new Map<string, string>();
+      for (const row of rows) {
+        const read = decodeLine(row.text);
+        if (Result.isSuccess(read) && read.success.text !== "")
+          words.set(row.key, read.success.text);
+      }
+      ahead = { owner: open.owner, words };
+    }).pipe(
+      // failure-policy: the words read ahead save a frame; without them each line is filled as the device answers it
+      Effect.catchTag("BrowserOperationError", () => Effect.void),
+    ),
+  );
 
 /** Lets go of the words read ahead: the person signed out, their session ended, or another account is signed in. */
 export const forgetLineDraftsAhead = (): void => {

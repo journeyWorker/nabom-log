@@ -9,6 +9,8 @@
  * - the end: the server says the login is over (401) or the invite is gone (403). It is heard once, by whoever asked,
  *   whether a read, a write or the question of who is signed in; the device lets go of what was read for the person.
  */
+import { Effect } from "effect";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { ApiError, endsSession, UNSUPPORTED_CODE } from "./errors.ts";
 
 let gate: (() => Promise<void>) | undefined;
@@ -39,8 +41,14 @@ export const onUnsupported = (next: () => void): (() => void) => {
   };
 };
 
-export const beforeRequest = async (): Promise<void> => {
-  await gate?.();
+export const beforeRequest = (): Promise<void> => {
+  const current = gate;
+  if (current === undefined) return runBrowser(Effect.void);
+  return runBrowser(
+    tryPromise(() => current()).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+    ),
+  );
 };
 
 export const reportFailure = (error: ApiError): void => {

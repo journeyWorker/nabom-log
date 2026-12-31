@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { useEffect, useRef, useState } from "react";
 import {
   landingAt,
@@ -9,9 +10,10 @@ import {
   type Span,
 } from "~/entities/plan-item/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 
-/** A row held over a day of the month this long (ms) turns the hours to that day. */
-const DWELL_MS = 600;
+/** How long a row held over a day of the month takes to turn the hours to that day. */
+const DWELL = Duration.millis(600);
 
 /** What a row of a list is for the carry: its id (the to-do it names) and its title (what floats under the finger). */
 export interface Carried {
@@ -39,12 +41,12 @@ export function useCarry({
   const [ghost, setGhost] = useState<Span | undefined>(undefined);
   /* the day of the month the row is over: outlined, as the hour it would stand in is */
   const [overDay, setOverDay] = useState<LocalDate | undefined>(undefined);
-  const dwell = useRef<{ day: LocalDate; timer: number } | undefined>(undefined);
+  const dwell = useRef<{ day: LocalDate; cancel: () => void } | undefined>(undefined);
   const latest = useRef({ day, onDay });
   useEffect(() => {
     latest.current = { day, onDay };
   });
-  useEffect(() => () => window.clearTimeout(dwell.current?.timer), []);
+  useEffect(() => () => dwell.current?.cancel(), []);
 
   const outside = useCarryOut<Carried>({
     onFloat: (next) => {
@@ -57,13 +59,13 @@ export function useCarry({
       const over = landing?.kind === "day" ? landing.day : undefined;
       setOverDay(over);
       if (over === dwell.current?.day) return;
-      window.clearTimeout(dwell.current?.timer);
+      dwell.current?.cancel();
       dwell.current =
         over === undefined || over === latest.current.day
           ? undefined
           : {
               day: over,
-              timer: window.setTimeout(() => latest.current.onDay(over), DWELL_MS),
+              cancel: afterDelay(DWELL, () => latest.current.onDay(over)),
             };
     },
     onDrop: (carried, point) => {

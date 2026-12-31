@@ -1,7 +1,9 @@
 import type { RoutineColor } from "@nabom/domain";
+import { Duration } from "effect";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { KIND_CHIP, KindCircle } from "~/entities/plan-item/index.ts";
 import { AcornSticker } from "~/shared/ui/art/index.ts";
 import { StickerStick, tiltOf } from "~/shared/ui/motion/index.ts";
@@ -21,9 +23,8 @@ function LandingSticker({
 }) {
   const [waiting, setWaiting] = useState(delay !== undefined);
   useEffect(() => {
-    if (delay === undefined) return;
-    const timer = setTimeout(() => setWaiting(false), delay);
-    return () => clearTimeout(timer);
+    if (delay === undefined) return undefined;
+    return afterDelay(Duration.millis(delay), () => setWaiting(false));
   }, [delay]);
   return (
     <KindCircle

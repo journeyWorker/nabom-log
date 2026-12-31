@@ -1,3 +1,6 @@
+import { Duration } from "effect";
+import { afterDelay } from "../runtime/index.ts";
+
 /**
  * When the outbox's sync tries again. There is one timer: however many calls found the server out of reach at once
  * (every press that wrote, the connection coming back, the app showing again, each waits on the same flush), the next
@@ -25,21 +28,24 @@ export const createRetrySchedule = ({
   readonly longest: number;
 }): RetrySchedule => {
   let run: () => void = () => undefined;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancelTimer: (() => void) | undefined;
+  let generation = 0;
   let wait = first;
   const arm = (ms: number): void => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      timer = undefined;
+    cancelTimer?.();
+    const token = ++generation;
+    cancelTimer = afterDelay(Duration.millis(ms), () => {
+      if (token !== generation) return;
+      cancelTimer = undefined;
       run();
-    }, ms);
+    });
   };
   return {
     onDue: (next) => {
       run = next;
     },
     backoff: () => {
-      if (timer !== undefined) return;
+      if (cancelTimer !== undefined) return;
       arm(wait);
       wait = Math.min(wait * 2, longest);
     },
@@ -48,8 +54,9 @@ export const createRetrySchedule = ({
       wait = first;
     },
     cancel: () => {
-      clearTimeout(timer);
-      timer = undefined;
+      generation += 1;
+      cancelTimer?.();
+      cancelTimer = undefined;
     },
   };
 };

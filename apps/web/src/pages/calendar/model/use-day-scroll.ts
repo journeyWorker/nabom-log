@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import {
   useCallback,
   useEffect,
@@ -17,6 +18,7 @@ import {
   type DayPlace,
 } from "~/shared/lib/day-place.ts";
 import type { DayView } from "~/shared/prefs/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { AXIS_TOP_ROOM, LABEL_LEAD, PASSED_LINE_PX } from "~/entities/plan-item/index.ts";
 import { DURATIONS, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { AXIS, anchorIn, topAt, topIn } from "./day-anchor.ts";
@@ -87,7 +89,7 @@ const focusIn = (band: HTMLElement): void =>
   band.querySelector<HTMLElement>("a[href], button:not(:disabled)")?.focus({ preventScroll: true });
 
 /** How long the scroll has stood before what is first in it is looked for. */
-const STANDS_MS = 120;
+const STANDS = Duration.millis(120);
 
 /**
  * The scroll of a day. In the list (`목록`, D100) it opens at the head. In the timetable the band and the axis are one
@@ -148,7 +150,7 @@ export function useDayScroll({
   const seen = useRef<string | undefined>(undefined);
   const touched = useRef(false);
   const opensAtBand = useRef(head);
-  const stands = useRef<number | undefined>(undefined);
+  const stands = useRef<(() => void) | undefined>(undefined);
   /* the day whose line of photos was asked for before it was put in its place */
   const askedPhotos = useRef<LocalDate | undefined>(undefined);
   /* the view pressed in the head: how much of the head had gone by then */
@@ -177,13 +179,13 @@ export function useDayScroll({
     const holds = (room.current?.offsetHeight ?? 0) > 0;
     const place = { top: element.scrollTop, fold, holds, within: arrangement, over: above };
     leaveDayAt(at, { ...place, anchor: placeOfDay(at)?.anchor });
-    window.clearTimeout(stands.current);
-    stands.current = window.setTimeout(() => {
+    stands.current?.();
+    stands.current = afterDelay(STANDS, () => {
       if (box.current === element && element.clientHeight > 0)
         leaveDayAt(at, { ...place, anchor: anchorIn(element, fold) });
-    }, STANDS_MS);
+    });
   };
-  useEffect(() => () => window.clearTimeout(stands.current), []);
+  useEffect(() => () => stands.current?.(), []);
 
   /* what stands over the rows grew: what is wholly over the top (and the band as the day opens) is taken off the scroll */
   const kept = useKeptHeights((what, by) => {

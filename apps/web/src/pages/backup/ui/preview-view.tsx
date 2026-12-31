@@ -1,3 +1,4 @@
+import { DateTime } from "effect";
 import { useId, useState } from "react";
 import type { Import } from "~/shared/api/index.ts";
 import { m, type Say, type SayCount } from "~/shared/i18n/index.ts";
@@ -77,7 +78,9 @@ export function PreviewView({
   const meta = (
     <>
       <p className="text-label text-muted-foreground">
-        {m.backup_import_exported_at({ when: whenOf(new Date(preview.exportedAt)) })}
+        {m.backup_import_exported_at({
+          when: whenOf(DateTime.toDateUtc(DateTime.makeUnsafe(preview.exportedAt))),
+        })}
       </p>
       {preview.range !== undefined && (
         <p className="tabular text-label text-muted-foreground">

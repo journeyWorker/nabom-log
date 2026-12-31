@@ -1,4 +1,5 @@
 import { useSearch } from "@tanstack/react-router";
+import { Effect } from "effect";
 import { useId, useState } from "react";
 import { useScheduleActions } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -6,6 +7,7 @@ import { anHourAfter, formatClock, type ClockTime } from "~/shared/lib/clock.ts"
 import { formatShortWeekday } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Button,
   DraftNote,
@@ -97,59 +99,68 @@ function EventForm() {
     const trimmed = title.trim();
     const ready = trimmed !== "" && days !== undefined;
 
-    const make = async (): Promise<void> => {
-      if (days === undefined || waiting) return;
-      if (trimmed === "") return;
-      setWaiting(true);
-      const timed =
-        start === ""
-          ? undefined
-          : ({ kind: "timed", start, ...(end === "" ? {} : { end }) } as const);
-      let kept: boolean;
-      /* the id is the screen's own, so the line after the write can take it back */
-      const id = newId(repeat !== "none" && !stretch ? "ser" : "itm");
-      if (stretch) {
-        kept = await add({
-          id,
-          title: trimmed,
-          category: "anniversary",
-          on: days.from,
-          when: { kind: "span", to: days.to },
-        });
-      } else if (repeat !== "none") {
-        kept = await addSeries({
-          id,
-          title: trimmed,
-          category: "anniversary",
-          start: days.from,
-          rrule: rruleOf(repeat, days.from),
-          ...(timed === undefined ? {} : { when: timed }),
-        });
-      } else {
-        kept = await add({
-          id,
-          title: trimmed,
-          category: "anniversary",
-          on: days.from,
-          ...(timed === undefined ? {} : { when: timed }),
-        });
-      }
-      setWaiting(false);
-      if (!kept) return;
-      draft.discard();
-      const when = stretch ? daysLine(days) : formatShortWeekday(days.from);
-      const series = repeat !== "none" && !stretch;
-      showToast({
-        message: m.someday_wrote_toast({
-          when: series ? `${REPEAT_NAMES[repeat]()} ${when}` : when,
-        }),
-        action: {
-          label: m.common_undo(),
-          onClick: () => void (series ? removeSeries(id, "all") : remove(id)),
-        },
-      });
-      leave();
-    };
+    const make = (): Promise<void> =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (days === undefined || waiting) return;
+          if (trimmed === "") return;
+          setWaiting(true);
+          const timed =
+            start === ""
+              ? undefined
+              : ({ kind: "timed", start, ...(end === "" ? {} : { end }) } as const);
+          let kept: boolean;
+          /* the id is the screen's own, so the line after the write can take it back */
+          const id = newId(repeat !== "none" && !stretch ? "ser" : "itm");
+          if (stretch) {
+            kept = yield* tryPromise(() =>
+              add({
+                id,
+                title: trimmed,
+                category: "anniversary",
+                on: days.from,
+                when: { kind: "span", to: days.to },
+              }),
+            );
+          } else if (repeat !== "none") {
+            kept = yield* tryPromise(() =>
+              addSeries({
+                id,
+                title: trimmed,
+                category: "anniversary",
+                start: days.from,
+                rrule: rruleOf(repeat, days.from),
+                ...(timed === undefined ? {} : { when: timed }),
+              }),
+            );
+          } else {
+            kept = yield* tryPromise(() =>
+              add({
+                id,
+                title: trimmed,
+                category: "anniversary",
+                on: days.from,
+                ...(timed === undefined ? {} : { when: timed }),
+              }),
+            );
+          }
+          setWaiting(false);
+          if (!kept) return;
+          draft.discard();
+          const when = stretch ? daysLine(days) : formatShortWeekday(days.from);
+          const series = repeat !== "none" && !stretch;
+          showToast({
+            message: m.someday_wrote_toast({
+              when: series ? `${REPEAT_NAMES[repeat]()} ${when}` : when,
+            }),
+            action: {
+              label: m.common_undo(),
+              onClick: () => void (series ? removeSeries(id, "all") : remove(id)),
+            },
+          });
+          leave();
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      );
 
     body = (
       <form

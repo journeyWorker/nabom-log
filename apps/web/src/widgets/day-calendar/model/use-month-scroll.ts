@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import {
   useCallback,
   useEffect,
@@ -10,6 +11,7 @@ import {
   type WheelEvent,
 } from "react";
 import { monthOf, todayOf, type LocalDate, type YearMonth } from "~/shared/lib/dates.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { TILE_GAP } from "~/shared/ui/index.ts";
 import {
   LABEL_PX,
@@ -36,7 +38,7 @@ export const TILE_FLOOR = 96;
 export const PICK_TILE = 72;
 export const PICK_WINDOW = 380;
 /** The scroll has stopped when it has not moved for this long: only then are the months in the window asked of the server. */
-const SETTLED_MS = 160;
+const SETTLED = Duration.millis(160);
 /** A horizontal move past this many px turns the month. */
 const SWIPE = 56;
 /** A month this near to the one in the window is slid to; one that is farther is gone to at once. */
@@ -140,22 +142,22 @@ export function useMonthScroll({
   const [span, setSpan] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const [reading, setReading] = useState(() => rangeAt(strip, openTop, viewHeight, buffer));
   const readingRef = useRef(reading);
-  const settling = useRef<number | undefined>(undefined);
+  const settling = useRef<(() => void) | undefined>(undefined);
   /* a move to a month that is on its way: `stop` ends it where it is */
   const moving = useRef<{ readonly slides: boolean; readonly stop: () => void } | undefined>(
     undefined,
   );
   useEffect(
     () => () => {
-      window.clearTimeout(settling.current);
+      settling.current?.();
       moving.current?.stop();
     },
     [],
   );
   /* the months drawn when the scroll has not moved for a moment are the months that are read: a fling that crosses a year asks for the months it ends on, and one that is scrolled slowly finds the next month read already */
   const settle = useCallback((): void => {
-    window.clearTimeout(settling.current);
-    settling.current = window.setTimeout(() => {
+    settling.current?.();
+    settling.current = afterDelay(SETTLED, () => {
       const element = scroller.current;
       if (element === null || moving.current !== undefined) return;
       const next = rangeAt(
@@ -167,7 +169,7 @@ export function useMonthScroll({
       if (next.first === readingRef.current.first && next.last === readingRef.current.last) return;
       readingRef.current = next;
       setReading(next);
-    }, SETTLED_MS);
+    });
   }, []);
   const [visible, setVisible] = useState(start);
   const visibleRef = useRef(start);
@@ -216,7 +218,7 @@ export function useMonthScroll({
       const element = scroller.current;
       if (element === null) return;
       moving.current?.stop();
-      window.clearTimeout(settling.current);
+      settling.current?.();
       const there = rangeAt(stripRef.current, top, heightRef.current, heightRef.current / 2);
       if (slides) {
         /* every month on the way is drawn once, before it moves */

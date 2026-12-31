@@ -1,4 +1,5 @@
 import { spanDays } from "@nabom/domain";
+import { Effect } from "effect";
 import { useId, useMemo, useState } from "react";
 import {
   CategoryPicker,
@@ -13,6 +14,7 @@ import { addDays, formatFullDate, todayOf, type LocalDate } from "~/shared/lib/d
 import { minutesNow } from "~/shared/lib/day/index.ts";
 import { Fade, tiltOf } from "~/shared/ui/motion/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   BottomSheet,
   Button,
@@ -112,20 +114,27 @@ export function ScheduleEditor({
     });
   };
 
-  const save = async (): Promise<void> => {
-    if (!savable || saving) return;
-    /* the button waits while the device keeps the write, and the form with it (`Button pending`, `lib/form-lock.ts`) */
-    setSaving(true);
-    /* a write the device could not keep (its storage is full) says so and leaves what was typed where it is */
-    const kept =
-      entry.ref.kind === "item" && (await actions.update(entry.ref.id, changeOf(fields, first)));
-    if (!kept) {
-      setSaving(false);
-      return;
-    }
-    draft.discard();
-    leave();
-  };
+  const save = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (!savable || saving) return;
+        /* the button waits while the device keeps the write, and the form with it (`Button pending`, `lib/form-lock.ts`) */
+        setSaving(true);
+        /* a write the device could not keep (its storage is full) says so and leaves what was typed where it is */
+        const { ref } = entry;
+        let kept = false;
+        if (ref.kind === "item") {
+          const { id } = ref;
+          kept = yield* tryPromise(() => actions.update(id, changeOf(fields, first)));
+        }
+        if (!kept) {
+          setSaving(false);
+          return;
+        }
+        draft.discard();
+        leave();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   let body;
   if (!draft.ready) body = <LocalWait className="h-40 w-full" />;
@@ -245,23 +254,34 @@ export function ScheduleEditor({
         <DeferSheet
           target={deferring ? { title: entry.title, on: entry.on } : undefined}
           onClose={() => setDeferring(false)}
-          onChoose={async (to) => {
-            setDeferring(false);
-            if (!(await actions.postpone(entry, to))) return;
-            draft.discard();
-            leave();
-          }}
+          onChoose={(to) =>
+            void runBrowser(
+              Effect.gen(function* () {
+                setDeferring(false);
+                if (!(yield* tryPromise(() => actions.postpone(entry, to)))) return;
+                draft.discard();
+                leave();
+              }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+            )
+          }
         />
         <DeleteDialogs
           entry={entry}
           childCount={kids.items?.filter((item) => item.placement.kind === "someday").length ?? 0}
           open={asking}
           onOpenChange={setAsking}
-          onDelete={async () => {
-            if (entry.ref.kind !== "item" || !(await actions.remove(entry.ref.id))) return;
-            draft.discard();
-            leave();
-          }}
+          onDelete={() =>
+            runBrowser(
+              Effect.gen(function* () {
+                const { ref } = entry;
+                if (ref.kind !== "item") return;
+                const { id } = ref;
+                if (!(yield* tryPromise(() => actions.remove(id)))) return;
+                draft.discard();
+                leave();
+              }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+            )
+          }
         />
         {ask}
       </>

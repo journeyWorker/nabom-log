@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
 import {
   callAll,
@@ -18,7 +19,7 @@ export const HOLIDAYS_INPUT: ListInput = {
 };
 
 /** They hardly ever change, and what a month needs of them is in the read already: it is read again after this long. */
-const HOLIDAYS_FRESH_MS = 6 * 60 * 60 * 1000;
+const HOLIDAYS_FRESH = Duration.hours(6);
 
 const NONE: ReadonlyMap<LocalDate, string> = new Map();
 
@@ -35,7 +36,7 @@ export const useHolidays = (
     queryKey: queryKeyOf(holidaysList, HOLIDAYS_INPUT),
     queryFn: ({ signal }) => callAll(holidaysList, HOLIDAYS_INPUT, signal),
     placeholderData: (previous: Page<Holiday> | undefined) => previous,
-    staleTime: HOLIDAYS_FRESH_MS,
+    staleTime: Duration.toMillis(HOLIDAYS_FRESH),
     enabled: options.enabled ?? true,
     select: (page) => page.items,
   });

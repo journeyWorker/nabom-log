@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -16,6 +17,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { formatClockRange } from "~/shared/lib/clock.ts";
 import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
 import { openDayAnew } from "~/shared/lib/day-place.ts";
+import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { IconTrash } from "~/shared/ui/art/index.ts";
 import {
   Button,
@@ -87,7 +89,7 @@ function EntryLoader({
   /* the row stays on the page while it leaves: a deleted row is no longer in the read, and the page is not "gone" for that.
      The read hands out new objects at every render, so a row is the same row when its fields are the same. */
   const [shown, setShown] = useState(entry);
-  if (entry !== undefined && JSON.stringify(entry) !== JSON.stringify(shown)) setShown(entry);
+  if (entry !== undefined && encodeJsonSync(entry) !== encodeJsonSync(shown)) setShown(entry);
   const end = shown === undefined ? undefined : chainEndOf(result.snapshot, shown);
 
   return (
@@ -201,9 +203,13 @@ function FixedEntry({
         <Button
           variant="outline"
           size="touch"
-          onClick={async () => {
-            if (await actions.cancelPostpone(entry)) leave();
-          }}
+          onClick={() =>
+            void runBrowser(
+              Effect.gen(function* () {
+                if (yield* tryPromise(() => actions.cancelPostpone(entry))) leave();
+              }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+            )
+          }
         >
           {m.day_cancel_postpone()}
         </Button>
@@ -241,25 +247,39 @@ function FixedEntry({
       <DeferSheet
         target={deferring ? { title: entry.title, on: entry.on } : undefined}
         onClose={() => setDeferring(false)}
-        onChoose={async (to) => {
-          setDeferring(false);
-          if (!(await actions.postpone(entry, to))) return;
-          leave();
-        }}
+        onChoose={(to) =>
+          void runBrowser(
+            Effect.gen(function* () {
+              setDeferring(false);
+              if (!(yield* tryPromise(() => actions.postpone(entry, to)))) return;
+              leave();
+            }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+          )
+        }
       />
       <DeleteDialogs
         entry={entry}
         open={asking}
         onOpenChange={setAsking}
-        onDelete={async (scope) => {
-          const removed = await (scope === "series" && entry.ref.kind === "occurrence"
-            ? actions.removeSeries(entry.ref.seriesId)
-            : scope === "thisOnly"
-              ? actions.excludeOccurrence(entry)
-              : entry.ref.kind === "item" && actions.remove(entry.ref.id));
-          if (!removed) return;
-          leave();
-        }}
+        onDelete={(scope) =>
+          runBrowser(
+            Effect.gen(function* () {
+              const { ref } = entry;
+              let removed = false;
+              if (scope === "series" && ref.kind === "occurrence") {
+                const { seriesId } = ref;
+                removed = yield* tryPromise(() => actions.removeSeries(seriesId));
+              } else if (scope === "thisOnly") {
+                removed = yield* tryPromise(() => actions.excludeOccurrence(entry));
+              } else if (ref.kind === "item") {
+                const { id } = ref;
+                removed = yield* tryPromise(() => actions.remove(id));
+              }
+              if (!removed) return;
+              leave();
+            }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+          )
+        }
       />
     </>
   );

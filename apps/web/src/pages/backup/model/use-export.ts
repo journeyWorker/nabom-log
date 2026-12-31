@@ -1,6 +1,6 @@
 import { Export } from "@nabom/contract";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Schema } from "effect";
+import { DateTime, Duration, Effect, Schema } from "effect";
 import { useState } from "react";
 import {
   ApiError,
@@ -19,6 +19,12 @@ import { saveFile } from "~/shared/lib/save-file.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { usePendingPhotos } from "~/shared/outbox/index.ts";
+import {
+  BrowserOperationError,
+  nowMillis,
+  runBrowser,
+  tryPromise,
+} from "~/shared/runtime/index.ts";
 import { reportRequestFailure } from "./failures.ts";
 import { putAnswer } from "./put-answer.ts";
 import { useStoredId } from "./stored-id.ts";
@@ -26,7 +32,7 @@ import { usePhotoPack } from "./use-photo-pack.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** How often a pending export is asked about again. */
-const POLL_MS = 2000;
+const POLL = Duration.seconds(2);
 
 /** What the export screen shows: nothing asked for yet, one being made, one that can be received, or why there is none. */
 export type ExportView =
@@ -70,7 +76,8 @@ export const useExport = () => {
     staleTime: 0,
     refetchOnMount: "always",
     queryFn: ({ signal }) => call(exportsGet, { id: id ?? "" }, signal),
-    refetchInterval: (each) => (each.state.data?.state === "pending" ? POLL_MS : false),
+    refetchInterval: (each) =>
+      each.state.data?.state === "pending" ? Duration.toMillis(POLL) : false,
     retry: false,
   });
   const gone = query.error instanceof ApiError && query.error.code === "EXPORT_NOT_FOUND";
@@ -85,29 +92,42 @@ export const useExport = () => {
   })();
 
   const request = (): Promise<unknown> =>
-    once("request", async () => {
-      const next = newId("exp");
-      setRequesting(true);
-      setRequestError(false);
-      try {
-        const created = await send(DATA_WRITES["exports.create"], { id: next }, uuidv7());
-        telemetry.track(Event.ExportRequested, {});
-        putAnswer(client, ["exports.get", next], decodeExport(created));
-        keep(next);
-        setReceiveError(false);
-        setReceived(new Set());
-      } catch (error) {
-        reportRequestFailure("export-request", error);
-        setRequestError(true);
-      } finally {
-        setRequesting(false);
-      }
-    });
+    once("request", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          const next = newId("exp");
+          setRequesting(true);
+          setRequestError(false);
+          yield* Effect.ensuring(
+            Effect.gen(function* () {
+              const created = yield* tryPromise(() =>
+                send(DATA_WRITES["exports.create"], { id: next }, uuidv7()),
+              );
+              telemetry.track(Event.ExportRequested, {});
+              putAnswer(client, ["exports.get", next], decodeExport(created));
+              keep(next);
+              setReceiveError(false);
+              setReceived(new Set());
+            }).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                Effect.sync(() => {
+                  reportRequestFailure("export-request", cause);
+                  setRequestError(true);
+                }),
+              ),
+            ),
+            Effect.sync(() => {
+              setRequesting(false);
+            }),
+          );
+        }),
+      ),
+    );
 
   /* nothing is received before the export is read, so what stands in for its time until then is never seen */
-  const [openedAt] = useState(() => Date.now());
+  const [openedAt] = useState(() => nowMillis());
   const createdAt = made?.createdAt ?? openedAt;
-  const day = dateOf(new Date(createdAt));
+  const day = dateOf(DateTime.toDateUtc(DateTime.makeUnsafe(createdAt)));
   const expired = () => void query.refetch();
   const photos = usePhotoPack({
     exportId: id ?? "",
@@ -117,22 +137,38 @@ export const useExport = () => {
   });
 
   const receive = (file: ExportFile): Promise<unknown> =>
-    once(`receive:${file}`, async () => {
-      if (id === undefined) return;
-      setReceiving(file);
-      setReceiveError(false);
-      setReceived((was) => new Set([...was].filter((each) => each !== file)));
-      try {
-        const name = file === "someday" ? `nabom-log-someday-${day}` : `nabom-log-${day}`;
-        saveFile(await download(exportFilePath(id, file)), `${name}.${EXTENSIONS[file]}`);
-        setReceived((was) => new Set([...was, file]));
-      } catch (error) {
-        if (error instanceof ApiError && error.code === "EXPORT_NOT_FOUND") expired();
-        else setReceiveError(true);
-      } finally {
-        setReceiving(undefined);
-      }
-    });
+    once(`receive:${file}`, () =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (id === undefined) return;
+          const exportId = id;
+          setReceiving(file);
+          setReceiveError(false);
+          setReceived((was) => new Set([...was].filter((each) => each !== file)));
+          yield* Effect.ensuring(
+            Effect.gen(function* () {
+              const name = file === "someday" ? `nabom-log-someday-${day}` : `nabom-log-${day}`;
+              const blob = yield* tryPromise(() => download(exportFilePath(exportId, file)));
+              yield* Effect.try({
+                try: () => saveFile(blob, `${name}.${EXTENSIONS[file]}`),
+                catch: (cause) => new BrowserOperationError({ cause }),
+              });
+              setReceived((was) => new Set([...was, file]));
+            }).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                Effect.sync(() => {
+                  if (cause instanceof ApiError && cause.code === "EXPORT_NOT_FOUND") expired();
+                  else setReceiveError(true);
+                }),
+              ),
+            ),
+            Effect.sync(() => {
+              setReceiving(undefined);
+            }),
+          );
+        }),
+      ),
+    );
 
   return {
     view,

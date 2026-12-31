@@ -13,6 +13,7 @@
  * Another window of the device that signs the person out ends this window's session too, and one that signs a person in
  * takes this window, if it is at the login, on to where a signed-in person goes.
  */
+import { Effect } from "effect";
 import {
   NetworkError,
   onSessionEnd,
@@ -21,6 +22,7 @@ import {
   REVOKED_CODE,
 } from "~/shared/api/index.ts";
 import { updateNow } from "~/shared/pwa/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   lapseSession,
   onViewerForgotten,
@@ -36,9 +38,16 @@ import { queryClient } from "./query-client.ts";
 import { router } from "./router.tsx";
 
 export const startSession = (): (() => void) => {
-  const stopGate = gateRequests(async () => {
-    if (!(await settleLogout())) throw new NetworkError();
-  });
+  const stopGate = gateRequests(() =>
+    runBrowser(
+      Effect.gen(function* () {
+        const settled = yield* tryPromise(() => settleLogout()).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        );
+        if (!settled) return yield* Effect.fail(new NetworkError());
+      }),
+    ),
+  );
   const endSession = (revoked: boolean): void => {
     telemetry.track(Event.UserSessionEnded, { end_reason: revoked ? "revoked" : "expired" });
     telemetry.reset();

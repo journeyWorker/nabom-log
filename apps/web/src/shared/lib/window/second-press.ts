@@ -19,8 +19,10 @@
  * Android counts to 3 and starts over, only on a page it does not zoom by a double tap).
  */
 
+import { Duration } from "effect";
+
 /** From one press let go to the next going down: within this they are one gesture (Android's double tap is 300ms, WebKit's 350ms). */
-const FOLLOWS_MS = 350;
+const FOLLOWS = Duration.millis(350);
 /** How far a finger that presses one spot twice lands from itself: about half of a 44px target. */
 const SPOT_PX = 24;
 /** What takes a press. */
@@ -83,7 +85,7 @@ export function installSecondPressGuard(): () => void {
     const on = target.closest(PRESSABLE) ?? target;
     if (
       last !== undefined &&
-      at - last.at <= FOLLOWS_MS &&
+      at - last.at <= Duration.toMillis(FOLLOWS) &&
       Math.hypot(x - last.x, y - last.y) <= SPOT_PX &&
       !last.there.has(on) &&
       /* the one before moved the screen */

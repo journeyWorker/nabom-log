@@ -4,12 +4,14 @@
  * `되돌리기`; one that is on a day already is changed in place. A plan that was put is moved again with `move`, by the id
  * `place` gave. The words that say where it went are said once, here.
  */
+import { Effect } from "effect";
 import { useMemo } from "react";
 import type { PlanItem } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock } from "~/shared/lib/clock.ts";
 import { formatShortWeekday, type LocalDate } from "~/shared/lib/dates.ts";
 import { newId } from "~/shared/lib/ids.ts";
+import { type BrowserOperationError, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { useScheduleActions } from "./use-schedule-actions.ts";
@@ -48,41 +50,45 @@ export const usePutOnDay = (): PutOnDay => {
   return useMemo(() => {
     const whenOf = (at: PutAt | undefined) =>
       at === undefined ? ({ kind: "allDay" } as const) : ({ kind: "timed", ...at } as const);
-    const move = async (id: string, day: LocalDate, at: PutAt | undefined): Promise<boolean> => {
-      const sent = await actions.update(id, { on: day, when: whenOf(at) });
-      if (sent) showToast({ message: m.plan_put_toast({ at: placedAt(day, at?.start) }) });
-      return sent;
-    };
-    const place = async (
-      item: PlanItem,
-      day: LocalDate,
-      at: PutAt | undefined,
-      moved = false,
-    ): Promise<string | undefined> => {
-      /* a plan on a day is changed in place, unless it is moved to another day (`moved`): that leaves its `→ 날짜` where it was */
-      const carried = item.placement.kind === "someday" || (moved && item.placement.on !== day);
-      if (!carried) return (await move(item.id, day, at)) ? item.id : undefined;
-      const id = newId("itm");
-      const sent = await actions.promote(item.id, day, {
-        quiet: true,
-        newId: id,
-        seen: item,
-        ...(at === undefined ? {} : { when: { kind: "timed", ...at } }),
+    const run = <A>(effect: Effect.Effect<A, BrowserOperationError>): Promise<A> =>
+      runBrowser(
+        effect.pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      );
+    const moveEffect = (id: string, day: LocalDate, at: PutAt | undefined) =>
+      Effect.gen(function* () {
+        const sent = yield* tryPromise(() => actions.update(id, { on: day, when: whenOf(at) }));
+        if (sent) showToast({ message: m.plan_put_toast({ at: placedAt(day, at?.start) }) });
+        return sent;
       });
-      if (!sent) return undefined;
-      showToast({
-        message: m.plan_put_toast({ at: placedAt(day, at?.start) }),
-        action: {
-          label: m.common_undo(),
-          onClick: () => void write("plan-items.revert-move", { id: item.id, correction: true }),
-        },
+    const placeEffect = (item: PlanItem, day: LocalDate, at: PutAt | undefined, moved = false) =>
+      Effect.gen(function* () {
+        /* a plan on a day is changed in place, unless it is moved to another day (`moved`): that leaves its `→ 날짜` where it was */
+        const carried = item.placement.kind === "someday" || (moved && item.placement.on !== day);
+        if (!carried) return (yield* moveEffect(item.id, day, at)) ? item.id : undefined;
+        const id = newId("itm");
+        const sent = yield* tryPromise(() =>
+          actions.promote(item.id, day, {
+            quiet: true,
+            newId: id,
+            seen: item,
+            ...(at === undefined ? {} : { when: { kind: "timed", ...at } }),
+          }),
+        );
+        if (!sent) return undefined;
+        showToast({
+          message: m.plan_put_toast({ at: placedAt(day, at?.start) }),
+          action: {
+            label: m.common_undo(),
+            onClick: () => void write("plan-items.revert-move", { id: item.id, correction: true }),
+          },
+        });
+        return id;
       });
-      return id;
-    };
     return {
-      place,
-      move,
-      put: async (item, day, at) => (await place(item, day, at)) !== undefined,
+      place: (item, day, at, moved = false) => run(placeEffect(item, day, at, moved)),
+      move: (id, day, at) => run(moveEffect(id, day, at)),
+      put: (item, day, at) =>
+        run(placeEffect(item, day, at).pipe(Effect.map((id) => id !== undefined))),
     };
   }, [actions, write]);
 };

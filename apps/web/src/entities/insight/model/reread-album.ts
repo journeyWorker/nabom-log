@@ -5,7 +5,7 @@
  */
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
 import { byPlace, momentCards, type MomentCard } from "@nabom/domain";
-import { Option, Schema } from "effect";
+import { Effect, Option, Schema } from "effect";
 import { insightsList, type Insight } from "~/shared/api/index.ts";
 import { monthOf, todayOf, type YearMonth } from "~/shared/lib/dates.ts";
 import {
@@ -15,6 +15,7 @@ import {
   readOutdated,
   type AppliedRow,
 } from "~/shared/outbox/index.ts";
+import { forkBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { momentsQuery, monthQuery, PAGE_BLOCKS, type Include } from "./queries.ts";
 import { withCard } from "./with-card.ts";
 
@@ -220,26 +221,38 @@ const prune = (client: QueryClient): void => {
 export const rereadAlbum = (client: QueryClient): void => {
   keep(appliedRows());
   const newest = kept.at(-1)?.appliedIn ?? 0;
-  const again = async (queryKey: QueryKey, ask: () => Promise<unknown>): Promise<void> => {
-    const read = client.getQueryCache().find({ queryKey, exact: true });
-    if (read?.state.data === undefined || read.isActive() || !readOutdated(read)) return;
-    // one on its way that was asked before the newest write cannot have it
-    if (read.state.fetchStatus !== "idle" && (askedFor.get(read) ?? 0) < newest)
-      await client.cancelQueries({ queryKey, exact: true });
-    askedFor.set(read, newest);
-    // failure-policy: a read that fails keeps the old answer and stays out of date, and the next visit asks
-    await ask().catch(() => undefined);
-  };
+  const again = (queryKey: QueryKey, ask: () => Promise<unknown>): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      const read = client.getQueryCache().find({ queryKey, exact: true });
+      if (read?.state.data === undefined || read.isActive() || !readOutdated(read)) return;
+      // one on its way that was asked before the newest write cannot have it
+      if (read.state.fetchStatus !== "idle" && (askedFor.get(read) ?? 0) < newest)
+        yield* tryPromise(() => client.cancelQueries({ queryKey, exact: true })).pipe(
+          // failure-policy: cancellation failure does not block the fresh read below
+          Effect.ignore({ log: "Warn", message: "reread-album cancelQueries failed" }),
+        );
+      askedFor.set(read, newest);
+      // failure-policy: a read that fails keeps the old answer and stays out of date, and the next visit asks
+      yield* tryPromise(ask).pipe(
+        Effect.ignore({ log: "Warn", message: "reread-album refetch failed" }),
+      );
+    });
   const today = todayOf();
   const thisMonth = monthOf(today);
   const past = drawn !== undefined && drawn < thisMonth ? drawn : undefined;
-  const reads = [thisMonth, ...(past === undefined ? [] : [past])].map((month) => {
-    const options = momentsQuery(today, month);
-    return again(options.queryKey, () => client.infiniteQuery({ ...options, staleTime: 0 }));
-  });
+  const reads: Array<Effect.Effect<void>> = [thisMonth, ...(past === undefined ? [] : [past])].map(
+    (month) => {
+      const options = momentsQuery(today, month);
+      return again(options.queryKey, () => client.infiniteQuery({ ...options, staleTime: 0 }));
+    },
+  );
   if (past !== undefined) {
     const options = monthQuery(past, today, PAGE_BLOCKS);
     reads.push(again(options.queryKey, () => client.query({ ...options, staleTime: 0 })));
   }
-  void Promise.all(reads).then(() => prune(client));
+  forkBrowser(
+    Effect.all(reads, { concurrency: "unbounded" }).pipe(
+      Effect.andThen(Effect.sync(() => prune(client))),
+    ),
+  );
 };

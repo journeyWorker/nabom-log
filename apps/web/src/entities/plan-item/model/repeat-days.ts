@@ -5,53 +5,62 @@
  * is there as the app opens, it comes before the first screen (`repeatDaysFor`), so no row of the repeat arrives after
  * the page. The file is kept on the device with the rest of the app's (the worker's precache), with no connection too.
  */
+import { Duration, Effect } from "effect";
 import { useSyncExternalStore } from "react";
 import type { expandRrule } from "@nabom/domain/expand";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 import { loadSpare } from "~/shared/pwa/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
 /** The writes that make a repeat. */
 const MAKES_REPEAT: ReadonlySet<string> = new Set(["plan-series.create", "plan-items.repeat"]);
 
+const REPEAT_DAYS_WAIT = Duration.seconds(3);
+
 /** How long a screen waits for the library, as it does for the device's rows (`warmDeviceRows`): a request that hangs does not hold it for longer. */
-export const REPEAT_DAYS_WAIT_MS = 3000;
+export const REPEAT_DAYS_WAIT_MS = Duration.toMillis(REPEAT_DAYS_WAIT);
 
 let expand: typeof expandRrule | undefined;
 let coming: Promise<void> | undefined;
 /** Over when `coming` is, or when a screen has waited for it long enough. */
 let waited: Promise<void> | undefined;
-const listeners = new Set<() => void>();
+const events = new EventTarget();
 
-const load = async (): Promise<void> => {
-  try {
-    ({ expandRrule: expand } = await loadSpare(() => import("@nabom/domain/expand")));
-    for (const listener of listeners) listener();
-  } catch (error) {
-    // the next one who needs it asks again
-    coming = undefined;
-    waited = undefined;
-    throw error;
-  }
-};
+const load = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      ({ expandRrule: expand } = yield* tryPromise(() =>
+        loadSpare(() => import("@nabom/domain/expand")),
+      ));
+      events.dispatchEvent(new Event("change"));
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => {
+        // the next one who needs it asks again
+        coming = undefined;
+        waited = undefined;
+        return Effect.die(cause);
+      }),
+    ),
+  );
 
 /** Loads the library, once; one that could not be had is asked for again the next time. */
 export const loadRepeatDays = (): Promise<void> => (coming ??= load());
 
-const waitForIt = async (): Promise<void> => {
-  const { promise: late, resolve } = Promise.withResolvers<void>();
-  const timer = setTimeout(resolve, REPEAT_DAYS_WAIT_MS);
-  try {
-    // failure-policy: without the library a repeat is drawn on the day it starts, and the server's answer brings the others
-    await Promise.race([loadRepeatDays().catch(() => undefined), late]);
-  } finally {
-    clearTimeout(timer);
-  }
-};
+const waitForIt = (): Promise<void> =>
+  runBrowser(
+    tryPromise(loadRepeatDays).pipe(
+      // failure-policy: without the library a repeat is drawn on the day it starts, and the server's answer brings the others
+      Effect.ignore({ log: "Warn", message: "repeat-days library load failed" }),
+      Effect.timeoutOption(REPEAT_DAYS_WAIT),
+      Effect.asVoid,
+    ),
+  );
 
 /** Ready once the days of every repeat among `rows` can be drawn: at once when none of them makes one. It never fails, and ends within `REPEAT_DAYS_WAIT_MS`. */
-export const repeatDaysFor = async (rows: ReadonlyArray<OutboxRow>): Promise<void> => {
+export const repeatDaysFor = (rows: ReadonlyArray<OutboxRow>): Promise<void> => {
   if (expand === undefined && rows.some((row) => MAKES_REPEAT.has(row.operation)))
-    await (waited ??= waitForIt());
+    return (waited ??= waitForIt());
+  return Promise.resolve();
 };
 
 export type RepeatDays = typeof expandRrule;
@@ -68,8 +77,8 @@ const daysNow = (): RepeatDays => expand ?? startAlone;
 export const repeatDays: RepeatDays = (rrule, start, from, to) => daysNow()(rrule, start, from, to);
 
 const subscribe = (listener: () => void): (() => void) => {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+  events.addEventListener("change", listener);
+  return () => events.removeEventListener("change", listener);
 };
 
 /** `repeatDays` as it is now, another function once the library has come: a screen that draws repeats draws them again then. */

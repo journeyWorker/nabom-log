@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { Duration, Effect } from "effect";
 import { useState } from "react";
 import {
   startLogout,
@@ -11,10 +12,11 @@ import {
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { countLeftOnDevice } from "~/shared/outbox/index.ts";
+import { type BrowserOperationError, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 
 /** How long 로그아웃 waits for what is still to go up before it asks about what is left. */
-const SEND_LIMIT_MS = 5000;
+const SEND_LIMIT = Duration.seconds(5);
 
 /** What is asked: how many records are left, and whether the question is on screen (it stays drawn, with its number, while it leaves). */
 interface Question {
@@ -44,49 +46,56 @@ export const useLogout = () => {
   const [busy, setBusy] = useState(false);
   const once = useSingleFlight();
 
-  const signOut = async (): Promise<void> => {
-    // the first step of both is synchronous: the mark and the reads are gone before the server is asked anything
-    telemetry.track(Event.UserSignedOut, {});
-    telemetry.reset();
-    // asked before anything is let go. A window another account has taken over is opened anew by this and goes nowhere itself: the mark there is theirs, and the login would send it back
-    const replaced = viewerReplaced();
-    const forgetting = wipeDevice(queryClient);
-    const outcome = startLogout();
-    if (!replaced) await navigate({ to: "/login" });
-    await Promise.all([forgetting, outcome]);
-  };
+  const signOut = (): Effect.Effect<void, BrowserOperationError> =>
+    Effect.gen(function* () {
+      // the first step of both is synchronous: the mark and the reads are gone before the server is asked anything
+      telemetry.track(Event.UserSignedOut, {});
+      telemetry.reset();
+      // asked before anything is let go. A window another account has taken over is opened anew by this and goes nowhere itself: the mark there is theirs, and the login would send it back
+      const replaced = viewerReplaced();
+      const forgetting = wipeDevice(queryClient);
+      const outcome = startLogout();
+      if (!replaced) yield* tryPromise(() => navigate({ to: "/login" }));
+      yield* Effect.all([tryPromise(() => forgetting), tryPromise(() => outcome)], {
+        concurrency: "unbounded",
+      });
+    });
 
   /* the press waits for the writes to go up, then signs out or asks; a second press while it waits is let go */
   const press = (): Promise<unknown> =>
-    once("sign-out", async () => {
-      setBusy(true);
-      try {
-        if (owner !== undefined) {
-          await sendAll(SEND_LIMIT_MS);
-          const count = await countLeftOnDevice(owner);
-          if (count > 0) {
-            setQuestion({ count, open: true });
-            setBusy(false);
-            return;
+    once("sign-out", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setBusy(true);
+          if (owner !== undefined) {
+            yield* tryPromise(() => sendAll(Duration.toMillis(SEND_LIMIT)));
+            const count = yield* tryPromise(() => countLeftOnDevice(owner));
+            if (count > 0) {
+              setQuestion({ count, open: true });
+              setBusy(false);
+              return;
+            }
           }
-        }
-        await signOut();
-      } catch (error) {
-        setBusy(false);
-        throw error;
-      }
-    });
+          yield* signOut();
+        }).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+          Effect.onError(() => Effect.sync(() => setBusy(false))),
+        ),
+      ),
+    );
 
   const confirm = (): Promise<unknown> =>
-    once("sign-out", async () => {
-      setBusy(true);
-      try {
-        await signOut();
-      } catch (error) {
-        setBusy(false);
-        throw error;
-      }
-    });
+    once("sign-out", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setBusy(true);
+          yield* signOut();
+        }).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+          Effect.onError(() => Effect.sync(() => setBusy(false))),
+        ),
+      ),
+    );
 
   return {
     /** The sign-out was made and the server has not heard it yet. */

@@ -1,3 +1,5 @@
+import { Effect } from "effect";
+import { logWarn, runBrowser, tryPromise } from "../runtime/index.ts";
 import { keepUpToDate, listenForStaleChunks } from "./auto-update.ts";
 import { tellAskFailed } from "./update-report.ts";
 
@@ -23,19 +25,29 @@ export const registerServiceWorker = (): void => {
   // a page older than the build's files asks for chunks that are gone, whether or not a worker serves it
   listenForStaleChunks();
   if (!("serviceWorker" in navigator)) return;
-  const register = async (): Promise<void> => {
-    let held: ServiceWorkerRegistration | undefined;
-    try {
-      // `register` waits for an install that goes on, and a browser may begin a newer build's by itself as it opens the page: what the device has is kept up to date before it is answered
-      held = await navigator.serviceWorker.getRegistration();
-      if (held !== undefined) keepUpToDate(held);
-      keepUpToDate(await navigator.serviceWorker.register("/sw.js", { scope: "/" }));
-    } catch (error) {
-      // failure-policy: without a worker the app works as it did, only with no frame kept for opening with no connection; the browser's reason is logged
-      console.warn("the service worker was not registered", error);
-      void tellAskFailed("register", error, held);
-    }
-  };
+  const register = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        let held: ServiceWorkerRegistration | undefined;
+        return yield* Effect.gen(function* () {
+          // `register` waits for an install that goes on, and a browser may begin a newer build's by itself as it opens the page: what the device has is kept up to date before it is answered
+          held = yield* tryPromise(() => navigator.serviceWorker.getRegistration());
+          if (held !== undefined) keepUpToDate(held);
+          const registered = yield* tryPromise(() =>
+            navigator.serviceWorker.register("/sw.js", { scope: "/" }),
+          );
+          keepUpToDate(registered);
+        }).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) =>
+            Effect.sync(() => {
+              // failure-policy: without a worker the app works as it did, only with no frame kept for opening with no connection; the browser's reason is logged
+              logWarn("the service worker was not registered", cause);
+              void tellAskFailed("register", cause, held);
+            }),
+          ),
+        );
+      }),
+    );
   // after the page has loaded: the first screen's files are not made to wait for the worker's
   if (document.readyState === "complete") void register();
   else window.addEventListener("load", () => void register(), { once: true });

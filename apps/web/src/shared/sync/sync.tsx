@@ -9,7 +9,7 @@
  * an out-of-date app stops it and asks for a new open.
  */
 import { onlineManager, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { Predicate } from "effect";
+import { Clock, Duration, Effect, Predicate } from "effect";
 import {
   createContext,
   useCallback,
@@ -21,6 +21,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { lastViewer, useViewer, viewerStays } from "~/shared/auth/index.ts";
 import { ApiError } from "~/shared/api/errors.ts";
 import {
@@ -130,14 +131,14 @@ const knownOrders = (client: QueryClient, owner: string, day: LocalDate): number
       : [],
   );
 
-const FIRST_WAIT = 1000;
-const LONGEST_WAIT = 30_000;
+const FIRST_WAIT = Duration.seconds(1);
+const LONGEST_WAIT = Duration.seconds(30);
 /** How soon a window looks again when another window of the device is sending the person's writes. */
-const ELSEWHERE_RECHECK_MS = 2000;
+const ELSEWHERE_RECHECK = Duration.seconds(2);
 /** How long another window may be sending without finishing before this one takes over: a window the browser froze keeps the lock for ever. */
-const STEAL_AFTER_MS = 30_000;
+const STEAL_AFTER = Duration.seconds(30);
 /** The longest a write waits for the device's store to keep it: past it the write is not kept and the person is told (`enqueue`). */
-const STORE_ANSWER_MS = 5000;
+const STORE_ANSWER = Duration.seconds(5);
 
 export function SyncProvider({
   children,
@@ -159,7 +160,12 @@ export function SyncProvider({
   const client = useQueryClient();
   const [unsupported, setUnsupported] = useState(false);
   /* the one timer of the next try (`retry-schedule.ts`), and the flush that is running: every call while one runs waits on it and hears its answer, so what follows an answer (the next try, the wait that doubles) is done once and not once for each call */
-  const [retry] = useState(() => createRetrySchedule({ first: FIRST_WAIT, longest: LONGEST_WAIT }));
+  const [retry] = useState(() =>
+    createRetrySchedule({
+      first: Duration.toMillis(FIRST_WAIT),
+      longest: Duration.toMillis(LONGEST_WAIT),
+    }),
+  );
   const running = useRef<Promise<FlushStop | undefined> | undefined>(undefined);
   /* the read that follows what the server changed: `run` waits for it, `sendAll` (a sign-out asking for the writes to be gone) does not */
   const refreshing = useRef<Promise<void>>(Promise.resolve());
@@ -189,73 +195,90 @@ export function SyncProvider({
   const flushOnce = useCallback((): Promise<FlushStop | undefined> => {
     if (owner === undefined || !navigator.onLine) return Promise.resolve(undefined);
     if (running.current !== undefined) return running.current;
-    const started = (async (): Promise<FlushStop> => {
-      retry.cancel();
-      let changed = false;
-      const refused: Array<string> = [];
-      /* the window that sends has not finished in `STEAL_AFTER_MS`: this one sends in its place */
-      const stealing =
-        busySince.current !== undefined && Date.now() - busySince.current > STEAL_AFTER_MS;
-      const reason = await flush(
-        owner,
-        {
-          applied: (row) => {
-            changed = true;
-            holdApplied(row);
-          },
-          rejected: (row, refusal) => {
-            changed = true;
-            refused.push(row.operation);
-            // what the device could not do was told to PostHog where it was found; what the server refused is told here
-            if (refusal instanceof ApiError) trackRejection(row.operation, refusal);
-          },
-          stopped: () => undefined,
-          maySend: () => viewerStays(owner),
-        },
-        { steal: stealing },
-      );
-      if (reason === "elsewhere") {
-        /* another window of the device sends these writes (and tells this one what the server applied): look again soon */
-        busySince.current ??= Date.now();
-        retry.at(ELSEWHERE_RECHECK_MS);
+    const started = runBrowser(
+      Effect.gen(function* () {
+        retry.cancel();
+        let changed = false;
+        const refused: Array<string> = [];
+        const now = yield* Clock.currentTimeMillis;
+        /* the window that sends has not finished in `STEAL_AFTER`: this one sends in its place */
+        const stealing =
+          busySince.current !== undefined &&
+          now - busySince.current > Duration.toMillis(STEAL_AFTER);
+        const reason = yield* tryPromise(() =>
+          flush(
+            owner,
+            {
+              applied: (row) => {
+                changed = true;
+                holdApplied(row);
+              },
+              rejected: (row, refusal) => {
+                changed = true;
+                refused.push(row.operation);
+                // what the device could not do was told to PostHog where it was found; what the server refused is told here
+                if (refusal instanceof ApiError) trackRejection(row.operation, refusal);
+              },
+              stopped: () => undefined,
+              maySend: () => viewerStays(owner),
+            },
+            { steal: stealing },
+          ),
+        );
+        if (reason === "elsewhere") {
+          /* another window of the device sends these writes (and tells this one what the server applied): look again soon */
+          busySince.current ??= yield* Clock.currentTimeMillis;
+          retry.at(Duration.toMillis(ELSEWHERE_RECHECK));
+          return reason;
+        }
+        busySince.current = undefined;
+        lineRested();
+        /* what the server applied stays drawn over every read made before it (a cancelled one, one nobody has opened since, one that cannot be made now): a read that lands later holds it, and the write goes then */
+        refreshing.current = (changed ? onChange(refused) : Promise.resolve()).then(() =>
+          releaseApplied(reflected(client)),
+        );
+        switch (reason) {
+          case "idle":
+            retry.reset();
+            break;
+          case "unreachable":
+          case "unreadable":
+            retry.backoff();
+            break;
+          case "unsupported":
+            setUnsupported(true);
+            break;
+          /* the end of a session is `app/session.ts`'s */
+          case "signed-out":
+            break;
+          default:
+            reason satisfies never;
+        }
         return reason;
-      }
-      busySince.current = undefined;
-      lineRested();
-      /* what the server applied stays drawn over every read made before it (a cancelled one, one nobody has opened since, one that cannot be made now): a read that lands later holds it, and the write goes then */
-      refreshing.current = (changed ? onChange(refused) : Promise.resolve()).then(() =>
-        releaseApplied(reflected(client)),
-      );
-      switch (reason) {
-        case "idle":
-          retry.reset();
-          break;
-        case "unreachable":
-        case "unreadable":
-          retry.backoff();
-          break;
-        case "unsupported":
-          setUnsupported(true);
-          break;
-        /* the end of a session is `app/session.ts`'s */
-        case "signed-out":
-          break;
-        default:
-          reason satisfies never;
-      }
-      return reason;
-    })().finally(() => {
-      running.current = undefined;
-    });
+      }).pipe(
+        Effect.ensuring(
+          Effect.sync(() => {
+            running.current = undefined;
+          }),
+        ),
+        Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause)),
+      ),
+    );
     running.current = started;
     return started;
   }, [owner, onChange, client, retry]);
   /** Sends what waits and reads again what the server changed; the answer comes when both are done. */
-  const run = useCallback(async (): Promise<FlushStop | undefined> => {
-    const reason = await flushOnce();
-    await refreshing.current;
-    return reason;
-  }, [flushOnce]);
+  const run = useCallback(
+    (): Promise<FlushStop | undefined> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const reason = yield* tryPromise(flushOnce);
+          yield* tryPromise(() => refreshing.current);
+          return reason;
+        }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+      ),
+    [flushOnce],
+  );
   /* a try that comes due sends as the last commit would: for the person who is signed in now */
   useLayoutEffect(() => retry.onDue(() => void run()), [retry, run]);
 
@@ -266,12 +289,15 @@ export function SyncProvider({
     const again = () => {
       retry.reset();
       rereading.now();
-      void run().then(async () => {
-        if (behind(client) && onlineManager.isOnline()) {
-          await onChange([]);
-          releaseApplied(reflected(client));
-        }
-      });
+      void runBrowser(
+        Effect.gen(function* () {
+          yield* tryPromise(run);
+          if (behind(client) && onlineManager.isOnline()) {
+            yield* tryPromise(() => onChange([]));
+            releaseApplied(reflected(client));
+          }
+        }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+      );
     };
     /* a screen that was not open when the writes went up reads again when it opens: the writes the reads it holds lack are let go once every read has them */
     const unsubscribe = client.getQueryCache().subscribe((event) => {
@@ -345,39 +371,54 @@ export function SyncProvider({
     });
   }, []);
   const keep = useCallback(
-    async (operation: string, work: (owner: string) => Promise<void>): Promise<boolean> => {
-      if (owner === undefined) return false;
-      tellPersonMove();
-      try {
-        await work(owner);
-      } catch (error) {
-        // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
-        if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner) {
-          tellUnkept(error);
-          reportDeviceWriteFailure(operation, error);
-        } else void client.invalidateQueries({ queryKey: ["whoami"] });
-        return false;
-      }
-      return true;
-    },
+    (operation: string, work: (owner: string) => Promise<void>): Promise<boolean> =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (owner === undefined) return false;
+          tellPersonMove();
+          return yield* tryPromise(() => work(owner)).pipe(
+            Effect.as(true),
+            Effect.catchTag("BrowserOperationError", (err) => {
+              const error = err.cause;
+              // the person has gone (a sign-out in this or another window, or the server's 403, let their store go and took the mark of who was here; another account signed in): nobody is left to tell, but this window still draws them, so it asks the server who is signed in and hears the login is over. Whoever is still here, with a store that fails or one that is not open yet, is told why this was not kept
+              if (openStoreOf(owner) !== undefined || lastViewer()?.id === owner) {
+                tellUnkept(error);
+                reportDeviceWriteFailure(operation, error);
+              } else void client.invalidateQueries({ queryKey: ["whoami"] });
+              return Effect.succeed(false);
+            }),
+          );
+        }),
+      ),
     [owner, client, tellUnkept],
   );
 
   const write = useCallback(
-    async <Name extends WriteName>(
+    <Name extends WriteName>(
       operation: Name,
       input: WriteInput<Name>,
       key?: string,
-    ): Promise<boolean> => {
-      const kept = await keep(operation, async (owner) => {
-        // not awaited: a read paused by no connection never settles, and the press must show at once
-        void onWrite(operation);
-        await enqueue(owner, operation, input, key, STORE_ANSWER_MS);
-        trackWrite(operation, input);
-      });
-      if (kept) void run();
-      return kept;
-    },
+    ): Promise<boolean> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const kept = yield* tryPromise(() =>
+            keep(operation, (mine) =>
+              runBrowser(
+                Effect.gen(function* () {
+                  // not awaited: a read paused by no connection never settles, and the press must show at once
+                  void onWrite(operation);
+                  yield* tryPromise(() =>
+                    enqueue(mine, operation, input, key, Duration.toMillis(STORE_ANSWER)),
+                  );
+                  trackWrite(operation, input);
+                }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+              ),
+            ),
+          );
+          if (kept) void run();
+          return kept;
+        }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+      ),
     [keep, onWrite, run],
   );
   /* a photo that did not get on is said by the app bar; while the large view is over it, by a toast, once for a batch */
@@ -398,21 +439,33 @@ export function SyncProvider({
   }, [run]);
   /** Runs an intake (`work`), and sends what it put on the line once it is over. */
   const afterPhotos = useCallback(
-    async (
+    (
       signal: AbortSignal,
       work: (onLine: (input: PhotoAttachInput) => void) => Promise<void>,
     ): Promise<void> => {
       let kept = false;
-      try {
-        await work((input) => {
-          void onWrite("photos.attach");
-          kept = true;
-          trackWrite("photos.attach", input);
-        });
-      } finally {
-        if (kept && !signal.aborted && owner !== undefined && openStoreOf(owner) !== undefined)
-          sendKept();
-      }
+      return runBrowser(
+        tryPromise(() =>
+          work((input) => {
+            void onWrite("photos.attach");
+            kept = true;
+            trackWrite("photos.attach", input);
+          }),
+        ).pipe(
+          Effect.ensuring(
+            Effect.sync(() => {
+              if (
+                kept &&
+                !signal.aborted &&
+                owner !== undefined &&
+                openStoreOf(owner) !== undefined
+              )
+                sendKept();
+            }),
+          ),
+          Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause)),
+        ),
+      );
     },
     [owner, onWrite, sendKept],
   );
@@ -427,7 +480,7 @@ export function SyncProvider({
     photoScope.current = scope;
     const look = (): void =>
       void latestAfterPhotos.current(scope.signal, (onLine) =>
-        resumePhotoIntake(owner, STORE_ANSWER_MS, scope.signal, onLine, () => {
+        resumePhotoIntake(owner, Duration.toMillis(STORE_ANSWER), scope.signal, onLine, () => {
           /* a window behind another does not look: `front` does as it comes to the front */
           if (!scope.signal.aborted && document.visibilityState === "visible") look();
         }),
@@ -486,7 +539,7 @@ export function SyncProvider({
       const pick = { date: { day, today: todayOf() }, files, known, replace };
       return holdWhile(
         afterPhotos(signal, (onLine) =>
-          pickPhotoIntake(owner, pick, STORE_ANSWER_MS, signal, {
+          pickPhotoIntake(owner, pick, Duration.toMillis(STORE_ANSWER), signal, {
             onLine,
             unkept,
             detached: () => send("photos.detach"),
@@ -506,11 +559,12 @@ export function SyncProvider({
     send,
     write,
     makeAgain: takePhotos,
-    within: STORE_ANSWER_MS,
+    within: Duration.toMillis(STORE_ANSWER),
   });
   const sendNow = useCallback(() => void run(), [run]);
   const sendAll = useCallback(
-    (limit: number): Promise<void> => sendAllWithin(flushOnce, limit, ELSEWHERE_RECHECK_MS),
+    (limit: number): Promise<void> =>
+      sendAllWithin(flushOnce, limit, Duration.toMillis(ELSEWHERE_RECHECK)),
     [flushOnce],
   );
   const value = useMemo(

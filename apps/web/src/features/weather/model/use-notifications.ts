@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { Effect } from "effect";
 import { useEffect, useState } from "react";
 import {
   pushSubscriptionsCreate,
@@ -7,6 +8,7 @@ import {
   send,
 } from "~/shared/api/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { currentSubscription, pushSupported, subscribe } from "./push.ts";
 import { useDevices, usePushKey } from "./queries.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
@@ -71,35 +73,45 @@ export const useNotifications = () => {
           ? "on"
           : "off";
 
-  const toggle = async (): Promise<void> => {
-    if (publicKey === undefined || pending) return;
-    setPending(true);
-    setFailed(false);
-    try {
-      if (state === "on") {
-        if (mine !== undefined) await send(pushSubscriptionsDelete, { id: mine.id }, uuidv7());
-        await (await currentSubscription())?.unsubscribe();
-        setOwn({ read: true });
-        telemetry.track(Event.NotificationsToggled, { is_enabled: false });
-      } else {
-        const asked = await Notification.requestPermission();
-        setPermission(asked);
-        if (asked === "granted") {
-          const parts = await subscribe(publicKey);
-          await send(pushSubscriptionsCreate, parts, uuidv7());
-          setOwn({ read: true, endpoint: parts.endpoint });
-          telemetry.track(Event.NotificationsToggled, { is_enabled: true });
-        }
-      }
-      await client.invalidateQueries({ queryKey: [pushSubscriptionsList.name] });
-    } catch {
-      // failure-policy: the row says it did not go and stays pressable; what the server holds is read again below
-      setFailed(true);
-      void client.invalidateQueries({ queryKey: [pushSubscriptionsList.name] });
-    } finally {
-      setPending(false);
-    }
-  };
+  const toggle = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (publicKey === undefined || pending) return;
+        setPending(true);
+        setFailed(false);
+        yield* Effect.gen(function* () {
+          if (state === "on") {
+            if (mine !== undefined)
+              yield* tryPromise(() => send(pushSubscriptionsDelete, { id: mine.id }, uuidv7()));
+            const current = yield* tryPromise(() => currentSubscription());
+            if (current !== null) yield* tryPromise(() => current.unsubscribe());
+            setOwn({ read: true });
+            telemetry.track(Event.NotificationsToggled, { is_enabled: false });
+          } else {
+            const asked = yield* tryPromise(() => Notification.requestPermission());
+            setPermission(asked);
+            if (asked === "granted") {
+              const parts = yield* tryPromise(() => subscribe(publicKey));
+              yield* tryPromise(() => send(pushSubscriptionsCreate, parts, uuidv7()));
+              setOwn({ read: true, endpoint: parts.endpoint });
+              telemetry.track(Event.NotificationsToggled, { is_enabled: true });
+            }
+          }
+          yield* tryPromise(() =>
+            client.invalidateQueries({ queryKey: [pushSubscriptionsList.name] }),
+          );
+        }).pipe(
+          // failure-policy: the row says it did not go and stays pressable; what the server holds is read again below
+          Effect.catchTag("BrowserOperationError", () =>
+            Effect.sync(() => {
+              setFailed(true);
+              void client.invalidateQueries({ queryKey: [pushSubscriptionsList.name] });
+            }),
+          ),
+          Effect.ensuring(Effect.sync(() => setPending(false))),
+        );
+      }),
+    );
 
   return { state, pending, failed, toggle };
 };

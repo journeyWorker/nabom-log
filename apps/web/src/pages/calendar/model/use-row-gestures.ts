@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { animate, useMotionValue } from "motion/react";
 import {
   useEffect,
@@ -7,11 +8,12 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from "react";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** Slide the row this far to the left to open the postponement sheet (px). */
 export const SWIPE_DISTANCE = 56;
-const HOLD_MS = 450;
+const HOLD = Duration.millis(450);
 /** Movement under this is still a tap or a hold. */
 const SLOP = 10;
 const OVERSHOOT = 0.35;
@@ -57,10 +59,11 @@ export function useRowGestures({ enabled, onSwipe, onHold }: Options) {
     const { pointerId, clientX, clientY } = event;
     let mode: "undecided" | "swipe" = "undecided";
     let dx = 0;
-    let timer: number | undefined;
+    let cancelHold: (() => void) | undefined;
 
     const finish = (): void => {
-      window.clearTimeout(timer);
+      cancelHold?.();
+      cancelHold = undefined;
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
@@ -76,7 +79,8 @@ export function useRowGestures({ enabled, onSwipe, onHold }: Options) {
       const dy = next.clientY - clientY;
       if (mode === "undecided") {
         if (Math.hypot(dx, dy) < SLOP) return;
-        window.clearTimeout(timer);
+        cancelHold?.();
+        cancelHold = undefined;
         if (dx < 0 && Math.abs(dx) > Math.abs(dy)) {
           mode = "swipe";
           consumed.current = true;
@@ -98,11 +102,12 @@ export function useRowGestures({ enabled, onSwipe, onHold }: Options) {
       if (next.pointerId === pointerId) finish();
     }
 
-    timer = window.setTimeout(() => {
+    cancelHold = afterDelay(HOLD, () => {
+      cancelHold = undefined;
       consumed.current = true;
       finish();
       latest.current.onHold();
-    }, HOLD_MS);
+    });
     stop.current = finish;
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { monotonicMillis } from "../../runtime/index.ts";
 import { DURATIONS } from "./tokens.ts";
 import { useReducedMotion } from "./reduced-motion.ts";
 
@@ -20,7 +21,7 @@ export function useCountUp(target: number, from: number | undefined): number {
   const [now, setNow] = useState(run?.from);
   useEffect(() => {
     if (run === undefined) return;
-    const start = performance.now();
+    const start = monotonicMillis();
     const length = DURATIONS.base * 1000;
     let frame = 0;
     const tick = (at: number): void => {

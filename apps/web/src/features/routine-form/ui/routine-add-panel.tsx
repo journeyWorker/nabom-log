@@ -1,7 +1,9 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useRoutineActions } from "~/entities/routine/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { LocalWait, useLeaveAsk } from "~/shared/ui/index.ts";
 import { RoutineFields } from "../model/drafts.ts";
 import { RoutineForm, type RoutineMonthSlot } from "./routine-form.tsx";
@@ -44,12 +46,16 @@ export function RoutineAddPanel({
           draft={draft}
           renderMonth={renderMonth}
           submitLabel={m.common_add()}
-          onSubmit={async (fields) => {
-            /* a write the device could not keep says so and leaves what was typed where it is */
-            if (!(await actions.add(fields))) return;
-            draft.discard();
-            leave();
-          }}
+          onSubmit={(fields) =>
+            runBrowser(
+              Effect.gen(function* () {
+                /* a write the device could not keep says so and leaves what was typed where it is */
+                if (!(yield* tryPromise(() => actions.add(fields)))) return;
+                draft.discard();
+                leave();
+              }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+            )
+          }
         />
         {ask}
       </>

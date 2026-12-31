@@ -18,8 +18,7 @@ import { formatClockRange } from "~/shared/lib/clock.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
 import { InlineField, Pressable } from "~/shared/ui/index.ts";
-import { tiltOf } from "~/shared/ui/motion/index.ts";
-import { useJustChanged } from "../../model/use-just-changed.ts";
+import { tiltOf, useJustChanged } from "~/shared/ui/motion/index.ts";
 import { TITLE_MAX } from "../../model/schedule-fields.ts";
 import { ToggleMark } from "../row-mark.tsx";
 
@@ -69,7 +68,7 @@ export function TimeBlock({
 }) {
   const { block, col, cols } = placed;
   const { entry } = block;
-  const justChanged = useJustChanged(entry.state);
+  const [justChanged, drawn] = useJustChanged(entry.state);
   const kids = useChildren(entry.childKey);
   const span = preview ?? block;
   const place = blockBox(span.start, span.end, col, cols);
@@ -155,6 +154,7 @@ export function TimeBlock({
           entry={entry}
           tilt={tiltOf(entry.key)}
           stick={justChanged && entry.state === "done"}
+          onDrawn={drawn}
           onToggle={() => onToggle(entry)}
         />
         <Pressable

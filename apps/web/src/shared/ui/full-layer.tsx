@@ -17,13 +17,14 @@ import { useFocusReturn } from "./focus-return.ts";
  * keyboard). It stands above the tab bar (`z-35`) and under a page (`z-40`, `PageShell`) unless it is `above`, opened from
  * a page (a photo large over the look back). It comes in from the right in 200ms ease-out and leaves to the right in
  * 150ms ease-in (Radix's `data-state` with `tw-animate-css`), faded when motion is reduced. A layer that is open when
- * it is drawn (a reload, back from a page) is simply there, so a caller that mounts its layer because of a press draws it
- * closed first.
+ * it is drawn (a reload, back from a page) is simply there; a caller that mounts its layer because of a press says so
+ * (`appear`), and it comes in.
  */
 export function FullLayer({
   open,
   onOpenChange,
   above = false,
+  appear = false,
   className,
   children,
   "aria-label": label,
@@ -33,6 +34,8 @@ export function FullLayer({
   readonly onOpenChange: (open: boolean) => void;
   /** Over the pages too (`z-45`): the layer a page opens. */
   readonly above?: boolean;
+  /** Comes in although it is open when it is first drawn: the press that opens it is what mounts it. */
+  readonly appear?: boolean | undefined;
   readonly "aria-label": string;
   readonly className?: string;
   readonly children: ReactNode;
@@ -43,7 +46,7 @@ export function FullLayer({
   /* a page makes all that is outside it inert; a layer that is `above` was opened by a page and is not left so */
   const top = above ? { "data-top-layer": "" } : {};
   /* open from the first draw: no way in is played until it has closed once */
-  const [there, setThere] = useState(open);
+  const [there, setThere] = useState(open && !appear);
   if (!open && there) setThere(false);
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>

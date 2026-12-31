@@ -39,6 +39,7 @@ export function ImageViewer({
   actions,
   labels,
   above = false,
+  appear,
   renderImage,
   renderThumb,
 }: {
@@ -51,6 +52,8 @@ export function ImageViewer({
   readonly labels: ImageViewerLabels;
   /** Over a page (`FullLayer` `above`). */
   readonly above?: boolean;
+  /** Comes in although it is open when it is first drawn (`FullLayer` `appear`). */
+  readonly appear?: boolean | undefined;
   /** The picture `at`, as large as its place lets it be. */
   readonly renderImage: (at: number) => ReactNode;
   /** The picture `at`, small and square, for the strip. */
@@ -72,6 +75,7 @@ export function ImageViewer({
         if (!next) onClose();
       }}
       above={above}
+      appear={appear}
       aria-label={labels.viewer}
       onKeyDown={keys}
       className="h-dvh w-full bg-background outline-none"

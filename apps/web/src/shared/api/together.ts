@@ -6,7 +6,7 @@
  * leave, as no read of the app leaves for a screen that is gone.
  */
 import { Effect } from "effect";
-import { forkBrowser, tryPromise } from "../runtime/index.ts";
+import { BrowserOperationError, forkBrowser, tryPromise } from "../runtime/index.ts";
 import { answeredHead, hearHead } from "./journal-head.ts";
 
 interface Waiting<Key, Part> {
@@ -48,8 +48,20 @@ export const readTogether = <Key, Whole, Part>(
       }
       const head = answeredHead(together.signal);
       for (const one of batch) {
-        hearHead(head, one.signal);
-        one.resolve(part(whole.value, one.key));
+        const piece = yield* Effect.try({
+          try: () => {
+            hearHead(head, one.signal);
+            return part(whole.value, one.key);
+          },
+          catch: (cause) => new BrowserOperationError({ cause }),
+        }).pipe(
+          Effect.match({
+            onSuccess: (value) => ({ ok: true as const, value }),
+            onFailure: ({ cause }) => ({ ok: false as const, error: cause }),
+          }),
+        );
+        if (piece.ok) one.resolve(piece.value);
+        else one.reject(piece.error);
       }
     });
   return (key, signal) => {

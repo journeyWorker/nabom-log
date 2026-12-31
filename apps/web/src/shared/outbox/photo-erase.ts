@@ -14,7 +14,7 @@
 import { Clock, Duration, Effect } from "effect";
 import { uuidv7 } from "../lib/ids.ts";
 import { todayOf } from "../lib/dates.ts";
-import { type BrowserOperationError, nowMillis, runBrowser, tryPromise } from "../runtime/index.ts";
+import { type BrowserOperationError, nowMillis, tryPromise } from "../runtime/index.ts";
 import {
   deviceStore,
   type NabomDb,
@@ -23,6 +23,7 @@ import {
   type PhotoSlotRow,
   type RejectedRow,
 } from "./db.ts";
+import { runTx } from "./photo-reads.ts";
 import {
   noteCleared,
   noteDropped,
@@ -55,11 +56,6 @@ const tablesOf = (store: NabomDb) => [
   store.rejected,
   store.photos,
 ];
-
-const runTx = <A>(effect: Effect.Effect<A, BrowserOperationError>): Promise<A> =>
-  runBrowser(
-    effect.pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
-  );
 
 const putRowEffect = (
   store: NabomDb,

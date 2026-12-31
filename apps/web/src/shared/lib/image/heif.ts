@@ -29,7 +29,7 @@ const loadHeifEffect = Effect.gen(function* () {
       }),
   });
   return yield* Effect.tryPromise({
-    try: () => load({ locateFile: () => wasmUrl }),
+    try: () => Promise.resolve(load({ locateFile: () => wasmUrl })),
     catch: (error) =>
       new PhotoUnreadable("HEIF decoder did not load", "other", {
         stage: "codec_wasm",

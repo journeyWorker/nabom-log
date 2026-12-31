@@ -7,7 +7,11 @@ declare module "libheif-js/libheif-wasm/libheif.js" {
     free(): void;
   }
 
-  export default function load(options: { readonly locateFile: () => string }): Promise<{
+  interface HeifModule {
     readonly HeifDecoder: new () => { decode(bytes: Uint8Array): ReadonlyArray<HeifImage> };
-  }>;
+  }
+
+  export default function load(options: {
+    readonly locateFile: () => string;
+  }): HeifModule | Promise<HeifModule>;
 }

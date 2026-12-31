@@ -10,7 +10,7 @@ import { todayOf } from "~/shared/lib/dates.ts";
  */
 export const Route = createFileRoute("/_app/day")({
   component: function DayRoute() {
-    const { date, id } = useParams({ strict: false }) as { date?: string; id?: string };
+    const { date, id } = useParams({ strict: false });
     return (
       <>
         <DayPage date={date ?? todayOf()} selected={id} />

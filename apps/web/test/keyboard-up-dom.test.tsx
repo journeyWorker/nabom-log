@@ -9,6 +9,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 
 const HEIGHT = 844;
 
+/** The window's own sizes, put back after each test: `phone` stands others in their place. */
+const { innerWidth, innerHeight } = Object.getOwnPropertyDescriptors(window);
+
 /** A window of 390 by `HEIGHT` and what is seen of it (`seen`, its VisualViewport), as a phone has them. */
 const phone = () => {
   Object.defineProperty(window, "innerWidth", { configurable: true, value: 390 });
@@ -63,6 +66,7 @@ const typing = async () => {
 afterEach(() => {
   vi.useRealTimers();
   document.body.replaceChildren();
+  Object.defineProperties(window, { innerWidth, innerHeight });
   Reflect.deleteProperty(window, "visualViewport");
 });
 

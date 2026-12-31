@@ -21,7 +21,14 @@ import {
   Toasts,
 } from "~/shared/ui/index.ts";
 
-afterEach(cleanup);
+/** The window's own `visualViewport`, put back after each test: `keyboardOf` stands another in its place. */
+const OWN_VIEWPORT = Object.getOwnPropertyDescriptor(window, "visualViewport");
+
+afterEach(() => {
+  cleanup();
+  if (OWN_VIEWPORT === undefined) Reflect.deleteProperty(window, "visualViewport");
+  else Object.defineProperty(window, "visualViewport", OWN_VIEWPORT);
+});
 
 /** The VisualViewport of a phone whose soft keyboard covers `keyboard` px of the window's foot. */
 const keyboardOf = (keyboard: number) => {
@@ -35,35 +42,28 @@ const keyboardOf = (keyboard: number) => {
       viewport.height = window.innerHeight - next;
       viewport.dispatchEvent(new Event("resize"));
     },
-    gone: (): void => {
-      Object.defineProperty(window, "visualViewport", { configurable: true, value: undefined });
-    },
   };
 };
 
 describe("app.design.64: a sheet stands on the soft keyboard", () => {
   test("app.design.64: with the keyboard up over 300px the sheet is lifted by 300px and is at most 90% of what is left; down again, it is on the foot", () => {
     const keyboard = keyboardOf(0);
-    try {
-      render(
-        <BottomSheet open onOpenChange={() => undefined}>
-          <DrawerTitle>메모</DrawerTitle>
-          <TextField label="메모" value="" onValueChange={() => undefined} />
-        </BottomSheet>,
-      );
-      const sheet = screen.getByRole("dialog", { name: "메모" });
-      const frame = sheet.parentElement as HTMLElement;
-      expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("0px");
-      act(() => keyboard.to(300));
-      expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("300px");
-      // the lift is the `translate` property, by the inset; the height is what is left above the keyboard
-      expect(sheet.className).toContain("translate-y-[calc(var(--sheet-keyboard-inset)*-1)]");
-      expect(sheet.style.maxHeight).toBe("calc((100% - var(--sheet-keyboard-inset)) * 0.9)");
-      act(() => keyboard.to(0));
-      expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("0px");
-    } finally {
-      keyboard.gone();
-    }
+    render(
+      <BottomSheet open onOpenChange={() => undefined}>
+        <DrawerTitle>메모</DrawerTitle>
+        <TextField label="메모" value="" onValueChange={() => undefined} />
+      </BottomSheet>,
+    );
+    const sheet = screen.getByRole("dialog", { name: "메모" });
+    const frame = sheet.parentElement as HTMLElement;
+    expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("0px");
+    act(() => keyboard.to(300));
+    expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("300px");
+    // the lift is the `translate` property, by the inset; the height is what is left above the keyboard
+    expect(sheet.className).toContain("translate-y-[calc(var(--sheet-keyboard-inset)*-1)]");
+    expect(sheet.style.maxHeight).toBe("calc((100% - var(--sheet-keyboard-inset)) * 0.9)");
+    act(() => keyboard.to(0));
+    expect(frame.style.getPropertyValue("--sheet-keyboard-inset")).toBe("0px");
   });
 });
 

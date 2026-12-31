@@ -27,9 +27,9 @@ export const photoToShow = (
 export const usePhotoDoor = (failures: ReadonlyArray<PhotoFailureAt>): (() => void) => {
   const navigate = useNavigate();
   const { pathname, chosen } = useRouterState({
-    select: ({ location }) => ({
-      pathname: location.pathname,
-      chosen: (location.search as { readonly d?: string }).d,
+    select: ({ location: { pathname, search } }) => ({
+      pathname,
+      chosen: "d" in search && typeof search.d === "string" ? search.d : undefined,
     }),
     structuralSharing: true,
   });

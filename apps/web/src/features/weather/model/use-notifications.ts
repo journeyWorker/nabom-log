@@ -40,21 +40,19 @@ export const useNotifications = () => {
 
   useEffect(() => {
     if (!supported) return;
-    let live = true;
-    // failure-policy: a device whose worker cannot be asked is one that cannot take notifications; the row stays hidden
-    currentSubscription()
-      .then((subscription) => {
-        if (live)
-          setOwn(
-            subscription === null
-              ? { read: true }
-              : { read: true, endpoint: subscription.endpoint },
-          );
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
+    const reading = new AbortController();
+    void currentSubscription(reading.signal).then(
+      (subscription) =>
+        setOwn(
+          subscription === null ? { read: true } : { read: true, endpoint: subscription.endpoint },
+        ),
+      (error: unknown) => {
+        // a device whose worker cannot be asked is one that cannot take notifications: the row stays hidden
+        if (error !== reading.signal.reason)
+          telemetry.exception(error, { failure: "push-subscription" });
+      },
+    );
+    return () => reading.abort();
   }, [supported]);
 
   const publicKey = key.data?.publicKey;

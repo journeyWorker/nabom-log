@@ -149,6 +149,12 @@ export interface Trace {
   readonly variant: 0 | 1 | 2;
 }
 
+/** Which of the three arrows a tilt picks. */
+const arrowOf = (tilt: number): Trace["variant"] => {
+  const third = Math.abs(tilt) % 3;
+  return third === 1 ? 1 : third === 2 ? 2 : 0;
+};
+
 /** The mark a day with postponed plans carries beside its date. */
 export const traceOf = (dayEntries: ReadonlyArray<Entry>): Trace | undefined => {
   const moved = dayEntries.filter((entry) => entry.state === "postponed");
@@ -158,7 +164,7 @@ export const traceOf = (dayEntries: ReadonlyArray<Entry>): Trace | undefined => 
   return {
     count: moved.length,
     ...(to === undefined ? {} : { toDay: partsOf(to).day }),
-    variant: (Math.abs(tiltOf(first.key)) % 3) as 0 | 1 | 2,
+    variant: arrowOf(tiltOf(first.key)),
   };
 };
 

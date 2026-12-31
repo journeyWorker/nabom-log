@@ -16,13 +16,21 @@ import {
   type RecordCommand,
   type RecordWorld,
 } from "@nabom/domain";
+import { Option, Schema } from "effect";
 import type { DaySummary } from "~/shared/api/index.ts";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
+
+/* a row's input is what the device's store kept: a part its Schema cannot read counts as not written */
+const decodeInput = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown));
+const decodeOrder = Schema.decodeUnknownOption(Schema.Array(Schema.String));
 
 /** The command a waiting write is, or none when it is not a write of the record. */
 export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
   // the rows are the web's own writes: the inputs are the contract's, which `operations-record.ts` types
-  const input = row.input as Readonly<Record<string, string | ReadonlyArray<string>>>;
+  const input: Readonly<Record<string, unknown>> = Option.getOrElse(
+    decodeInput(row.input),
+    () => ({}),
+  );
   const text = (key: string): string => String(input[key]);
   const today = text("today");
   switch (row.operation) {
@@ -58,8 +66,10 @@ export const commandOf = (row: OutboxRow): RecordCommand | undefined => {
       return { kind: "show-emotion", id: text("id"), today };
     case "emotions.delete":
       return { kind: "delete-emotion", id: text("id"), today };
-    case "emotions.reorder":
-      return { kind: "reorder-emotions", order: input["order"] as ReadonlyArray<string>, today };
+    case "emotions.reorder": {
+      const order = Option.getOrUndefined(decodeOrder(input["order"]));
+      return order === undefined ? undefined : { kind: "reorder-emotions", order, today };
+    }
     case "photos.attach": {
       const order = input["order"];
       return {

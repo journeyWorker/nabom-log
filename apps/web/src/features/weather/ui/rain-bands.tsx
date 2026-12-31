@@ -17,14 +17,21 @@ const timeOf = (minutes: number): string => {
 /** What a stretch is told as to a reader: when and which. */
 const saidOf = (band: RainBand): string => {
   const what = newsWords(band.kind);
-  if (band.part === "am") return m.weather_band_am({ what });
-  if (band.part === "pm") return m.weather_band_pm({ what });
-  if (band.part === "day") return m.weather_band_day({ what });
-  return m.weather_band_hours({
-    from: formatClock(timeOf(band.start)),
-    to: formatClock(timeOf(band.end)),
-    what,
-  });
+  switch (band.part) {
+    case "am":
+      return m.weather_band_am({ what });
+    case "pm":
+      return m.weather_band_pm({ what });
+    case "day":
+      return m.weather_band_day({ what });
+    default:
+      band.part satisfies undefined;
+      return m.weather_band_hours({
+        from: formatClock(timeOf(band.start)),
+        to: formatClock(timeOf(band.end)),
+        what,
+      });
+  }
 };
 
 /**

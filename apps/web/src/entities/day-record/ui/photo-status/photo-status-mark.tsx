@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import type { PhotoStatus } from "~/shared/outbox/index.ts";
@@ -16,7 +17,7 @@ export interface PhotoStatusMarkProps {
 const PLATE =
   "flex size-7 items-center justify-center rounded-full bg-background/85 text-foreground";
 
-const glyph = (status: PhotoStatus) => {
+const glyph = (status: PhotoStatus): ReactElement => {
   switch (status.kind) {
     case "failed":
       return (
@@ -65,6 +66,9 @@ const words = (status: PhotoStatus): string | undefined => {
     case "reducing":
       return m.record_photo_reducing();
     case "sent":
+      return undefined;
+    default:
+      status satisfies never;
       return undefined;
   }
 };

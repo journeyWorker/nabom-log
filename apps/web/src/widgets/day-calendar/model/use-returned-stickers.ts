@@ -62,12 +62,11 @@ export const useReturnedStickers = (
       current = next;
     }
   }
+  const { dayOpen: covered, baseline } = current;
   const held = useMemo(
     () =>
-      current.dayOpen && current.baseline !== null
-        ? new Set([...done].filter((key) => !(current.baseline as ReadonlySet<string>).has(key)))
-        : EMPTY,
-    [current.dayOpen, current.baseline, done],
+      covered && baseline !== null ? new Set([...done].filter((key) => !baseline.has(key))) : EMPTY,
+    [covered, baseline, done],
   );
   const delays = useMemo(
     () => new Map(current.landing.map((key, index) => [key, LEAVE_MS + index * STEP_MS] as const)),

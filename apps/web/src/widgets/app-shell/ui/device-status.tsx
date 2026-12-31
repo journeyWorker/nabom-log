@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.ts";
 import {
   photoIdOf,
@@ -87,7 +87,7 @@ function Say({
   readonly stale: boolean;
   readonly close: () => void;
   readonly toPhotos: () => void;
-}) {
+}): ReactElement {
   switch (line.id) {
     case "photos":
       return (

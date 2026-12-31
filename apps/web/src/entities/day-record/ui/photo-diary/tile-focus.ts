@@ -34,9 +34,9 @@ const standing = (
 
 /** The tile's button; its list item while it has none (a turning place). */
 const give = (tile: Element | null): void =>
-  (tile?.querySelector<HTMLElement>("button") ?? (tile as HTMLElement | null))?.focus({
-    preventScroll: true,
-  });
+  (
+    tile?.querySelector<HTMLElement>("button") ?? (tile instanceof HTMLElement ? tile : null)
+  )?.focus({ preventScroll: true });
 
 /**
  * `list`: the tiles, each a child with `data-tile`, `data-order` and `tabIndex={-1}`. `add`: `사진 추가`, when it stands

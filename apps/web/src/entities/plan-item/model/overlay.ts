@@ -14,12 +14,24 @@ import {
   spanDays,
   type ItemParent,
   type KeptWhen,
-  type PlaceChange,
   type When,
 } from "@nabom/domain";
 import type { OutboxRow } from "~/shared/outbox/index.ts";
 import type { Occurrence, PlanItem, PlanSeries, Placement } from "~/shared/api/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
+import {
+  placeAndOutdoor,
+  readCategory,
+  readInput,
+  readKeptWhen,
+  readParent,
+  readPlacement,
+  readRrule,
+  readSeen,
+  readWhen,
+  str,
+  type Input,
+} from "./overlay-input.ts";
 import { repeatDays, type RepeatDays } from "./repeat-days.ts";
 import type { Snapshot } from "./snapshot.ts";
 
@@ -31,11 +43,6 @@ export interface OverlayContext {
   /** The days a new rule makes, for a screen that draws them (`useRepeatDays`); `repeatDays` where none is given. */
   readonly repeatDays?: RepeatDays;
 }
-
-type Input = Record<string, unknown>;
-
-const str = (input: Input, key: string): string => String(input[key]);
-const placementOf = (input: Input, key: string): Placement => input[key] as Placement;
 
 const withoutChainAfter = (items: ReadonlyArray<PlanItem>, id: string): ReadonlyArray<PlanItem> => {
   let result = items;
@@ -64,7 +71,7 @@ const originOf = (
   id: string,
   input: Input,
 ): PlanItem | undefined => {
-  const seen = input["seen"] as PlanItem | undefined;
+  const seen = readSeen(input["seen"]);
   return items.find((item) => item.id === id) ?? (seen?.id === id ? seen : undefined);
 };
 
@@ -77,7 +84,7 @@ const withSeen = (
   id: string,
   input: Input,
 ): ReadonlyArray<PlanItem> => {
-  const seen = input["seen"] as PlanItem | undefined;
+  const seen = readSeen(input["seen"]);
   return seen?.id === id &&
     seen.placement.kind === "someday" &&
     !items.some((item) => item.id === id)
@@ -99,39 +106,19 @@ const detachedFrom = (items: ReadonlyArray<PlanItem>, key: string): ReadonlyArra
     item.parent !== undefined && parentKey(item.parent) === key ? without(item, "parent") : item,
   );
 
-/** A place as the rule writes it: its text trimmed, none when nothing is left. */
-const writtenPlace = (place: PlaceChange | undefined): PlanItem["place"] => {
-  if (place === undefined) return undefined;
-  const text = place.text.trim();
-  return text === ""
-    ? undefined
-    : { text, ...(place.region === undefined ? {} : { region: place.region }) };
-};
-
-/** The place and the outdoor mark after a change: none given keeps them, an empty text and `false` take them off. */
-const placeAndOutdoor = (
-  was: Pick<PlanItem, "place" | "outdoor">,
-  input: Input,
-): Pick<PlanItem, "place" | "outdoor"> => {
-  const place =
-    input["place"] === undefined ? was.place : writtenPlace(input["place"] as PlaceChange);
-  const outdoor =
-    input["outdoor"] === undefined ? was.outdoor : input["outdoor"] === true ? true : undefined;
-  return {
-    ...(place === undefined ? {} : { place }),
-    ...(outdoor === undefined ? {} : { outdoor }),
-  };
-};
-
 const patchItem = (
   items: ReadonlyArray<PlanItem>,
   id: string,
   patch: (item: PlanItem) => PlanItem,
 ): ReadonlyArray<PlanItem> => items.map((item) => (item.id === id ? patch(item) : item));
 
-const without = <K extends keyof PlanItem>(item: PlanItem, key: K): PlanItem => {
-  const { [key]: _removed, ...rest } = item;
-  return rest as PlanItem;
+const without = (
+  item: PlanItem,
+  ...keys: ReadonlyArray<"parent" | "movedTo" | "doneOn" | "early" | "actual">
+): PlanItem => {
+  const rest: { -readonly [K in keyof PlanItem]: PlanItem[K] } = { ...item };
+  for (const key of keys) delete rest[key];
+  return rest;
 };
 
 const dateOf = (placement: Placement): LocalDate | undefined =>
@@ -167,9 +154,8 @@ const patchOccurrence = (
  * (all day takes it off), and a day, which leaves no trace. A plan over several days put on another day keeps its length.
  */
 const changed = (item: PlanItem, input: Input): PlanItem => {
-  const placement =
-    input["placement"] === undefined ? item.placement : placementOf(input, "placement");
-  const wanted = input["when"] as When | undefined;
+  const placement = readPlacement(input["placement"]) ?? item.placement;
+  const wanted = readWhen(input["when"]);
   const when =
     wanted !== undefined
       ? keptOf(wanted)
@@ -177,14 +163,13 @@ const changed = (item: PlanItem, input: Input): PlanItem => {
         ? movedWhen(item, placement)
         : item.when;
   const memo = typeof input["memo"] === "string" ? input["memo"] : item.memo;
+  const category = readCategory(input["category"]);
   const { when: _when, memo: _memo, place: _place, outdoor: _outdoor, ...rest } = item;
   return {
     ...rest,
     ...placeAndOutdoor(item, input),
     ...(typeof input["title"] === "string" ? { title: input["title"] } : {}),
-    ...(typeof input["category"] === "string"
-      ? { category: input["category"] as PlanItem["category"] }
-      : {}),
+    ...(category === undefined ? {} : { category }),
     placement,
     ...(when === undefined ? {} : { when }),
     ...(memo === undefined || memo === "" ? {} : { memo }),
@@ -204,20 +189,19 @@ const doneWhereItIs = (snapshot: Snapshot, origin: PlanItem): Snapshot =>
       };
 
 const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): Snapshot => {
-  const input = row.input as Input;
+  const input: Input = readInput(row.input) ?? {};
   const { items, occurrences, series } = snapshot;
   switch (row.operation) {
     case "plan-items.create": {
       // the server's answer may already hold it (a write sent and read back): one id, one row
       if (items.some((item) => item.id === str(input, "id"))) return snapshot;
-      const placement = placementOf(input, "placement");
-      const when = keptOf(input["when"] as When | undefined);
+      const placement = readPlacement(input["placement"]);
+      if (placement === undefined) return snapshot;
+      const when = keptOf(readWhen(input["when"]));
       const memo =
         typeof input["memo"] === "string" && input["memo"] !== "" ? input["memo"] : undefined;
-      const parent =
-        input["parent"] === undefined
-          ? undefined
-          : keptParent(items, input["parent"] as ItemParent);
+      const wanted = readParent(input["parent"]);
+      const parent = wanted === undefined ? undefined : keptParent(items, wanted);
       return {
         ...snapshot,
         items: [
@@ -225,7 +209,7 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
           {
             id: str(input, "id"),
             title: str(input, "title"),
-            category: (input["category"] ?? "todo") as PlanItem["category"],
+            category: readCategory(input["category"]) ?? "todo",
             placement,
             ...(when === undefined || placement.kind !== "date" ? {} : { when }),
             ...(memo === undefined ? {} : { memo }),
@@ -279,7 +263,7 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
       return {
         ...snapshot,
         items: patchItem(items, str(input, "id"), (item) =>
-          without(without(without({ ...item, outcome: "open" }, "doneOn"), "early"), "actual"),
+          without({ ...item, outcome: "open" }, "doneOn", "early", "actual"),
         ),
       };
     case "plan-items.record-time":
@@ -295,7 +279,9 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
       };
     case "plan-items.attach": {
       const id = str(input, "id");
-      const parent = keptParent(items, input["parent"] as ItemParent);
+      const wanted = readParent(input["parent"]);
+      if (wanted === undefined) return snapshot;
+      const parent = keptParent(items, wanted);
       return {
         ...snapshot,
         items: patchItem(withSeen(items, id, input), id, (item) =>
@@ -314,10 +300,11 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
       const id = str(input, "id");
       const origin = originOf(items, id, input);
       if (origin === undefined) return snapshot;
-      const to = placementOf(input, "to");
+      const to = readPlacement(input["to"]);
+      if (to === undefined) return snapshot;
       const on = dateOf(origin.placement);
       // the time the person gave on that day, else what the plan keeps of its own
-      const when = (input["when"] as KeptWhen | undefined) ?? movedWhen(origin, to);
+      const when = readKeptWhen(input["when"]) ?? movedWhen(origin, to);
       const next: PlanItem = {
         id: str(input, "newId"),
         title: origin.title,
@@ -366,11 +353,13 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         return snapshot;
       const on = origin.placement.on;
       const when = origin.when?.kind === "timed" ? origin.when : undefined;
+      const rrule = readRrule(input["rrule"]);
+      if (rrule === undefined) return snapshot;
       const made: PlanSeries = {
         id: str(input, "seriesId"),
         title: origin.title,
         category: origin.category,
-        rrule: input["rrule"] as PlanSeries["rrule"],
+        rrule,
         start: on,
         ...(when === undefined ? {} : { when }),
         ...(origin.memo === undefined ? {} : { memo: origin.memo }),
@@ -412,14 +401,16 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
       };
     }
     case "plan-series.create": {
-      const when = keptOf(input["when"] as When | undefined);
+      const when = keptOf(readWhen(input["when"]));
       const memo =
         typeof input["memo"] === "string" && input["memo"] !== "" ? input["memo"] : undefined;
+      const rrule = readRrule(input["rrule"]);
+      if (rrule === undefined) return snapshot;
       const created: PlanSeries = {
         id: str(input, "id"),
         title: str(input, "title"),
-        category: (input["category"] ?? "todo") as PlanSeries["category"],
-        rrule: input["rrule"] as PlanSeries["rrule"],
+        category: readCategory(input["category"]) ?? "todo",
+        rrule,
         start: str(input, "start"),
         ...(when?.kind === "timed" ? { when } : {}),
         ...(memo === undefined ? {} : { memo }),
@@ -534,7 +525,8 @@ const applyOne = (snapshot: Snapshot, row: OutboxRow, context: OverlayContext): 
         (occurrence) => occurrence.seriesId === seriesId && occurrence.originalDate === date,
       );
       if (origin === undefined) return snapshot;
-      const to = placementOf(input, "to");
+      const to = readPlacement(input["to"]);
+      if (to === undefined) return snapshot;
       const next: PlanItem = {
         id: str(input, "newId"),
         title: origin.title,

@@ -2,7 +2,7 @@ import { Day } from "@nabom/domain";
 import { definePort, idSchema, InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Schema } from "effect";
 import { ExportNotFound, ImportConflict, ImportNotFound } from "./errors.ts";
-import { AUTH_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 /** How many events of one range of the calendar came after the position the device last saw. */
 export const ScopeCount = Schema.Struct({ scope: Schema.String, count: Schema.Int });
@@ -125,7 +125,7 @@ export const DataSpec = definePort("data/Data", {
             "Ask for an export of all your records; it is made in steps and the answer is `pending` until it is ready (the same id is the same export)",
           input: NewExport,
           output: Export,
-          errors: [...AUTH_ERRORS, InputInvalid, ExportNotFound, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, InputInvalid, ExportNotFound, StoreFailed],
           examples: [],
         },
         get: {
@@ -169,7 +169,7 @@ export const DataSpec = definePort("data/Data", {
             "Restore a previewed file into your records, with the preview's confirmation number: records are added and never overwritten; the answer is `applying` while the server works",
           input: ApplyImport,
           output: Import,
-          errors: [...AUTH_ERRORS, InputInvalid, ImportNotFound, ImportConflict, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, InputInvalid, ImportNotFound, ImportConflict, StoreFailed],
           examples: [],
         },
         delete: {
@@ -179,7 +179,7 @@ export const DataSpec = definePort("data/Data", {
           summary: "Close a preview that was not applied; nothing of your records changes",
           input: ImportRef,
           output: ImportRef,
-          errors: [...AUTH_ERRORS, ImportNotFound, ImportConflict, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, ImportNotFound, ImportConflict, StoreFailed],
           examples: [],
         },
       },

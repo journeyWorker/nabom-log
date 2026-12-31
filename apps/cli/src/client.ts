@@ -18,6 +18,9 @@ export class MadeKey extends Context.Service<MadeKey, Ref.Ref<string | undefined
   "@nabom/cli/client/MadeKey",
 ) {}
 
+/** What every CLI command needs from the HTTP client boundary: the server, its transport, and where a made key is told. */
+export type ClientRequirements = Api | HttpClient.HttpClient | MadeKey;
+
 /** A request of an operation: its route, the URL's parameters, a JSON body, and the key of a write. */
 export interface ApiRequest {
   readonly method: "GET" | "QUERY" | "POST" | "PATCH" | "DELETE";

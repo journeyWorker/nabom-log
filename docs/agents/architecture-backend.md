@@ -29,7 +29,7 @@ tools/                검사 장치(arch-check, check, check-workerd), CI의 시
 | BE-7 | web과 CLI에서는 contract와 domain만 import한다. 앱끼리는 import하지 않는다 | `layer-imports-web`, `layer-imports-cli`와 각 앱의 `layer-imports-*` |
 | BE-8 | domain module은 다른 module의 폴더를 import하지 않는다. module은 published port로만 만난다 | depcruise `modules-meet-through-ports` |
 | BE-9 | application은 SQL client·ORM(`drizzle-orm`, `@effect/sql*`, `effect/sql`)을 import하지 않는다 | depcruise `module-code-imports-no-sql-client` |
-| BE-10 | Effect의 HTTP·AI module(`effect/http*`, `effect/ai`)은 `apps/api/src/edge-*`만 import한다 | depcruise `only-edges-import-transport` |
+| BE-10 | Effect의 HTTP module(`effect/http`)은 `apps/api/src/edge-*`와 CLI HTTP 경계(`apps/cli/src/{client,main}.ts`)만, HTTP API·AI module(`effect/http-api`, `effect/ai`)은 `apps/api/src/edge-*`만 import한다 | depcruise `only-edges-import-transport` |
 | BE-11 | `drizzle-orm`은 `adapters/src/sql-d1`과 `adapters/src/account-better-auth`에만. `better-auth`와 `@better-auth/*`는 `adapters/src/account-better-auth`와 `apps/web/src/shared/auth`에만. `dexie`는 `apps/web/src/shared/outbox`와 `shared/api`에만 | depcruise `drizzle-only-in-sql`, `better-auth-only-in-auth`, `dexie-only-in-storage` |
 | BE-12 | `cloudflare:*`는 `apps/api/src/main.ts`와 app-layer 파일에서만 import한다 | depcruise `cloudflare-only-at-entry` |
 | BE-13 | 순환이 없다. 풀리지 않는 import가 없다(`cloudflare:*`만 예외). src는 test와 tools를 import하지 않는다 | depcruise `no-circular`, `no-unresolvable`, `src-imports-no-tests` |

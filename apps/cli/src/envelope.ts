@@ -3,7 +3,7 @@
  * mode prints the report on stdout and diagnostics (errors, next steps) on stderr. Both tell the idempotency key nabom
  * made for a write that was given none.
  */
-import { type CliIo, renderCliStep, type Tool } from "@monotide/atip";
+import { type CliIo, CONDITIONS, conditionOf, renderCliStep, type Tool } from "@monotide/atip";
 import { isRecord } from "@nabom/contract";
 import { Effect, Ref, Schema } from "effect";
 import { MadeKey } from "./client.ts";
@@ -73,6 +73,16 @@ const textOf = Effect.fnUntraced(function* (data: unknown) {
   return `${lines.join("\n")}\n`;
 });
 
+/** Whether the server may have acted on the request, so repeating it needs the same idempotency key. */
+const mayHaveRun = (answer: (typeof Answered)["Type"]): boolean => {
+  if (answer.ok) return true;
+  if (answer.error === undefined) return false;
+  // a transport timeout or cut-off answer (SERVER_UNAVAILABLE) may happen after the server received the write
+  if (answer.error.code === "SERVER_UNAVAILABLE") return true;
+  const condition = conditionOf(answer.error.code);
+  return condition === undefined || !CONDITIONS[condition].refused;
+};
+
 /** Prints one answer of atip's, given as its envelope line, as JSON or for a person. */
 export const emit = Effect.fn("Envelope.emit")(function* (
   io: CliIo,
@@ -81,8 +91,8 @@ export const emit = Effect.fn("Envelope.emit")(function* (
   line: string,
 ) {
   const answer = yield* Effect.orDie(Schema.decodeEffect(Answered)(line));
-  // only an answer that says it was done tells its key: the write it names can be repeated
-  const key = answer.ok ? yield* Ref.get(yield* MadeKey) : undefined;
+  // any answer where the write may have run (success, or a non-refused failure such as timeout or store failure) tells its key
+  const key = mayHaveRun(answer) ? yield* Ref.get(yield* MadeKey) : undefined;
   if (json) {
     if (key === undefined) return yield* io.stdout(line);
     const whole = yield* Effect.orDie(Schema.decodeEffect(Whole)(line));
@@ -94,7 +104,7 @@ export const emit = Effect.fn("Envelope.emit")(function* (
     return yield* io.stdout(`${yield* Effect.orDie(Schema.encodeEffect(Whole)(told))}\n`);
   }
   if (answer.data !== undefined) yield* io.stdout(yield* textOf(answer.data));
-  if (key !== undefined)
+  if (key !== undefined && answer.ok)
     yield* io.stdout(
       `idempotency-key: ${key} (repeat the command with --idempotency-key ${key} to retry it)\n`,
     );
@@ -115,6 +125,9 @@ export const emit = Effect.fn("Envelope.emit")(function* (
       ...(error.field === undefined ? [] : [`  field: ${error.field}`]),
       ...(error.expected === undefined ? [] : [`  expected: ${error.expected.join(", ")}`]),
       ...(advice === undefined ? [] : [`  hint: ${advice}`]),
+      ...(key === undefined
+        ? []
+        : [`  idempotency-key: ${key} (repeat with --idempotency-key ${key} to retry)`]),
     ];
     yield* io.stderr(`${lines.join("\n")}\n`);
   }

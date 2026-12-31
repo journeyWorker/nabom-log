@@ -26,7 +26,7 @@ import {
 } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
 import { ListOrder, ReorderList } from "./list-order.ts";
-import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, KEY_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 import {
   AttachPlanItem,
@@ -197,7 +197,7 @@ const read = {
 
 /** Every write of the schedule may end in any of these: the rules refuse in the same words for items and repeats. */
 const scheduleWrite = [
-  ...AUTH_ERRORS,
+  ...WRITE_AUTH_ERRORS,
   ...KEY_ERRORS,
   PlanItemConflict,
   PlanItemNotFound,

@@ -21,7 +21,7 @@ interface 모드의 verdict는 "interface checks passed"이고 "L2를 충족했�
 
 ## 기록을 다루는 명령
 
-기록을 읽고 쓰는 명령은 환경 변수 `NABOM_TOKEN`의 token으로 서버를 부른다. token이 없으면 서버를 부르지 않고 `AUTH_REQUIRED`(종료 코드 2)로 끝나며, token은 앱의 설정에서 만든다. 쓰기는 `--idempotency-key`의 재시도 키를 `Idempotency-Key`로 보내고, 주지 않으면 CLI가 UUIDv7을 만들어 성공한 답(`--json`은 `meta.x-idempotency-key`)에 보인다.
+기록을 읽고 쓰는 명령은 환경 변수 `NABOM_TOKEN`의 token으로 서버를 부른다. token이 없으면 서버를 부르지 않고 `AUTH_REQUIRED`(종료 코드 2)로 끝나며, token은 앱의 설정에서 만든다. 쓰기는 `--idempotency-key`의 재시도 키를 `Idempotency-Key`로 보내고, 주지 않으면 CLI가 UUIDv7을 만들어 성공한 답과 거절이 아닌 실패 답(`--json`은 `meta.x-idempotency-key`)에 보인다.
 
 되돌릴 수 없는 명령(일정 삭제, 반복 멈추기, 회차 제외, 루틴 보관, 스티커 떼기, 감정 지우기, 복원 적용)은 atip의 destructive 교환(ATIP-0041)을 그대로 따른다. `--commit` 없이 실행하면 서버를 부르지 않고 `data.committed: false`, `data.planDigest`, `data.effects`를 보이며 종료 코드 0이다. `meta.next`의 첫 step이 `commit`과 `planDigest`를 담는다. 다른 digest는 `PLAN_STALE`(종료 코드 2)이고 아무것도 보내지 않는다. `--yes` 같은 다른 승인은 없다. 실행한 결과는 `data.result`에 서버의 문서가 든다. 복원 적용에서 앱의 미리보기가 준 확인 번호는 `--confirmation`이다(`--plan-digest`는 atip의 것이라 쓰지 않는다). fixture에는 token이 필요 없는 요청만 있다.
 

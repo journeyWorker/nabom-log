@@ -10,7 +10,7 @@ import { StoreFailed } from "@nabom/kernel";
 import { Schema } from "effect";
 import { FeedbackCountTooLarge, FeedbackUnavailable } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
-import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, KEY_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 /**
  * A report the person sent. `firstLine` is the first line of what they wrote. `state` is where it stands: `sent` (the
@@ -69,7 +69,7 @@ export const feedbackReports = {
       input: NewFeedbackReport,
       output: FeedbackReport,
       errors: [
-        ...AUTH_ERRORS,
+        ...WRITE_AUTH_ERRORS,
         ...KEY_ERRORS,
         FeedbackCountTooLarge,
         FeedbackUnavailable,

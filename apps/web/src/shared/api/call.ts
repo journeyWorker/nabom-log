@@ -9,7 +9,7 @@ import type { ErrorBody, HttpMeta } from "@nabom/contract";
 import type UppyConstructor from "@uppy/core";
 import type { Body } from "@uppy/core";
 import type XhrUploadConstructor from "@uppy/xhr-upload";
-import { Predicate, Schema } from "effect";
+import { Option, Predicate, Schema } from "effect";
 import { clientHeaders } from "../telemetry/client-tag.ts";
 import { ApiError, NetworkError, rememberError } from "./errors.ts";
 import { hearHead } from "./journal-head.ts";
@@ -150,10 +150,14 @@ export const call = async <In, Out>(
               : operation.body(input),
           ),
         });
+  // the shape only: a length or a pattern the server has loosened since this build must not take the whole list away
+  const answer = Schema.decodeUnknownOption(Schema.toType(operation.out), { disableChecks: true })(
+    data,
+  );
   // the message says nothing of what was in the answer: it is told to PostHog as a read that failed
-  if (!Schema.is(operation.out)(data))
+  if (Option.isNone(answer))
     throw new Error(`the answer to ${operation.name} is not what the contract says`);
-  return data;
+  return answer.value;
 };
 
 /**

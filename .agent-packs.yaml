@@ -15,55 +15,15 @@ packs:
   writing:
     version: 3.1.3
   stack-standard:
-    version: 1.2.0
+    version: 11.0.0
   cli-design:
-    version: 1.3.2
+    version: 5.0.2
     config:
       tool: [bun, apps/cli/src/main.ts]
-      verbs:
-        [
-          apply,
-          archive,
-          attach,
-          complete,
-          create,
-          delete,
-          detach,
-          dismiss,
-          end,
-          exclude,
-          expand,
-          extend,
-          get,
-          hide,
-          list,
-          move,
-          reopen,
-          reorder,
-          show,
-          summarize,
-          update,
-          whoami,
-        ]
-      verbExempt:
-        [
-          schema,
-          status,
-          "* clear-mood",
-          "* diary",
-          "* line",
-          "* mood",
-          "* record-time",
-          "* repeat",
-          "* revert-move",
-          "* status",
-        ]
-      passthrough:
-        - { command: skills show, mediaType: text/markdown }
-      vocabulary: { file: docs/cli/vocabulary.tsv }
+      vocabulary: { file: docs/cli/vocabulary.jsonl }
       valueNameCase: UPPER_SNAKE
   effect-ts:
-    version: 38.0.0
+    version: 38.0.1
     config:
       lintScope:
         excludes:
@@ -148,4 +108,16 @@ packs:
             - "apps/web/project.inlang/*.ts"
             - "tools/**"
             - "packages/*/*.config.ts"
-          mayImport: [kernel, domain, contract, application, adapters, api, api-composition, cli, web, notices]
+          mayImport:
+            [
+              kernel,
+              domain,
+              contract,
+              application,
+              adapters,
+              api,
+              api-composition,
+              cli,
+              web,
+              notices,
+            ]

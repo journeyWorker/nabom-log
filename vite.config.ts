@@ -37,16 +37,9 @@ export default defineConfig({
     ignorePatterns,
     // a line that turns off a rule which would say nothing there is itself an error
     options: { typeAware: true, typeCheck: true, reportUnusedDisableDirectives: "error" },
-    plugins: ["typescript", "unicorn", "oxc"],
+    plugins: ["typescript", "unicorn", "oxc", "react"],
     categories: { correctness: "error" },
     rules: { "typescript/no-explicit-any": "error" },
-    overrides: [
-      {
-        files: ["apps/web/**"],
-        plugins: ["typescript", "unicorn", "oxc", "react"],
-        rules: { "react/exhaustive-deps": "error" },
-      },
-    ],
   },
   test: {
     // compiles apps/web/messages first: the screens import the message functions Paraglide generates (never committed)

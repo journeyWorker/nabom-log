@@ -78,6 +78,60 @@ test("app.checks.03: a source file of 601 lines fails max-file-lines with its pa
   expect(ok.output).toContain("check:arch:");
 });
 
+test("the Effect gate is judged on what a tsconfig extends in the repository, and a chain with no plugin fails", () => {
+  const plugin = {
+    name: "@effect/language-service",
+    diagnosticSeverity: {
+      floatingEffect: "error",
+      outdatedApi: "error",
+      missingEffectContext: "error",
+      missingEffectError: "error",
+      runEffectInsideEffect: "error",
+      deterministicKeys: "error",
+      schemaNumber: "error",
+    },
+  };
+  const gateOf = (configs: Readonly<Record<string, object>>) =>
+    bun(
+      "tools/arch-check/main.ts",
+      "--no-depcruise",
+      "--root",
+      tree({
+        ...Object.fromEntries(
+          Object.entries(configs).map(([path, config]) => [path, JSON.stringify(config)]),
+        ),
+        "packages/domain/src/one.ts": "export const one = 1;\n",
+      }),
+    ).output;
+  const extending = { extends: "./tsconfig.base.json" };
+  expect(
+    gateOf({
+      "tsconfig.json": extending,
+      "tsconfig.base.json": { compilerOptions: { plugins: [plugin] } },
+    }),
+  ).not.toContain("language-service-gate");
+  expect(
+    gateOf({ "tsconfig.json": extending, "tsconfig.base.json": { compilerOptions: {} } }),
+  ).toMatch(/language-service-gate: tsconfig\.json .*has no @effect\/language-service/);
+  expect(
+    gateOf({
+      "tsconfig.json": extending,
+      "tsconfig.base.json": {
+        compilerOptions: {
+          plugins: [{ ...plugin, diagnosticSeverity: { floatingEffect: "off" } }],
+        },
+      },
+    }),
+  ).toMatch(/language-service-gate: tsconfig\.json diagnosticSeverity must make floatingEffect/);
+  // the list written nearer replaces the one extended, so an emptied list takes the gate away
+  expect(
+    gateOf({
+      "tsconfig.json": { ...extending, compilerOptions: { plugins: [] } },
+      "tsconfig.base.json": { compilerOptions: { plugins: [plugin] } },
+    }),
+  ).toMatch(/language-service-gate: tsconfig\.json .*has no @effect\/language-service/);
+});
+
 test("app.checks.04: a bun.lock with two workerd versions fails and names both", () => {
   const entry = (key: string, id: string) => `    "${key}": ["${id}", "", {}, "sha512-x"],\n`;
   const lock = `{\n  "lockfileVersion": 1,\n  "packages": {\n${entry("miniflare", "miniflare@5.20261217.1")}${entry("workerd", "workerd@1.20261217.1")}${entry("cf/workerd", "workerd@1.20260730.1")}  },\n}\n`;

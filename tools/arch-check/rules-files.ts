@@ -3,8 +3,8 @@
  * Effect language service's verdicts.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { field, isRecord, parseJsonc } from "../lib/jsonc.ts";
+import { dirname, join } from "node:path";
+import { field, parseJsonc } from "../lib/jsonc.ts";
 import type { ArchRule, Violation } from "./rule.ts";
 import { lineCount, listFiles } from "./source.ts";
 
@@ -41,8 +41,40 @@ const REQUIRED_BLOCKING = [
   "schemaNumber",
 ];
 
-const gateProblems = (tsconfig: unknown): ReadonlyArray<string> => {
-  const plugins = field(field(tsconfig, "compilerOptions"), "plugins");
+const readTsconfig = (root: string, path: string): unknown =>
+  parseJsonc(readFileSync(join(root, path), "utf8"));
+
+/**
+ * The `compilerOptions.plugins` that apply to a tsconfig: its own when it writes the member (which replaces the whole
+ * list of what it extends), else those of what it extends, where the later entry wins. Only a path inside the checked
+ * repository is followed: what a package ships is not a setting the repository holds.
+ */
+const appliedPlugins = (
+  root: string,
+  path: string,
+  tsconfig: unknown,
+  seen: ReadonlySet<string>,
+): unknown => {
+  const own = field(field(tsconfig, "compilerOptions"), "plugins");
+  if (own !== undefined) return own;
+  const extended = field(tsconfig, "extends");
+  const bases: ReadonlyArray<unknown> = Array.isArray(extended) ? extended : [extended];
+  for (const base of bases.toReversed()) {
+    if (typeof base !== "string" || !/^\.\.?\//.test(base)) continue;
+    const next = join(dirname(path), base.endsWith(".json") ? base : `${base}.json`);
+    if (next.startsWith("../") || seen.has(next) || !existsSync(join(root, next))) continue;
+    const inherited = appliedPlugins(
+      root,
+      next,
+      readTsconfig(root, next),
+      new Set([...seen, next]),
+    );
+    if (inherited !== undefined) return inherited;
+  }
+  return undefined;
+};
+
+const gateProblems = (plugins: unknown): ReadonlyArray<string> => {
   const plugin = Array.isArray(plugins)
     ? plugins.find((entry) => field(entry, "name") === PLUGIN)
     : undefined;
@@ -65,15 +97,10 @@ const gateProblems = (tsconfig: unknown): ReadonlyArray<string> => {
   return problems;
 };
 
-const hasOwnPlugin = (tsconfig: unknown): boolean => {
-  const plugins = field(field(tsconfig, "compilerOptions"), "plugins");
-  return Array.isArray(plugins) && plugins.some((entry) => field(entry, "name") === PLUGIN);
-};
-
 /**
- * The root `tsconfig.json` carries the Effect language service with the gate on: `tsc` is where `floatingEffect`,
- * `schemaNumber` and the ambient-global diagnostics fail the build. Any other tsconfig that configures the plugin
- * itself is held to the same gate; one that only extends another inherits it.
+ * Every tsconfig, the root's first of all, runs the Effect language service with the gate on: `tsc` is where
+ * `floatingEffect`, `schemaNumber` and the ambient-global diagnostics fail the build. What is judged is what applies to
+ * it, its own settings or those it inherits from a tsconfig of the repository.
  */
 export const languageServiceGate: ArchRule = {
   id: "language-service-gate",
@@ -92,24 +119,15 @@ export const languageServiceGate: ArchRule = {
       ...["apps", "packages", "tools"].flatMap((dir) => listFiles(root, dir, isTsconfig)),
     ];
     return paths.flatMap((path) => {
-      let parsed: unknown;
+      let plugins: unknown;
       try {
-        parsed = parseJsonc(readFileSync(join(root, path), "utf8"));
+        plugins = appliedPlugins(root, path, readTsconfig(root, path), new Set([path]));
       } catch (error) {
-        return [violation(path, `not readable as JSONC: ${String(error)}`)];
+        return [
+          violation(path, `it, or what it extends, is not readable as JSONC: ${String(error)}`),
+        ];
       }
-      if (path !== "tsconfig.json" && !hasOwnPlugin(parsed)) {
-        const extended = isRecord(parsed) && typeof parsed["extends"] === "string";
-        return extended
-          ? []
-          : [
-              violation(
-                path,
-                `compilerOptions.plugins has no ${PLUGIN}: the Effect diagnostics never reach tsc`,
-              ),
-            ];
-      }
-      return gateProblems(parsed).map((message) => violation(path, message));
+      return gateProblems(plugins).map((message) => violation(path, message));
     });
   },
 };

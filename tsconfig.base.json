@@ -1,8 +1,6 @@
 {
-  // Source: @kantoregion/pack-effect-ts 2.0.0, tsconfig.base.json (public repository copy).
-  // The shared base of the Effect TypeScript repos: `"extends": "@kantoregion/pack-effect-ts/tsconfig.base.json"`.
-  // A repo adds `include`, `types`, `lib` and the paths it owns; the strict flag set and the Effect language service gate
-  // come from here (ENF-1, ENF-3, ENF-13).
+  // The settings of @kantoregion/pack-effect-ts 38.0.0 (tsconfig.compiler.json and tsconfig.base.json), kept here because
+  // the pack is on no public registry. A new version of the pack is copied over this file whole.
   "compilerOptions": {
     "target": "ES2024",
     "module": "Preserve",
@@ -19,7 +17,6 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     // Effect language service (tsgo, `effect-tsgo patch`): its diagnostics fail `tsc`.
-    // `plugins` is not merged by `extends`: a repo that lists its own `plugins` replaces this block whole.
     "plugins": [
       {
         "name": "@effect/language-service",
@@ -43,6 +40,9 @@
           "globalErrorInEffectFailure": "error",
           "globalErrorInEffectCatch": "error",
           "unknownInEffectCatch": "error",
+          "anyUnknownInErrorContext": "error",
+          "extendsNativeError": "error",
+          "promiseAllInEffect": "error",
           "classSelfMismatch": "error",
           "unsafeEffectTypeAssertion": "error",
           "effectFnIife": "error",
@@ -55,18 +55,83 @@
           "catchAllTagDispatchToCatchTag": "warning",
           "catchIfTagToCatchTag": "warning",
           "promiseInEffectSuccess": "warning",
+          // every stable and unstable API is used, and of the experimental ones only allowedExperimentalApis
           "unstableApiUsage": "off",
-          "experimentalApiUsage": "warning",
+          "experimentalApiUsage": "error",
           // Schema.Number admits NaN and ±Infinity, which no wire number may be: Schema.Finite (or Int)
           "schemaNumber": "error",
           "preferTypedSchemaDecoder": "error",
-          // every flagged class is a Schema.TaggedError, nominal by its unique literal _tag (the pack's tagged-error-tags)
-          "schemaClassMissingBrand": "off"
+          // enforce nominal brand on untagged Schema.Class, Schema.Error and Schema.Opaque (TaggedClass/TaggedError are nominal by _tag)
+          "schemaClassMissingBrand": "error"
         },
+        "brandedSchemaClasses": ["Class", "Error", "Opaque"],
+        // the experimental modules used all the same
+        "allowedExperimentalApis": [
+          "effect/ai/AgUi",
+          "effect/ai/AgUiSchema",
+          "effect/ai/AgUiServer"
+        ],
+        // `@effect/tsgo` resolves a plain glob beside the file that declares it, which is node_modules here, so every glob starts at
+        // `${configDir}`: the directory of the tsconfig `tsc` was given. The first group is a root tsconfig's view of the repo, the
+        // `../../` group that of a package's own tsconfig (`apps/web`, `packages/domain`). `../../` globs name the workspace
+        // directory, never `**` alone: a checkout below a directory called `test` must not switch the rules off.
+        // Braces (`{ts,tsx}`) match nothing in effect-tsgo 0.78.0.
         "overrides": [
           {
-            // the pure layers of an app (`apps/<app>/src/{domain,application}`): ambient capabilities are services there
-            "include": ["apps/*/src/domain/**/*.ts", "apps/*/src/application/**/*.ts"],
+            // apps/web is not in this list yet (#204): its findings are fixed in the step after this one.
+            // Effect application/module/package source layers: ambient capabilities and Promise/fetch/JSON/sync-schema APIs use Effect services
+            "include": [
+              "${configDir}/modules/*/src/**/*.ts",
+              "${configDir}/modules/*/src/**/*.tsx",
+              "${configDir}/packages/*/src/**/*.ts",
+              "${configDir}/packages/*/src/**/*.tsx",
+              "${configDir}/apps/api/src/**/*.ts",
+              "${configDir}/apps/cli/src/**/*.ts",
+              "${configDir}/apps/files/src/**/*.ts",
+              "${configDir}/apps/track/src/**/*.ts",
+              "${configDir}/../../modules/*/src/**/*.ts",
+              "${configDir}/../../modules/*/src/**/*.tsx",
+              "${configDir}/../../packages/*/src/**/*.ts",
+              "${configDir}/../../packages/*/src/**/*.tsx",
+              "${configDir}/../../apps/api/src/**/*.ts",
+              "${configDir}/../../apps/cli/src/**/*.ts",
+              "${configDir}/../../apps/files/src/**/*.ts",
+              "${configDir}/../../apps/track/src/**/*.ts"
+            ],
+            "exclude": [
+              "${configDir}/**/main.ts",
+              "${configDir}/**/app-layer*.ts",
+              "${configDir}/**/adapters/**",
+              "${configDir}/**/test/**",
+              "${configDir}/**/*.test.ts",
+              "${configDir}/**/*.test.tsx",
+              "${configDir}/**/*.spec.ts",
+              "${configDir}/**/*.spec.tsx",
+              "${configDir}/../../modules/**/main.ts",
+              "${configDir}/../../modules/**/app-layer*.ts",
+              "${configDir}/../../modules/**/adapters/**",
+              "${configDir}/../../modules/**/test/**",
+              "${configDir}/../../modules/**/*.test.ts",
+              "${configDir}/../../modules/**/*.test.tsx",
+              "${configDir}/../../modules/**/*.spec.ts",
+              "${configDir}/../../modules/**/*.spec.tsx",
+              "${configDir}/../../packages/**/main.ts",
+              "${configDir}/../../packages/**/app-layer*.ts",
+              "${configDir}/../../packages/**/adapters/**",
+              "${configDir}/../../packages/**/test/**",
+              "${configDir}/../../packages/**/*.test.ts",
+              "${configDir}/../../packages/**/*.test.tsx",
+              "${configDir}/../../packages/**/*.spec.ts",
+              "${configDir}/../../packages/**/*.spec.tsx",
+              "${configDir}/../../apps/**/main.ts",
+              "${configDir}/../../apps/**/app-layer*.ts",
+              "${configDir}/../../apps/**/adapters/**",
+              "${configDir}/../../apps/**/test/**",
+              "${configDir}/../../apps/**/*.test.ts",
+              "${configDir}/../../apps/**/*.test.tsx",
+              "${configDir}/../../apps/**/*.spec.ts",
+              "${configDir}/../../apps/**/*.spec.tsx"
+            ],
             "options": {
               "diagnosticSeverity": {
                 "asyncFunction": "error",
@@ -87,7 +152,37 @@
                 "cryptoRandomUUIDInEffect": "error",
                 "nodeBuiltinImport": "error",
                 "globalJson": "error",
-                "globalJsonInEffect": "error"
+                "globalJsonInEffect": "error",
+                "schemaSync": "error"
+              }
+            }
+          },
+          {
+            // composition roots provide layers by hand
+            "include": [
+              "${configDir}/apps/*/src/main.ts",
+              "${configDir}/apps/*/src/**/app-layer.ts",
+              "${configDir}/../../apps/*/src/main.ts",
+              "${configDir}/../../apps/*/src/**/app-layer.ts"
+            ],
+            "options": {
+              "diagnosticSeverity": {
+                "strictEffectProvide": "off"
+              }
+            }
+          },
+          {
+            // tests provide layers by hand and decode test fixtures
+            "include": [
+              "${configDir}/**/test/**/*.ts",
+              "${configDir}/../../modules/**/test/**/*.ts",
+              "${configDir}/../../packages/**/test/**/*.ts",
+              "${configDir}/../../apps/**/test/**/*.ts"
+            ],
+            "options": {
+              "diagnosticSeverity": {
+                "strictEffectProvide": "off",
+                "preferTypedSchemaDecoder": "off"
               }
             }
           }

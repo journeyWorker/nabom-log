@@ -11,6 +11,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { Schema } from "effect";
 import { field } from "../lib/jsonc.ts";
 import { layerCruiseRules } from "./layers.ts";
 import { RULES, type Violation } from "./rules.ts";
@@ -18,7 +19,9 @@ import { loadSources, SourceUnreadable } from "./source.ts";
 
 const REPO = resolve(import.meta.dirname, "..", "..");
 
-export class CheckUnavailable extends Error {}
+export class CheckUnavailable extends Schema.TaggedError<CheckUnavailable>()("CheckUnavailable", {
+  message: Schema.String,
+}) {}
 
 interface Cruise {
   readonly typescript: number;
@@ -30,16 +33,16 @@ const asArray = (value: unknown): ReadonlyArray<unknown> => (Array.isArray(value
 /** Reads depcruise's JSON. Zero cruised .ts files or an unreadable answer = the check did not run. */
 export function readCruise(stdout: string, stderr: string): Cruise {
   if (stderr.includes("missing-typescript-transpiler"))
-    throw new CheckUnavailable(
-      "dependency-cruiser could not load TypeScript: every rule would pass vacuously",
-    );
+    throw new CheckUnavailable({
+      message: "dependency-cruiser could not load TypeScript: every rule would pass vacuously",
+    });
   let decoded: unknown;
   try {
     decoded = JSON.parse(stdout);
   } catch {
-    throw new CheckUnavailable(
-      `dependency-cruiser printed no readable JSON:\n${stderr || stdout.slice(0, 2000)}`,
-    );
+    throw new CheckUnavailable({
+      message: `dependency-cruiser printed no readable JSON:\n${stderr || stdout.slice(0, 2000)}`,
+    });
   }
   const modules = asArray(field(decoded, "modules"));
   const typescript = modules.filter((module) => {
@@ -47,9 +50,9 @@ export function readCruise(stdout: string, stderr: string): Cruise {
     return typeof source === "string" && /\.tsx?$/.test(source);
   }).length;
   if (typescript === 0)
-    throw new CheckUnavailable(
-      `dependency-cruiser cruised 0 TypeScript modules (${modules.length} in total)`,
-    );
+    throw new CheckUnavailable({
+      message: `dependency-cruiser cruised 0 TypeScript modules (${modules.length} in total)`,
+    });
   const violations = asArray(field(field(decoded, "summary"), "violations")).map(
     (violation): Violation => {
       const from = field(violation, "from");
@@ -74,12 +77,13 @@ export function readCruise(stdout: string, stderr: string): Cruise {
 
 function cruise(root: string): Cruise {
   const targets = ["packages", "apps"].filter((dir) => existsSync(join(root, dir)));
-  if (targets.length === 0) throw new CheckUnavailable(`no packages/ or apps/ under ${root}`);
+  if (targets.length === 0)
+    throw new CheckUnavailable({ message: `no packages/ or apps/ under ${root}` });
   let rules: string;
   try {
     rules = JSON.stringify(layerCruiseRules(join(REPO, ".agent-packs.yaml")));
   } catch (cause) {
-    throw new CheckUnavailable(`cannot compile workspace layers: ${String(cause)}`);
+    throw new CheckUnavailable({ message: `cannot compile workspace layers: ${String(cause)}` });
   }
   const result = spawnSync(
     "node",
@@ -99,9 +103,9 @@ function cruise(root: string): Cruise {
     },
   );
   if (result.error !== undefined || (result.status !== 0 && result.stdout.length === 0))
-    throw new CheckUnavailable(
-      `dependency-cruiser did not run: ${result.error?.message ?? result.stderr}`,
-    );
+    throw new CheckUnavailable({
+      message: `dependency-cruiser did not run: ${result.error?.message ?? result.stderr}`,
+    });
   return readCruise(result.stdout, result.stderr);
 }
 
@@ -110,11 +114,13 @@ export function check(root: string, options: { readonly depcruise: boolean }) {
   try {
     sources = loadSources(root);
   } catch (error) {
-    if (error instanceof SourceUnreadable) throw new CheckUnavailable(error.message);
+    if (error instanceof SourceUnreadable) throw new CheckUnavailable({ message: error.message });
     throw error;
   }
   if (sources.length === 0)
-    throw new CheckUnavailable(`no TypeScript sources under ${root}/packages, apps or tools`);
+    throw new CheckUnavailable({
+      message: `no TypeScript sources under ${root}/packages, apps or tools`,
+    });
   const violations = RULES.flatMap((rule) => rule.run(sources, { root }));
   const cruised = options.depcruise ? cruise(root) : undefined;
   return {

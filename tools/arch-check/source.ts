@@ -6,6 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { Schema } from "effect";
 import { parseAst } from "vite/rolldown/parseAst";
 
 export interface AstNode {
@@ -22,7 +23,9 @@ export interface SourceFile {
 }
 
 /** A source file that cannot be read as TypeScript: the check cannot say anything about the tree. */
-export class SourceUnreadable extends Error {}
+export class SourceUnreadable extends Schema.TaggedError<SourceUnreadable>()("SourceUnreadable", {
+  message: Schema.String,
+}) {}
 
 const ROOTS = ["packages", "apps", "tools"];
 
@@ -163,13 +166,14 @@ export function loadSources(root: string): ReadonlyArray<SourceFile> {
     const text = readFileSync(join(root, path), "utf8");
     try {
       const program: unknown = parseAst(text, { lang: path.endsWith("x") ? "tsx" : "ts" }, path);
-      if (!isNode(program)) throw new SourceUnreadable(`${path}: the parser returned no program`);
+      if (!isNode(program))
+        throw new SourceUnreadable({ message: `${path}: the parser returned no program` });
       return { path, text, program };
     } catch (error) {
       if (error instanceof SourceUnreadable) throw error;
-      throw new SourceUnreadable(
-        `${path} does not parse: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      throw new SourceUnreadable({
+        message: `${path} does not parse: ${error instanceof Error ? error.message : String(error)}`,
+      });
     }
   });
 }

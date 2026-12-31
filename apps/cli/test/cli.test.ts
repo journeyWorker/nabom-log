@@ -22,11 +22,11 @@ describe("nabom status", () => {
     expect(envelopeOf(ran)).toMatchObject({
       ok: true,
       data: http,
-      meta: { tool: "nabom", command: "status", contract: "atip/1", contractVersion: "1.6" },
+      meta: { tool: "nabom", operation: "status", contract: "atip/2", contractVersion: "2.0" },
     });
   });
 
-  test("app.cli.02: an option that does not exist is a USAGE error, exit 2, and nothing goes to the server", async () => {
+  test("app.cli.02: an option that does not exist is an INPUT_INVALID error, exit 2, and nothing goes to the server", async () => {
     let requests = 0;
     const server = createServer((_request, response) => {
       requests += 1;
@@ -44,7 +44,10 @@ describe("nabom status", () => {
     server.close(() => closed.resolve());
     await closed.promise;
     expect(ran.code).toBe(2);
-    expect(envelopeOf(ran)).toMatchObject({ ok: false, error: { code: "USAGE", field: "--nope" } });
+    expect(envelopeOf(ran)).toMatchObject({
+      ok: false,
+      error: { code: "INPUT_INVALID", reason: "UNKNOWN_ARGUMENT", field: "/nope" },
+    });
     expect(requests).toBe(0);
   });
 });

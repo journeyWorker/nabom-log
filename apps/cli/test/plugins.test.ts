@@ -5,8 +5,8 @@ import { buildTool } from "../src/tool.ts";
 test("app.plugins.01: without the plugin in the setup the CLI has no command for it", () => {
   const smaller = buildTool(defineProductSetup({ account: {}, app: {} }));
   const full = buildTool(setup);
-  expect(full.command(["trial-item", "list"])).toBeDefined();
-  expect(smaller.command(["trial-item", "list"])).toBeUndefined();
-  expect(smaller.command(["status"])).toBeDefined();
-  expect(JSON.stringify(smaller.tree())).not.toContain("trial-item");
+  expect(full.catalog("cli").operations.has("trial-item.list")).toBe(true);
+  expect(smaller.catalog("cli").operations.has("trial-item.list")).toBe(false);
+  expect(smaller.catalog("cli").operations.has("status")).toBe(true);
+  expect(JSON.stringify(smaller.catalog("cli").tree)).not.toContain("trial-item");
 });

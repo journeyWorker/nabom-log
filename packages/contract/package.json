@@ -7,7 +7,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@journeykit/atip": "catalog:",
     "@nabom/domain": "workspace:*",
     "@nabom/kernel": "workspace:*",
     "effect": "catalog:"

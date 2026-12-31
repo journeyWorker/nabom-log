@@ -1748,7 +1748,7 @@
     ],
     "cli": [
       "rest-period",
-      "create"
+      "add"
     ]
   },
   {
@@ -2444,7 +2444,7 @@
     ],
     "cli": [
       "plan-series",
-      "delete"
+      "stop"
     ]
   },
   {

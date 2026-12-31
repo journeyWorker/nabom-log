@@ -3,23 +3,18 @@
  * option, an operand or a piece of the JSON body. The fold reads each field's JSON Schema, so a field added to the
  * contract is an option of its command without a line here.
  *
- * - a field named in the route (`{id}`, `{seriesId}`, `{date}`) is an operand, in the order of the path;
+ * - a field named in the route (`{id}`, `{seriesId}`, `{date}`) is an operand, in the order of the path; the first one
+ *   is the item's `id` (atip reserves the word);
  * - a string, an integer, an enum is an option of that type; a boolean is a switch; an array is a repeatable option;
  *   anything else (an object, a union) is a JSON option;
- * - `today` is an option that defaults to today in the app's zone; `id` of a create and `newId` are made by nabom;
+ * - `today` is an option that defaults to today in the app's zone (a `delete` takes none and sends that day); `id` of a
+ *   create and `newId` are made by nabom;
  * - a placement (a day, or someday) can be given as `--on DAY` or `--someday` besides its JSON.
  */
-import {
-  type AnyOperand,
-  atMostOne,
-  type ConstraintDeclaration,
-  exactlyOne,
-  json,
-  operand,
-  switchOption,
-} from "@journeykit/atip";
-import type { ContractOperation } from "@nabom/contract";
-import { isRecord } from "@nabom/contract";
+import { atMostOne, type Constraint, exactlyOne } from "@monotide/atip";
+import { jsonArgument, reserved } from "@monotide/atip/effect";
+import { type ContractOperation, isRecord } from "@nabom/contract";
+import { Day } from "@nabom/domain";
 import { Schema } from "effect";
 import { DAY, UUID_V7 } from "./ids.ts";
 
@@ -36,7 +31,6 @@ const DAY_FIELDS: ReadonlyArray<string> = [
 ];
 
 type Node = Readonly<Record<string, unknown>>;
-export type OptionSchema = Schema.Codec<unknown, unknown>;
 
 const nodeOf = (schema: Schema.Top): Node => {
   const { schema: node } = Schema.toJsonSchemaDocument(schema);
@@ -45,21 +39,21 @@ const nodeOf = (schema: Schema.Top): Node => {
 
 const words = (name: string): string => name.replaceAll(/([A-Z])/g, " $1").toLowerCase();
 
-const kebab = (name: string): string => name.replaceAll(/([A-Z])/g, "-$1").toLowerCase();
-
-const upper = (name: string): string => kebab(name).replaceAll("-", "_").toUpperCase();
+const upper = (name: string): string => words(name).replaceAll(" ", "_").toUpperCase();
 
 /**
- * An option is a bare noun (atip: not `--emotion-id`): the field `emotionId` is `--emotion`, `newId` is `--new`.
+ * An option is a bare noun (atip: no argument ends in `Id`): the field `emotionId` is `--emotion`, `newId` is `--new`.
  * `--plan-digest` is atip's own (the digest of a destructive command's preview), so the preview number of the app,
- * the field `planDigest`, is `--confirmation`.
+ * the field `planDigest`, is `--confirmation`; `parent` is atip's own too, so what a to-do hangs on is `--under`.
  */
-const optionKey = (name: string): string =>
+const argumentName = (name: string): string =>
   name === "planDigest"
     ? "confirmation"
-    : name.length > 2 && name.endsWith("Id")
-      ? name.slice(0, -2)
-      : name;
+    : name === "parent"
+      ? "under"
+      : name.length > 2 && name.endsWith("Id")
+        ? name.slice(0, -2)
+        : name;
 
 const bound = (node: Node, key: string): number | undefined => {
   const value = node[key];
@@ -92,8 +86,8 @@ const idPrefixOf = (schema: Schema.Top): string | undefined => {
   return typeof source === "string" ? /^\^([a-z]+)_\[0-9a-f\]\{8\}/.exec(source)?.[1] : undefined;
 };
 
-/** The option schema of one field's value, from its JSON Schema node; `undefined` when it is a JSON value. */
-const valueSchema = (name: string, node: Node): OptionSchema | undefined => {
+/** The schema of one value of a field, from its JSON Schema node; `undefined` when it is a JSON value. */
+const valueSchema = (name: string, node: Node): Schema.Top | undefined => {
   const choices = stringsOf(node["enum"]);
   if (choices !== undefined) return Schema.Literals(choices);
   switch (node["type"]) {
@@ -116,7 +110,7 @@ const valueSchema = (name: string, node: Node): OptionSchema | undefined => {
     }
     case "array": {
       const items = isRecord(node["items"]) ? valueSchema(name, node["items"]) : undefined;
-      return items === undefined ? undefined : Schema.Array(items).check(Schema.isMinLength(1));
+      return items === undefined ? undefined : Schema.Array(items);
     }
     default:
       return undefined;
@@ -127,6 +121,7 @@ const valueSchema = (name: string, node: Node): OptionSchema | undefined => {
 const helpOf = (name: string, node: Node, isJson: boolean): string => {
   if (name === "planDigest")
     return "The confirmation number of the file's preview in the app (not the digest of --commit)";
+  if (name === "parent") return "What it hangs on, as JSON";
   if (DAY_FIELDS.includes(name)) return `The ${words(name)}: a day, YYYY-MM-DD`;
   const choices = stringsOf(node["enum"]);
   if (choices !== undefined) return `The ${words(name)}: ${choices.join(", ")}`;
@@ -137,12 +132,12 @@ const sampleDay = "2026-11-30";
 const sampleId = (prefix: string): string => `${prefix}_01930000-0000-7000-8000-000000000000`;
 
 /** A value of a JSON Schema node, for an example: the first of an enum, a small number, a short text. */
-const sampleOf = (name: string, node: Node): unknown => {
+const sampleOf = (name: string, node: Node): Schema.Json => {
   const choices = stringsOf(node["enum"]);
-  if (choices !== undefined) return choices[0];
+  if (choices !== undefined) return choices[0] ?? "example";
   if (Array.isArray(node["anyOf"])) {
     const [first] = node["anyOf"];
-    return isRecord(first) ? sampleOf(name, first) : null;
+    return isRecord(first) ? sampleOf(name, first) : "example";
   }
   switch (node["type"]) {
     case "string":
@@ -151,33 +146,23 @@ const sampleOf = (name: string, node: Node): unknown => {
       return bound(node, "minimum") ?? 1;
     case "boolean":
       return true;
-    case "array": {
-      const item = isRecord(node["items"]) ? sampleOf(name, node["items"]) : "example";
-      return [item];
-    }
+    case "array":
+      return [isRecord(node["items"]) ? sampleOf(name, node["items"]) : "example"];
     case "object": {
       const properties = isRecord(node["properties"]) ? node["properties"] : {};
       return Object.fromEntries(
         Object.entries(properties).map(([key, value]) => [
           key,
-          isRecord(value) ? sampleOf(key, value) : null,
+          isRecord(value) ? sampleOf(key, value) : "example",
         ]),
       );
     }
     default:
-      return null;
+      return "example";
   }
 };
 
-/** An argv word for a value: JSON in single quotes, a text with a space in double quotes. */
-const wordOf = (value: unknown): string =>
-  typeof value === "string"
-    ? /[\s"']/.test(value)
-      ? JSON.stringify(value)
-      : value
-    : `'${JSON.stringify(value)}'`;
-
-/** What the handler gets to make the request body: the parsed arguments and what nabom made for the command. */
+/** What the handler gets to make the request body: what nabom made for the command. */
 export interface Made {
   /** The key of the command, or a fresh seed when the operation takes none: the ids nabom makes come from it. */
   readonly seed: string;
@@ -186,19 +171,21 @@ export interface Made {
 
 /** A command's input, folded. */
 export interface Folded {
-  readonly operands: ReadonlyArray<AnyOperand>;
-  readonly fields: Record<string, OptionSchema>;
-  readonly constraints: ReadonlyArray<ConstraintDeclaration<string, never>>;
+  readonly fields: Record<string, Schema.Top>;
+  readonly constraints: ReadonlyArray<Constraint>;
+  /** Whether the item's `id` is a day. */
+  readonly dayId: boolean;
   /** Whether the body holds today, which the command makes when it is not given. */
   readonly takesToday: boolean;
+  /** The names of the operands, in the order of the path. */
+  readonly operands: ReadonlyArray<string>;
   /** The path of the route with the operands put in, and the body of the request: the fields the path does not take. */
   readonly request: (
-    args: Readonly<Record<string, unknown>>,
-    operands: ReadonlyArray<unknown>,
+    input: Readonly<Record<string, unknown>>,
     made: Made,
   ) => { readonly path: string; readonly body: Record<string, unknown> };
-  /** The words of an example that fills the command's required arguments. */
-  readonly example: ReadonlyArray<string>;
+  /** An input document that fills the command's required arguments. */
+  readonly example: Readonly<Record<string, Schema.Json>>;
 }
 
 const isFields = (value: unknown): value is Readonly<Record<string, Schema.Top>> =>
@@ -210,10 +197,10 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
   const declared: Readonly<Record<string, Schema.Top>> =
     "fields" in input && isFields(input.fields) ? input.fields : {};
   const params = [...routePath.matchAll(/\{(\w+)\}/g)].flatMap((match) => match[1] ?? []);
-  const fields: Record<string, OptionSchema> = {};
-  const operands: Array<AnyOperand> = [];
-  const constraints: Array<ConstraintDeclaration<string, never>> = [];
-  const example: Array<string> = [];
+  const operands = params.map((name, at) => (at === 0 ? "id" : argumentName(name)));
+  const fields: Record<string, Schema.Top> = {};
+  const constraints: Array<Constraint> = [];
+  const example: Record<string, Schema.Json> = {};
   const madeIds: Array<{ readonly name: string; readonly prefix: string }> = [];
   const placements: Array<string> = [];
   const prefixOf = (name: string): string | undefined =>
@@ -226,36 +213,45 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
     if (prefix === undefined) throw new Error(`${operation.name}: ${name} has no id prefix`);
     return prefix;
   };
-  for (const name of params) {
+  let dayId = false;
+  for (const [at, name] of params.entries()) {
     const schema = declared[name];
     if (schema === undefined)
       throw new Error(`${operation.name}: the route names ${name}, which is no field`);
-    // the id of a day is the day
-    const isDay = DAY_FIELDS.includes(name) || prefixOf(name) === undefined;
-    operands.push(
-      operand(
-        kebab(optionKey(name)),
-        isDay ? Schema.String.check(Schema.isPattern(DAY)) : Schema.String,
-        {
-          valueName: isDay ? "DAY" : upper(name),
-          help: isDay ? `The ${words(name)}: a day, YYYY-MM-DD` : `The ${words(name)}`,
-        },
-      ),
-    );
-    example.push(isDay ? sampleDay : sampleId(idPrefix(name)));
+    const isDay = DAY_FIELDS.includes(name) || schema === Day;
+    const prefix = prefixOf(name);
+    const sample = isDay
+      ? sampleDay
+      : prefix === undefined
+        ? sampleOf(name, nodeOf(schema))
+        : sampleId(prefix);
+    if (at === 0) {
+      dayId = isDay;
+      fields["id"] = reserved.id;
+      example["id"] = sample;
+      continue;
+    }
+    const key = argumentName(name);
+    fields[key] = (isDay ? Schema.String.check(Schema.isPattern(DAY)) : Schema.String).annotate({
+      description: isDay ? `The ${words(name)}: a day, YYYY-MM-DD` : `The ${words(name)}`,
+      cli: { position: at, valueName: isDay ? "DAY" : upper(name) },
+    });
+    example[key] = sample;
   }
   const takesToday = "today" in declared;
   for (const [name, schema] of Object.entries(declared)) {
     if (params.includes(name)) continue;
     const node = nodeOf(schema);
     const optional = schema.ast.context?.isOptional === true;
-    const key = optionKey(name);
+    const key = argumentName(name);
     if (name === "today") {
+      // atip holds a `delete` to the item's id: the day it is made on is nabom's to work out
+      if (operation.cli[1] === "delete") continue;
       fields[key] = Schema.optionalKey(
         Schema.String.check(Schema.isPattern(DAY)).annotate({
-          valueName: "DAY",
           description: "Today, YYYY-MM-DD: the day the command is made on",
           defaultNote: "the day it is in Asia/Seoul, a day beginning at six in the morning",
+          cli: { valueName: "DAY" },
         }),
       );
       continue;
@@ -267,9 +263,9 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
         Schema.String.check(
           Schema.isPattern(new RegExp(`^${prefix}_${UUID_V7.source.slice(1)}`, "u")),
         ).annotate({
-          valueName: "ID",
           description: `The ${words(name)}`,
-          defaultNote: `made by nabom from the operation key (${prefix}_<UUIDv7>)`,
+          defaultNote: `made by nabom from the idempotency key (${prefix}_<UUIDv7>)`,
+          cli: { valueName: "ID" },
         }),
       );
       continue;
@@ -277,67 +273,67 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
     if (isPlacement(node)) {
       placements.push(name);
       fields[key] = Schema.optionalKey(
-        json().annotate({
-          valueName: "JSON",
+        jsonArgument().annotate({
           description: `The ${words(name)} as JSON: {"kind":"date","on":"YYYY-MM-DD"} or {"kind":"someday"}`,
+          cli: { valueName: "JSON" },
         }),
       );
       constraints.push(
-        optional ? atMostOne([key, "on", "someday"]) : exactlyOne([key, "on", "someday"]),
+        optional ? atMostOne(key, "on", "someday") : exactlyOne(key, "on", "someday"),
       );
-      example.push("--on", sampleDay);
+      example["on"] = sampleDay;
+      continue;
+    }
+    if (node["type"] === "boolean") {
+      fields[key] = Schema.optionalKey(
+        Schema.Boolean.annotate({ description: helpOf(name, node, false) }),
+      );
       continue;
     }
     const value = valueSchema(name, node);
-    if (node["type"] === "boolean") {
-      fields[key] = switchOption(helpOf(name, node, false));
-      continue;
-    }
-    const chosen: OptionSchema = value ?? json();
-    const base = chosen.annotate({
-      valueName: value === undefined ? "JSON" : upper(key),
+    const base = (value ?? jsonArgument()).annotate({
       description: helpOf(name, node, value === undefined),
+      cli: { valueName: value === undefined ? "JSON" : upper(key) },
     });
     fields[key] = optional ? Schema.optionalKey(base) : base;
-    if (!optional) {
-      const sample = sampleOf(name, node);
-      if (value !== undefined && Array.isArray(sample))
-        example.push(...sample.flatMap((item) => [`--${kebab(key)}`, wordOf(item)]));
-      else example.push(`--${kebab(key)}`, wordOf(sample));
-    }
+    if (!optional) example[key] = sampleOf(name, node);
   }
   if (placements.length > 0) {
     if ("on" in fields || "someday" in fields)
       throw new Error(`${operation.name}: a placement's --on or --someday is a field already`);
     fields["on"] = Schema.optionalKey(
       Schema.String.check(Schema.isPattern(DAY)).annotate({
-        valueName: "DAY",
         description: "Put it on this day, YYYY-MM-DD: instead of the placement's JSON",
+        cli: { valueName: "DAY" },
       }),
     );
-    fields["someday"] = switchOption("Put it on the someday list: instead of the placement's JSON");
+    fields["someday"] = Schema.optionalKey(
+      Schema.Boolean.annotate({
+        description: "Put it on the someday list: instead of the placement's JSON",
+      }),
+    );
   }
   return {
-    operands,
     fields,
     constraints,
+    dayId,
     takesToday,
+    operands,
     example,
-    request: (args, given, made) => {
-      const path = routePath.replaceAll(/\{(\w+)\}/g, (_, name: string) => {
-        const at = params.indexOf(name);
-        return encodeURIComponent(String(given[at]));
-      });
+    request: (given, made) => {
+      const path = routePath.replaceAll(/\{(\w+)\}/g, (_, name: string) =>
+        encodeURIComponent(String(given[operands[params.indexOf(name)] ?? name])),
+      );
       const body: Record<string, unknown> = {};
       for (const name of Object.keys(declared)) {
         if (params.includes(name) || name === "today") continue;
-        const value = args[optionKey(name)];
-        const made_ = madeIds.find((id) => id.name === name);
-        if (made_ !== undefined) body[name] = value ?? `${made_.prefix}_${made.seed}`;
+        const value = given[argumentName(name)];
+        const madeId = madeIds.find((id) => id.name === name);
+        if (madeId !== undefined) body[name] = value ?? `${madeId.prefix}_${made.seed}`;
         else if (placements.includes(name)) {
           if (value !== undefined) body[name] = value;
-          else if (typeof args["on"] === "string") body[name] = { kind: "date", on: args["on"] };
-          else if (args["someday"] === true) body[name] = { kind: "someday" };
+          else if (typeof given["on"] === "string") body[name] = { kind: "date", on: given["on"] };
+          else if (given["someday"] === true) body[name] = { kind: "someday" };
         } else if (value !== undefined && value !== false) body[name] = value;
       }
       if (made.today !== undefined) body["today"] = made.today;

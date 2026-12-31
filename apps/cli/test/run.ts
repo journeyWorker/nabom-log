@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { join } from "node:path";
-import { envelopeProblems } from "@journeykit/atip/validate";
+import { envelopeProblems } from "@monotide/atip/validate";
 import { Schema } from "effect";
 
 const MAIN = join(import.meta.dirname, "../src/main.ts");
@@ -38,7 +38,7 @@ export const envelopeOf = (ran: Ran): unknown => {
   if (lines.length !== 1) throw new Error(`stdout holds ${lines.length} documents: ${ran.stdout}`);
   const document = Schema.decodeUnknownSync(Document)(lines[0]);
   const problems = envelopeProblems(document);
-  if (problems.length > 0) throw new Error(`not an atip/1 envelope: ${problems.join("; ")}`);
+  if (problems.length > 0) throw new Error(`not an atip/2 envelope: ${problems.join("; ")}`);
   return document;
 };
 

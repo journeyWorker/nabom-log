@@ -498,7 +498,7 @@ describe("the order of a list from an agent (D100)", () => {
       new URL("../../../docs/cli/nabom.cli.json", import.meta.url).pathname,
       "utf8",
     );
-    expect(cli).toContain('"list-order list"');
-    expect(cli).toContain('"list-order reorder"');
+    expect(cli).toContain('"list-order.list"');
+    expect(cli).toContain('"list-order.reorder"');
   });
 });

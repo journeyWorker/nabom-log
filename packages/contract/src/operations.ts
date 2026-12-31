@@ -60,10 +60,18 @@ const singular = (noun: string): string =>
     ? noun
     : noun.slice(0, -1);
 
+/** The verb a command is told by, where atip/2 holds the operation's own verb to a shape the operation does not have. */
+const COMMAND_VERBS: Readonly<Record<string, string>> = {
+  // a `delete` takes an id alone, and this one takes a scope and a day
+  "plan-series.delete": "stop",
+  // a `create` answers one item with its id, and this one answers the periods of the routines it names
+  "rest-periods.create": "add",
+};
+
 const wordsOf = (operation: FlatOperation): ReadonlyArray<string> =>
   operation.collection === undefined
     ? [operation.verb]
-    : [singular(operation.collection), operation.verb];
+    : [singular(operation.collection), COMMAND_VERBS[operation.name] ?? operation.verb];
 
 /** Every operation of the given ports, with its routes and its command words. */
 export const contractOperations = (

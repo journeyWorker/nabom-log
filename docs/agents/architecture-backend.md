@@ -7,7 +7,7 @@
 ```
 packages/kernel       Ref, Call, Outcome, Event, Failure, Page, port·plugin 선언의 형. effect의 stable module만 import
 packages/domain       module별 순수 규칙, event payload Schema. kernel, 자기 자신, effect(data·Schema)만
-packages/contract     published port의 spec, query parser, failure registry, setup. kernel, domain, effect, @journeykit/atip만
+packages/contract     published port의 spec, query parser, failure registry, setup. kernel, domain, effect만
 packages/application  port의 service tag, module별 use case, plugin 선언. kernel, domain, contract
 packages/adapters     adapter module마다 폴더(src/sql-d1, src/blobs-r2, ...). port를 기술 하나로 구현
 apps/api              app 정의, composition root(src/app-layer*.ts), edge(src/edge-http, src/edge-mcp), Worker entry(src/main.ts)
@@ -22,7 +22,7 @@ tools/                검사 장치(arch-check, check, check-workerd), CI의 시
 |---|---|---|
 | BE-1 | kernel은 자기 자신과 `effect`의 stable module만 import한다. 엔진과 Node 내장 모듈은 안 된다 | `layer-imports-kernel`, `kernel-only-stable-effect` |
 | BE-2 | domain은 kernel, 자기 자신, Effect, 날짜·반복 규칙 라이브러리만 import한다. `temporal-polyfill`은 `schedule/expand.ts`에서만 쓰고 Effect 엔진은 쓰지 않는다 | `layer-imports-domain`, `domain-only-effect`, `domain-no-effect-runtime-modules` |
-| BE-3 | contract는 kernel, domain, `effect`, `@journeykit/atip`만 import한다. `@journeykit/atip/validate`는 테스트 전용이다 | `layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only` |
+| BE-3 | contract는 kernel, domain, `effect`만 import한다. `@monotide/atip/validate`는 테스트 전용이다 | `layer-imports-contract`, `contract-external-dependencies`, `atip-validate-in-tests-only` |
 | BE-4 | application에서는 adapter, apps, 플랫폼 패키지, Node 내장 모듈, `bun:`, `cloudflare:`를 import하지 않는다 | `layer-imports-application`, `application-no-platform`, `application-no-builtins` |
 | BE-5 | adapter 모듈은 서로 import하지 않는다. 공유 코드는 `adapters/src/shared`에 두고 앱을 import하지 않는다 | `adapters-do-not-import-each-other`, `layer-imports-adapters` |
 | BE-6 | 앱에서 adapter를 import할 수 있는 곳은 API의 `app-layer.ts`와 `app-layer-*.ts`뿐이다 | `layer-imports-api`, `layer-imports-api-composition`과 각 앱의 `layer-imports-*` |

@@ -99,7 +99,7 @@ packs:
           paths: ["packages/contract/src/**"]
           packages: ["@nabom/contract"]
           mayImport: [kernel, domain]
-          externals: { allow: ["effect", "effect/**", "@journeykit/atip", "@journeykit/atip/*"] }
+          externals: { allow: ["effect", "effect/**"] }
         - name: application
           paths: ["packages/application/src/**"]
           packages: ["@nabom/application"]

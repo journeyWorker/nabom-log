@@ -42,7 +42,6 @@ const onDisk = (): ReadonlyArray<string> =>
   globSync("{apps,packages,tools}/**/*.test.{ts,tsx}").filter(
     (file) =>
       !file.includes("node_modules/") &&
-      !file.startsWith("tools/arch-check/test/fixtures/") &&
       file !== "tools/test/real-tree.test.ts" &&
       file.endsWith("-browser.test.ts") === browser,
   );

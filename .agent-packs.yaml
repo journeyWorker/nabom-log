@@ -63,23 +63,14 @@ packs:
       vocabulary: { file: docs/cli/vocabulary.tsv }
       valueNameCase: UPPER_SNAKE
   effect-ts:
-    version: 2.0.0
+    version: 38.0.0
     config:
-      exclude:
-        - "apps/web/mocks/**"
-        - "apps/web/vite.config.ts"
-        - "**/node_modules/**"
-        - "**/dist/**"
-        - "**/test/**"
-        - "**/e2e/**"
-        - "**/fixtures/**"
-        - "**/*.test.ts"
-        - "**/*.test.tsx"
-        - "**/*.spec.ts"
-        - "**/*.spec.tsx"
-        - "**/*.d.ts"
-        - "**/*.gen.ts"
-        - "**/*.gen.tsx"
+      lintScope:
+        excludes:
+          - path: "apps/web/src/routeTree.gen.ts"
+            kind: generated
+            generator: "apps/web/vite.config.ts"
+            reason: "TanStack Router writes the route tree again at every build"
       scopes:
         entry: ["apps/*/src/main*.ts", "apps/*/src/app-layer*.ts", "apps/*/vite.config.ts"]
         backend: ["packages/*/src/**", "apps/{api,cli,track}/src/**"]
@@ -140,4 +131,21 @@ packs:
         - name: web
           paths: ["apps/web/src/**"]
           packages: ["@nabom/web"]
-          mayImport: [domain, contract]
+          mayImport: [domain, contract, web-mocks]
+        # the API the web app is developed and tested against, in the page itself (`dev:mock`); no build carries it
+        - name: web-mocks
+          paths: ["apps/web/mocks/**"]
+          mayImport: [domain, contract, web, notices]
+        # the licences of what the web app carries, and the build step that gathers them
+        - name: notices
+          paths: ["apps/web/notices/**"]
+          mayImport: [web]
+        # what a build tool reads, and the scripts of the repository
+        - name: build
+          paths:
+            - "vite.config.ts"
+            - "apps/*/*.config.ts"
+            - "apps/web/project.inlang/*.ts"
+            - "tools/**"
+            - "packages/*/*.config.ts"
+          mayImport: [kernel, domain, contract, application, adapters, api, api-composition, cli, web, notices]

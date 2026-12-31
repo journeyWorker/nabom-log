@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # land.sh <worktree> <land-branch> <title> <body> [chain]: put the worktree's HEAD on the public repository (journeyWorker/nabom-log)
-# as the branch land/<land-branch>, open the PR there, and fast-forward main only when its check buckets allow it (ff.sh).
+# as the branch land/<land-branch>, open the PR there, and ask GitHub to merge it once the checks main requires have
+# passed at this very commit (the ruleset "main: required checks": `check` and `atip`). It does not wait for them.
 # The commits are the worktree's own, by journeyWorker; the PR never carries the private documents.
 set -u
 wt="$1"; b="${2#land/}"; title="$3"; body="$4"
@@ -28,10 +29,18 @@ fi
 sha=$(git rev-parse HEAD)
 git push -q -f public HEAD:refs/heads/land/"$b" || exit 1
 # this repository's open PR of the branch, or a new one: `gh pr view <branch>` also finds a closed or merged PR of the same
-# name, and `--head` a fork's open one, and the commit would then have no PR of its own to run its checks (ff.sh holds the
-# PR's head to it)
-open=$(gh pr list -R "$repo" --head land/"$b" --base main --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number') || exit 1
+# name, and `--head` a fork's open one
+open_pr() {
+  gh pr list -R "$repo" --head land/"$b" --base main --state open --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number'
+}
+pr=$(open_pr) || exit 1
 # The machine's `gh pr create` is refused, as it records no opener. A session that holds more than one handoff chain has
 # to name the PR's.
-[ -n "$open" ] || forca pr create --repo "$repo" --base main --head land/"$b" --title="$title" --body="$body" ${5:+--chain="$5"} || exit 1
-"$here/ff.sh" "$b" "$sha"
+if [ -z "$pr" ]; then
+  forca pr create --repo "$repo" --base main --head land/"$b" --title="$title" --body="$body" ${5:+--chain="$5"} || exit 1
+  pr=$(open_pr) || exit 1
+fi
+[ -n "$pr" ] || { echo "NO-OPEN-PR: land/$b"; exit 1; }
+# a push to the branch after this one is another commit: the merge asked for here is not of it
+gh pr merge "$pr" -R "$repo" --auto --rebase --match-head-commit "$sha" || { echo "NOT-ASKED-TO-MERGE: PR #$pr"; exit 1; }
+echo "MERGES-WHEN-GREEN: PR #$pr at $sha"

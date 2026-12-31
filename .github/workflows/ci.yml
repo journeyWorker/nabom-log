@@ -32,9 +32,9 @@ permissions:
 # A newer push of a pull request, and a newer manual run of a branch other than main, cancel the one before: its commit is
 # no longer the branch's head. A running run of main (after a merge, by hand, the nightly) is never cancelled: each is the
 # full run of a commit on main, which `evidence:refresh --from-run` records, and merges that follow each other would leave
-# none of them finished.
+# none of them finished. Each merge has a group of its own: of the runs that wait in one group GitHub keeps the last alone.
 concurrency:
-  group: ci-${{ github.event_name }}-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
 
 jobs:
@@ -159,7 +159,7 @@ jobs:
   # job whose needed job failed: `always()` runs this one whatever they did, and it reads their result itself. It writes
   # the reports as one, `unit-junit`, which `evidence:refresh --from-run` records.
   check:
-    needs: tests
+    needs: [tests, web-dawn, e2e]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -170,6 +170,15 @@ jobs:
         with:
           pattern: shard-*
           path: shards
+      # A release is merged on the browser and dawn jobs too; any other pull request skips them.
+      - name: Hold a release to the browser and dawn jobs
+        if: github.event_name == 'pull_request' && startsWith(github.event.pull_request.title, 'release ')
+        env:
+          DAWN: ${{ needs.web-dawn.result }}
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          echo "web-dawn: $DAWN, e2e: $E2E"
+          [ "$DAWN" = success ] && [ "$E2E" = success ]
       - name: Hold the test jobs to what had to run
         env:
           TESTS: ${{ needs.tests.result }}

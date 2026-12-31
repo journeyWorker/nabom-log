@@ -71,12 +71,13 @@ export function Alert({
   readonly compact?: boolean;
 }) {
   const mark = media === undefined ? MARK[tone].icon : media;
+  const toned: CSSProperties & { "--alert-tone": string } = { "--alert-tone": TINT[tone] };
   return (
     <div
       role={role}
       data-slot="alert"
       data-tone={tone}
-      style={{ "--alert-tone": TINT[tone] } as CSSProperties}
+      style={toned}
       className={cn(
         "flex w-full flex-wrap gap-3 rounded-surface bg-card text-card-foreground shadow-raised ring-1 ring-border",
         compact ? "items-center p-3" : "items-start p-4",

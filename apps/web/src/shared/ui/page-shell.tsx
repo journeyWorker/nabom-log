@@ -24,6 +24,7 @@ import { AppBar } from "./app-bar.tsx";
 import { useFocusReturn } from "./focus-return.ts";
 import { DURATIONS, EASES, useReducedMotion } from "./motion/index.ts";
 import { usePageSlide } from "./motion/page-slide.ts";
+import { PLACEMENTS, type Placement } from "./page-placement.ts";
 
 /**
  * What the pages open now keep inert, with how many hold each (a page over a page): an element that was inert before
@@ -194,7 +195,7 @@ export function PageShell({
   /** The page has a bar fixed at the foot of the screen (what a `PageFoot` in it holds: the button that saves), over what scrolls: it keeps its place, and the keyboard lifts it. */
   readonly foot?: boolean;
   /** `side`: from 600px the page stands in the column the screen laid out for it, not over the window. */
-  readonly placement?: "screen" | "side" | "window";
+  readonly placement?: Placement;
   /**
    * With `foot`: the page is at least as tall as the window without the soft keyboard, not only as what is seen of it.
    * What it holds is laid out on that height while a keyboard comes or goes (a step with no field, drawn as the keyboard
@@ -217,8 +218,9 @@ export function PageShell({
   const { height } = useVisibleArea();
   const ownHeight = useWindowHeight();
   const inline = placement === "side" && columns >= 2;
+  const drawnAs = PLACEMENTS[placement];
   /* a page beside the screen's own is not the window's main one: it is what that is about. The element stays the same when the window folds or unfolds, so what was typed in it is kept: only its role changes */
-  const Page = placement === "side" ? "div" : "main";
+  const Page = drawnAs.element;
   /* set when the page began to leave: whether the person has stayed since (`holdScreen`); none while it stays */
   const [left, setLeft] = useState<{ readonly stayed: () => boolean }>();
   const leaving = left !== undefined;
@@ -310,15 +312,11 @@ export function PageShell({
             }}
             data-scroll-restoration-id="page"
             /* from 600px a page over the window stands on the scrim: a dialog it is opened over lets its own go (C-25) */
-            data-scrim={placement === "screen" ? "" : undefined}
+            data-scrim={drawnAs.scrim}
             style={windowStyle}
             className={cx(
               "fixed inset-x-0 top-0 rail:left-rail z-40 h-(--visible-height) overflow-x-clip overflow-y-auto overscroll-contain bg-background",
-              placement === "side"
-                ? "two:static two:z-auto two:flex two:h-auto two:flex-1 two:flex-col two:overflow-x-clip two:overflow-y-visible two:bg-transparent"
-                : placement === "window"
-                  ? ""
-                  : "two:flex two:items-center two:justify-center two:overflow-hidden two:bg-stage-overlay",
+              drawnAs.surface,
               foot === true
                 ? "[scroll-padding-bottom:calc(var(--spacing-footbar)+var(--space-margin)+env(safe-area-inset-bottom))]"
                 : "[scroll-padding-bottom:calc(var(--space-margin)+env(safe-area-inset-bottom))]",
@@ -338,18 +336,14 @@ export function PageShell({
                 : {})}
               className={cx(
                 "mx-auto w-full max-w-md outline-none two:max-w-[560px]",
-                placement === "side"
-                  ? "two:flex-1"
-                  : placement === "window"
-                    ? ""
-                    : "two:max-h-[80dvh] two:overflow-y-auto two:rounded-sheet two:bg-background two:shadow-xl two:ring-1 two:ring-modal-edge",
+                drawnAs.page,
                 foot === true
                   ? cx(
                       "flex flex-col",
                       keyboardFree === true && ownHeight > 0
                         ? "min-h-[max(var(--visible-height),var(--window-height))]"
                         : "min-h-(--visible-height)",
-                      placement !== "window" && "two:min-h-0",
+                      drawnAs.footed,
                     )
                   : "pb-[calc(var(--space-margin)*2+env(safe-area-inset-bottom))]",
               )}

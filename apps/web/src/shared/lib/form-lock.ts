@@ -43,20 +43,31 @@ const lock = (scope: HTMLElement): (() => void) => {
   for (const control of controlsOf(scope)) {
     const wasInert = control.hasAttribute("inert");
     const wasAriaDisabled = control.getAttribute("aria-disabled");
-    const typed = control.matches(TYPED);
-    const native = control.matches(NATIVE);
-    const wasReadOnly = typed && (control as HTMLInputElement).readOnly;
-    const wasDisabled = native && (control as HTMLButtonElement).disabled;
+    /* the control as the field that is typed in, and as the one the browser can disable: none when it is not */
+    const typed =
+      (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) &&
+      control.matches(TYPED)
+        ? control
+        : undefined;
+    const native =
+      (control instanceof HTMLButtonElement ||
+        control instanceof HTMLSelectElement ||
+        control instanceof HTMLInputElement) &&
+      control.matches(NATIVE)
+        ? control
+        : undefined;
+    const wasReadOnly = typed?.readOnly === true;
+    const wasDisabled = native?.disabled === true;
     control.setAttribute("inert", "");
     control.setAttribute("data-locked", "");
-    if (typed) (control as HTMLInputElement).readOnly = true;
-    if (native) (control as HTMLButtonElement).disabled = true;
+    if (typed !== undefined) typed.readOnly = true;
+    if (native !== undefined) native.disabled = true;
     else control.setAttribute("aria-disabled", "true");
     undone.push(() => {
       if (!wasInert) control.removeAttribute("inert");
       control.removeAttribute("data-locked");
-      if (typed) (control as HTMLInputElement).readOnly = wasReadOnly;
-      if (native) (control as HTMLButtonElement).disabled = wasDisabled;
+      if (typed !== undefined) typed.readOnly = wasReadOnly;
+      if (native !== undefined) native.disabled = wasDisabled;
       else if (wasAriaDisabled === null) control.removeAttribute("aria-disabled");
       else control.setAttribute("aria-disabled", wasAriaDisabled);
     });
@@ -77,7 +88,9 @@ const lock = (scope: HTMLElement): (() => void) => {
 
 /** The scope a wait locks for the button `button`: its form, else the nearest `data-form-scope`. */
 export const scopeOf = (button: HTMLElement): HTMLElement | null =>
-  (button as HTMLButtonElement).form ?? button.closest<HTMLElement>("[data-form-scope]");
+  "form" in button && button.form instanceof HTMLFormElement
+    ? button.form
+    : button.closest<HTMLElement>("[data-form-scope]");
 
 /**
  * Locks every other control of `scope` until the returned function is called. Waits in the same scope share the lock:

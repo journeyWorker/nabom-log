@@ -102,8 +102,11 @@ const photoHeader = async (header: DataView): Promise<PhotoHeader> => {
           : { width, height }
         : undefined;
     return { format, size };
-  } catch {
+  } catch (error) {
     // Truncated or unsupported metadata gives no dimensions; the browser still validates the pixels.
+    const name = photoErrorName(error);
+    if (name !== "MetadataMissingError" && name !== "UnsupportedFormatError")
+      console.warn("the photo's header could not be read", error);
     return { format: "unknown" };
   }
 };

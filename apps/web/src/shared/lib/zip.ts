@@ -41,6 +41,14 @@ export interface PackEntry {
 /** What waits to be a `Blob` is gathered in pieces of about this size, so the pieces of a large zip are not all arrays at once. */
 const PIECE_BYTES = 8 * 1024 * 1024;
 
+/**
+ * A `Blob` takes no view of shared memory: fflate's bytes are views of ordinary buffers and go in as they are, any other
+ * would be copied. Told by the buffer's tag: `SharedArrayBuffer` is not there on every page, and a buffer of another
+ * realm is one all the same.
+ */
+const isOfArrayBuffer = (bytes: Uint8Array): bytes is Uint8Array<ArrayBuffer> =>
+  Object.prototype.toString.call(bytes.buffer) === "[object ArrayBuffer]";
+
 /** The zip of `entries`, stored. */
 export const zipOf = (entries: ReadonlyArray<PackEntry>, modified: Date): Promise<Blob> => {
   const { promise, resolve, reject } = Promise.withResolvers<Blob>();
@@ -52,7 +60,7 @@ export const zipOf = (entries: ReadonlyArray<PackEntry>, modified: Date): Promis
       reject(error);
       return;
     }
-    waiting.push(chunk as Uint8Array<ArrayBuffer>);
+    waiting.push(isOfArrayBuffer(chunk) ? chunk : new Uint8Array(chunk));
     waitingBytes += chunk.length;
     if (final || waitingBytes >= PIECE_BYTES) {
       pieces.push(new Blob(waiting));
@@ -102,7 +110,9 @@ export const openPack = async (pack: Blob): Promise<OpenedPack> => {
       if (name === undefined) throw new Error(`the zip has no photo ${id}`);
       const found = unzipSync(bytes, { filter: (entry) => entry.name === name })[name];
       if (found === undefined) throw new Error(`the zip has no photo ${id}`);
-      return new Blob([found as Uint8Array<ArrayBuffer>], { type: "image/jpeg" });
+      return new Blob([isOfArrayBuffer(found) ? found : new Uint8Array(found)], {
+        type: "image/jpeg",
+      });
     },
   };
 };

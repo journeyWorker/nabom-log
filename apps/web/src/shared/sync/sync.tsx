@@ -9,6 +9,7 @@
  * an out-of-date app stops it and asks for a new open.
  */
 import { onlineManager, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { Predicate } from "effect";
 import {
   createContext,
   useCallback,
@@ -119,8 +120,15 @@ const knownOrders = (client: QueryClient, owner: string, day: LocalDate): number
       .flatMap(([, page]) => page?.items ?? []),
     ...[...appliedRows(), ...waitingRowsOf(owner), ...refusedRowsOf(owner)]
       .filter((row) => row.operation === "photos.attach")
-      .map((row) => row.input as Partial<Photo>),
-  ].flatMap((photo) => (photo.day === day && typeof photo.order === "number" ? [photo.order] : []));
+      .map((row) => row.input),
+  ].flatMap((photo) =>
+    Predicate.hasProperty(photo, "day") &&
+    photo.day === day &&
+    Predicate.hasProperty(photo, "order") &&
+    typeof photo.order === "number"
+      ? [photo.order]
+      : [],
+  );
 
 const FIRST_WAIT = 1000;
 const LONGEST_WAIT = 30_000;
@@ -218,9 +226,23 @@ export function SyncProvider({
       refreshing.current = (changed ? onChange(refused) : Promise.resolve()).then(() =>
         releaseApplied(reflected(client)),
       );
-      if (reason === "idle") retry.reset();
-      if (reason === "unreachable" || reason === "unreadable") retry.backoff();
-      if (reason === "unsupported") setUnsupported(true);
+      switch (reason) {
+        case "idle":
+          retry.reset();
+          break;
+        case "unreachable":
+        case "unreadable":
+          retry.backoff();
+          break;
+        case "unsupported":
+          setUnsupported(true);
+          break;
+        /* the end of a session is `app/session.ts`'s */
+        case "signed-out":
+          break;
+        default:
+          reason satisfies never;
+      }
       return reason;
     })().finally(() => {
       running.current = undefined;

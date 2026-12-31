@@ -80,9 +80,12 @@ const layersAt = ({ state }: HistoryLocation): ReadonlyArray<string> => {
 };
 
 /** `state` (a history state: an object the router wrote) naming `layers`, or none. */
-const withLayers = <State extends object>(state: State, layers: ReadonlyArray<string>): State => {
-  const { [KEY]: _gone, ...rest } = state as State & { readonly [KEY]?: unknown };
-  return (layers.length === 0 ? rest : { ...rest, [KEY]: layers }) as State;
+const withLayers = <State extends object>(
+  state: State & { readonly [KEY]?: unknown },
+  layers: ReadonlyArray<string>,
+) => {
+  const { [KEY]: _gone, ...rest } = state;
+  return layers.length === 0 ? rest : { ...rest, [KEY]: layers };
 };
 
 /** Where the screen of an entry stands in the history: the entries of its layers over it are not counted. */

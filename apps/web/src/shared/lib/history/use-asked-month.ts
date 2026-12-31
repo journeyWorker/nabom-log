@@ -3,7 +3,7 @@ import { isYearMonth, monthOf, todayOf, type YearMonth } from "../dates.ts";
 
 /** The month a location asks for: `?m=`, or this month without one. */
 export const monthAskedBy = ({ search }: { readonly search: object }): YearMonth => {
-  const { m } = search as { readonly m?: unknown };
+  const m = "m" in search ? search.m : undefined;
   return typeof m === "string" && isYearMonth(m) ? m : monthOf(todayOf());
 };
 

@@ -126,7 +126,9 @@ export function TimeColumn<Value extends string>({
   /* a second finger may be on another line of the column (`targetTouches` has only those of the line that was let go) */
   const lift = (event: TouchEvent): void => {
     const { currentTarget: column, touches } = event;
-    held.current = Array.from(touches).some(({ target }) => column.contains(target as Node));
+    held.current = Array.from(touches).some(
+      ({ target }) => target instanceof Node && column.contains(target),
+    );
   };
 
   /* the chosen line stands in the middle: at once when it is first drawn, rolled there when it is chosen by a key or a press (a first line that is already in the middle, index 0, is drawn too) */

@@ -1,8 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { Effect } from "effect";
 import { useEffect } from "react";
 import { profileGet, profilesUpdate, queryKeyOf, send, type Profile } from "~/shared/api/index.ts";
 import { setDayStart, useDayStart } from "~/shared/lib/day/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { useProfile } from "./queries.ts";
 
@@ -24,22 +26,27 @@ export const useChosenDayStart = () => {
   const hour = useDayStart();
   return {
     hour,
-    choose: async (chosen: number): Promise<boolean> => {
-      try {
-        await send(profilesUpdate, { id: "me", dayStart: chosen }, uuidv7());
-      } catch {
-        // failure-policy: the screen says the hour was not chosen and the person presses again
-        return false;
-      }
-      // the server has the hour: today changes with it at once on this device, and what was read for the old today is read again
-      client.setQueryData<Profile>(queryKeyOf(profileGet), (held) => ({
-        ...(held ?? { id: "me" }),
-        dayStart: chosen,
-      }));
-      setDayStart(chosen);
-      telemetry.track(Event.SettingChanged, { setting_name: "day_start" });
-      await client.invalidateQueries({ refetchType: "all" });
-      return true;
-    },
+    choose: (chosen: number): Promise<boolean> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const sent = yield* tryPromise(() =>
+            send(profilesUpdate, { id: "me", dayStart: chosen }, uuidv7()),
+          ).pipe(
+            Effect.as(true),
+            // failure-policy: the screen says the hour was not chosen and the person presses again
+            Effect.catchTag("BrowserOperationError", () => Effect.succeed(false)),
+          );
+          if (!sent) return false;
+          // the server has the hour: today changes with it at once on this device, and what was read for the old today is read again
+          client.setQueryData<Profile>(queryKeyOf(profileGet), (held) => ({
+            ...(held ?? { id: "me" }),
+            dayStart: chosen,
+          }));
+          setDayStart(chosen);
+          telemetry.track(Event.SettingChanged, { setting_name: "day_start" });
+          yield* tryPromise(() => client.invalidateQueries({ refetchType: "all" }));
+          return true;
+        }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      ),
   };
 };

@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { ImageFade } from "~/shared/ui/motion/index.ts";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -14,6 +15,7 @@ import {
 } from "~/shared/ui/motion/index.ts";
 import { useKeyboardUp } from "~/shared/lib/window/index.ts";
 import { openerProps } from "~/shared/lib/opener-focus.ts";
+import { afterDelay, monotonicMillis } from "~/shared/runtime/index.ts";
 import type { EveningState } from "../../model/use-evening-ask.ts";
 import { REVIEW_OPENER } from "~/entities/day-record/index.ts";
 
@@ -126,7 +128,7 @@ function Floating({
 }
 
 /** How long the field in focus is kept in sight after the keyboard goes: the question and the head coming back (200ms each), with room to spare. */
-const COMING_BACK_MS = 600;
+const COMING_BACK = Duration.millis(600);
 
 /**
  * While the keyboard is up the day's window is as low as the keyboard leaves it, and the question steps aside for it
@@ -141,9 +143,10 @@ function useFieldInView(keyboard: boolean, cover: number): void {
   const until = useRef(0);
   const was = useRef(false);
   useEffect(() => {
-    if (was.current && !keyboard) until.current = performance.now() + COMING_BACK_MS;
+    if (was.current && !keyboard)
+      until.current = monotonicMillis() + Duration.toMillis(COMING_BACK);
     was.current = keyboard;
-    const watching = (): boolean => keyboard || performance.now() < until.current;
+    const watching = (): boolean => keyboard || monotonicMillis() < until.current;
     const scroller = watching() ? document.activeElement?.closest("[data-slot=day-scroll]") : null;
     if (scroller === null || scroller === undefined) return undefined;
     const observer = new ResizeObserver(() => {
@@ -152,9 +155,11 @@ function useFieldInView(keyboard: boolean, cover: number): void {
     observer.observe(scroller);
     const stop = keyboard
       ? undefined
-      : setTimeout(() => observer.disconnect(), Math.max(0, until.current - performance.now()));
+      : afterDelay(Duration.millis(Math.max(0, until.current - monotonicMillis())), () =>
+          observer.disconnect(),
+        );
     return () => {
-      clearTimeout(stop);
+      stop?.();
       observer.disconnect();
     };
   }, [keyboard, cover]);

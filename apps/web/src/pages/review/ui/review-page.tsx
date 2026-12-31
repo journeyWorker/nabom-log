@@ -1,6 +1,6 @@
 import { Fade, useReducedMotion } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
-import { Match } from "effect";
+import { Duration, Match } from "effect";
 import { useEffect, useRef, useState } from "react";
 import {
   REVIEW_OPENER,
@@ -13,6 +13,7 @@ import {
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { formatFullDate, formatShort, type LocalDate } from "~/shared/lib/dates.ts";
 import { openerState } from "~/shared/lib/opener-focus.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { IconClose } from "~/shared/ui/art/index.ts";
 import {
@@ -35,7 +36,7 @@ import { ReviewPending } from "./review-pending.tsx";
 import { TodayStep } from "./today-step.tsx";
 
 /** The way the face flies to the head of the line's step takes this long (the press that starts it is held for it): 160ms. */
-const PRESS_MS = 160;
+const PRESS_DELAY = Duration.millis(160);
 
 /** The name of each step, said in the head beside where it stands (`감정 · 2/5`). */
 const STEP_NAMES: Readonly<Record<Step, Say>> = {
@@ -68,9 +69,9 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
   const [picked, setPicked] = useState<string | undefined>(undefined);
   const [pressed, setPressed] = useState(0);
   const [flying, setFlying] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
+  const cancelFly = useRef<(() => void) | undefined>(undefined);
   const { step } = flow;
-  useEffect(() => () => window.clearTimeout(timer.current), [step]);
+  useEffect(() => () => cancelFly.current?.(), [step]);
   /* another step: nothing flies on it */
   const [shownStep, setShownStep] = useState(step);
   if (shownStep !== step) {
@@ -97,13 +98,11 @@ function Body({ date, flow }: { readonly date: LocalDate; readonly flow: ReviewF
     setFlying(true);
     void actions.chooseMood(date, current.id);
     setPressed((count) => count + 1);
-    timer.current = window.setTimeout(
-      () => {
-        setFlying(false);
-        flow.next();
-      },
-      reduce ? 0 : PRESS_MS,
-    );
+    cancelFly.current?.();
+    cancelFly.current = afterDelay(reduce ? Duration.zero : PRESS_DELAY, () => {
+      setFlying(false);
+      flow.next();
+    });
   };
 
   return (

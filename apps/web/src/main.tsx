@@ -14,12 +14,10 @@ import { Providers } from "./app/bootstrap.tsx";
 import "./app/styles/index.css";
 
 /** The mock server runs only under the dev server; the build drops this branch and never imports `mocks/`. */
-const startMocks = async (): Promise<void> => {
-  if (import.meta.env.DEV && import.meta.env["VITE_MOCK"] === "1") {
-    const { startMocks: start } = await import("../mocks/start.ts");
-    await start();
-  }
-};
+const startMocks = (): Promise<void> =>
+  import.meta.env.DEV && import.meta.env["VITE_MOCK"] === "1"
+    ? import("../mocks/start.ts").then(({ startMocks: start }) => start())
+    : Promise.resolve();
 
 /* what the build is, before any request leaves: every request names the build */
 configureBuild();

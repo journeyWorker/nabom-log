@@ -1,5 +1,7 @@
+import { nowMillis } from "../runtime/index.ts";
+
 /** A UUIDv7 (RFC 9562) in lowercase: a time-ordered id. Idempotency keys and client-made ids use it. */
-export const uuidv7 = (now: number = Date.now()): string => {
+export const uuidv7 = (now: number = nowMillis()): string => {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const time = BigInt(now);
   for (let index = 0; index < 6; index += 1)

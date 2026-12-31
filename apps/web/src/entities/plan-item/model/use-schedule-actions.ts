@@ -9,6 +9,7 @@ import {
   type Timed,
   type When,
 } from "@nabom/domain";
+import { Duration, Effect } from "effect";
 import { useMemo } from "react";
 import { useSync } from "~/shared/sync/index.ts";
 import type { Entry } from "./entry.ts";
@@ -17,6 +18,7 @@ import { formatShort, partsOf, todayOf, type LocalDate } from "~/shared/lib/date
 import { euro } from "~/shared/lib/josa.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { type BrowserOperationError, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
@@ -43,7 +45,7 @@ const seenOf = (item: SomedayCheck): PlanItem => ({
 });
 
 /** The line under a to-do that was left as done today stays this long (D-brief todo-tab F3). */
-const CHECKED_TOAST_MS = 4000;
+const CHECKED_TOAST = Duration.seconds(4);
 
 export interface ScheduleActions {
   /** `parent`: the plan or event a to-do hangs on (only a to-do hangs). `id`: the id it gets, when the screen needs it (to take it back). */
@@ -127,6 +129,11 @@ export interface ScheduleActions {
 export const useScheduleActions = (): ScheduleActions => {
   const { write } = useSync();
   return useMemo(() => {
+    const run = <A>(effect: Effect.Effect<A, BrowserOperationError>): Promise<A> =>
+      runBrowser(
+        effect.pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+      );
+
     /** `correction`: the undo of a toast pressed at once, which the journal keeps apart from a change of mind. */
     const revert = (entry: Entry, correction: boolean): Promise<boolean> =>
       entry.ref.kind === "item"
@@ -137,59 +144,72 @@ export const useScheduleActions = (): ScheduleActions => {
             correction,
           });
 
-    const postpone = async (entry: Entry, to: Placement): Promise<boolean> => {
-      const newItem = newId("itm");
-      const today = todayOf();
-      const sent =
-        entry.ref.kind === "item"
-          ? await write("plan-items.move", { id: entry.ref.id, newId: newItem, to, today })
-          : await write("occurrences.move", {
-              seriesId: entry.ref.seriesId,
-              date: entry.ref.date,
-              newId: newItem,
-              to,
-              today,
+    const postpone = (entry: Entry, to: Placement): Promise<boolean> =>
+      run(
+        Effect.gen(function* () {
+          const newItem = newId("itm");
+          const today = todayOf();
+          const sent = yield* tryPromise(() =>
+            entry.ref.kind === "item"
+              ? write("plan-items.move", { id: entry.ref.id, newId: newItem, to, today })
+              : write("occurrences.move", {
+                  seriesId: entry.ref.seriesId,
+                  date: entry.ref.date,
+                  newId: newItem,
+                  to,
+                  today,
+                }),
+          );
+          if (sent)
+            telemetry.track(Event.PlanPostponed, {
+              is_repeat: entry.ref.kind !== "item",
+              target_placement: to.kind,
             });
-      if (sent)
-        telemetry.track(Event.PlanPostponed, {
-          is_repeat: entry.ref.kind !== "item",
-          target_placement: to.kind,
-        });
-      if (sent)
-        showToast({
-          message:
-            to.kind === "date"
-              ? m.day_postponed_toast({ to: formatShort(to.on), ro: euro(formatShort(to.on)) })
-              : m.day_postponed_someday_toast(),
-          action: { label: m.common_undo(), onClick: () => void revert(entry, true) },
-        });
-      return sent;
-    };
+          if (sent)
+            showToast({
+              message:
+                to.kind === "date"
+                  ? m.day_postponed_toast({ to: formatShort(to.on), ro: euro(formatShort(to.on)) })
+                  : m.day_postponed_someday_toast(),
+              action: { label: m.common_undo(), onClick: () => void revert(entry, true) },
+            });
+          return sent;
+        }),
+      );
 
-    const promote = async (
+    const promoteEffect = (
       id: string,
       to: LocalDate,
       options: { quiet?: boolean; when?: typeof Timed.Type; seen?: PlanItem; newId?: string } = {},
-    ): Promise<boolean> => {
-      const sent = await write("plan-items.move", {
-        id,
-        newId: options.newId ?? newId("itm"),
-        to: { kind: "date", on: to },
-        ...(options.when === undefined ? {} : { when: options.when }),
-        today: todayOf(),
-        ...(options.seen === undefined ? {} : { seen: options.seen }),
+    ) =>
+      Effect.gen(function* () {
+        const sent = yield* tryPromise(() =>
+          write("plan-items.move", {
+            id,
+            newId: options.newId ?? newId("itm"),
+            to: { kind: "date", on: to },
+            ...(options.when === undefined ? {} : { when: options.when }),
+            today: todayOf(),
+            ...(options.seen === undefined ? {} : { seen: options.seen }),
+          }),
+        );
+        if (sent) telemetry.track(Event.TodoPlaced, { has_time: options.when !== undefined });
+        if (sent && options.quiet !== true)
+          showToast({
+            message: m.someday_promoted_toast({ to: formatShort(to) }),
+            action: {
+              label: m.common_undo(),
+              onClick: () => void write("plan-items.revert-move", { id, correction: true }),
+            },
+          });
+        return sent;
       });
-      if (sent) telemetry.track(Event.TodoPlaced, { has_time: options.when !== undefined });
-      if (sent && options.quiet !== true)
-        showToast({
-          message: m.someday_promoted_toast({ to: formatShort(to) }),
-          action: {
-            label: m.common_undo(),
-            onClick: () => void write("plan-items.revert-move", { id, correction: true }),
-          },
-        });
-      return sent;
-    };
+
+    const promote = (
+      id: string,
+      to: LocalDate,
+      options: { quiet?: boolean; when?: typeof Timed.Type; seen?: PlanItem; newId?: string } = {},
+    ): Promise<boolean> => run(promoteEffect(id, to, options));
 
     return {
       add: ({ id, title, category, on, when, memo, place, outdoor, parent }) =>
@@ -243,23 +263,28 @@ export const useScheduleActions = (): ScheduleActions => {
           ? write("occurrences.reopen", ref)
           : write("occurrences.complete", { ...ref, today });
       },
-      checkSomeday: async (item) => {
-        const sent = await write("plan-items.complete", {
-          id: item.id,
-          today: todayOf(),
-          seen: seenOf(item),
-        });
-        if (sent)
-          showToast({
-            message: m.someday_checked_toast(),
-            timeout: CHECKED_TOAST_MS,
-            action: {
-              label: m.common_undo(),
-              onClick: () => void write("plan-items.reopen", { id: item.id }),
-            },
-          });
-        return sent;
-      },
+      checkSomeday: (item) =>
+        run(
+          Effect.gen(function* () {
+            const sent = yield* tryPromise(() =>
+              write("plan-items.complete", {
+                id: item.id,
+                today: todayOf(),
+                seen: seenOf(item),
+              }),
+            );
+            if (sent)
+              showToast({
+                message: m.someday_checked_toast(),
+                timeout: Duration.toMillis(CHECKED_TOAST),
+                action: {
+                  label: m.common_undo(),
+                  onClick: () => void write("plan-items.reopen", { id: item.id }),
+                },
+              });
+            return sent;
+          }),
+        ),
       uncheckSomeday: (item) => write("plan-items.reopen", { id: item.id }),
       attach: (item, parent) =>
         write("plan-items.attach", { id: item.id, parent, seen: seenOf(item) }),
@@ -293,22 +318,28 @@ export const useScheduleActions = (): ScheduleActions => {
           ? write("occurrences.exclude", { seriesId: entry.ref.seriesId, date: entry.ref.date })
           : Promise.resolve(false),
       promote,
-      promoteMany: async (ids, to) => {
-        const results = await Promise.all(ids.map((id) => promote(id, to, { quiet: true })));
-        const count = results.filter(Boolean).length;
-        if (count > 0)
-          showToast({
-            message: m.suggest_moved_toast({ count, to: formatShort(to) }),
-            action: {
-              label: m.common_undo(),
-              onClick: () => {
-                for (const id of ids)
-                  void write("plan-items.revert-move", { id, correction: true });
-              },
-            },
-          });
-        return count > 0;
-      },
+      promoteMany: (ids, to) =>
+        run(
+          Effect.gen(function* () {
+            const results = yield* Effect.all(
+              ids.map((id) => promoteEffect(id, to, { quiet: true })),
+              { concurrency: "unbounded" },
+            );
+            const count = results.filter(Boolean).length;
+            if (count > 0)
+              showToast({
+                message: m.suggest_moved_toast({ count, to: formatShort(to) }),
+                action: {
+                  label: m.common_undo(),
+                  onClick: () => {
+                    for (const id of ids)
+                      void write("plan-items.revert-move", { id, correction: true });
+                  },
+                },
+              });
+            return count > 0;
+          }),
+        ),
     };
   }, [write]);
 };

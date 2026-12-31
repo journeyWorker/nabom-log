@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { sameDays, stickerOn, type RoutineState } from "@nabom/domain";
@@ -11,6 +12,7 @@ import {
 import { m } from "~/shared/i18n/index.ts";
 import { monthOf, todayOf } from "~/shared/lib/dates.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Button,
   ConfirmDialog,
@@ -45,7 +47,7 @@ export function RoutineEditPanel({
   /* the routine stays on the page while it leaves: an archived one is no longer in the list, and the page is not "gone" for that.
      The read hands out new objects at every render, so a routine is the same one when its fields are the same. */
   const [shown, setShown] = useState(routine);
-  if (routine !== undefined && JSON.stringify(routine) !== JSON.stringify(shown)) setShown(routine);
+  if (routine !== undefined && encodeJsonSync(routine) !== encodeJsonSync(shown)) setShown(routine);
 
   return (
     <Fade face={shown !== undefined ? "routine" : status}>
@@ -113,23 +115,31 @@ function RoutineEditor({
           routineId={routine.id}
           submitLabel={m.common_save()}
           initial={initial}
-          onSubmit={async (fields) => {
-            const days = sameDays(fields.days, initial.days) ? undefined : fields.days;
-            const changed =
-              fields.name !== routine.name || fields.color !== routine.color || days !== undefined;
-            /* a write the device could not keep says so and leaves what was typed where it is */
-            if (
-              changed &&
-              !(await actions.revise(routine.id, {
-                ...(fields.name === routine.name ? {} : { name: fields.name }),
-                ...(fields.color === routine.color ? {} : { color: fields.color }),
-                ...(days === undefined ? {} : { days }),
-              }))
+          onSubmit={(fields) =>
+            runBrowser(
+              Effect.gen(function* () {
+                const days = sameDays(fields.days, initial.days) ? undefined : fields.days;
+                const changed =
+                  fields.name !== routine.name ||
+                  fields.color !== routine.color ||
+                  days !== undefined;
+                /* a write the device could not keep says so and leaves what was typed where it is */
+                if (
+                  changed &&
+                  !(yield* tryPromise(() =>
+                    actions.revise(routine.id, {
+                      ...(fields.name === routine.name ? {} : { name: fields.name }),
+                      ...(fields.color === routine.color ? {} : { color: fields.color }),
+                      ...(days === undefined ? {} : { days }),
+                    }),
+                  ))
+                )
+                  return;
+                draft.discard();
+                leave();
+              }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
             )
-              return;
-            draft.discard();
-            leave();
-          }}
+          }
           extra={
             <div className="flex gap-2">
               {initial.days.length > 0 && (

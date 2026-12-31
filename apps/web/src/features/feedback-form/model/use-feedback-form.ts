@@ -1,7 +1,7 @@
 import { FeedbackKind } from "@nabom/domain";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Option, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import { useEffect, useRef, useState } from "react";
 import { DAILY_LIMIT_CODE, feedbackReportsList } from "~/shared/api/index.ts";
 import type { FeedbackContext, NewFeedbackReport } from "~/shared/api/index.ts";
@@ -20,6 +20,7 @@ import {
   useRejectedRows,
   writtenTextOf,
 } from "~/shared/outbox/index.ts";
+import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { buildContext } from "./context.ts";
@@ -121,14 +122,17 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
   const words = text.trim();
 
   /** The records of this person that were not taken and hold `what`, as the device has them now: a try that is taken makes them needless. */
-  const refusedWith = async (person: string, what: string): Promise<ReadonlyArray<number>> =>
-    (await refusedRows(person)).flatMap((row) =>
-      row.operation === "feedback-reports.create" &&
-      row.id !== undefined &&
-      writtenTextOf(row) === what
-        ? [row.id]
-        : [],
-    );
+  const refusedWith = (person: string, what: string) =>
+    Effect.gen(function* () {
+      const rows = yield* tryPromise(() => refusedRows(person));
+      return rows.flatMap((row) =>
+        row.operation === "feedback-reports.create" &&
+        row.id !== undefined &&
+        writtenTextOf(row) === what
+          ? [row.id]
+          : [],
+      );
+    });
 
   const left = (message: string): void => {
     draft.discard();
@@ -142,35 +146,41 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
     onSent();
   };
 
-  const deliver = async (input: NewFeedbackReport, key: string): Promise<void> => {
-    if (owner === undefined) return;
-    const earlier = await refusedWith(owner, input.text);
-    const dropEarlier = (): Promise<unknown> =>
-      Promise.all(earlier.map((id) => deleteRejected(owner, id)));
-    let unreachable = !online;
-    // a window whose person the mark no longer names keeps the report, as it keeps its other writes
-    if (online && viewerStays(owner)) {
-      const sent = await sendDirect(owner, "feedback-reports.create", input, key);
-      if (sent.status === "refused") {
-        await dropEarlier();
-        setRefusal(sent.error.code === DAILY_LIMIT_CODE ? "limit" : "other");
-        if (sent.error.code === DAILY_LIMIT_CODE) setLimitDay(todayOf());
-        return;
+  const deliver = (input: NewFeedbackReport, key: string) =>
+    Effect.gen(function* () {
+      if (owner === undefined) return;
+      const earlier = yield* refusedWith(owner, input.text);
+      const dropEarlier = () =>
+        Effect.all(
+          earlier.map((id) => tryPromise(() => deleteRejected(owner, id))),
+          { concurrency: "unbounded" },
+        );
+      let unreachable = !online;
+      // a window whose person the mark no longer names keeps the report, as it keeps its other writes
+      if (online && viewerStays(owner)) {
+        const sent = yield* tryPromise(() =>
+          sendDirect(owner, "feedback-reports.create", input, key),
+        );
+        if (sent.status === "refused") {
+          yield* dropEarlier();
+          setRefusal(sent.error.code === DAILY_LIMIT_CODE ? "limit" : "other");
+          if (sent.error.code === DAILY_LIMIT_CODE) setLimitDay(todayOf());
+          return;
+        }
+        if (sent.status === "taken") {
+          telemetry.track(Event.FeedbackSent, { feedback_kind: input.kind });
+          yield* dropEarlier();
+          void client.invalidateQueries({ queryKey: [feedbackReportsList.name] });
+          left(m.feedback_sent_toast());
+          return;
+        }
+        unreachable = sent.unreachable;
       }
-      if (sent.status === "taken") {
-        telemetry.track(Event.FeedbackSent, { feedback_kind: input.kind });
-        await dropEarlier();
-        void client.invalidateQueries({ queryKey: [feedbackReportsList.name] });
-        left(m.feedback_sent_toast());
-        return;
-      }
-      unreachable = sent.unreachable;
-    }
-    // no connection, or a server that cannot answer now: the report waits on the device, under the same key
-    if (!(await write("feedback-reports.create", input, key))) return;
-    await dropEarlier();
-    left((unreachable ? m.feedback_offline_toast : m.feedback_waiting_toast)());
-  };
+      // no connection, or a server that cannot answer now: the report waits on the device, under the same key
+      if (!(yield* tryPromise(() => write("feedback-reports.create", input, key)))) return;
+      yield* dropEarlier();
+      left((unreachable ? m.feedback_offline_toast : m.feedback_waiting_toast)());
+    });
 
   /* met today: here a moment ago, or kept on the device from an earlier try of today (the page was left and opened again) */
   const limited =
@@ -179,7 +189,7 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
       (row) =>
         row.operation === "feedback-reports.create" &&
         row.code === DAILY_LIMIT_CODE &&
-        todayOf(new Date(row.createdAt)) === today,
+        todayOf(DateTime.toDateUtc(DateTime.makeUnsafe(row.createdAt))) === today,
     );
 
   const send = (): void => {
@@ -189,21 +199,24 @@ export const useFeedbackForm = (onSent: () => void, online: boolean): FeedbackFo
       return;
     }
     const body = { kind, text: words, context };
-    const signature = JSON.stringify(body);
+    const signature = encodeJsonSync(body);
     // the same words and the same context are the same report on every try; anything changed is another one
     if (attempt.current?.signature !== signature)
       attempt.current = { signature, id: newId("fbk"), key: uuidv7() };
     const { id, key } = attempt.current;
     // the press is held in the handler too, not only in `sending`: a second press can come before the first is drawn
-    void once("send", async () => {
-      setSending(true);
-      setRefusal(undefined);
-      try {
-        await deliver({ id, ...body }, key);
-      } finally {
-        setSending(false);
-      }
-    });
+    void once("send", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setSending(true);
+          setRefusal(undefined);
+          yield* deliver({ id, ...body }, key);
+        }).pipe(
+          Effect.ensuring(Effect.sync(() => setSending(false))),
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        ),
+      ),
+    );
   };
 
   const kept = rejected.flatMap((row): ReadonlyArray<KeptReport> => {

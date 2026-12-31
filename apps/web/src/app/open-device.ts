@@ -1,5 +1,9 @@
+import { Duration, Effect } from "effect";
 import { lastViewer } from "~/shared/auth/index.ts";
 import { moveLegacyStore, openDeviceStore } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
+
+const LEGACY_WAIT = Duration.millis(1500);
 
 /**
  * How long the app waits for the old database's move before it opens the store without it. The old database answers
@@ -7,7 +11,7 @@ import { moveLegacyStore, openDeviceStore } from "~/shared/outbox/index.ts";
  * to it unanswered, it does not answer at all (`shared/outbox/legacy-store.ts`), and what the person writes must not
  * wait on that.
  */
-export const LEGACY_WAIT_MS = 1500;
+export const LEGACY_WAIT_MS = Duration.toMillis(LEGACY_WAIT);
 
 /**
  * What the app does with the device's store as it opens, before anything reads it (`start-device.ts`, ahead of
@@ -21,22 +25,24 @@ export const LEGACY_WAIT_MS = 1500;
  * - the store that is opened is the one of the person the device last had signed in, whatever became of the move. With
  *   no mark of one there is no store to open: whoever signs in next gets theirs (`noteViewer`).
  */
-export const openDevice = async (): Promise<"ready" | "held"> => {
-  const giveUp = new AbortController();
-  const { promise: late, resolve } = Promise.withResolvers<"held">();
-  const timer = setTimeout(() => {
-    giveUp.abort();
-    resolve("held");
-  }, LEGACY_WAIT_MS);
-  let moved: "done" | "held" = "done";
-  try {
-    moved = await Promise.race([moveLegacyStore(giveUp.signal), late]);
-  } catch {
-    // failure-policy: the move puts the same rows by their own keys, so the next open does it again; the app opens meanwhile on what the people have in their own stores
-  } finally {
-    clearTimeout(timer);
-  }
-  const last = lastViewer();
-  if (last !== undefined) openDeviceStore(last.id);
-  return moved === "held" ? "held" : "ready";
-};
+export const openDevice = (): Promise<"ready" | "held"> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const giveUp = new AbortController();
+      const moved = yield* tryPromise(() => moveLegacyStore(giveUp.signal)).pipe(
+        // failure-policy: the move puts the same rows by their own keys, so the next open does it again; the app opens meanwhile on what the people have in their own stores
+        Effect.catchTag("BrowserOperationError", () => Effect.succeed<"done" | "held">("done")),
+        Effect.timeoutOrElse({
+          duration: LEGACY_WAIT,
+          orElse: () =>
+            Effect.sync(() => {
+              giveUp.abort();
+              return "held" as const;
+            }),
+        }),
+      );
+      const last = lastViewer();
+      if (last !== undefined) openDeviceStore(last.id);
+      return moved === "held" ? "held" : "ready";
+    }),
+  );

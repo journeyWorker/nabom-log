@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { useEffect, useState } from "react";
 import {
   BUTTON_STEP,
@@ -13,6 +14,7 @@ import {
 } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { formatClock, type ClockTime } from "~/shared/lib/clock.ts";
+import { type BrowserOperationError, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { BottomSheet, Button, DrawerTitle, Input } from "~/shared/ui/index.ts";
 
 /**
@@ -149,32 +151,47 @@ function AdjustBody({
     if (valid) onPreview(spanOf(start, end));
   }, [start, end, valid, onPreview]);
 
-  const finish = async (write: () => Promise<boolean>): Promise<void> => {
-    setSaving(true);
-    const kept = await write();
-    setSaving(false);
-    if (!kept) return;
-    onPreview(undefined);
-    onClose();
-  };
+  const finish = (write: Effect.Effect<boolean, BrowserOperationError>): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        setSaving(true);
+        const kept = yield* write;
+        setSaving(false);
+        if (!kept) return;
+        onPreview(undefined);
+        onClose();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
   const save = (): Promise<void> =>
-    finish(async () => {
-      const kept =
-        done || entry.ref.kind !== "item"
-          ? await actions.recordTime(entry, { start, end })
-          : await actions.update(entry.ref.id, { when: { kind: "timed", start, end } });
-      if (kept) onSaved?.({ start, end });
-      return kept;
-    });
+    finish(
+      Effect.gen(function* () {
+        const { ref } = entry;
+        let kept: boolean;
+        if (done || ref.kind !== "item") {
+          kept = yield* tryPromise(() => actions.recordTime(entry, { start, end }));
+        } else {
+          const { id } = ref;
+          kept = yield* tryPromise(() =>
+            actions.update(id, { when: { kind: "timed", start, end } }),
+          );
+        }
+        if (kept) onSaved?.({ start, end });
+        return kept;
+      }),
+    );
   const endNow = (): Promise<void> =>
-    finish(async () => {
-      if (now === undefined) return false;
-      if (!done && !(await actions.toggle(entry))) return false;
-      return actions.recordTime(entry, {
-        start: plannedStart,
-        end: toTime(now),
-      });
-    });
+    finish(
+      Effect.gen(function* () {
+        if (now === undefined) return false;
+        if (!done && !(yield* tryPromise(() => actions.toggle(entry)))) return false;
+        return yield* tryPromise(() =>
+          actions.recordTime(entry, {
+            start: plannedStart,
+            end: toTime(now),
+          }),
+        );
+      }),
+    );
 
   return (
     <div className="flex flex-col gap-4">

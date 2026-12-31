@@ -1,6 +1,6 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { FeedbackKind } from "@nabom/domain";
-import { Option, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import { useMemo, useState } from "react";
 import { DAILY_LIMIT_CODE } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
@@ -26,6 +26,7 @@ import {
   type OutboxRow,
   type RejectedRow,
 } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 
@@ -135,7 +136,7 @@ const viewOf = (
   /* a report is named by what the person chose and the day it was sent, not by the menu row that sent it */
   const reported =
     row.operation === "feedback-reports.create" ? decodeReported(row.input) : Option.none();
-  const sentOn = todayOf(new Date(row.createdAt));
+  const sentOn = todayOf(DateTime.toDateUtc(DateTime.makeUnsafe(row.createdAt)));
   const again = extra.rejected !== undefined && canSendAgain(extra.rejected);
   const id = row.operation === "photos.attach" ? inputIdOf(row) : undefined;
   return {
@@ -328,20 +329,27 @@ export const useRecords = () => {
     resend: (id: number) => {
       if (owner === undefined) return;
       // held in the handler too: a second press can come before the first is drawn as waiting
-      void once(`resend:${id}`, async () => {
-        setResending((was) => new Set(was).add(id));
-        try {
-          if (!(await resendRejected(owner, id))) return;
-          showToast({ message: m.rejected_resent() });
-          sendNow();
-        } finally {
-          setResending((was) => {
-            const next = new Set(was);
-            next.delete(id);
-            return next;
-          });
-        }
-      });
+      void once(`resend:${id}`, () =>
+        runBrowser(
+          Effect.gen(function* () {
+            setResending((was) => new Set(was).add(id));
+            yield* Effect.ensuring(
+              Effect.gen(function* () {
+                if (!(yield* tryPromise(() => resendRejected(owner, id)))) return;
+                showToast({ message: m.rejected_resent() });
+                sendNow();
+              }),
+              Effect.sync(() => {
+                setResending((was) => {
+                  const next = new Set(was);
+                  next.delete(id);
+                  return next;
+                });
+              }),
+            );
+          }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+        ),
+      );
     },
     remove: (id: number) => {
       if (owner !== undefined) void deleteRejected(owner, id);

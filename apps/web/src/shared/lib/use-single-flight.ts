@@ -1,4 +1,6 @@
+import { Effect } from "effect";
 import { useCallback, useRef } from "react";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 
 /**
  * Runs the work of a press once at a time: while the work of a name is running, the same name is not begun again and
@@ -12,13 +14,22 @@ export const useSingleFlight = (): (<Result>(
   work: () => Promise<Result>,
 ) => Promise<Result | undefined>) => {
   const running = useRef(new Set<string>());
-  return useCallback(async <Result>(name: string, work: () => Promise<Result>) => {
-    if (running.current.has(name)) return undefined;
-    running.current.add(name);
-    try {
-      return await work();
-    } finally {
-      running.current.delete(name);
-    }
-  }, []);
+  return useCallback(
+    <Result>(name: string, work: () => Promise<Result>): Promise<Result | undefined> =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (running.current.has(name)) return undefined;
+          running.current.add(name);
+          return yield* Effect.ensuring(
+            tryPromise(work).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+            ),
+            Effect.sync(() => {
+              running.current.delete(name);
+            }),
+          );
+        }),
+      ),
+    [],
+  );
 };

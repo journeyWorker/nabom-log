@@ -1,5 +1,6 @@
 import { BUNDLE_FORMAT } from "@nabom/domain";
-import { Result, Schema } from "effect";
+import { Effect, Result, Schema } from "effect";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { telemetry } from "~/shared/telemetry/index.ts";
 import { isUnreadableFile } from "./failures.ts";
 
@@ -23,16 +24,22 @@ const hasFormat = Schema.is(Schema.Struct({ format: Schema.Literal(BUNDLE_FORMAT
  * Looks at a chosen file before anything is sent: a file the server would refuse is never uploaded (nothing is kept of
  * it anywhere), and the person is told why on the device. The server checks the same again, with the records.
  */
-export const checkBundleFile = async (file: Blob): Promise<Checked> => {
-  if (file.size > IMPORT_MAX_BYTES) return { kind: "refused", reason: "tooLarge" };
-  let text: string;
-  try {
-    text = await file.text();
-  } catch (error) {
-    if (!isUnreadableFile(error)) telemetry.exception(error, { failure: "import-file" });
-    return { kind: "refused", reason: "unreadable" };
-  }
-  const json = decodeJson(text);
-  if (Result.isFailure(json)) return { kind: "refused", reason: "unreadable" };
-  return hasFormat(json.success) ? { kind: "ok", text } : { kind: "refused", reason: "format" };
-};
+export const checkBundleFile = (file: Blob): Promise<Checked> =>
+  runBrowser(
+    Effect.gen(function* () {
+      if (file.size > IMPORT_MAX_BYTES) return { kind: "refused", reason: "tooLarge" } as const;
+      const text = yield* tryPromise(() => file.text());
+      const json = decodeJson(text);
+      if (Result.isFailure(json)) return { kind: "refused", reason: "unreadable" } as const;
+      return hasFormat(json.success)
+        ? ({ kind: "ok", text } as const)
+        : ({ kind: "refused", reason: "format" } as const);
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) =>
+        Effect.sync((): Checked => {
+          if (!isUnreadableFile(cause)) telemetry.exception(cause, { failure: "import-file" });
+          return { kind: "refused", reason: "unreadable" };
+        }),
+      ),
+    ),
+  );

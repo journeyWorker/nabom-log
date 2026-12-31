@@ -4,10 +4,11 @@
  * same account checks and idempotency keys as other writes. Files stay until the attach is applied or discarded.
  * A photo that cannot go now is passed over, and only what is behind it of the same photo waits for it.
  */
-import { Data } from "effect";
+import { Data, Duration, Effect } from "effect";
 import { ApiError, endsSession, NetworkError, UNSUPPORTED_CODE } from "../api/errors.ts";
 import { heardHead } from "../api/journal-head.ts";
 import { send } from "../api/call.ts";
+import { type BrowserOperationError, nowMillis, runBrowser, tryPromise } from "../runtime/index.ts";
 import {
   anyAskedAgain,
   clearProgress,
@@ -48,7 +49,7 @@ import { photoBytes, type PhotoFiles } from "./photos.ts";
 import { alone } from "./send-lock.ts";
 import type { AppliedWrite } from "./settling.ts";
 
-/** `elsewhere`: another window of the device sends this person's writes, so this one did not. `unreadable`: the store did not answer this window, which let go of the lock. */
+/** `elsewhere`: another window sends this person's writes. `unreadable`: the store did not answer this window. */
 export type FlushStop =
   | "idle"
   | "unreachable"
@@ -88,162 +89,191 @@ export interface FlushHooks {
   readonly maySend?: () => boolean;
 }
 
-/**
- * The rows this window is sending now, by `seq`: a row that is on its way is not taken back by a newer write of the same
- * text (`enqueue`, `compact`). Another window that sends holds the lock, and a row it is sending may be taken: the server
- * applies each key once and the newer write goes after it, so the field ends as the last text either way.
- */
+/** Rows this window is sending now, by `seq`, so a newer write of the same text does not supersede them. */
 const sending = new Set<number>();
 
-/**
- * The text of a day's line, diary or memo is one record of the person's, however many times it was put on the device while
- * they typed: of the writes of the same field that have not gone, only the last is kept. A write that is being sent is not
- * touched; `keep` is the row that stays (the last, when the rows are already there). Call it inside a transaction over the
- * outbox; the rows taken are returned for the screens to stop drawing them.
- */
-const takeSuperseded = async (
+const runUnwrapped = <A>(effect: Effect.Effect<A, BrowserOperationError>): Promise<A> =>
+  runBrowser(effect.pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))));
+
+const tryStep = <A>(thunk: () => Promise<A>): Effect.Effect<BrowserOperationError | undefined> =>
+  tryPromise(thunk).pipe(
+    Effect.as<BrowserOperationError | undefined>(undefined),
+    Effect.catchTag("BrowserOperationError", (err) => Effect.succeed(err)),
+  );
+
+const takeSuperseded = (
   store: NabomDb,
   owner: string,
   field: string,
   keep?: number,
-): Promise<ReadonlyArray<OutboxRow>> => {
-  const older = await store.outbox
+): Promise<ReadonlyArray<OutboxRow>> =>
+  store.outbox
     .where("owner")
     .equals(owner)
     .filter(
       (other) => other.seq !== keep && !sending.has(other.seq) && textOfWrite(other)?.key === field,
     )
-    .toArray();
-  await store.outbox.bulkDelete(older.map((other) => other.seq));
-  return older;
-};
+    .toArray()
+    .then((older) => store.outbox.bulkDelete(older.map((other) => other.seq)).then(() => older));
 
-/**
- * Puts the writes that were put on the device one by one while a text was typed (an app of before the coalescing, a store
- * that kept them while it was offline) together, by the same rule `enqueue` keeps: for each field the last of the writes
- * that have not gone stays. Run when the app opens, so what the person left with 38 rows is one row when they come back.
- */
-export const compact = async (owner: string): Promise<void> => {
-  const store = deviceStore(owner);
-  const taken: OutboxRow[] = [];
-  await store.transaction("rw", store.outbox, async () => {
-    const last = new Map<string, number>();
-    for (const row of await store.outbox.where("owner").equals(owner).sortBy("seq")) {
-      const field = textOfWrite(row)?.key;
-      if (field !== undefined) last.set(field, row.seq);
-    }
-    for (const [field, keep] of last)
-      taken.push(...(await takeSuperseded(store, owner, field, keep)));
-  });
-  for (const row of taken) noteLeft(row);
-};
+/** Coalesces older waiting text writes per field to the latest one on open. */
+export const compact = (owner: string): Promise<void> =>
+  runUnwrapped(
+    tryPromise(() => {
+      const store = deviceStore(owner);
+      const taken: OutboxRow[] = [];
+      return store
+        .transaction("rw", store.outbox, () =>
+          store.outbox
+            .where("owner")
+            .equals(owner)
+            .sortBy("seq")
+            .then((rows) => {
+              const last = new Map<string, number>();
+              for (const row of rows) {
+                const field = textOfWrite(row)?.key;
+                if (field !== undefined) last.set(field, row.seq);
+              }
+              return [...last].reduce<Promise<void>>(
+                (chain, [field, keep]) =>
+                  chain.then(() =>
+                    takeSuperseded(store, owner, field, keep).then((older) => {
+                      taken.push(...older);
+                    }),
+                  ),
+                Promise.resolve(),
+              );
+            }),
+        )
+        .then(() => {
+          for (const row of taken) noteLeft(row);
+        });
+    }),
+  );
 
 /** `key` is given when the write was already sent once: a retry carries the same key. */
-export const enqueue = async <Name extends WriteName>(
+export const enqueue = <Name extends WriteName>(
   owner: string,
   operation: Name,
   input: WriteInput<Name>,
   key?: string,
   within?: number,
-): Promise<OutboxRow> => {
-  const row: OutboxRow = {
-    key: key ?? uuidv7(),
-    owner,
-    operation,
-    input,
-    createdAt: Date.now(),
-    ...(operation === "photos.attach" && key === undefined ? { unsent: true } : {}),
-  };
-  const store = deviceStore(owner);
-  let taken: ReadonlyArray<OutboxRow> = [];
-  const seq = await keepWithin(
-    owner,
-    within,
-    (keep) => store.transaction("rw", store.outbox, keep),
-    async () => {
-      const field = textOfWrite(row)?.key;
-      if (field !== undefined) taken = await takeSuperseded(store, owner, field);
-      return store.outbox.add(row);
-    },
+): Promise<OutboxRow> =>
+  runUnwrapped(
+    tryPromise(() => {
+      const row: OutboxRow = {
+        key: key ?? uuidv7(),
+        owner,
+        operation,
+        input,
+        createdAt: nowMillis(),
+        ...(operation === "photos.attach" && key === undefined ? { unsent: true } : {}),
+      };
+      const store = deviceStore(owner);
+      let taken: ReadonlyArray<OutboxRow> = [];
+      return keepWithin(
+        owner,
+        within,
+        (keep) => store.transaction("rw", store.outbox, keep),
+        () => {
+          const field = textOfWrite(row)?.key;
+          return (
+            field === undefined
+              ? Promise.resolve()
+              : takeSuperseded(store, owner, field).then((older) => {
+                  taken = older;
+                })
+          ).then(() => store.outbox.add(row));
+        },
+      ).then((seq) => {
+        const kept = { ...row, seq };
+        for (const older of taken) noteLeft(older);
+        noteWaiting(kept);
+        return kept;
+      });
+    }),
   );
-  const kept = { ...row, seq };
-  for (const older of taken) noteLeft(older);
-  noteWaiting(kept);
-  return kept;
-};
 
-/**
- * Replace a saved original with its two JPEGs and the attach command, and let go of its place, in one transaction. The
- * command takes the order of the place (`heldOrder`: of a place the store would not keep). Gives the command's input, or
- * nothing when the original was done with meanwhile.
- */
-export const enqueueReducedPhoto = async (
+/** Replace a saved original with its two JPEGs and attach command, releasing its slot, in one transaction. */
+export const enqueueReducedPhoto = (
   store: NabomDb,
   owner: string,
   original: PhotoIntakeRow,
   files: PhotoFiles,
   within: number,
   heldOrder?: number,
-): Promise<(PhotoIntakeRow["input"] & { readonly order?: number }) | undefined> => {
-  const { id } = original;
-  const createdAt = Date.now();
-  const photo = { id, owner, createdAt, ...(await photoBytes(files)) };
-  const key = uuidv7();
-  if (openStoreOf(owner) !== store) return undefined;
-  const kept = await keepWithin(
-    owner,
-    within,
-    (keep) =>
-      store.transaction(
-        "rw",
-        [store.outbox, store.photos, store.photoIntake, store.photoSlots],
-        keep,
-      ),
-    async () => {
-      if ((await store.photoIntake.where("id").equals(id).count()) === 0) return undefined;
-      const order = (await store.photoSlots.get(id))?.order ?? heldOrder;
-      const input = order === undefined ? original.input : { ...original.input, order };
-      const row: OutboxRow = {
-        key,
-        owner,
-        operation: "photos.attach",
-        input,
-        createdAt,
-        unsent: true,
-      };
-      await store.photoIntake.delete(id);
-      await store.photoSlots.delete(id);
-      await store.photos.add(photo);
-      return { input, row, seq: await store.outbox.add(row) };
-    },
+): Promise<(PhotoIntakeRow["input"] & { readonly order?: number }) | undefined> =>
+  runUnwrapped(
+    tryPromise(() => {
+      const { id } = original;
+      const createdAt = nowMillis();
+      const key = uuidv7();
+      return photoBytes(files).then((bytes) => {
+        const photo = { id, owner, createdAt, ...bytes };
+        if (openStoreOf(owner) !== store) return undefined;
+        return keepWithin(
+          owner,
+          within,
+          (keep) =>
+            store.transaction(
+              "rw",
+              [store.outbox, store.photos, store.photoIntake, store.photoSlots],
+              keep,
+            ),
+          () =>
+            store.photoIntake
+              .where("id")
+              .equals(id)
+              .count()
+              .then((count) =>
+                count === 0
+                  ? undefined
+                  : store.photoSlots.get(id).then((slot) => {
+                      const order = slot?.order ?? heldOrder;
+                      const input =
+                        order === undefined ? original.input : { ...original.input, order };
+                      const row: OutboxRow = {
+                        key,
+                        owner,
+                        operation: "photos.attach",
+                        input,
+                        createdAt,
+                        unsent: true,
+                      };
+                      return Promise.all([
+                        store.photoIntake.delete(id),
+                        store.photoSlots.delete(id),
+                        store.photos.add(photo),
+                      ])
+                        .then(() => store.outbox.add(row))
+                        .then((seq) => ({ input, row, seq }));
+                    }),
+              ),
+        ).then((kept) => {
+          if (kept?.seq === undefined) return undefined;
+          notePicked(photo);
+          noteWaiting({ ...kept.row, seq: kept.seq });
+          return kept.input;
+        });
+      });
+    }),
   );
-  if (kept?.seq === undefined) return undefined;
-  notePicked(photo);
-  noteWaiting({ ...kept.row, seq: kept.seq });
-  return kept.input;
-};
 
-/** The photo an attach row names, when its files are still on the device and are this person's. */
-const waitingPhoto = async (store: NabomDb, row: OutboxRow): Promise<PhotoRow | undefined> => {
+const waitingPhoto = (store: NabomDb, row: OutboxRow): Promise<PhotoRow | undefined> => {
   const id = photoIdOf(row);
-  const photo = id === undefined ? undefined : await store.photos.get(id);
-  return photo?.owner === row.owner ? photo : undefined;
+  return id === undefined
+    ? Promise.resolve(undefined)
+    : store.photos.get(id).then((photo) => (photo?.owner === row.owner ? photo : undefined));
 };
 
-/** The input a row kept, to send. A write's input is an object: anything else is a row this device cannot send. */
 const keptInput = ({ input }: OutboxRow): object => {
   if (typeof input !== "object" || input === null)
     throw new TypeError("the row holds no input to send");
   return input;
 };
 
-/**
- * Puts a refused write in the `rejected` table; call it inside a transaction of `store` over `outbox`, `rejected`
- * and `drafts`. The one rule for every refusal, whether the write came from the outbox or was sent straight to
- * the server.
- */
-const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<RejectedRow> => {
-  // the files of a refused photo stay: the refused record can be sent again with them, and goes with them when it is cleared
+/** Puts a refused write in `rejected` inside a transaction over `outbox`, `rejected`, and `drafts`. */
+const refuse = (store: NabomDb, row: OutboxRow, error: Refusal): Promise<RejectedRow> => {
   const refused: RejectedRow = {
     owner: row.owner,
     operation: row.operation,
@@ -252,18 +282,13 @@ const refuse = async (store: NabomDb, row: OutboxRow, error: Refusal): Promise<R
     ...(error.reason === undefined ? {} : { reason: error.reason }),
     ...(error.field === undefined ? {} : { field: error.field }),
     message: error.message,
-    createdAt: Date.now(),
+    createdAt: nowMillis(),
   };
-  const id = await store.rejected.add(refused);
-  // a refused line or diary is still what the person wrote: it stays on the device as their draft
-  await keepRefusedText(store, row);
-  return { ...refused, id };
+  return store.rejected
+    .add(refused)
+    .then((id) => keepRefusedText(store, row).then(() => ({ ...refused, id })));
 };
 
-/**
- * A write that was sent straight to the server (not through the outbox) and refused for good: it is kept as the same
- * refused record a refusal of the outbox leaves.
- */
 const refuseSent = <Name extends WriteName>(
   owner: string,
   operation: Name,
@@ -272,234 +297,233 @@ const refuseSent = <Name extends WriteName>(
 ): Promise<RejectedRow> => {
   const store = deviceStore(owner);
   return store.transaction("rw", store.outbox, store.rejected, store.drafts, () =>
-    refuse(store, { key: "", owner, operation, input, createdAt: Date.now() }, error),
+    refuse(store, { key: "", owner, operation, input, createdAt: nowMillis() }, error),
   );
 };
 
-/** How a write sent straight to the server ended: the server took it, refused it for good (kept as a refused record), or it has to wait. */
+/** How a write sent straight to the server ended: taken, refused for good, or waiting for the outbox. */
 export type Sent =
   | { readonly status: "taken" }
   | { readonly status: "refused"; readonly error: ApiError }
-  /** `unreachable`: the server could not be reached at all (as opposed to one that answered it cannot take it now). */
   | { readonly status: "waits"; readonly unreachable: boolean };
 
-/**
- * Sends a write to the server now, with `key`, and says how it ended; the answer of the server is waited for. The
- * rules are the outbox's own: no connection, a server that cannot answer now, a sign-out or an app out of date are a
- * write that waits (the caller puts it on the device with the same key, so a second try is the same write); any other
- * refusal is kept as a refused record.
- */
-export const sendDirect = async <Name extends WriteName>(
+/** Sends a write directly to the server with `key`, applying the same refusal and retry rules as the outbox. */
+export const sendDirect = <Name extends WriteName>(
   owner: string,
   operation: Name,
   input: WriteInput<Name>,
   key: string,
-): Promise<Sent> => {
-  try {
-    await send(WRITE_OPERATIONS[operation], input, key);
-    return { status: "taken" };
-  } catch (error) {
-    if (!(error instanceof ApiError)) return { status: "waits", unreachable: true };
-    if (endsSession(error.code) || error.code === UNSUPPORTED_CODE || error.retryable)
-      return { status: "waits", unreachable: false };
-    await refuseSent(owner, operation, input, error);
-    return { status: "refused", error };
-  }
-};
+): Promise<Sent> =>
+  runUnwrapped(
+    tryPromise(() => send(WRITE_OPERATIONS[operation], input, key)).pipe(
+      Effect.as<Sent>({ status: "taken" }),
+      Effect.catchTag("BrowserOperationError", (err) => {
+        const error = err.cause;
+        if (!(error instanceof ApiError))
+          return Effect.succeed<Sent>({ status: "waits", unreachable: true });
+        if (endsSession(error.code) || error.code === UNSUPPORTED_CODE || error.retryable)
+          return Effect.succeed<Sent>({ status: "waits", unreachable: false });
+        return tryPromise(() => refuseSent(owner, operation, input, error)).pipe(
+          Effect.as<Sent>({ status: "refused", error }),
+        );
+      }),
+    ),
+  );
 
-/** The flush of each person that is running: one at a time for a person, a second call while it runs waits for it. */
 const flushing = new Map<string, Promise<FlushStop>>();
+const STORE_READ_WAIT = Duration.seconds(5);
+const NO_PHOTO_CODE = "PHOTO_NOT_FOUND";
+const PHOTO_TRANSFERS = 3;
 
-/**
- * The longest a flush waits for the device's store to answer one thing it asks of it. A store that does not answer (a
- * window of the app that holds its database and cannot let go) leaves the window that sends holding the lock for ever, and
- * with it every other window: past this the flush ends as `unreadable` and lets go of the lock, and is tried again.
- */
-const STORE_READ_MS = 5000;
+const answered = <Answer>(
+  owner: string,
+  asked: () => Promise<Answer>,
+): Effect.Effect<Answer, StoreSilent | BrowserOperationError> =>
+  tryPromise(asked).pipe(
+    Effect.timeoutOrElse({
+      duration: STORE_READ_WAIT,
+      orElse: () => Effect.fail(new StoreSilent(owner)),
+    }),
+  );
 
-const answered = async <Answer>(owner: string, asked: Promise<Answer>): Promise<Answer> => {
-  const { promise: silent, reject } = Promise.withResolvers<never>();
-  const timer = setTimeout(() => reject(new StoreSilent(owner)), STORE_READ_MS);
-  try {
-    return await Promise.race([asked, silent]);
-  } finally {
-    clearTimeout(timer);
-  }
-};
-
-/** The row waits no more (it was applied, or set apart): a photo it held has no failure left to tell of. */
 const left = (row: OutboxRow): void => {
   const photo = photoIdOf(row);
   if (photo !== undefined) forgetUploadFailed(photo);
   noteLeft(row);
 };
 
-/**
- * Sets a row apart as refused, once: another window may have sent or refused it meanwhile (a lock taken from this one, a
- * browser without locks), so it is refused by whoever finds it still here. True when this call moved it.
- */
-const setApart = async (
+/** Sets a row apart as refused once; returns true when this call moved it. */
+const setApart = (
   store: NabomDb,
   row: StoredOutboxRow,
   refusal: Refusal,
-): Promise<boolean> => {
-  const refused = await answered(
-    row.owner,
-    store.transaction("rw", store.outbox, store.rejected, store.drafts, async () => {
-      if ((await store.outbox.get(row.seq)) === undefined) return undefined;
-      const moved = await refuse(store, row, refusal);
-      await store.outbox.delete(row.seq);
-      return moved;
-    }),
-  );
-  // in one moment: a refused photo stands where it stood, and is not gone from its day in between
-  if (refused !== undefined) noteRefused(refused);
-  const photo = photoIdOf(row);
-  if (photo !== undefined) failedOnWay(photo);
-  left(row);
-  return refused !== undefined;
-};
-
-/** The code of a detach of a photo the server does not have. */
-const NO_PHOTO_CODE = "PHOTO_NOT_FOUND";
-
-/**
- * The last thing before a photo's row is sent: from here on the server may have it, so its attach is no longer marked as
- * never sent. False when the row was taken off the line meanwhile (its files were going up as the person erased it): it
- * is not sent then.
- */
-const beginSending = (store: NabomDb, row: StoredOutboxRow): Promise<boolean> =>
-  answered(
-    row.owner,
-    store.transaction("rw", store.outbox, async () => {
-      const held = await store.outbox.get(row.seq);
-      if (held === undefined) return false;
-      const { unsent, ...sent } = held;
-      if (unsent === true) await store.outbox.put(sent);
-      return true;
+): Effect.Effect<boolean, StoreSilent | BrowserOperationError> =>
+  answered(row.owner, () =>
+    store.transaction("rw", store.outbox, store.rejected, store.drafts, () =>
+      store.outbox
+        .get(row.seq)
+        .then((held) =>
+          held === undefined
+            ? undefined
+            : refuse(store, row, refusal).then((moved) =>
+                store.outbox.delete(row.seq).then(() => moved),
+              ),
+        ),
+    ),
+  ).pipe(
+    Effect.map((refused) => {
+      if (refused !== undefined) noteRefused(refused);
+      const photo = photoIdOf(row);
+      if (photo !== undefined) failedOnWay(photo);
+      left(row);
+      return refused !== undefined;
     }),
   );
 
-/**
- * Bounded to keep multipart bodies and decoded previews from building up on a phone. As many photos in a row that cannot
- * be taken end the try: it is the server or the connection then, and the files of the others are not sent for nothing.
- */
-const PHOTO_TRANSFERS = 3;
+/** Clears `unsent` right before sending a photo row; returns false if it was removed meanwhile. */
+const beginSending = (
+  store: NabomDb,
+  row: StoredOutboxRow,
+): Effect.Effect<boolean, StoreSilent | BrowserOperationError> =>
+  answered(row.owner, () =>
+    store.transaction("rw", store.outbox, () =>
+      store.outbox.get(row.seq).then((held) => {
+        if (held === undefined) return false;
+        const { unsent, ...sent } = held;
+        return unsent === true ? store.outbox.put(sent).then(() => true) : true;
+      }),
+    ),
+  );
 
-/**
- * The line stops at a write that cannot be taken now: the photos behind it that were tried before are not going up either,
- * and their tiles say so. One that was never tried only waits its turn: it did not fail.
- */
-const stopAt = async (
+/** Stops the line at a retryable failure and marks previously tried photos behind it as stopped. */
+const stopAt = (
   store: NabomDb,
   owner: string,
   error: ApiError | NetworkError,
-): Promise<"unreachable"> => {
-  const rows = await answered(owner, store.outbox.where("owner").equals(owner).toArray());
-  for (const row of rows) {
-    const photo = photoIdOf(row);
-    if (photo !== undefined && wasTried(photo)) notePhotoStopped(photo, error);
-  }
-  return "unreachable";
-};
+): Effect.Effect<"unreachable", StoreSilent | BrowserOperationError> =>
+  answered(owner, () => store.outbox.where("owner").equals(owner).toArray()).pipe(
+    Effect.map((rows) => {
+      for (const row of rows) {
+        const photo = photoIdOf(row);
+        if (photo !== undefined && wasTried(photo)) notePhotoStopped(photo, error);
+      }
+      return "unreachable" as const;
+    }),
+  );
 
-const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
-  /* the last row the line has come to */
-  let after: number | undefined;
-  /* what is left of the photos up to the next other write, or that write */
-  let run: ReadonlyArray<StoredOutboxRow> = [];
-  /* the last photo that could not be taken now: the line goes on with the photos behind it, and stops at another write */
-  let photoError: ApiError | NetworkError | undefined;
-  let failedInARow = 0;
-  /* the photos of the rows that could not: what is behind them of the same photo (its detach) waits */
-  const stuck = new Set<string>();
-  await answered(owner, readyLine(deviceStore(owner), owner));
-  for (;;) {
-    const store = deviceStore(owner);
-    if (run.length === 0) {
-      run = await answered(owner, nextOnLine(store, owner, after));
-      if (run.length === 0) return photoError === undefined ? "idle" : "unreachable";
-      after = Math.max(...run.map((row) => row.seq));
-    }
-    // asked for again: the person may have taken one off since the run was read
-    const next = run.slice(0, PHOTO_TRANSFERS).map((row) => row.seq);
-    run = run.slice(PHOTO_TRANSFERS);
-    const found = await answered(owner, store.outbox.bulkGet(next));
-    const batch = found.filter((row) => row !== undefined);
-    const [first] = batch;
-    if (first === undefined) continue;
-    if (photoError !== undefined && lineIdOf(first) === undefined)
-      return stopAt(store, owner, photoError);
+const clearApplied = (store: NabomDb, seq: number, photo: PhotoRow | undefined): Promise<boolean> =>
+  store.transaction("rw", store.outbox, store.photos, () =>
+    store.outbox.get(seq).then((held) =>
+      held === undefined
+        ? false
+        : store.outbox
+            .delete(seq)
+            .then(() => (photo === undefined ? undefined : store.photos.delete(photo.id)))
+            .then(() => true),
+    ),
+  );
 
-    let photos: ReadonlyArray<PhotoRow | undefined> = [];
-    for (const row of batch) sending.add(row.seq);
-    try {
-      photos = await answered(owner, Promise.all(batch.map((row) => waitingPhoto(store, row))));
-      if (openStoreOf(owner) === undefined || hooks.maySend?.() === false) return "signed-out";
-      const transfers = await Promise.allSettled(
-        photos.map((photo) => (photo === undefined ? Promise.resolve() : transferPhoto(photo))),
-      );
-      for (const [index, row] of batch.entries()) {
+const sendLine = (
+  owner: string,
+  hooks: FlushHooks,
+): Effect.Effect<FlushStop, StoreSilent | BrowserOperationError> =>
+  Effect.gen(function* () {
+    /* the last row the line has come to */
+    let after: number | undefined;
+    /* what is left of the photos up to the next other write, or that write */
+    let runRows: ReadonlyArray<StoredOutboxRow> = [];
+    /* the last photo that could not be taken now: the line goes on with the photos behind it, and stops at another write */
+    let photoError: ApiError | NetworkError | undefined;
+    let failedInARow = 0;
+    /* the photos of the rows that could not: what is behind them of the same photo (its detach) waits */
+    const stuck = new Set<string>();
+    const initialStore = openStoreOf(owner);
+    if (initialStore === undefined) return "signed-out";
+    yield* answered(owner, () => readyLine(initialStore, owner));
+    for (;;) {
+      const store = openStoreOf(owner);
+      if (store === undefined) return "signed-out";
+      if (runRows.length === 0) {
+        runRows = yield* answered(owner, () => nextOnLine(store, owner, after));
+        if (runRows.length === 0) return photoError === undefined ? "idle" : "unreachable";
+        after = Math.max(...runRows.map((row) => row.seq));
+      }
+      // asked for again: the person may have taken one off since the run was read
+      const next = runRows.slice(0, PHOTO_TRANSFERS).map((row) => row.seq);
+      runRows = runRows.slice(PHOTO_TRANSFERS);
+      const found = yield* answered(owner, () => store.outbox.bulkGet(next));
+      const batch = found.filter((row) => row !== undefined);
+      const [first] = batch;
+      if (first === undefined) continue;
+      if (photoError !== undefined && lineIdOf(first) === undefined)
+        return yield* stopAt(store, owner, photoError);
+
+      let photos: ReadonlyArray<PhotoRow | undefined> = [];
+      for (const row of batch) sending.add(row.seq);
+      const stopped = yield* Effect.gen(function* (): Effect.fn.Return<
+        FlushStop | undefined,
+        StoreSilent | BrowserOperationError
+      > {
+        photos = yield* answered(owner, () =>
+          Promise.all(batch.map((row) => waitingPhoto(store, row))),
+        );
         if (openStoreOf(owner) === undefined || hooks.maySend?.() === false) return "signed-out";
-        const operation = operationOf(row.operation);
-        if (operation === undefined) return "unsupported";
-        const { seq } = row;
-        const photo = photos[index];
-        const transfer = transfers[index];
-        const line = lineIdOf(row);
-        if (line !== undefined && stuck.has(line)) continue;
-        try {
+        const transfers = yield* Effect.all(
+          photos.map((photo) =>
+            photo === undefined
+              ? Effect.succeed<BrowserOperationError | undefined>(undefined)
+              : tryStep(() => transferPhoto(photo)),
+          ),
+          { concurrency: "unbounded" },
+        );
+        for (const [index, row] of batch.entries()) {
+          if (openStoreOf(owner) === undefined || hooks.maySend?.() === false) return "signed-out";
+          const operation = operationOf(row.operation);
+          if (operation === undefined) return "unsupported";
+          const { seq } = row;
+          const photo = photos[index];
+          const transferFailure = transfers[index];
+          const line = lineIdOf(row);
+          if (line !== undefined && stuck.has(line)) continue;
           if (
             line !== undefined &&
-            transfer?.status !== "rejected" &&
-            !(await beginSending(store, row))
+            transferFailure === undefined &&
+            !(yield* beginSending(store, row))
           ) {
             left(row);
             continue;
           }
-          try {
-            if (transfer?.status === "rejected") throw transfer.reason;
-            await send(operation, keptInput(row), row.key);
-          } catch (error) {
-            if (error instanceof ApiError || error instanceof NetworkError) throw error;
-            throw new LocalFailure(error);
+          const sendFailure =
+            transferFailure ?? (yield* tryStep(() => send(operation, keptInput(row), row.key)));
+          if (sendFailure === undefined) {
+            failedInARow = 0;
+            const applied: AppliedWrite = { ...row, head: heardHead() };
+            tellApplied(applied);
+            hooks.applied(applied);
+            const stood = yield* answered(owner, () => clearApplied(store, seq, photo));
+            const place = stood && photo !== undefined ? placeOfAttach(row) : undefined;
+            if (place !== undefined) wentUp(place.day, place.id, place.order);
+            left(row);
+            continue;
           }
-          failedInARow = 0;
-          const applied: AppliedWrite = { ...row, head: heardHead() };
-          tellApplied(applied);
-          hooks.applied(applied);
-          const stood = await answered(
-            owner,
-            store.transaction("rw", store.outbox, store.photos, async () => {
-              // taken off by the person as it was sent: its files may be left for `되돌리기`, and its detach is on the line
-              if ((await store.outbox.get(seq)) === undefined) return false;
-              await store.outbox.delete(seq);
-              if (photo !== undefined) await store.photos.delete(photo.id);
-              return true;
-            }),
-          );
-          const place = stood && photo !== undefined ? placeOfAttach(row) : undefined;
-          if (place !== undefined) wentUp(place.day, place.id, place.order);
-          left(row);
-        } catch (error) {
+          const error = sendFailure.cause;
           if (error instanceof ApiError) {
             if (endsSession(error.code)) return "signed-out";
             if (error.code === UNSUPPORTED_CODE) return "unsupported";
             if (!error.retryable) {
               failedInARow = 0;
               if (row.ignoreMissing === true) {
-                // nothing the person did is refused: the server never had the photo, or keeps it, and then it is read again
-                await answered(owner, store.outbox.delete(seq));
+                yield* answered(owner, () => store.outbox.delete(seq));
                 left(row);
                 if (error.code !== NO_PHOTO_CODE) hooks.rejected(row, error);
                 continue;
               }
-              if (await setApart(store, row, error)) hooks.rejected(row, error);
+              if (yield* setApart(store, row, error)) hooks.rejected(row, error);
               continue;
             }
           }
           if (error instanceof NetworkError || error instanceof ApiError) {
-            if (line === undefined) return stopAt(store, owner, error);
+            if (line === undefined) return yield* stopAt(store, owner, error);
             if (photo !== undefined) notePhotoStopped(photo.id, error);
             stuck.add(line);
             passOver(line);
@@ -507,47 +531,48 @@ const sendLine = async (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
             photoError = error;
             continue;
           }
-          if (!(error instanceof LocalFailure)) throw error;
-          telemetry.exception(error.cause ?? error, { failure: "outbox-row" });
-          const refusal = { code: UNREADABLE_CODE, message: error.message };
-          if (await setApart(store, row, refusal)) hooks.rejected(row, refusal);
+          const local = new LocalFailure(error);
+          telemetry.exception(local.cause ?? local, { failure: "outbox-row" });
+          const refusal = { code: UNREADABLE_CODE, message: local.message };
+          if (yield* setApart(store, row, refusal)) hooks.rejected(row, refusal);
         }
-      }
-      if (photoError !== undefined && failedInARow >= PHOTO_TRANSFERS)
-        return stopAt(store, owner, photoError);
-    } finally {
-      for (const row of batch) sending.delete(row.seq);
-      for (const photo of photos) if (photo !== undefined) clearProgress(photo.id);
+        return photoError !== undefined && failedInARow >= PHOTO_TRANSFERS
+          ? yield* stopAt(store, owner, photoError)
+          : undefined;
+      }).pipe(
+        Effect.ensuring(
+          Effect.sync(() => {
+            for (const row of batch) sending.delete(row.seq);
+            for (const photo of photos) if (photo !== undefined) clearProgress(photo.id);
+          }),
+        ),
+      );
+      if (stopped !== undefined) return stopped;
     }
-  }
+  });
+
+const stopOnError = (owner: string, error?: unknown): FlushStop => {
+  if (openStoreOf(owner) === undefined) return "signed-out";
+  if (error !== undefined && !(error instanceof StoreSilent)) reportHandled("outbox", error);
+  return "unreadable";
 };
 
-/**
- * Sends the line, and once more when the person asked for a photo again while a try that stopped was running: it had
- * decided that photo before the press.
- */
-const drain = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
-  let stop: FlushStop;
-  do {
-    forgetAsked();
-    stop = await sendLine(owner, hooks);
-  } while (stop === "unreachable" && anyAskedAgain());
-  return stop;
-};
-
-const run = async (owner: string, hooks: FlushHooks): Promise<FlushStop> => {
-  try {
-    return await drain(owner, hooks);
-  } catch (error) {
-    // the store was let go while the line was running (a sign-out, the server's 403): nothing is left to send. A store
-    // that is still open and does not answer is `unreadable`: the lock is let go and the line is tried again. One that
-    // is open and fails otherwise (a full device, a store that cannot be read) is the same stop and is told to PostHog:
-    // a flush that ended by throwing would be an unheard rejection, with no retry, and every write behind it left waiting
-    if (openStoreOf(owner) === undefined) return "signed-out";
-    if (!(error instanceof StoreSilent)) reportHandled("outbox", error);
-    return "unreadable";
-  }
-};
+const run = (owner: string, hooks: FlushHooks): Promise<FlushStop> =>
+  runBrowser(
+    Effect.gen(function* () {
+      let stop: FlushStop;
+      do {
+        forgetAsked();
+        stop = yield* sendLine(owner, hooks);
+      } while (stop === "unreachable" && anyAskedAgain());
+      return stop;
+    }).pipe(
+      Effect.catchTags({
+        StoreSilent: () => Effect.sync(() => stopOnError(owner)),
+        BrowserOperationError: (err) => Effect.sync(() => stopOnError(owner, err.cause)),
+      }),
+    ),
+  );
 
 /** `steal`: the window that sends has not finished for too long, and this one sends in its place. */
 export const flush = (
@@ -567,9 +592,7 @@ export const flush = (
       hooks.stopped(reason);
       return reason;
     })
-    .finally(() => {
-      flushing.delete(owner);
-    });
+    .finally(() => flushing.delete(owner));
   flushing.set(owner, started);
   return started;
 };

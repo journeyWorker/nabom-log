@@ -1,3 +1,4 @@
+import { DateTime } from "effect";
 import type { ReactNode } from "react";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -81,7 +82,9 @@ export function ExportPage() {
             {view.export.expiresAt !== undefined && (
               <p className="text-label text-muted-foreground">
                 {m.backup_export_ready_until({
-                  date: formatShort(dateOf(new Date(view.export.expiresAt))),
+                  date: formatShort(
+                    dateOf(DateTime.toDateUtc(DateTime.makeUnsafe(view.export.expiresAt))),
+                  ),
                 })}
               </p>
             )}

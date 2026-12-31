@@ -7,7 +7,9 @@
  * One zip is held in memory while it is made, so it has a size at which the next photo starts another file
  * (`PACK_MAX_BYTES`): a library of years does not fit in one file on a phone. `fitsPack` is that rule.
  */
+import { Effect } from "effect";
 import { unzipSync, Zip, ZipPassThrough } from "fflate";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 
 /**
  * The most a zip holds, in bytes. The pictures wait as `Blob`s while the archive is written into one more, so a few times
@@ -50,38 +52,43 @@ const isOfArrayBuffer = (bytes: Uint8Array): bytes is Uint8Array<ArrayBuffer> =>
   Object.prototype.toString.call(bytes.buffer) === "[object ArrayBuffer]";
 
 /** The zip of `entries`, stored. */
-export const zipOf = (entries: ReadonlyArray<PackEntry>, modified: Date): Promise<Blob> => {
-  const { promise, resolve, reject } = Promise.withResolvers<Blob>();
-  const pieces: Array<Blob> = [];
-  let waiting: Array<Uint8Array<ArrayBuffer>> = [];
-  let waitingBytes = 0;
-  const zip = new Zip((error, chunk, final) => {
-    if (error !== null) {
-      reject(error);
-      return;
-    }
-    waiting.push(isOfArrayBuffer(chunk) ? chunk : new Uint8Array(chunk));
-    waitingBytes += chunk.length;
-    if (final || waitingBytes >= PIECE_BYTES) {
-      pieces.push(new Blob(waiting));
-      waiting = [];
-      waitingBytes = 0;
-    }
-    if (final) resolve(new Blob(pieces, { type: "application/zip" }));
-  });
-  const write = async (): Promise<void> => {
-    for (const entry of entries) {
-      const file = new ZipPassThrough(entry.name);
-      file.mtime = modified;
-      zip.add(file);
-      file.push(new Uint8Array(await entry.file.arrayBuffer()), true);
-    }
-    zip.end();
-  };
-  // failure-policy: a failure of the writing is the promise's rejection, which the caller handles
-  write().catch(reject);
-  return promise;
-};
+export const zipOf = (entries: ReadonlyArray<PackEntry>, modified: Date): Promise<Blob> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const pieces: Array<Blob> = [];
+      let waiting: Array<Uint8Array<ArrayBuffer>> = [];
+      let waitingBytes = 0;
+      let failed: unknown;
+      let finished: Blob | undefined;
+      const zip = new Zip((error, chunk, final) => {
+        if (error !== null) {
+          failed = error;
+          return;
+        }
+        waiting.push(isOfArrayBuffer(chunk) ? chunk : new Uint8Array(chunk));
+        waitingBytes += chunk.length;
+        if (final || waitingBytes >= PIECE_BYTES) {
+          pieces.push(new Blob(waiting));
+          waiting = [];
+          waitingBytes = 0;
+        }
+        if (final) finished = new Blob(pieces, { type: "application/zip" });
+      });
+      for (const entry of entries) {
+        const buffer = yield* tryPromise(() => entry.file.arrayBuffer()).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+        );
+        const file = new ZipPassThrough(entry.name);
+        file.mtime = modified;
+        zip.add(file);
+        file.push(new Uint8Array(buffer), true);
+        if (failed !== undefined) return yield* Effect.die(failed);
+      }
+      zip.end();
+      if (failed !== undefined) return yield* Effect.die(failed);
+      return finished ?? new Blob(pieces, { type: "application/zip" });
+    }),
+  );
 
 /** `photos/pho_….jpg`, or the same under another folder (a zip a program wrote again keeps the name of the file). */
 const PHOTO_ENTRY = /(?:^|\/)(pho_[0-9a-f-]{36})\.jpe?g$/i;
@@ -93,26 +100,32 @@ export interface OpenedPack {
 }
 
 /** Opens a zip of photos: its directory is read, the pictures are not until asked for. A zip that cannot be read throws. */
-export const openPack = async (pack: Blob): Promise<OpenedPack> => {
-  const bytes = new Uint8Array(await pack.arrayBuffer());
-  const names = new Map<string, string>();
-  unzipSync(bytes, {
-    filter: (entry) => {
-      const id = PHOTO_ENTRY.exec(entry.name)?.[1];
-      if (id !== undefined) names.set(id, entry.name);
-      return false;
-    },
-  });
-  return {
-    ids: [...names.keys()],
-    read: (id) => {
-      const name = names.get(id);
-      if (name === undefined) throw new Error(`the zip has no photo ${id}`);
-      const found = unzipSync(bytes, { filter: (entry) => entry.name === name })[name];
-      if (found === undefined) throw new Error(`the zip has no photo ${id}`);
-      return new Blob([isOfArrayBuffer(found) ? found : new Uint8Array(found)], {
-        type: "image/jpeg",
+export const openPack = (pack: Blob): Promise<OpenedPack> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const buffer = yield* tryPromise(() => pack.arrayBuffer()).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+      );
+      const bytes = new Uint8Array(buffer);
+      const names = new Map<string, string>();
+      unzipSync(bytes, {
+        filter: (entry) => {
+          const id = PHOTO_ENTRY.exec(entry.name)?.[1];
+          if (id !== undefined) names.set(id, entry.name);
+          return false;
+        },
       });
-    },
-  };
-};
+      return {
+        ids: [...names.keys()],
+        read: (id) => {
+          const name = names.get(id);
+          if (name === undefined) throw new Error(`the zip has no photo ${id}`);
+          const found = unzipSync(bytes, { filter: (entry) => entry.name === name })[name];
+          if (found === undefined) throw new Error(`the zip has no photo ${id}`);
+          return new Blob([isOfArrayBuffer(found) ? found : new Uint8Array(found)], {
+            type: "image/jpeg",
+          });
+        },
+      };
+    }),
+  );

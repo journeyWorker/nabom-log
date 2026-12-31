@@ -8,22 +8,39 @@
  * place of its error: nothing is how a spare part that could not be had is known here.
  */
 
+import { Data, Effect } from "effect";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
+
+class SpareLoadError extends Data.TaggedError("SpareLoadError")<{ readonly message: string }> {}
+
 /** How many of them are on their way, and how many failed that the listener has not heard of yet. */
 let onTheirWay = 0;
 let failed = 0;
 
 /** `load` is one `import()`: of several together, the ones that failed would not be seen. */
-export const loadSpare = async <Part extends object>(load: () => Promise<Part>): Promise<Part> => {
-  onTheirWay += 1;
-  try {
-    const part: Part | undefined = await load();
-    if (part !== undefined) return part;
-    failed += 1;
-    throw new Error("a part the page can do without could not be loaded");
-  } finally {
-    onTheirWay -= 1;
-  }
-};
+export const loadSpare = <Part extends object>(load: () => Promise<Part>): Promise<Part> =>
+  runBrowser(
+    Effect.acquireUseRelease(
+      Effect.sync(() => {
+        onTheirWay += 1;
+      }),
+      () =>
+        tryPromise(load).pipe(
+          Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+          Effect.flatMap((part: Part | undefined) => {
+            if (part !== undefined) return Effect.succeed(part);
+            failed += 1;
+            return Effect.fail(
+              new SpareLoadError({ message: "a part the page can do without could not be loaded" }),
+            );
+          }),
+        ),
+      () =>
+        Effect.sync(() => {
+          onTheirWay -= 1;
+        }),
+    ),
+  );
 
 export const isSpareOnItsWay = (): boolean => onTheirWay > 0;
 

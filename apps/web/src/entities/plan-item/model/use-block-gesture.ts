@@ -1,11 +1,14 @@
+import { Duration } from "effect";
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { coverEnd } from "./axis-point.ts";
 import { edgeScroll } from "./edge-scroll.ts";
 import { HOUR_PX } from "./day-axis.ts";
 import { dragged, type DragMode, type Span } from "./time-steps.ts";
 
 /** A finger held this long on a block chooses it (02-flows 2.3). */
-const HOLD_MS = 300;
+const HOLD = Duration.millis(300);
+const SUPPRESS = Duration.millis(80);
 /** Movement under this is still a press or a hold (px). */
 const SLOP = 8;
 
@@ -51,7 +54,7 @@ export function useBlockGesture(options: Options) {
     let lastY = startY;
     let active: DragMode | undefined = mode === "press" ? undefined : mode;
     let current: Span = from;
-    let timer: number | undefined;
+    let cancelTimer: (() => void) | undefined;
     let frame: number | undefined;
     let armed = false;
     const scrollEdge = edgeScroll();
@@ -76,7 +79,8 @@ export function useBlockGesture(options: Options) {
     const startDragging = (): void => {
       active ??= "body";
       suppress.current = true;
-      window.clearTimeout(timer);
+      cancelTimer?.();
+      cancelTimer = undefined;
       apply();
       frame = window.requestAnimationFrame(scrollUnder);
     };
@@ -93,9 +97,9 @@ export function useBlockGesture(options: Options) {
     const finish = (commit: boolean): void => {
       const dragging = frame !== undefined;
       cleanup();
-      window.setTimeout(() => {
+      afterDelay(SUPPRESS, () => {
         suppress.current = false;
-      }, 80);
+      });
       if (!dragging) return;
       const moved = current.start !== from.start || current.end !== from.end;
       if (commit && moved)
@@ -107,7 +111,8 @@ export function useBlockGesture(options: Options) {
     };
     const onResize = (): void => finish(false);
     function cleanup(): void {
-      window.clearTimeout(timer);
+      cancelTimer?.();
+      cancelTimer = undefined;
       if (frame !== undefined) window.cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
@@ -124,14 +129,14 @@ export function useBlockGesture(options: Options) {
     stop.current = () => finish(false);
     if (mode !== "press") startDragging();
     else if (!mouse && !latest.current.selected)
-      timer = window.setTimeout(() => {
+      cancelTimer = afterDelay(HOLD, () => {
         /* chosen: the same touch goes on to drag the body (a finger that holds and then moves), and the page does not scroll under it */
         armed = true;
         suppress.current = true;
         navigator.vibrate?.(10);
         latest.current.onSelect();
         window.addEventListener("touchmove", hold, { passive: false });
-      }, HOLD_MS);
+      });
   };
 
   return {

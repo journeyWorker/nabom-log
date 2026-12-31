@@ -6,6 +6,7 @@
  */
 import { childrenScope, parentKey, parentOfKey } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
+import { Effect } from "effect";
 import { useMemo } from "react";
 import {
   callAll,
@@ -19,6 +20,7 @@ import {
 import { useViewer } from "~/shared/auth/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { applyPending } from "./overlay.ts";
 import { ITEMS_PAGE } from "./queries.ts";
 import type { Snapshot } from "./snapshot.ts";
@@ -51,13 +53,18 @@ export const childrenBatchInput = (keys: ReadonlyArray<string>): ListInput =>
  * so a write that touches one key's to-dos still reads again just that one.
  */
 const loadChildren = readTogether(
-  async (keys: ReadonlyArray<string>, signal) => {
-    const page = await callAll(planItemsList, childrenBatchInput(keys), signal);
-    const byKey = new Map<string, Array<PlanItem>>(keys.map((key) => [key, []]));
-    for (const item of page.items)
-      if (item.parent !== undefined) byKey.get(parentKey(item.parent))?.push(item);
-    return byKey;
-  },
+  (keys: ReadonlyArray<string>, signal) =>
+    runBrowser(
+      Effect.gen(function* () {
+        const page = yield* tryPromise(() =>
+          callAll(planItemsList, childrenBatchInput(keys), signal),
+        );
+        const byKey = new Map<string, Array<PlanItem>>(keys.map((key) => [key, []]));
+        for (const item of page.items)
+          if (item.parent !== undefined) byKey.get(parentKey(item.parent))?.push(item);
+        return byKey;
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    ),
   (byKey, key): Page<PlanItem> => ({ items: byKey.get(key) ?? [] }),
 );
 

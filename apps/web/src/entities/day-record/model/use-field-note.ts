@@ -3,6 +3,7 @@
  * of the field), the text waits to go while there is no connection, the text was just saved. The line and the diary
  * say the same things, each its own.
  */
+import { Duration } from "effect";
 import { useEffect, useRef, useState } from "react";
 import { useViewer } from "~/shared/auth/index.ts";
 import type { LocalDate } from "~/shared/lib/dates.ts";
@@ -15,9 +16,11 @@ import {
   useSettlingRows,
   type DayText,
 } from "~/shared/outbox/index.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 
+const SAVED = Duration.seconds(2);
 /** How long `저장했어요` stays under the field. */
-export const SAVED_MS = 2000;
+export const SAVED_MS = Duration.toMillis(SAVED);
 
 export interface FieldNote {
   /** What is true of the text now, one line: refused, or not sent yet. */
@@ -49,15 +52,15 @@ export const useFieldNote = ({
 
   const [saved, setSaved] = useState(false);
   const seen = useRef(applied);
-  const timer = useRef<number | undefined>(undefined);
+  const cancelTimer = useRef<(() => void) | undefined>(undefined);
   useEffect(() => {
     if (applied === undefined || applied === seen.current) return;
     seen.current = applied;
     setSaved(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setSaved(false), SAVED_MS);
+    cancelTimer.current?.();
+    cancelTimer.current = afterDelay(SAVED, () => setSaved(false));
   }, [applied]);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => cancelTimer.current?.(), []);
 
   if (refused !== undefined) return { note: { tone: "refused", message: refused }, saved };
   if (waiting && !online) return { note: { tone: "unsent", message: m.record_unsent() }, saved };

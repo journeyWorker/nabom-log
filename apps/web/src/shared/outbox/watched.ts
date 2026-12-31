@@ -8,7 +8,9 @@
  * subscription ends as it goes behind, and begins again, with a read, as it comes to the front.
  */
 import { liveQuery, type Subscription } from "dexie";
+import { Effect } from "effect";
 import { useCallback, useSyncExternalStore } from "react";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { isHidden, onVisibility } from "./visibility.ts";
 
 interface Place<Row> {
@@ -110,13 +112,16 @@ export const watchedRows = <Row>(read: (owner: string) => Promise<Row[]>): Watch
         if (places.size === 0) stopHearing();
       };
     },
-    warm: async (owner) => {
-      if (places.has(owner)) return;
-      const before = forgotten;
-      const rows = await read(owner);
-      // rows read before the store was let go are not put back after it
-      if (before === forgotten && !places.has(owner)) placeOf(owner).rows = rows;
-    },
+    warm: (owner) =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (places.has(owner)) return;
+          const before = forgotten;
+          const rows = yield* tryPromise(() => read(owner));
+          // rows read before the store was let go are not put back after it
+          if (before === forgotten && !places.has(owner)) placeOf(owner).rows = rows;
+        }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+      ),
     forget: () => {
       forgotten += 1;
       for (const place of places.values()) {

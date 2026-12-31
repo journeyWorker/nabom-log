@@ -5,6 +5,7 @@
  */
 import type { HttpMethod, Page, QueryRequest } from "@nabom/contract";
 import { Schema } from "effect";
+import { encodeJsonSync } from "../runtime/index.ts";
 
 export type { Page };
 
@@ -23,7 +24,7 @@ export type Members<In> = { readonly [Key in keyof In]?: unknown };
  * as its JSON, for the server to refuse.
  */
 export const asText = (value: unknown): string =>
-  typeof value === "string" ? value : String(JSON.stringify(value));
+  typeof value === "string" ? value : String(encodeJsonSync(value));
 
 /** `{ where, sort, include }` as the query grammar says it, and the paging of the URL. */
 export type ListInput = QueryRequest;

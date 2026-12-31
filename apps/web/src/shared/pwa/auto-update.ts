@@ -28,7 +28,15 @@
  * worker serving files to a page that was drawn from the old build would be asked for names that changed, so the page
  * is drawn again by `reload` after the new worker is active, and it is the new worker's files it loads.
  */
-import { Data } from "effect";
+import { Data, Duration, Effect } from "effect";
+import {
+  afterDelay,
+  everyInterval,
+  fromEventCallback,
+  nowMillis,
+  runBrowser,
+  tryPromise,
+} from "../runtime/index.ts";
 import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
@@ -40,8 +48,10 @@ import {
   watchInstall,
 } from "./update-report.ts";
 
+const CHECK_EVERY = Duration.minutes(10);
+
 /** How often the app looks for a new build while it is in front of the person. */
-export const CHECK_EVERY_MS = 10 * 60_000;
+export const CHECK_EVERY_MS = Duration.toMillis(CHECK_EVERY);
 
 /** A field a person writes in; a button, a box to tick or a file field is not writing. */
 const WRITING =
@@ -81,7 +91,7 @@ export const isBusy = (): boolean =>
 /** How long (ms) the page may not be drawn again by itself yet, having been drawn again a moment ago (D84). 0: it may. */
 const heldFor = (): number => {
   try {
-    const since = Date.now() - Number(sessionStorage.getItem(RELOADED_KEY));
+    const since = nowMillis() - Number(sessionStorage.getItem(RELOADED_KEY));
     // a moment that is still to come (the device's clock was put back) holds nothing: it could hold for days
     return since >= 0 && since < RELOAD_GAP_MS ? RELOAD_GAP_MS - since : 0;
   } catch {
@@ -92,7 +102,7 @@ const heldFor = (): number => {
 
 const reload = (): void => {
   try {
-    sessionStorage.setItem(RELOADED_KEY, String(Date.now()));
+    sessionStorage.setItem(RELOADED_KEY, String(nowMillis()));
   } catch {
     // failure-policy: see `heldFor`
   }
@@ -112,46 +122,74 @@ const takeOver = (waiting: ServiceWorker): void => {
 };
 
 /** Waits for the worker that is installing to be installed (waiting), or for it to be given up. */
-const installed = (registration: ServiceWorkerRegistration): Promise<ServiceWorker | undefined> =>
-  new Promise((resolve) => {
-    if (registration.waiting !== null) return resolve(registration.waiting);
-    const coming = registration.installing;
-    if (coming === null) return resolve(undefined);
-    coming.addEventListener("statechange", () => {
-      if (coming.state === "installed") resolve(registration.waiting ?? coming);
-      else if (coming.state === "redundant") resolve(undefined);
-    });
+const installed = (
+  registration: ServiceWorkerRegistration,
+): Effect.Effect<ServiceWorker | undefined> => {
+  if (registration.waiting !== null) return Effect.succeed(registration.waiting);
+  const coming = registration.installing;
+  if (coming === null) return Effect.succeed(undefined);
+  return fromEventCallback<ServiceWorker | undefined>((resolve) => {
+    const onState = (): void => {
+      if (coming.state === "installed") {
+        coming.removeEventListener("statechange", onState);
+        resolve(registration.waiting ?? coming);
+      } else if (coming.state === "redundant") {
+        coming.removeEventListener("statechange", onState);
+        resolve(undefined);
+      }
+    };
+    coming.addEventListener("statechange", onState);
+    return () => coming.removeEventListener("statechange", onState);
   });
-
-/** Asks the server for a newer build. */
-const lookFor = async (registration: ServiceWorkerRegistration): Promise<void> => {
-  try {
-    await registration.update();
-  } catch (error) {
-    // failure-policy: a build that could not be looked for is told, and looked for again the next time the app is seen; the page goes on with the build it has
-    void tellAskFailed("check", error, registration);
-  }
 };
 
-const heldListeners = new Set<() => void>();
+/** Asks the server for a newer build. */
+const lookForEffect = (registration: ServiceWorkerRegistration): Effect.Effect<void> =>
+  tryPromise(() => registration.update()).pipe(
+    Effect.catchTag("BrowserOperationError", ({ cause }) =>
+      Effect.sync(() => {
+        // failure-policy: a build that could not be looked for is told, and looked for again the next time the app is seen; the page goes on with the build it has
+        void tellAskFailed("check", cause, registration);
+      }),
+    ),
+  );
+
+const heldEvents = new EventTarget();
+const HELD_EVENT = "held";
 
 /** `listener` is told when the server turned the build away and the page was not drawn again for it (it was drawn again for this a moment ago): the person is the one to open the app anew. */
 export const onUpdateHeld = (listener: () => void): (() => void) => {
-  heldListeners.add(listener);
-  return () => void heldListeners.delete(listener);
+  heldEvents.addEventListener(HELD_EVENT, listener);
+  return () => heldEvents.removeEventListener(HELD_EVENT, listener);
 };
 
-const update = async (): Promise<void> => {
-  await whenIdle();
-  if (!("serviceWorker" in navigator)) return reload();
-  const registration = await navigator.serviceWorker.getRegistration();
-  if (registration === undefined) return reload();
-  // not looked for, the page is drawn again from what the worker has, which a worker that is newer than the page already holds
-  await lookFor(registration);
-  const waiting = await installed(registration);
-  if (waiting === undefined) return reload();
-  takeOver(waiting);
-};
+const update = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      yield* tryPromise(() => whenIdle()).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+      );
+      if (!("serviceWorker" in navigator)) {
+        reload();
+        return;
+      }
+      const registration = yield* tryPromise(() => navigator.serviceWorker.getRegistration()).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+      );
+      if (registration === undefined) {
+        reload();
+        return;
+      }
+      // not looked for, the page is drawn again from what the worker has, which a worker that is newer than the page already holds
+      yield* lookForEffect(registration);
+      const waiting = yield* installed(registration);
+      if (waiting === undefined) {
+        reload();
+        return;
+      }
+      takeOver(waiting);
+    }),
+  );
 
 /** The update that was asked for and is on its way: a server that turns every request away asks again and again, and it is one update. */
 let updating: Promise<void> | undefined;
@@ -167,7 +205,7 @@ let updating: Promise<void> | undefined;
 export const updateNow = (): Promise<void> => {
   if (!import.meta.env.PROD) return Promise.resolve();
   if (heldFor() > 0) {
-    for (const listener of heldListeners) listener();
+    heldEvents.dispatchEvent(new Event(HELD_EVENT));
     return Promise.resolve();
   }
   updating ??= update().finally(() => {
@@ -186,11 +224,11 @@ let pageListening = false;
 let install: WatchedInstall | undefined;
 
 const look = (): void => {
-  if (watching !== undefined) void lookFor(watching);
+  if (watching !== undefined) void runBrowser(lookForEffect(watching));
 };
 
 /** Looks again at what the gap between two updates held back (`heldFor`), once it is over. */
-let later: ReturnType<typeof setTimeout> | undefined;
+let cancelLater: (() => void) | undefined;
 
 /* a build that waits takes over when nothing of the person's is under the page; otherwise it is asked again when the busy thing ends, or when the page may be drawn again */
 const settle = (): void => {
@@ -199,14 +237,16 @@ const settle = (): void => {
   if ((!drawnFromOlder && waiting === null) || isBusy()) return;
   const held = heldFor();
   if (held > 0) {
-    clearTimeout(later);
-    later = setTimeout(settle, held);
+    cancelLater?.();
+    cancelLater = afterDelay(Duration.millis(held), settle);
     return;
   }
   if (drawnFromOlder) reload();
   else if (waiting !== null) takeOver(waiting);
 };
-const settleSoon = (): void => void setTimeout(settle, 0);
+const settleSoon = (): void => {
+  afterDelay(Duration.zero, settle);
+};
 
 /**
  * The person asks for the app anew (the line of `onUpdateHeld`). A build that waits takes over now, whatever time is left
@@ -239,23 +279,28 @@ const listenOnPage = (): void => {
     drawnFromOlder = true;
     settle();
   });
-  setInterval(() => {
+  everyInterval(CHECK_EVERY, () => {
     if (document.visibilityState === "visible") look();
-  }, CHECK_EVERY_MS);
+  });
 };
 
 /** The browser gave a worker up before it was installed, and says so by its state only. */
 class WorkerGivenUp extends Data.TaggedError("WorkerGivenUp")<{ readonly message: string }> {}
 
-const givenUp = async (registration: ServiceWorkerRegistration, update: boolean): Promise<void> => {
-  const now = await registrationLater();
-  // a sign-out takes the registration away with all its workers: that is no failure. A failed update leaves its registration; a first install that failed leaves none
-  if (now !== registration && (update || now !== undefined)) return;
-  await tellUpdateFailed(
-    "install",
-    new WorkerGivenUp({ message: "a worker was given up as it installed" }),
+const givenUp = (registration: ServiceWorkerRegistration, update: boolean): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const now = yield* tryPromise(() => registrationLater());
+      // a sign-out takes the registration away with all its workers: that is no failure. A failed update leaves its registration; a first install that failed leaves none
+      if (now !== registration && (update || now !== undefined)) return;
+      yield* tryPromise(() =>
+        tellUpdateFailed(
+          "install",
+          new WorkerGivenUp({ message: "a worker was given up as it installed" }),
+        ),
+      );
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
   );
-};
 
 const followed = new WeakSet<ServiceWorker>();
 
@@ -318,8 +363,8 @@ export const listenForStaleChunks = (): void => {
       return;
     }
     // the event does not say which part it is about: by the next task `loadSpare` has said so when it was one of its own
-    setTimeout(() => {
+    afterDelay(Duration.zero, () => {
       if (!takeSpareFailure()) void updateNow();
-    }, 0);
+    });
   });
 };

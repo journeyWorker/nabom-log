@@ -1,8 +1,10 @@
 import { useRouter, useRouterState } from "@tanstack/react-router";
+import { Effect } from "effect";
 import { useEffect } from "react";
 import { todayOf } from "~/shared/lib/dates.ts";
 import { dayToTop, openDayAnew } from "~/shared/lib/day-place.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   hidesBar,
   isDayRow,
@@ -121,18 +123,22 @@ export function useTabs(): TabState {
       return;
     }
     /* a screen that has no tab of its own is put over the tab's first screen (one entry of the history after the other), so its way back is that and not the tab that was visited between */
-    const restore = async (): Promise<void> => {
-      if (isLeaf(left.href.split(/[?#]/)[0] ?? left.href)) await router.navigate({ to: tab.root });
-      /* the router puts a page it opens at its top when it has drawn it: the scroll the tab had is put back after that, not before it */
-      if (left.scrollY > 0) {
-        const off = router.subscribe("onRendered", () => {
-          off();
-          scrollBack(left.scrollY);
-        });
-      }
-      router.history.push(left.href);
-    };
-    void restore();
+    void runBrowser(
+      Effect.gen(function* () {
+        if (isLeaf(left.href.split(/[?#]/)[0] ?? left.href))
+          yield* tryPromise(() => router.navigate({ to: tab.root })).pipe(
+            Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+          );
+        /* the router puts a page it opens at its top when it has drawn it: the scroll the tab had is put back after that, not before it */
+        if (left.scrollY > 0) {
+          const off = router.subscribe("onRendered", () => {
+            off();
+            scrollBack(left.scrollY);
+          });
+        }
+        router.history.push(left.href);
+      }),
+    );
   };
   return { lit, shown, gear, dialog: opensAsDialog(pathname), fills: fillsWindow(pathname), press };
 }

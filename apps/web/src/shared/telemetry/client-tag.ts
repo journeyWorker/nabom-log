@@ -11,6 +11,7 @@ import {
   SESSION_HEADER,
 } from "@nabom/contract";
 import { EXPANDED_FROM, MEDIUM_FROM } from "../lib/window/breakpoints.ts";
+import { randomUuid } from "../runtime/index.ts";
 import type { SuperProps } from "./events.ts";
 
 /**
@@ -56,6 +57,6 @@ export const noteSession = (id: string | undefined): void => {
 export const clientHeaders = (headers: Headers): void => {
   headers.set(CONTRACT_HEADER, String(CONTRACT_VERSION));
   headers.set(CLIENT_HEADER, `${appBuild()};${CONTRACT_VERSION};${displayMode()}`);
-  headers.set(REQUEST_ID_HEADER, crypto.randomUUID());
+  headers.set(REQUEST_ID_HEADER, randomUuid());
   if (sessionId !== undefined) headers.set(SESSION_HEADER, sessionId);
 };

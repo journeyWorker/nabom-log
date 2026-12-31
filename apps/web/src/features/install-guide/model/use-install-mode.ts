@@ -3,7 +3,9 @@
  * button shows only after the event; iOS Safari says nothing, so the steps are shown. An installed app shows neither.
  * The event can come before any screen that shows the guide is open, so it is kept here from the first import.
  */
+import { Effect } from "effect";
 import { useSyncExternalStore } from "react";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -20,8 +22,10 @@ declare global {
 export type InstallMode = "none" | "prompt" | "steps";
 
 let waiting: InstallPromptEvent | null = null;
-const listeners = new Set<() => void>();
-const emit = (): void => listeners.forEach((listener) => listener());
+const events = new EventTarget();
+const emit = (): void => {
+  events.dispatchEvent(new Event("change"));
+};
 
 if (typeof window !== "undefined") {
   window.addEventListener("beforeinstallprompt", (event) => {
@@ -36,23 +40,30 @@ if (typeof window !== "undefined") {
 }
 
 const subscribe = (listener: () => void): (() => void) => {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+  events.addEventListener("change", listener);
+  return () => events.removeEventListener("change", listener);
 };
 const read = (): InstallPromptEvent | null => waiting;
 
 /** Opens the browser's own install dialog. The event works once. */
-export const promptInstall = async (): Promise<void> => {
-  const event = waiting;
-  if (event === null) return;
-  try {
-    await event.prompt();
-    await event.userChoice;
-  } finally {
-    waiting = null;
-    emit();
-  }
-};
+export const promptInstall = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const event = waiting;
+      if (event === null) return;
+      yield* Effect.gen(function* () {
+        yield* tryPromise(() => event.prompt());
+        yield* tryPromise(() => event.userChoice);
+      }).pipe(
+        Effect.ensuring(
+          Effect.sync(() => {
+            waiting = null;
+            emit();
+          }),
+        ),
+      );
+    }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+  );
 
 const isInstalled = (): boolean =>
   window.matchMedia("(display-mode: standalone)").matches ||

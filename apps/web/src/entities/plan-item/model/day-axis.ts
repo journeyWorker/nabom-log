@@ -3,6 +3,7 @@
  * the 24 hours, how plans that overlap share the width, and where a press on a free place puts a new block. Minutes
  * are minutes since midnight; the screen turns them into pixels with `HOUR_PX`.
  */
+import { Duration } from "effect";
 import type { MouseEvent } from "react";
 import { m } from "~/shared/i18n/index.ts";
 import { hoursAndMinutes, makeTime, type ClockTime } from "~/shared/lib/clock.ts";
@@ -11,13 +12,13 @@ import type { Entry } from "./entry.ts";
 
 /** An hour is 56px (`--spacing-hour`), so a quarter of an hour is 14px. */
 export const HOUR_PX = 56;
-export const DAY_MINUTES = 24 * 60;
+export const DAY_MINUTES = Duration.toMinutes(Duration.days(1));
 /** A press on a free place begins its block at the half hour before it. */
-export const SNAP_MINUTES = 30;
+export const SNAP_MINUTES = Duration.toMinutes(Duration.minutes(30));
 /** A block of a new plan is an hour long. */
-export const NEW_MINUTES = 60;
+export const NEW_MINUTES = Duration.toMinutes(Duration.hours(1));
 /** No block is shorter than a quarter of an hour. */
-export const MIN_MINUTES = 15;
+export const MIN_MINUTES = Duration.toMinutes(Duration.minutes(15));
 /** A block is at least 44px tall to be pressed: how many minutes that is. Blocks that would touch it are drawn side by side. */
 export const TARGET_MINUTES = Math.ceil((44 / HOUR_PX) * 60);
 /** More than this many plans at one time and the rest is `+N`. */

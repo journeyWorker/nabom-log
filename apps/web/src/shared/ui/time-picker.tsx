@@ -12,6 +12,7 @@ import {
 } from "react";
 import { m } from "../i18n/index.ts";
 import { MINUTE_STEP, partsOfTime, timeOfParts, type ClockTime } from "../lib/clock.ts";
+import { nowMillis } from "../runtime/index.ts";
 import { moveScroll, SHEET_NO_DRAG, useReducedMotion } from "./motion/index.ts";
 
 /** The height of a line: the 44px of a target. */
@@ -184,7 +185,7 @@ export function TimeColumn<Value extends string>({
     }
     if (!/^\d$/.test(event.key)) return;
     event.preventDefault();
-    const now = Date.now();
+    const now = nowMillis();
     const text = now - typed.current.at < TYPED ? `${typed.current.text}${event.key}` : event.key;
     typed.current = { text, at: now };
     const found = options.findIndex((option) => Number(option.label) === Number(text));

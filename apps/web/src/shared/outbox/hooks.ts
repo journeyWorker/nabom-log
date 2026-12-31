@@ -1,6 +1,8 @@
 import type { QueryKey } from "@tanstack/react-query";
 import { useLiveQuery } from "dexie-react-hooks";
+import { Duration, Effect } from "effect";
 import { useMemo, useRef } from "react";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { deviceStore, type OutboxRow, type PhotoMeta, type RejectedRow } from "./db.ts";
 import { textOfWrite } from "./drafts.ts";
@@ -12,56 +14,58 @@ import { photoSlotRows } from "./photo-slots.ts";
 import { useWatchedRows, watchedRows } from "./watched.ts";
 
 /* what the screens draw of the device's store is kept in memory (`watched.ts`): a screen opened while a write waits draws it at once */
-const waiting = watchedRows<OutboxRow>(async (owner) => [
-  ...mergeDetached(await deviceStore(owner).outbox.where("owner").equals(owner).sortBy("seq")),
-]);
+const waiting = watchedRows<OutboxRow>((owner) =>
+  deviceStore(owner)
+    .outbox.where("owner")
+    .equals(owner)
+    .sortBy("seq")
+    .then((rows) => [...mergeDetached(rows)]),
+);
 const refused = watchedRows<RejectedRow>((owner) =>
   deviceStore(owner).rejected.where("owner").equals(owner).toArray(),
 );
 /* the photos are listed by their ids (made in the order they were picked), never by their rows: a row holds two JPEGs, and the list is read again at every change of the table. Files no attach names were left by a photo taken off before it went up (`droppedAt`), and are no photo that waits */
-const picked = watchedRows<PhotoMeta>(async (owner) => {
+const picked = watchedRows<PhotoMeta>((owner) => {
   const store = deviceStore(owner);
-  const [ids, ...named] = await store.transaction(
-    "r",
-    store.photos,
-    store.outbox,
-    store.rejected,
-    () =>
+  return store
+    .transaction("r", store.photos, store.outbox, store.rejected, () =>
       Promise.all([
         store.photos.where("owner").equals(owner).primaryKeys(),
         store.outbox.where("owner").equals(owner).toArray(),
         store.rejected.where("owner").equals(owner).toArray(),
       ]),
-  );
-  const attached = new Set(named.flat().map(photoIdOf));
-  return ids
-    .map(String)
-    .filter((id) => attached.has(id))
-    .sort()
-    .map((id) => ({ id, owner }));
+    )
+    .then(([ids, ...named]) => {
+      const attached = new Set(named.flat().map(photoIdOf));
+      return ids
+        .map(String)
+        .filter((id) => attached.has(id))
+        .sort()
+        .map((id) => ({ id, owner }));
+    });
 });
 
 /** How long the first screen waits for the store's rows: a store that holds on to its answer (another connection has it) is left to the screens, which draw without the rows until it answers. */
-const WARM_MS = 3000;
+const WARM_WAIT = Duration.seconds(3);
 
-/** Reads what the first screen draws from the device's store, before the screen is drawn (the shell's route asks). It ends within `WARM_MS` whatever the store does. */
-export const warmDeviceRows = async (owner: string): Promise<void> => {
-  const { promise: late, resolve } = Promise.withResolvers<void>();
-  const timer = setTimeout(resolve, WARM_MS);
-  try {
-    await Promise.race([
-      Promise.all([
-        waiting.warm(owner),
-        refused.warm(owner),
-        picked.warm(owner),
-        photoSlotRows.warm(owner),
-      ]),
-      late,
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
-};
+/** Reads what the first screen draws from the device's store, before the screen is drawn (the shell's route asks). It ends within `WARM_WAIT` whatever the store does. */
+export const warmDeviceRows = (owner: string): Promise<void> =>
+  runBrowser(
+    Effect.all(
+      [
+        tryPromise(() => waiting.warm(owner)),
+        tryPromise(() => refused.warm(owner)),
+        tryPromise(() => picked.warm(owner)),
+        tryPromise(() => photoSlotRows.warm(owner)),
+      ],
+      { concurrency: "unbounded" },
+    ).pipe(
+      Effect.asVoid,
+      Effect.timeoutOption(WARM_WAIT),
+      Effect.asVoid,
+      Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause)),
+    ),
+  );
 
 /** What the screens kept of the device's store is let go: the store is gone (a sign-out, the server's 403) or is another person's. */
 export const forgetWatchedRows = (): void => {
@@ -197,27 +201,27 @@ const readLists = (owner: string) => {
  * have it, so without the row it is back at the next sign-in. Not one whose photo is put on the line again behind it (a
  * build before this one left such a pair): that attach is the photo's one record. Drafts are not records.
  */
-export const countLeftOnDevice = async (owner: string): Promise<number> => {
-  const store = deviceStore(owner);
-  const [pending, rejected, originals] = await store.transaction(
-    "r",
-    store.outbox,
-    store.rejected,
-    store.photoIntake,
-    () =>
-      Promise.all([
-        store.outbox.where("owner").equals(owner).sortBy("seq"),
-        store.rejected.where("owner").equals(owner).count(),
-        store.photoIntake.count(),
-      ]),
+export const countLeftOnDevice = (owner: string): Promise<number> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const store = deviceStore(owner);
+      const [pending, rejected, originals] = yield* tryPromise(() =>
+        store.transaction("r", store.outbox, store.rejected, store.photoIntake, () =>
+          Promise.all([
+            store.outbox.where("owner").equals(owner).sortBy("seq"),
+            store.rejected.where("owner").equals(owner).count(),
+            store.photoIntake.count(),
+          ]),
+        ),
+      );
+      const line = mergeDetached(pending);
+      const putAgain = new Set(line.map(photoIdOf));
+      const forServer = line.filter(
+        (row) => row.ignoreMissing === true && !putAgain.has(lineIdOf(row)),
+      ).length;
+      return recordsOf(line) + forServer + rejected + originals;
+    }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
   );
-  const line = mergeDetached(pending);
-  const putAgain = new Set(line.map(photoIdOf));
-  const forServer = line.filter(
-    (row) => row.ignoreMissing === true && !putAgain.has(lineIdOf(row)),
-  ).length;
-  return recordsOf(line) + forServer + rejected + originals;
-};
 
 /**
  * Everything of this person's the list of records shows, read in one step so the list never shows half of it. The
@@ -228,24 +232,33 @@ export const useRecordLists = (owner: string | undefined, attempt: number): Reco
   const hidden = useHidden();
   const drawn = useRef<RecordLists>({ status: "loading" });
   return useLiveQuery(
-    async (): Promise<RecordLists> => {
+    (): RecordLists | Promise<RecordLists> => {
       if (hidden) return drawn.current;
       if (owner === undefined) return { status: "loading" };
       try {
-        const [pending, rejected, photos] = await readLists(owner);
-        /* newest first in the order the device put them, not by its clock (which can be put back) */
-        rejected.sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
-        drawn.current = {
-          status: "ready",
-          pending: mergeDetached(pending).filter((row) => row.ignoreMissing !== true),
-          rejected,
-          thumbnails: new Map(photos.map(({ id, thumbnail }) => [id, photoBlob(thumbnail)])),
-        };
+        return readLists(owner).then(
+          ([pending, rejected, photos]): RecordLists => {
+            /* newest first in the order the device put them, not by its clock (which can be put back) */
+            rejected.sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
+            drawn.current = {
+              status: "ready",
+              pending: mergeDetached(pending).filter((row) => row.ignoreMissing !== true),
+              rejected,
+              thumbnails: new Map(photos.map(({ id, thumbnail }) => [id, photoBlob(thumbnail)])),
+            };
+            return drawn.current;
+          },
+          (error: unknown): RecordLists => {
+            reportHandled("device-read", error, STORE_GONE);
+            drawn.current = { status: "unreadable" };
+            return drawn.current;
+          },
+        );
       } catch (error) {
         reportHandled("device-read", error, STORE_GONE);
         drawn.current = { status: "unreadable" };
+        return drawn.current;
       }
-      return drawn.current;
     },
     [owner, attempt, hidden],
     { status: "loading" },

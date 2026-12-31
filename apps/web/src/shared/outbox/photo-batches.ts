@@ -4,12 +4,17 @@
  * day says the same and none loses it by being left. It is for what the person sees and decides nothing: the rows of the
  * device say where a photo is (`photo-status.ts`).
  */
+import { Duration } from "effect";
 import type { LocalDate } from "../lib/dates.ts";
+import { afterDelay } from "../runtime/index.ts";
+
+const SENT_DURATION = Duration.seconds(3);
+const SLOW_DURATION = Duration.seconds(10);
 
 /** How long a photo is said to have just gone up. */
-export const SENT_MS = 3000;
+export const SENT_MS = Duration.toMillis(SENT_DURATION);
 /** How long after a pick its making small is said to take a while. */
-export const SLOW_MS = 10_000;
+export const SLOW_MS = Duration.toMillis(SLOW_DURATION);
 
 export interface DayWork {
   /** The photos being read and made small now. */
@@ -52,12 +57,10 @@ const NO_WORK: DayWork = {
   told: false,
 };
 
-type Timer = ReturnType<typeof setTimeout>;
-
 const works = new Map<LocalDate, DayWork>();
 /* the photos the person took off or chose another for, in this window or another */
 const off = new Set<string>();
-const timers = new Map<string, Timer>();
+const timers = new Map<string, () => void>();
 const listeners = new Set<() => void>();
 const missListeners = new Set<(count: number) => void>();
 /* how many large views stand over the app bar */
@@ -79,19 +82,17 @@ export const onPhotosMissed = (tell: (count: number) => void): (() => void) => {
   return () => missListeners.delete(tell);
 };
 
-const after = (name: string, ms: number, then: () => void): void => {
-  clearTimeout(timers.get(name));
-  timers.set(
-    name,
-    setTimeout(() => {
-      timers.delete(name);
-      then();
-    }, ms),
-  );
+const after = (name: string, duration: Duration.Input, then: () => void): void => {
+  timers.get(name)?.();
+  const cancel = afterDelay(duration, () => {
+    if (timers.get(name) === cancel) timers.delete(name);
+    then();
+  });
+  timers.set(name, cancel);
 };
 
 const stop = (name: string): void => {
-  clearTimeout(timers.get(name));
+  timers.get(name)?.();
   timers.delete(name);
 };
 
@@ -150,7 +151,7 @@ const over = (day: LocalDate, next: (work: DayWork) => DayWork): void => {
   });
   if (!ended) return;
   if (missed > 0 && viewers > 0) for (const tell of missListeners) tell(missed);
-  after(`over ${day}`, SENT_MS, () => change(day, (work) => ({ ...work, justOver: false })));
+  after(`over ${day}`, SENT_DURATION, () => change(day, (work) => ({ ...work, justOver: false })));
 };
 
 const dayGoing = (id: string): LocalDate | undefined => {
@@ -165,7 +166,7 @@ const dayGoing = (id: string): LocalDate | undefined => {
 export const beginMaking = (day: LocalDate, ids: ReadonlyArray<string>, picked: boolean): void => {
   if (ids.length === 0) return;
   if ((works.get(day)?.making.size ?? 0) === 0)
-    after(`slow ${day}`, SLOW_MS, () =>
+    after(`slow ${day}`, SLOW_DURATION, () =>
       change(day, (work) => (work.making.size === 0 ? work : { ...work, slow: true })),
     );
   change(day, (now) => {
@@ -230,7 +231,7 @@ export const wentUp = (day: LocalDate, id: string, order: number): void => {
       taken: new Map([...work.taken, [id, order]]),
     };
   });
-  after(`taken ${id}`, SENT_MS, () =>
+  after(`taken ${id}`, SENT_DURATION, () =>
     change(day, (work) => {
       const taken = new Map(work.taken);
       return taken.delete(id) ? { ...work, taken } : work;

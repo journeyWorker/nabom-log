@@ -1,10 +1,12 @@
+import { Duration } from "effect";
 import { useIsPresent } from "motion/react";
 import { useEffect, useState } from "react";
+import { afterDelay } from "../runtime/index.ts";
 import { Fade } from "./motion/fade.tsx";
 import { Skeleton } from "./skeleton.tsx";
 
 /** How long the place waits before it is drawn: what is read from this device answers in a few milliseconds, and a skeleton that came and went in them is a blink. */
-const DRAWN_AFTER_MS = 150;
+const DRAWN_AFTER = Duration.millis(150);
 
 /**
  * The place of something that is read from this device before the screen can be drawn (a draft of what was typed): it
@@ -16,8 +18,7 @@ export function LocalWait({ className }: { readonly className: string }) {
   const present = useIsPresent();
   useEffect(() => {
     if (!present || drawn) return undefined;
-    const timer = setTimeout(() => setDrawn(true), DRAWN_AFTER_MS);
-    return () => clearTimeout(timer);
+    return afterDelay(DRAWN_AFTER, () => setDrawn(true));
   }, [drawn, present]);
   return (
     <Fade face={drawn && "waiting"} className={`${className} [&>div]:size-full`}>

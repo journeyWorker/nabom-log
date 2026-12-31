@@ -1,6 +1,8 @@
 import type { Whoami } from "@nabom/contract";
 import { queryOptions, useQuery, type QueryClient } from "@tanstack/react-query";
+import { Duration, Effect } from "effect";
 import { ApiError, endsSession, NetworkError } from "../api/errors.ts";
+import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { lastViewer, viewerReplaced } from "./device.ts";
 import { noteViewer } from "./forget.ts";
 import { fetchWhoami } from "./session.ts";
@@ -22,19 +24,22 @@ const unansweredNow = (error: unknown): boolean =>
 
 export const viewerQuery = queryOptions({
   queryKey: ["whoami"],
-  queryFn: async ({ signal, client }) => {
-    try {
-      const viewer = await fetchWhoami(signal);
-      await noteViewer(client, viewer);
-      return viewer;
-    } catch (error) {
-      // no answer, or an answer that says it cannot answer now (the store busy: a 5xx in the server's envelope): the person the device last had is who it opens for, unless this window already draws someone else (it is being opened anew). Only the end of the login (401, 403) decides otherwise
-      const last = unansweredNow(error) && !viewerReplaced() ? lastViewer() : undefined;
-      if (last !== undefined) return last;
-      throw error;
-    }
-  },
-  staleTime: 5 * 60_000,
+  queryFn: ({ signal, client }) =>
+    runBrowser(
+      Effect.gen(function* () {
+        const viewer = yield* tryPromise(() => fetchWhoami(signal));
+        yield* tryPromise(() => noteViewer(client, viewer));
+        return viewer;
+      }).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) => {
+          // no answer, or an answer that says it cannot answer now (the store busy: a 5xx in the server's envelope): the person the device last had is who it opens for, unless this window already draws someone else (it is being opened anew). Only the end of the login (401, 403) decides otherwise
+          const last = unansweredNow(cause) && !viewerReplaced() ? lastViewer() : undefined;
+          if (last !== undefined) return Effect.succeed(last);
+          return Effect.die(cause);
+        }),
+      ),
+    ),
+  staleTime: Duration.toMillis(Duration.minutes(5)),
   retry: false,
   networkMode: "always",
 });

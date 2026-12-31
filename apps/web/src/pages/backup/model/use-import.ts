@@ -1,6 +1,6 @@
 import { Import } from "@nabom/contract";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Schema } from "effect";
+import { Duration, Effect, Schema } from "effect";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   ApiError,
@@ -16,6 +16,7 @@ import { newId, uuidv7 } from "~/shared/lib/ids.ts";
 import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
 import { openPack } from "~/shared/lib/zip.ts";
 import { holdWhile } from "~/shared/pwa/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { checkBundleFile, type Refusal } from "./check-file.ts";
 import { isBadPack, reportRequestFailure } from "./failures.ts";
 import { putAnswer } from "./put-answer.ts";
@@ -24,7 +25,7 @@ import { useStoredId } from "./stored-id.ts";
 import { Event, telemetry } from "~/shared/telemetry/index.ts";
 
 /** How often a restore under way is asked about again. */
-const POLL_MS = 1000;
+const POLL = Duration.seconds(1);
 
 const decodeImport = Schema.decodeUnknownOption(Import);
 
@@ -83,7 +84,8 @@ export const useImport = () => {
     staleTime: 0,
     refetchOnMount: "always",
     queryFn: ({ signal }) => call(importsGet, { id: id ?? "" }, signal),
-    refetchInterval: (each) => (each.state.data?.state === "applying" ? POLL_MS : false),
+    refetchInterval: (each) =>
+      each.state.data?.state === "applying" ? Duration.toMillis(POLL) : false,
     retry: false,
   });
   const gone = query.error instanceof ApiError && query.error.code === "IMPORT_NOT_FOUND";
@@ -98,119 +100,177 @@ export const useImport = () => {
   const shownNotice: Notice | undefined = notice ?? (gone ? "gone" : undefined);
 
   const pick = (file: File): Promise<unknown> =>
-    once("pick", async () => {
-      setNotice(undefined);
-      setProblem(undefined);
-      setChecking(true);
-      try {
-        const checked = await checkBundleFile(file);
-        if (checked.kind === "refused") {
-          setNotice(checked.reason);
-          return;
-        }
-        const next = newId("imp");
-        const preview = await uploadJson(importUploadPath(next), checked.text);
-        putAnswer(client, ["imports.get", next], decodeImport(preview));
-        setPack(undefined);
-        setTally(undefined);
-        keep(next);
-      } catch (error) {
-        if (error instanceof ApiError && error.code === "IMPORT_INVALID")
-          setNotice(error.reason === "format" ? "format" : "unreadable");
-        else if (error instanceof ApiError && error.code === "IMPORT_TOO_LARGE")
-          setNotice("tooLarge");
-        else setNotice("uploadError");
-      } finally {
-        setChecking(false);
-      }
-    });
+    once("pick", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setNotice(undefined);
+          setProblem(undefined);
+          setChecking(true);
+          yield* Effect.ensuring(
+            Effect.gen(function* () {
+              const checked = yield* tryPromise(() => checkBundleFile(file));
+              if (checked.kind === "refused") {
+                setNotice(checked.reason);
+                return;
+              }
+              const next = newId("imp");
+              const preview = yield* tryPromise(() =>
+                uploadJson(importUploadPath(next), checked.text),
+              );
+              putAnswer(client, ["imports.get", next], decodeImport(preview));
+              setPack(undefined);
+              setTally(undefined);
+              keep(next);
+            }).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                Effect.sync(() => {
+                  if (cause instanceof ApiError && cause.code === "IMPORT_INVALID")
+                    setNotice(cause.reason === "format" ? "format" : "unreadable");
+                  else if (cause instanceof ApiError && cause.code === "IMPORT_TOO_LARGE")
+                    setNotice("tooLarge");
+                  else setNotice("uploadError");
+                }),
+              ),
+            ),
+            Effect.sync(() => {
+              setChecking(false);
+            }),
+          );
+        }),
+      ),
+    );
 
   /** Sends the photos of `chosen` that the restored records point at, one at a time. */
   const sendPhotos = (chosen: Pack): Promise<unknown> =>
-    once("photos", async () => {
-      const signal = stop.current.signal;
-      setSending(true);
-      setTally(EMPTY_TALLY);
-      try {
-        setTally(
-          await uploadPack({ ids: chosen.ids, read: chosen.read, onPhoto: setTally, signal }),
-        );
-      } catch (error) {
-        // stopped with the screen: nothing failed
-        if (!signal.aborted) {
-          reportRequestFailure("restore-photos", error);
-          setTally({ ...EMPTY_TALLY, network: chosen.ids.length });
-        }
-      } finally {
-        setSending(false);
-        // the pictures are on the days now: the reads that drew them as missing are read again
-        if (!signal.aborted) void client.invalidateQueries();
-      }
-    });
+    once("photos", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          const signal = stop.current.signal;
+          setSending(true);
+          setTally(EMPTY_TALLY);
+          yield* Effect.ensuring(
+            Effect.gen(function* () {
+              const uploaded = yield* tryPromise(() =>
+                uploadPack({ ids: chosen.ids, read: chosen.read, onPhoto: setTally, signal }),
+              );
+              setTally(uploaded);
+            }).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                Effect.sync(() => {
+                  // stopped with the screen: nothing failed
+                  if (!signal.aborted) {
+                    reportRequestFailure("restore-photos", cause);
+                    setTally({ ...EMPTY_TALLY, network: chosen.ids.length });
+                  }
+                }),
+              ),
+            ),
+            Effect.sync(() => {
+              setSending(false);
+              // the pictures are on the days now: the reads that drew them as missing are read again
+              if (!signal.aborted) void client.invalidateQueries();
+            }),
+          );
+        }),
+      ),
+    );
 
   /** The pack is kept for after the restore; chosen once the restore is done it goes up at once. */
-  const pickPack = async (file: File): Promise<void> => {
-    setPackError(false);
-    try {
-      const opened = await openPack(file);
-      const chosen = { name: file.name, ids: opened.ids, read: opened.read };
-      setPack(chosen);
-      if (view.kind === "done") void sendPhotos(chosen);
-    } catch (error) {
-      if (!isBadPack(error)) telemetry.exception(error, { failure: "restore-pack" });
-      setPackError(true);
-    }
-  };
+  const pickPack = (file: File): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        setPackError(false);
+        const opened = yield* tryPromise(() => openPack(file));
+        const chosen = { name: file.name, ids: opened.ids, read: opened.read };
+        setPack(chosen);
+        if (view.kind === "done") void sendPhotos(chosen);
+      }).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          Effect.sync(() => {
+            if (!isBadPack(cause)) telemetry.exception(cause, { failure: "restore-pack" });
+            setPackError(true);
+          }),
+        ),
+      ),
+    );
 
   const apply = (confirmOtherAccount: boolean): Promise<unknown> =>
-    once("apply", async () => {
-      if (held === undefined) return;
-      setProblem(undefined);
-      setAsking(true);
-      try {
-        const applying = await send(
-          DATA_WRITES["imports.apply"],
-          {
-            id: held.id,
-            planDigest: held.planDigest,
-            ...(confirmOtherAccount ? { confirmOtherAccount: true } : {}),
-            today: todayOf(),
-          },
-          uuidv7(),
-        );
-        telemetry.track(Event.ImportApplied, {});
-        putAnswer(client, ["imports.get", held.id], decodeImport(applying));
-      } catch (error) {
-        if (error instanceof ApiError && error.code === "IMPORT_NOT_FOUND") void query.refetch();
-        else if (error instanceof ApiError && error.code === "IMPORT_CONFLICT")
-          setProblem(error.reason === "busy" ? "busy" : "digest");
-        else setProblem("applyError");
-      } finally {
-        setAsking(false);
-      }
-    });
+    once("apply", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          if (held === undefined) return;
+          const current = held;
+          setProblem(undefined);
+          setAsking(true);
+          yield* Effect.ensuring(
+            Effect.gen(function* () {
+              const applying = yield* tryPromise(() =>
+                send(
+                  DATA_WRITES["imports.apply"],
+                  {
+                    id: current.id,
+                    planDigest: current.planDigest,
+                    ...(confirmOtherAccount ? { confirmOtherAccount: true } : {}),
+                    today: todayOf(),
+                  },
+                  uuidv7(),
+                ),
+              );
+              telemetry.track(Event.ImportApplied, {});
+              putAnswer(client, ["imports.get", current.id], decodeImport(applying));
+            }).pipe(
+              Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                Effect.sync(() => {
+                  if (cause instanceof ApiError && cause.code === "IMPORT_NOT_FOUND")
+                    void query.refetch();
+                  else if (cause instanceof ApiError && cause.code === "IMPORT_CONFLICT")
+                    setProblem(cause.reason === "busy" ? "busy" : "digest");
+                  else setProblem("applyError");
+                }),
+              ),
+            ),
+            Effect.sync(() => {
+              setAsking(false);
+            }),
+          );
+        }),
+      ),
+    );
 
   /** Closes a preview that was not applied (or one that stopped): nothing of the records changes. A restore that is done is only put away. */
   const close = (): Promise<unknown> =>
-    once("close", async () => {
-      setProblem(undefined);
-      if (held !== undefined && (held.state === "previewed" || held.state === "failed")) {
-        setAsking(true);
-        try {
-          await send(DATA_WRITES["imports.delete"], { id: held.id }, uuidv7());
-        } catch (error) {
-          if (!(error instanceof ApiError && error.code === "IMPORT_NOT_FOUND")) {
-            setProblem("closeError");
-            return;
+    once("close", () =>
+      runBrowser(
+        Effect.gen(function* () {
+          setProblem(undefined);
+          if (held !== undefined && (held.state === "previewed" || held.state === "failed")) {
+            const currentId = held.id;
+            setAsking(true);
+            const deleted = yield* Effect.ensuring(
+              tryPromise(() =>
+                send(DATA_WRITES["imports.delete"], { id: currentId }, uuidv7()),
+              ).pipe(
+                Effect.as(true),
+                Effect.catchTag("BrowserOperationError", ({ cause }) =>
+                  Effect.sync(() => {
+                    if (cause instanceof ApiError && cause.code === "IMPORT_NOT_FOUND") return true;
+                    setProblem("closeError");
+                    return false;
+                  }),
+                ),
+              ),
+              Effect.sync(() => {
+                setAsking(false);
+              }),
+            );
+            if (!deleted) return;
           }
-        } finally {
-          setAsking(false);
-        }
-      }
-      keep(undefined);
-      setPack(undefined);
-      setTally(undefined);
-    });
+          keep(undefined);
+          setPack(undefined);
+          setTally(undefined);
+        }),
+      ),
+    );
 
   /* a restore that ends brings the records the screens read; the photos of a chosen pack follow it */
   const doneId = view.kind === "done" ? view.import.id : undefined;

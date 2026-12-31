@@ -1,6 +1,7 @@
 import type { AnyRouter, HistoryLocation, RouterHistory } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
+import { randomUuid } from "../../runtime/index.ts";
 
 /**
  * What a layer over a screen (a sheet, a question, a screen-wide layer, the scene of a done day) is in the history: an
@@ -339,7 +340,7 @@ export function useLayerEntry(open_: boolean, close: () => void): void {
   });
   useLayoutEffect(() => {
     if (!open_) return undefined;
-    const id = crypto.randomUUID().slice(0, 8);
+    const id = randomUuid().slice(0, 8);
     open.set(id, { close: () => latest.current(), entered: false });
     schedule();
     return () => {

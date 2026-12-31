@@ -1,4 +1,5 @@
 import { cubicBezier } from "motion/react";
+import { monotonicMillis } from "../../runtime/index.ts";
 import { DURATIONS, EASES } from "./tokens.ts";
 
 const SLIDE_MS = DURATIONS.base * 1000;
@@ -29,7 +30,7 @@ export const moveScroll = (
 ): (() => void) => {
   const from = element.scrollTop;
   if (!slides) element.scrollTop = top;
-  const begun = performance.now();
+  const begun = monotonicMillis();
   let arrived = !slides;
   let found = 0;
   let held = 0;

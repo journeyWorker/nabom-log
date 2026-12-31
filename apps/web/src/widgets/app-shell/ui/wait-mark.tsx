@@ -1,12 +1,14 @@
+import { Duration } from "effect";
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { afterDelay, monotonicMillis } from "~/shared/runtime/index.ts";
 import { Spinner } from "~/shared/ui/index.ts";
 import { DURATIONS, EASES } from "~/shared/ui/motion/index.ts";
 
 /** How long the paper waits for the server's answer before it shows that it is waiting (`index.html`'s own spinner waits as long). */
-const SPINNER_AFTER_MS = 800;
+const SPINNER_AFTER = Duration.millis(800);
 /** Once the spinner is seen it stays this long at the least, so an answer that comes just after it does not make it blink (J-7). */
-const SPINNER_HELD_MS = 300;
+const SPINNER_HELD = Duration.millis(300);
 
 /** The body of the paper that is waited on (`PendingBody`), while it stands: while there is one, the app is waited for. */
 let place: HTMLElement | null = null;
@@ -47,14 +49,14 @@ export const readBootWait = (): void => {
   const boot = document.querySelector<HTMLElement>("[data-slot=boot-wait]");
   if (boot === null) return;
   const started = boot.getAnimations()[0]?.startTime;
-  bootSince = typeof started === "number" ? started : performance.now();
+  bootSince = typeof started === "number" ? started : monotonicMillis();
 };
 
 /** Whether `index.html`'s spinner is seen now, and how far it has come in. */
 const bootSeen = (): Seen | undefined => {
   if (bootSince === undefined) return undefined;
-  const now = performance.now();
-  const at = bootSince + SPINNER_AFTER_MS;
+  const now = monotonicMillis();
+  const at = bootSince + Duration.toMillis(SPINNER_AFTER);
   return now < at ? undefined : { at, from: Math.min(1, (now - at) / (DURATIONS.base * 1000)) };
 };
 
@@ -80,11 +82,12 @@ export function WaitMark() {
   useLayoutEffect(() => {
     if (waited !== null) {
       if (seen !== undefined) return undefined;
-      const start = since.current ?? performance.now();
+      const start = since.current ?? monotonicMillis();
       since.current = start;
-      const at = start + SPINNER_AFTER_MS;
-      const timer = setTimeout(() => setSeen({ at, from: 0 }), Math.max(0, at - performance.now()));
-      return () => clearTimeout(timer);
+      const at = start + Duration.toMillis(SPINNER_AFTER);
+      return afterDelay(Duration.millis(Math.max(0, at - monotonicMillis())), () =>
+        setSeen({ at, from: 0 }),
+      );
     }
     if (seen === undefined) {
       if (since.current === undefined) return undefined;
@@ -98,11 +101,10 @@ export function WaitMark() {
       return () => cancelAnimationFrame(frame);
     }
     since.current = undefined;
-    const timer = setTimeout(
+    return afterDelay(
+      Duration.millis(Math.max(0, seen.at + Duration.toMillis(SPINNER_HELD) - monotonicMillis())),
       () => setSeen(undefined),
-      Math.max(0, seen.at + SPINNER_HELD_MS - performance.now()),
     );
-    return () => clearTimeout(timer);
   }, [waited, seen]);
 
   return (
@@ -120,7 +122,7 @@ export function WaitMark() {
           }}
           exit={{ opacity: 0, transition: { duration: DURATIONS.fast, ease: EASES.exit } }}
         >
-          <Turning since={seen.at - SPINNER_AFTER_MS} />
+          <Turning since={seen.at - Duration.toMillis(SPINNER_AFTER)} />
         </motion.div>
       )}
     </AnimatePresence>
@@ -129,7 +131,7 @@ export function WaitMark() {
 
 /** The spinner, turned as far as one that began turning at `since` would be: `index.html`'s goes on without a jump. */
 function Turning({ since }: { readonly since: number }) {
-  const [delay] = useState(() => since - performance.now());
+  const [delay] = useState(() => since - monotonicMillis());
   return (
     <Spinner
       aria-hidden

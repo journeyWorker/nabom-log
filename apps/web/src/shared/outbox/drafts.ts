@@ -9,9 +9,10 @@
  * after the sign-out or the server's 403 took the person's store. Nobody is left to keep it for, and nothing here makes
  * their store again (`openStoreOf` has none for them).
  */
-import { Predicate } from "effect";
+import { Clock, Effect, Predicate } from "effect";
 import { openStoreOf, type NabomDb, type OutboxRow } from "./db.ts";
 import { personalKey } from "../auth/personal.ts";
+import { nowMillis, randomUuid, runBrowser, tryPromise } from "../runtime/index.ts";
 
 export interface Draft {
   readonly text: string;
@@ -28,12 +29,30 @@ export const textDraftKey = (kind: DayText, day: string): string => `${kind}:${d
 const SESSION_DRAFT = "nabom.draft:";
 const sessionKey = (owner: string, key: string): string => personalKey(`draft:${key}`, owner);
 
+const readSessionSnapshot = (storageKey: string): string | null => {
+  try {
+    return sessionStorage.getItem(storageKey);
+  } catch {
+    // failure-policy: the device store can still supply a draft when session storage is unavailable.
+    return null;
+  }
+};
+
+const removeSessionSnapshot = (storageKey: string, expected?: string): void => {
+  try {
+    if (expected === undefined || sessionStorage.getItem(storageKey) === expected)
+      sessionStorage.removeItem(storageKey);
+  } catch {
+    // failure-policy: an unavailable session store must not block IndexedDB draft updates.
+  }
+};
+
 /** Keep the latest edit when a reload might interrupt the asynchronous device write. */
 export const keepSessionDraft = (owner: string, key: string, text: string): void => {
   if (openStoreOf(owner) === undefined) return;
   try {
     // Even identical text may be a newer snapshot if the person edited and then reverted it.
-    sessionStorage.setItem(sessionKey(owner, key), `${crypto.randomUUID()}\n${text}`);
+    sessionStorage.setItem(sessionKey(owner, key), `${randomUuid()}\n${text}`);
   } catch {
     // failure-policy: the browser can disable storage; the device write is still attempted.
   }
@@ -50,46 +69,43 @@ export const forgetSessionDrafts = (): void => {
   }
 };
 
-export const loadDraft = async (owner: string, key: string): Promise<Draft | undefined> => {
-  try {
-    const snapshot = sessionStorage.getItem(sessionKey(owner, key));
-    if (snapshot !== null)
-      return { text: snapshot.slice(snapshot.indexOf("\n") + 1), refused: false };
-  } catch {
-    // failure-policy: the device store can still supply a draft when session storage is unavailable.
-  }
-  const row = await openStoreOf(owner)?.drafts.get([owner, key]);
-  return row === undefined ? undefined : { text: row.text, refused: row.refused === true };
-};
+export const loadDraft = (owner: string, key: string): Promise<Draft | undefined> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const snapshot = readSessionSnapshot(sessionKey(owner, key));
+      if (snapshot !== null)
+        return { text: snapshot.slice(snapshot.indexOf("\n") + 1), refused: false };
+      const store = openStoreOf(owner);
+      if (store === undefined) return undefined;
+      const row = yield* tryPromise(() => store.drafts.get([owner, key]));
+      return row === undefined ? undefined : { text: row.text, refused: row.refused === true };
+    }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+  );
 
-export const saveDraft = async (owner: string, key: string, text: string): Promise<void> => {
-  const store = openStoreOf(owner);
-  if (store === undefined) return;
-  const storageKey = sessionKey(owner, key);
-  let snapshot: string | null = null;
-  try {
-    snapshot = sessionStorage.getItem(storageKey);
-  } catch {
-    // failure-policy: this does not prevent the IndexedDB write.
-  }
-  await store.drafts.put({ owner, key, text, updatedAt: Date.now() });
-  if (snapshot === null) return;
-  try {
-    // A more recent pagehide can have stored text ahead of this IndexedDB write.
-    if (sessionStorage.getItem(storageKey) === snapshot) sessionStorage.removeItem(storageKey);
-  } catch {
-    // failure-policy: the text is already kept in IndexedDB.
-  }
-};
+export const saveDraft = (owner: string, key: string, text: string): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      const store = openStoreOf(owner);
+      if (store === undefined) return;
+      const storageKey = sessionKey(owner, key);
+      const snapshot = readSessionSnapshot(storageKey);
+      const updatedAt = yield* Clock.currentTimeMillis;
+      yield* tryPromise(() => store.drafts.put({ owner, key, text, updatedAt }));
+      if (snapshot === null) return;
+      // A more recent pagehide can have stored text ahead of this IndexedDB write.
+      removeSessionSnapshot(storageKey, snapshot);
+    }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+  );
 
-export const clearDraft = async (owner: string, key: string): Promise<void> => {
-  try {
-    sessionStorage.removeItem(sessionKey(owner, key));
-  } catch {
-    // failure-policy: an unavailable session store must not prevent clearing the device draft.
-  }
-  await openStoreOf(owner)?.drafts.delete([owner, key]);
-};
+export const clearDraft = (owner: string, key: string): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      removeSessionSnapshot(sessionKey(owner, key));
+      const store = openStoreOf(owner);
+      if (store === undefined) return;
+      yield* tryPromise(() => store.drafts.delete([owner, key]));
+    }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
+  );
 
 const TEXT_OPERATIONS: Readonly<Record<string, DayText>> = {
   "days.line": "line",
@@ -118,20 +134,27 @@ export const textOfWrite = (
  * Keeps the text of a refused write as a draft, inside the transaction of `store` that moves the row to the refused
  * ones. A newer text of the same field (waiting to go, or typed since) is what the person has now: it is not put over.
  */
-export const keepRefusedText = async (store: NabomDb, row: OutboxRow): Promise<void> => {
+export const keepRefusedText = (store: NabomDb, row: OutboxRow): Promise<void> => {
   const kept = textOfWrite(row);
-  if (kept === undefined) return;
-  const newer = await store.outbox
+  if (kept === undefined) return Promise.resolve();
+  return store.outbox
     .where("owner")
     .equals(row.owner)
     .filter((other) => other.seq !== row.seq && textOfWrite(other)?.key === kept.key)
-    .count();
-  if (newer > 0 || (await store.drafts.get([row.owner, kept.key])) !== undefined) return;
-  await store.drafts.put({
-    owner: row.owner,
-    key: kept.key,
-    text: kept.text,
-    refused: true,
-    updatedAt: Date.now(),
-  });
+    .count()
+    .then((newer) => {
+      if (newer > 0) return undefined;
+      return store.drafts.get([row.owner, kept.key]).then((existing) => {
+        if (existing !== undefined) return undefined;
+        return store.drafts
+          .put({
+            owner: row.owner,
+            key: kept.key,
+            text: kept.text,
+            refused: true,
+            updatedAt: nowMillis(),
+          })
+          .then(() => undefined);
+      });
+    });
 };

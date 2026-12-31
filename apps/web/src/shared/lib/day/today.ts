@@ -1,6 +1,10 @@
+import { Duration } from "effect";
 import { useEffect, useState } from "react";
+import { afterDelay, nowDate } from "../../runtime/index.ts";
 import { msUntilNextDay, type LocalDate, todayOf } from "../dates.ts";
 import { useDayStart } from "./start.ts";
+
+const ROLLOVER_GRACE = Duration.seconds(1);
 
 /**
  * Today as the person's day has it (the profile's zone, and the hour the day begins at: D65), drawn again when that day
@@ -15,10 +19,13 @@ export const useToday = (): LocalDate => {
   useEffect(() => {
     const refresh = (): void => setToday(todayOf());
     refresh();
-    const timer = setTimeout(refresh, msUntilNextDay(new Date()) + 1000);
+    const stop = afterDelay(
+      Duration.millis(msUntilNextDay(nowDate()) + Duration.toMillis(ROLLOVER_GRACE)),
+      refresh,
+    );
     document.addEventListener("visibilitychange", refresh);
     return () => {
-      clearTimeout(timer);
+      stop();
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [today, start]);

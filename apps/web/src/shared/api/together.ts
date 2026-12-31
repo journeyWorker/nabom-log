@@ -5,6 +5,8 @@
  * The request is taken back once every read that asked for it is: a batch whose reads all went before it left does not
  * leave, as no read of the app leaves for a screen that is gone.
  */
+import { Effect } from "effect";
+import { forkBrowser, tryPromise } from "../runtime/index.ts";
 import { answeredHead, hearHead } from "./journal-head.ts";
 
 interface Waiting<Key, Part> {
@@ -24,31 +26,39 @@ export const readTogether = <Key, Whole, Part>(
   part: (whole: Whole, key: Key) => Part,
 ): ((key: Key, signal: AbortSignal) => Promise<Part>) => {
   let waiting: Array<Waiting<Key, Part>> = [];
-  const run = async (batch: ReadonlyArray<Waiting<Key, Part>>): Promise<void> => {
-    const together = new AbortController();
-    const takeBack = (): void => {
-      if (batch.every((one) => one.signal.aborted)) together.abort();
-    };
-    for (const one of batch) one.signal.addEventListener("abort", takeBack, { once: true });
-    takeBack();
-    try {
-      const whole = await ask([...new Set(batch.map((one) => one.key))], together.signal);
+  const run = (batch: ReadonlyArray<Waiting<Key, Part>>): Effect.Effect<void> =>
+    Effect.gen(function* () {
+      const together = new AbortController();
+      const takeBack = (): void => {
+        if (batch.every((one) => one.signal.aborted)) together.abort();
+      };
+      for (const one of batch) one.signal.addEventListener("abort", takeBack, { once: true });
+      takeBack();
+      const whole = yield* tryPromise(() =>
+        ask([...new Set(batch.map((one) => one.key))], together.signal),
+      ).pipe(
+        Effect.match({
+          onSuccess: (value) => ({ ok: true as const, value }),
+          onFailure: ({ cause }) => ({ ok: false as const, error: cause }),
+        }),
+      );
+      if (!whole.ok) {
+        for (const one of batch) one.reject(whole.error);
+        return;
+      }
       const head = answeredHead(together.signal);
       for (const one of batch) {
         hearHead(head, one.signal);
-        one.resolve(part(whole, one.key));
+        one.resolve(part(whole.value, one.key));
       }
-    } catch (error) {
-      for (const one of batch) one.reject(error);
-    }
-  };
+    });
   return (key, signal) => {
     const { promise, resolve, reject } = Promise.withResolvers<Part>();
     if (waiting.length === 0)
       queueMicrotask(() => {
         const batch = waiting;
         waiting = [];
-        void run(batch);
+        forkBrowser(run(batch));
       });
     waiting.push({ key, signal, resolve, reject });
     return promise;

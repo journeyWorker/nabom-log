@@ -1,9 +1,11 @@
+import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useState } from "react";
 import { DEFAULT_EMOTION_MAP, type EmotionState } from "@nabom/domain";
 import { EmotionFace, emotionErrors, useRecordActions } from "~/entities/day-record/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { usePageDraft } from "~/shared/outbox/index.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Button,
   ConfirmDialog,
@@ -65,49 +67,61 @@ export function EmotionForm({
   });
 
   /* a write the device could not keep says so and leaves what was typed where it is */
-  const save = async (): Promise<void> => {
-    setTried(true);
-    if (errors.name !== undefined || emojiProblem !== undefined) return;
-    const next = { name: name.trim(), emoji: emoji.trim() };
-    if (emotion === undefined) {
-      if (!(await actions.addEmotion(next))) return;
-    } else {
-      const patch = {
-        ...(next.name === emotion.name ? {} : { name: next.name }),
-        ...(!ownEmoji || next.emoji === emotion.emoji ? {} : { emoji: next.emoji }),
-      };
-      if (Object.keys(patch).length > 0 && !(await actions.reviseEmotion(emotion.id, patch)))
-        return;
-    }
-    draft.discard();
-    onBack();
-  };
+  const save = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        setTried(true);
+        if (errors.name !== undefined || emojiProblem !== undefined) return;
+        const next = { name: name.trim(), emoji: emoji.trim() };
+        if (emotion === undefined) {
+          if (!(yield* tryPromise(() => actions.addEmotion(next)))) return;
+        } else {
+          const patch = {
+            ...(next.name === emotion.name ? {} : { name: next.name }),
+            ...(!ownEmoji || next.emoji === emotion.emoji ? {} : { emoji: next.emoji }),
+          };
+          if (
+            Object.keys(patch).length > 0 &&
+            !(yield* tryPromise(() => actions.reviseEmotion(emotion.id, patch)))
+          )
+            return;
+        }
+        draft.discard();
+        onBack();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
-  const toggleHidden = async (): Promise<void> => {
-    if (emotion === undefined) return;
-    const kept = await (emotion.hidden
-      ? actions.showEmotion(emotion.id)
-      : actions.hideEmotion(emotion.id));
-    if (!kept) return;
-    draft.discard();
-    onBack();
-  };
+  const toggleHidden = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (emotion === undefined) return;
+        const kept = yield* tryPromise(() =>
+          emotion.hidden ? actions.showEmotion(emotion.id) : actions.hideEmotion(emotion.id),
+        );
+        if (!kept) return;
+        draft.discard();
+        onBack();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   /* the emotion goes once the device has kept its deleting, as a save does: one it could not keep says why and leaves the
      question, the form and what was typed where they are */
-  const remove = async (): Promise<void> => {
-    if (emotion === undefined || removing) return;
-    /* the saved name, not one being typed: it is the emotion that goes, and what was typed goes with it */
-    const { id, name: saved } = emotion;
-    setRemoving(true);
-    const sent = await actions.deleteEmotion(id);
-    setRemoving(false);
-    if (!sent) return;
-    setDeleting(false);
-    showToast({ message: m.record_deleted_toast({ name: saved }) });
-    draft.discard();
-    onDeleted();
-  };
+  const remove = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (emotion === undefined || removing) return;
+        /* the saved name, not one being typed: it is the emotion that goes, and what was typed goes with it */
+        const { id, name: saved } = emotion;
+        setRemoving(true);
+        const sent = yield* tryPromise(() => actions.deleteEmotion(id));
+        setRemoving(false);
+        if (!sent) return;
+        setDeleting(false);
+        showToast({ message: m.record_deleted_toast({ name: saved }) });
+        draft.discard();
+        onDeleted();
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   let body;
   if (!draft.ready) body = <LocalWait className="h-40 w-full" />;

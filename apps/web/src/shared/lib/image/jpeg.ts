@@ -7,7 +7,8 @@
  * server's own rule (`checkJpeg`), so a file the server would refuse is never put on the device to be sent.
  */
 import { checkJpeg } from "@nabom/domain";
-import { Data } from "effect";
+import { Data, Effect } from "effect";
+import { type BrowserOperationError, runBrowser, tryPromise } from "../../runtime/index.ts";
 
 export const IMAGE_SIDE = 2048;
 export const THUMBNAIL_SIDE = 512;
@@ -65,23 +66,55 @@ export const fitWithin = (
 export const QUALITIES: ReadonlyArray<number> = [0.85, 0.7];
 
 /** The first quality whose file is within `limit` bytes; none of them is a photo that cannot be sent. */
-export const withinLimit = async (
+export const withinLimitEffect = <E = never>(
+  limit: number,
+  make: (quality: number) => Effect.Effect<Blob, E>,
+): Effect.Effect<Blob, PhotoUnreadable | E> =>
+  Effect.gen(function* () {
+    for (const quality of QUALITIES) {
+      const blob = yield* make(quality);
+      if (blob.size <= limit) return blob;
+    }
+    return yield* Effect.fail(
+      new PhotoUnreadable(`no quality brings the photo under ${limit} bytes`, "size"),
+    );
+  });
+
+/** The first quality whose file is within `limit` bytes; none of them is a photo that cannot be sent. */
+export const withinLimit = (
   limit: number,
   make: (quality: number) => Promise<Blob>,
-): Promise<Blob> => {
-  for (const quality of QUALITIES) {
-    const blob = await make(quality);
-    if (blob.size <= limit) return blob;
-  }
-  throw new PhotoUnreadable(`no quality brings the photo under ${limit} bytes`, "size");
-};
+): Promise<Blob> =>
+  runBrowser(
+    withinLimitEffect(limit, (quality) =>
+      tryPromise(() => make(quality)).pipe(
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          cause instanceof PhotoUnreadable ? Effect.fail(cause) : Effect.die(cause),
+        ),
+      ),
+    ),
+  );
 
 /** A file the server takes: a JPEG that carries no Exif, XMP, IPTC or comment. */
-export const assertServerJpeg = async (blob: Blob): Promise<void> => {
-  const verdict = checkJpeg(new Uint8Array(await blob.arrayBuffer()));
-  if (verdict !== "ok")
-    throw new PhotoUnreadable(`the file written is not a clean JPEG: ${verdict}`);
-};
+export const assertServerJpegEffect = (
+  blob: Blob,
+): Effect.Effect<void, PhotoUnreadable | BrowserOperationError> =>
+  Effect.gen(function* () {
+    const buffer = yield* tryPromise(() => blob.arrayBuffer());
+    const verdict = checkJpeg(new Uint8Array(buffer));
+    if (verdict !== "ok")
+      return yield* Effect.fail(
+        new PhotoUnreadable(`the file written is not a clean JPEG: ${verdict}`),
+      );
+  });
+
+/** A file the server takes: a JPEG that carries no Exif, XMP, IPTC or comment. */
+export const assertServerJpeg = (blob: Blob): Promise<void> =>
+  runBrowser(
+    assertServerJpegEffect(blob).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+    ),
+  );
 
 const MARKER_SOS = 0xda;
 /** The segments before the scan that are kept: JFIF (APP0), the colour profile (APP2), Adobe's colour flag (APP14). */
@@ -119,5 +152,24 @@ export const stripJpegMetadata = (bytes: Uint8Array): Uint8Array<ArrayBuffer> =>
   throw new PhotoUnreadable("the file written is not a JPEG whose segments can be read");
 };
 
-export const withoutMetadata = async (blob: Blob): Promise<Blob> =>
-  new Blob([stripJpegMetadata(new Uint8Array(await blob.arrayBuffer()))], { type: "image/jpeg" });
+export const withoutMetadataEffect = (
+  blob: Blob,
+): Effect.Effect<Blob, PhotoUnreadable | BrowserOperationError> =>
+  Effect.gen(function* () {
+    const buffer = yield* tryPromise(() => blob.arrayBuffer());
+    const clean = yield* Effect.try({
+      try: () => stripJpegMetadata(new Uint8Array(buffer)),
+      catch: (error) =>
+        error instanceof PhotoUnreadable
+          ? error
+          : new PhotoUnreadable("the file written is not a JPEG"),
+    });
+    return new Blob([clean], { type: "image/jpeg" });
+  });
+
+export const withoutMetadata = (blob: Blob): Promise<Blob> =>
+  runBrowser(
+    withoutMetadataEffect(blob).pipe(
+      Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
+    ),
+  );

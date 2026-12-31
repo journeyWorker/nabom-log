@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Duration } from "effect";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { settleLogout, useLogoutWaiting, useViewer } from "~/shared/auth/index.ts";
 import {
@@ -23,18 +24,19 @@ import {
 import { useOnline } from "~/shared/lib/window/index.ts";
 import { usePrefs } from "~/shared/prefs/index.ts";
 import { openAnew } from "~/shared/pwa/index.ts";
+import { afterDelay, nowMillis } from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { useFailureRound, usePhotoDoor } from "../model/use-photo-door.ts";
 
 /** How long a write may wait on the device, with a connection, before the slot says it is not up. */
-const WAITED_LONG = 2000;
+const WAITED_LONG = Duration.seconds(2);
 
 /**
  * When a write could last go: the app was opened, or the connection came back. A write that waited for that moment (it
  * was written with no connection, or the app was closed) goes up in it, and a few moments later it is gone: that is no
  * wait to say, and a status that came and went in them would blink.
  */
-let couldGoAt = Date.now();
+let couldGoAt = nowMillis();
 
 /**
  * True once the oldest of the writes has waited on the device for more than two seconds with a connection, counted
@@ -51,15 +53,17 @@ const useWaitedLong = (rows: ReadonlyArray<OutboxRow>): boolean => {
   const [seen, setSeen] = useState<number | undefined>(undefined);
   useEffect(() => {
     const back = (): void => {
-      couldGoAt = Date.now();
+      couldGoAt = nowMillis();
     };
     window.addEventListener("online", back);
     return () => window.removeEventListener("online", back);
   }, []);
   useEffect(() => {
-    if (oldest === undefined) return;
-    const timer = setTimeout(() => setSeen(oldest), Math.max(0, oldest + WAITED_LONG - Date.now()));
-    return () => clearTimeout(timer);
+    if (oldest === undefined) return undefined;
+    return afterDelay(
+      Duration.millis(Math.max(0, oldest + Duration.toMillis(WAITED_LONG) - nowMillis())),
+      () => setSeen(oldest),
+    );
   }, [oldest]);
   return oldest !== undefined && seen !== undefined && oldest <= seen;
 };

@@ -1,6 +1,8 @@
+import { Effect } from "effect";
 import { useId, useState } from "react";
 import { settleLogout } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
+import { encodeJsonEffect, fetchEffect, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { Button, Input } from "~/shared/ui/index.ts";
 import { afterSignIn } from "../model/after-sign-in.ts";
 
@@ -9,38 +11,45 @@ type Persona = (typeof PERSONAS)[number];
 
 type Issue = "invalid" | "not-found" | "not-selected" | "not-ready" | "seed-failed" | "unavailable";
 
-const enter = async (
+const enter = (
   runId: string,
   persona: Persona,
   redirect: string | undefined,
-): Promise<Issue | undefined> => {
-  if (!(await settleLogout())) return "unavailable";
-  const response = await fetch("/api/qa/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ runId, persona }),
-    credentials: "same-origin",
-  });
-  if (response.status === 400) return "invalid";
-  if (response.status === 404 || response.status === 409) {
-    const body: unknown = await response.json();
-    const code =
-      typeof body === "object" && body !== null && "error" in body ? body.error : undefined;
-    switch (code) {
-      case "QA_PERSONA_NOT_FOUND":
-        return "not-found";
-      case "QA_PERSONA_NOT_SELECTED":
-        return "not-selected";
-      case "QA_PERSONA_NOT_READY":
-        return "not-ready";
-      case "QA_PERSONA_FAILED":
-        return "seed-failed";
-    }
-  }
-  if (!response.ok) return "unavailable";
-  window.location.assign(afterSignIn(redirect));
-  return undefined;
-};
+): Promise<Issue | undefined> =>
+  runBrowser(
+    Effect.gen(function* () {
+      if (!(yield* tryPromise(() => settleLogout()))) return "unavailable";
+      const payload = yield* encodeJsonEffect({ runId, persona });
+      const response = yield* fetchEffect("/api/qa/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        credentials: "same-origin",
+      });
+      if (response.status === 400) return "invalid";
+      if (response.status === 404 || response.status === 409) {
+        const body: unknown = yield* tryPromise(() => response.json());
+        const code =
+          typeof body === "object" && body !== null && "error" in body ? body.error : undefined;
+        switch (code) {
+          case "QA_PERSONA_NOT_FOUND":
+            return "not-found";
+          case "QA_PERSONA_NOT_SELECTED":
+            return "not-selected";
+          case "QA_PERSONA_NOT_READY":
+            return "not-ready";
+          case "QA_PERSONA_FAILED":
+            return "seed-failed";
+        }
+      }
+      if (!response.ok) return "unavailable";
+      window.location.assign(afterSignIn(redirect));
+      return undefined;
+    }).pipe(
+      // failure-policy: a transport failure uses the existing dev sign-in error message.
+      Effect.catch(() => Effect.succeed<Issue>("unavailable")),
+    ),
+  );
 
 /**
  * The test sign-in of the dev build (docs/agents/qa.md): one button for each test account. It is in the build only when
@@ -118,13 +127,11 @@ export function QaLogin({ redirect }: { readonly redirect?: string | undefined }
             setIssue(undefined);
             setPending(persona);
             // failure-policy: a transport failure uses the existing dev sign-in error message.
-            void enter(runId, persona, redirect)
-              .catch((): Issue => "unavailable")
-              .then((next) => {
-                if (next === undefined) return;
-                setIssue(next);
-                setPending(undefined);
-              });
+            void enter(runId, persona, redirect).then((next) => {
+              if (next === undefined) return;
+              setIssue(next);
+              setPending(undefined);
+            });
           }}
         >
           {persona === "user-a"

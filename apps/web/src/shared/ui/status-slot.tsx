@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import {
   createContext,
   useCallback,
@@ -11,6 +12,7 @@ import {
 import type { ReadFailure } from "../api/index.ts";
 import { m } from "../i18n/index.ts";
 import { cx } from "../lib/classes/index.ts";
+import { afterDelay } from "../runtime/index.ts";
 import { IconAlert, IconInfo, IconWifiOff } from "./art/index.ts";
 import { BottomSheet } from "./bottom-sheet.tsx";
 import { DrawerTitle } from "./bottom-sheet.tsx";
@@ -124,7 +126,7 @@ function LiveRegions({ summary }: { readonly summary: StatusSummary | undefined 
 }
 
 /** How long the bubble of a connection that has just gone stays. */
-const BUBBLE_MS = 3000;
+const BUBBLE = Duration.seconds(3);
 
 /**
  * The one line said at the moment the connection goes: it is drawn inside the head, in the free place right of the
@@ -139,8 +141,7 @@ function useBubbleShown(offline: boolean): boolean {
   const { shown } = state;
   useEffect(() => {
     if (!shown) return undefined;
-    const timer = setTimeout(() => setState((now) => ({ ...now, shown: false })), BUBBLE_MS);
-    return () => clearTimeout(timer);
+    return afterDelay(BUBBLE, () => setState((now) => ({ ...now, shown: false })));
   }, [shown]);
   return shown;
 }

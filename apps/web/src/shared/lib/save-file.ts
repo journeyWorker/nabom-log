@@ -1,3 +1,8 @@
+import { Duration } from "effect";
+import { afterDelay } from "../runtime/index.ts";
+
+const REVOKE_AFTER = Duration.minutes(1);
+
 /**
  * Puts a file on the device: the one place that does. The browser's own download is what every browser has, iOS Safari
  * included: an object URL on a link with `download`. (The File System Access API, which could write a large file to disk
@@ -15,5 +20,5 @@ export const saveFile = (file: Blob, name: string): void => {
   link.click();
   link.remove();
   // the browser reads the file when the click is handled and a large one for a while after: let go of it a minute later
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  afterDelay(REVOKE_AFTER, () => URL.revokeObjectURL(url));
 };

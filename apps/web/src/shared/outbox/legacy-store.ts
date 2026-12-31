@@ -19,7 +19,8 @@
  * (`app/open-device.ts`): one it stopped waiting for is let go (`giveUp`) and left to the next open.
  */
 import Dexie, { type EntityTable, type Table } from "dexie";
-import { Result, Schema } from "effect";
+import { Effect, Result, Schema } from "effect";
+import { BrowserOperationError, runBrowser, tryPromise } from "../runtime/index.ts";
 import {
   connectStore,
   type CacheRow,
@@ -94,32 +95,38 @@ const emptyRows = (): Rows => ({
 const named = (owner: unknown): owner is string => typeof owner === "string" && owner !== "";
 
 /** Every row of the old database, put with the person it belongs to. The query cache is the person its meta row names. */
-const sortedByOwner = async (legacy: LegacyDb): Promise<ReadonlyMap<string, Rows>> => {
-  const people = new Map<string, Rows>();
-  const rowsOf = (owner: string): Rows => {
-    const held = people.get(owner);
-    if (held !== undefined) return held;
-    const made = emptyRows();
-    people.set(owner, made);
-    return made;
-  };
-  const [outbox, rejected, photos, drafts, cache] = await Promise.all([
-    legacy.outbox.toArray(),
-    legacy.rejected.toArray(),
-    legacy.photos.toArray(),
-    legacy.drafts.toArray(),
-    legacy.queryCache.toArray(),
-  ]);
-  for (const row of outbox) if (named(row.owner)) rowsOf(row.owner).outbox.push(row);
-  for (const row of rejected) if (named(row.owner)) rowsOf(row.owner).rejected.push(row);
-  for (const row of photos) if (named(row.owner)) rowsOf(row.owner).photos.push(row);
-  for (const row of drafts) if (named(row.owner)) rowsOf(row.owner).drafts.push(row);
-  const meta = cache.find((row) => row.key === CACHE_META);
-  const decoded = meta === undefined ? undefined : decodeMetaOwner(meta.value);
-  if (decoded !== undefined && Result.isSuccess(decoded) && named(decoded.success.owner))
-    rowsOf(decoded.success.owner).queryCache.push(...cache);
-  return people;
-};
+const sortedByOwner = (
+  legacy: LegacyDb,
+): Effect.Effect<ReadonlyMap<string, Rows>, BrowserOperationError> =>
+  Effect.gen(function* () {
+    const people = new Map<string, Rows>();
+    const rowsOf = (owner: string): Rows => {
+      const held = people.get(owner);
+      if (held !== undefined) return held;
+      const made = emptyRows();
+      people.set(owner, made);
+      return made;
+    };
+    const [outbox, rejected, photos, drafts, cache] = yield* Effect.all(
+      [
+        tryPromise(() => legacy.outbox.toArray()),
+        tryPromise(() => legacy.rejected.toArray()),
+        tryPromise(() => legacy.photos.toArray()),
+        tryPromise(() => legacy.drafts.toArray()),
+        tryPromise(() => legacy.queryCache.toArray()),
+      ],
+      { concurrency: "unbounded" },
+    );
+    for (const row of outbox) if (named(row.owner)) rowsOf(row.owner).outbox.push(row);
+    for (const row of rejected) if (named(row.owner)) rowsOf(row.owner).rejected.push(row);
+    for (const row of photos) if (named(row.owner)) rowsOf(row.owner).photos.push(row);
+    for (const row of drafts) if (named(row.owner)) rowsOf(row.owner).drafts.push(row);
+    const meta = cache.find((row) => row.key === CACHE_META);
+    const decoded = meta === undefined ? undefined : decodeMetaOwner(meta.value);
+    if (decoded !== undefined && Result.isSuccess(decoded) && named(decoded.success.owner))
+      rowsOf(decoded.success.owner).queryCache.push(...cache);
+    return people;
+  });
 
 /**
  * Where the moved rows of the outbox and of the refused ones are put: below every `seq` and `id` the person's own store
@@ -129,51 +136,63 @@ const sortedByOwner = async (legacy: LegacyDb): Promise<ReadonlyMap<string, Rows
 const BEFORE_OWN_ROWS = -(2 ** 32);
 
 /** The rows of `rows` whose key the table does not hold yet: a row that is there is the person's newer one (a draft typed since), or the same one moved by an earlier try. */
-const notHeld = async <Row, Key>(
+const notHeld = <Row, Key>(
   table: { readonly bulkGet: (keys: Array<Key>) => Promise<Array<Row | undefined>> },
   rows: ReadonlyArray<Row>,
   keyOf: (row: Row) => Key,
-): Promise<Array<Row>> => {
-  const held = await table.bulkGet(rows.map(keyOf));
-  return rows.filter((_, index) => held[index] === undefined);
-};
+): Promise<Array<Row>> =>
+  table
+    .bulkGet(rows.map(keyOf))
+    .then((held) => rows.filter((_, index) => held[index] === undefined));
 
 /**
  * The rows of one person are put in their own database, none over a row that is there. The outbox rows are told apart
  * by the key every try of a write sends, the drafts and the copy of the reads by theirs. `giveUp` is looked at as the
  * transaction begins: a move the app has stopped waiting for puts nothing.
  */
-const moveTo = async (owner: string, rows: Rows, giveUp: AbortSignal): Promise<void> => {
+const moveTo = (
+  owner: string,
+  rows: Rows,
+  giveUp: AbortSignal,
+): Effect.Effect<void, BrowserOperationError> => {
   const store = connectStore(owner);
-  try {
+  return Effect.gen(function* () {
     const photos: Array<PhotoRow> = [];
-    for (const row of rows.photos) photos.push({ ...row, ...(await photoBytes(row)) });
-    await store.transaction(
-      "rw",
-      [store.outbox, store.rejected, store.photos, store.drafts, store.queryCache],
-      async () => {
-        giveUp.throwIfAborted();
-        const sent = new Set((await store.outbox.toArray()).map((row) => row.key));
-        await store.outbox.bulkPut(
-          rows.outbox
-            .filter((row) => !sent.has(row.key))
-            .map((row) => ({ ...row, seq: BEFORE_OWN_ROWS + row.seq })),
-        );
-        await store.rejected.bulkPut(
-          rows.rejected.map((row) => ({ ...row, id: BEFORE_OWN_ROWS + row.id })),
-        );
-        await store.photos.bulkPut(photos);
-        await store.drafts.bulkPut(
-          await notHeld(store.drafts, rows.drafts, (row): [string, string] => [row.owner, row.key]),
-        );
-        await store.queryCache.bulkPut(
-          await notHeld(store.queryCache, rows.queryCache, (row) => row.key),
-        );
-      },
+    for (const row of rows.photos)
+      photos.push({ ...row, ...(yield* tryPromise(() => photoBytes(row))) });
+    yield* tryPromise(() =>
+      store.transaction(
+        "rw",
+        [store.outbox, store.rejected, store.photos, store.drafts, store.queryCache],
+        () => {
+          giveUp.throwIfAborted();
+          return store.outbox
+            .toArray()
+            .then((existing) => {
+              const sent = new Set(existing.map((row) => row.key));
+              return store.outbox.bulkPut(
+                rows.outbox
+                  .filter((row) => !sent.has(row.key))
+                  .map((row) => ({ ...row, seq: BEFORE_OWN_ROWS + row.seq })),
+              );
+            })
+            .then(() =>
+              store.rejected.bulkPut(
+                rows.rejected.map((row) => ({ ...row, id: BEFORE_OWN_ROWS + row.id })),
+              ),
+            )
+            .then(() => store.photos.bulkPut(photos))
+            .then(() =>
+              notHeld(store.drafts, rows.drafts, (row): [string, string] => [row.owner, row.key]),
+            )
+            .then((drafts) => store.drafts.bulkPut(drafts))
+            .then(() => notHeld(store.queryCache, rows.queryCache, (row) => row.key))
+            .then((cache) => store.queryCache.bulkPut(cache))
+            .then(() => undefined);
+        },
+      ),
     );
-  } finally {
-    store.close();
-  }
+  }).pipe(Effect.ensuring(Effect.sync(() => store.close())));
 };
 
 /**
@@ -189,20 +208,20 @@ const moveTo = async (owner: string, rows: Rows, giveUp: AbortSignal): Promise<v
  * another, waits behind it, so its own question is never answered: the caller does not wait for an answer for ever
  * (`moveLegacyStore`'s `giveUp`).
  */
-const heldByOtherTab = (): Promise<boolean> => {
-  const { promise, resolve, reject } = Promise.withResolvers<boolean>();
-  const asked = indexedDB.open(LEGACY, Number.MAX_SAFE_INTEGER);
-  asked.onblocked = () => resolve(true);
-  asked.onupgradeneeded = () => {
-    asked.transaction?.abort();
-    resolve(false);
-  };
-  // the abort ends the request with an error; any other end (no right to open, a version the browser refuses) is not an answer
-  asked.onerror = () => {
-    if (asked.error?.name !== "AbortError") reject(asked.error);
-  };
-  return promise;
-};
+const heldByOtherTab = (): Effect.Effect<boolean, BrowserOperationError> =>
+  Effect.callback<boolean, BrowserOperationError>((resume) => {
+    const asked = indexedDB.open(LEGACY, Number.MAX_SAFE_INTEGER);
+    asked.onblocked = () => resume(Effect.succeed(true));
+    asked.onupgradeneeded = () => {
+      asked.transaction?.abort();
+      resume(Effect.succeed(false));
+    };
+    // the abort ends the request with an error; any other end (no right to open, a version the browser refuses) is not an answer
+    asked.onerror = () => {
+      if (asked.error?.name !== "AbortError")
+        resume(Effect.fail(new BrowserOperationError({ cause: asked.error })));
+    };
+  });
 
 /**
  * Moves what the old single database holds into the databases of the people it belongs to, then deletes it. Nothing to
@@ -213,34 +232,34 @@ const heldByOtherTab = (): Promise<boolean> => {
  * it, so from the moment it is aborted nothing more is moved or deleted, whichever step the move was at, and the
  * answer is `held`: the next open does what is left.
  */
-export const moveLegacyStore = async (giveUp: AbortSignal): Promise<"done" | "held"> => {
-  try {
-    // the list of databases is not a connection to one: unlike a question asked of `nabom` itself (`heldByOtherTab`), it
-    // is not left behind a change that waits for a tab to let go, so it answers when another window of the app has left
-    // such a question. A browser without it (older than the ones the app runs on) is asked the other way, which `giveUp` bounds.
-    const listed =
-      typeof indexedDB.databases !== "function" ||
-      (await indexedDB.databases()).some((each) => each.name === LEGACY);
-    if (!listed) return "done";
-    giveUp.throwIfAborted();
-    const held = await heldByOtherTab();
-    giveUp.throwIfAborted();
-    if (held) return "held";
-    const legacy = openLegacy();
-    try {
-      const people = await sortedByOwner(legacy);
-      for (const [owner, rows] of people) {
-        giveUp.throwIfAborted();
-        await moveTo(owner, rows, giveUp);
-      }
-    } finally {
-      legacy.close();
-    }
-    giveUp.throwIfAborted();
-    await Dexie.delete(LEGACY);
-    return "done";
-  } catch (error) {
-    if (giveUp.aborted) return "held";
-    throw error;
-  }
-};
+export const moveLegacyStore = (giveUp: AbortSignal): Promise<"done" | "held"> =>
+  runBrowser(
+    Effect.gen(function* () {
+      // the list of databases is not a connection to one: unlike a question asked of `nabom` itself (`heldByOtherTab`), it
+      // is not left behind a change that waits for a tab to let go, so it answers when another window of the app has left
+      // such a question. A browser without it (older than the ones the app runs on) is asked the other way, which `giveUp` bounds.
+      const listed =
+        typeof indexedDB.databases !== "function" ||
+        (yield* tryPromise(() => indexedDB.databases())).some((each) => each.name === LEGACY);
+      if (!listed) return "done" as const;
+      if (giveUp.aborted) return "held" as const;
+      const held = yield* heldByOtherTab();
+      if (giveUp.aborted || held) return "held" as const;
+      const legacy = openLegacy();
+      const stopped = yield* Effect.gen(function* () {
+        const people = yield* sortedByOwner(legacy);
+        for (const [owner, rows] of people) {
+          if (giveUp.aborted) return true;
+          yield* moveTo(owner, rows, giveUp);
+        }
+        return false;
+      }).pipe(Effect.ensuring(Effect.sync(() => legacy.close())));
+      if (stopped || giveUp.aborted) return "held" as const;
+      yield* tryPromise(() => Dexie.delete(LEGACY));
+      return "done" as const;
+    }).pipe(
+      Effect.catchTag("BrowserOperationError", (err) =>
+        giveUp.aborted ? Effect.succeed("held" as const) : Effect.die(err.cause),
+      ),
+    ),
+  );

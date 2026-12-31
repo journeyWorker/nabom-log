@@ -1,7 +1,9 @@
+import { Duration } from "effect";
 import { useEffect, useState } from "react";
 import type { Entry } from "~/entities/plan-item/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { partsOf, type LocalDate } from "~/shared/lib/dates.ts";
+import { afterDelay } from "~/shared/runtime/index.ts";
 import { useReducedMotion } from "~/shared/ui/motion/index.ts";
 
 /** What the squirrel says when the day's last plan is checked: the three of the same place by turns (by the day), and what was seen when some were postponed. */
@@ -16,7 +18,7 @@ export const doneSceneText = (
 };
 
 /** How long the sticker of the last check is seen to drop and burst on its row before the scene comes over it. */
-const STICK_MS = 300;
+const STICK = Duration.millis(300);
 
 /** The days whose last plan was checked and the scene was drawn, while the app is open: the scene covers a day once. */
 const scened = new Set<LocalDate>();
@@ -45,14 +47,10 @@ export function useDoneScene(
     lines.some((entry) => entry.key === waiting.key && entry.state === "done");
   useEffect(() => {
     if (!stuck || waiting === undefined) return;
-    const timer = window.setTimeout(
-      () => {
-        setWaiting(undefined);
-        setText(waiting.text);
-      },
-      reduce ? 0 : STICK_MS,
-    );
-    return () => window.clearTimeout(timer);
+    return afterDelay(reduce ? Duration.zero : STICK, () => {
+      setWaiting(undefined);
+      setText(waiting.text);
+    });
   }, [stuck, waiting, reduce]);
   return {
     text,

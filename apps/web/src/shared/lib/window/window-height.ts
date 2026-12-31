@@ -27,10 +27,13 @@
  * pop-up stays), unless a field takes the focus first. What stepped aside comes back then, not as the field lets go: the
  * press that let it go is still under the finger, and is let go of on what it was pressed on (QA 2026.12.04-2 P2-1).
  */
+import { Duration } from "effect";
+import { afterDelay } from "../../runtime/index.ts";
+
 const SHORT = 480;
 
 /** How long a window still lower once the keyboard is told down must stand as it is to be the window's own: an Android or iPhone keyboard is gone in about 300ms. */
-const SETTLE_MS = 500;
+const SETTLE = Duration.millis(500);
 
 /** Under 480px tall and wider than tall: a phone on its side. */
 const isShort = (): boolean => height < SHORT && (width ?? 0) > height;
@@ -63,9 +66,9 @@ let height = 0;
 let keyboardUp = false;
 const told = new Set<() => void>();
 /** The window settling once the keyboard is told down (see above); `undefined` when it is not. */
-let settling: number | undefined;
+let settling: (() => void) | undefined;
 
-/** `settled`: the window has stood as it is for `SETTLE_MS` since the keyboard was told down, and is the window's own. */
+/** `settled`: the window has stood as it is for `SETTLE` since the keyboard was told down, and is the window's own. */
 const read = (settled: boolean): void => {
   const focused = document.activeElement;
   // a browser without the API (and jsdom) answers undefined, an old one null
@@ -80,15 +83,15 @@ const read = (settled: boolean): void => {
   /* the field let go while the window is still lower: what stepped aside stays aside until the window is back or has
      settled, or a press that let the field go is let go of over what came back under the finger (QA 2026.12.04-2 P2-1) */
   const keyboard = typing || settles;
-  window.clearTimeout(settling);
+  settling?.();
   settling = undefined;
   const before = height;
   const widthBefore = width;
   if (settles) {
-    settling = window.setTimeout(() => {
+    settling = afterDelay(SETTLE, () => {
       settling = undefined;
       read(true);
-    }, SETTLE_MS);
+    });
   } else if (!keyboard) {
     width = window.innerWidth;
     height = window.innerHeight;

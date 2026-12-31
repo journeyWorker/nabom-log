@@ -1,6 +1,6 @@
 import { useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { decideRoutine, type RoutineRefusal } from "@nabom/domain";
-import { Match } from "effect";
+import { Effect, Match } from "effect";
 import { useId, useState } from "react";
 import type { RestSearch } from "../model/rest-search.ts";
 import {
@@ -15,6 +15,7 @@ import { m, type Say } from "~/shared/i18n/index.ts";
 import { eun } from "~/shared/lib/josa.ts";
 import { formatShort, monthOf, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { openDayAnew } from "~/shared/lib/day-place.ts";
+import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   Button,
   ReadError,
@@ -141,45 +142,48 @@ function RestForm() {
   const formId = useId();
 
   /* what was chosen since the page opened: the address keeps the choices, and leaving with them asks first */
-  const choices = JSON.stringify([chosen, span, from, to, reviewOn]);
+  const choices = encodeJsonSync([chosen, span, from, to, reviewOn]);
   const [opened] = useState(choices);
   const { leave, ask } = useLeaveAsk({ changed: choices !== opened });
 
-  const submit = async (): Promise<void> => {
-    if (sending) return;
-    const plan: Plan =
-      span === "today"
-        ? { routines: chosen, from: today, to: today }
-        : {
-            routines: chosen,
-            from,
-            ...(to === undefined ? {} : { to }),
-            ...(to === undefined && reviewOn !== undefined ? { reviewOn } : {}),
-          };
-    const wrong = problemOf(data, plan, today);
-    setProblem(wrong);
-    if (wrong === undefined) {
-      const names = listed
-        .filter((each) => chosen.includes(each.id))
-        .map((each) => each.name)
-        .join(", ");
-      setSending(true);
-      const id = await actions.rest(plan);
-      /* a write the device could not keep says so and leaves the choices where they are */
-      if (id === undefined) {
-        setSending(false);
-        return;
-      }
-      showToast({
-        message:
+  const submit = (): Promise<void> =>
+    runBrowser(
+      Effect.gen(function* () {
+        if (sending) return;
+        const plan: Plan =
           span === "today"
-            ? m.routine_rest_today_toast({ names, eun: eun(names) })
-            : m.routine_rest_made_toast({ names }),
-        action: { label: m.common_undo(), onClick: () => void actions.endRest(id) },
-      });
-      leave();
-    }
-  };
+            ? { routines: chosen, from: today, to: today }
+            : {
+                routines: chosen,
+                from,
+                ...(to === undefined ? {} : { to }),
+                ...(to === undefined && reviewOn !== undefined ? { reviewOn } : {}),
+              };
+        const wrong = problemOf(data, plan, today);
+        setProblem(wrong);
+        if (wrong === undefined) {
+          const names = listed
+            .filter((each) => chosen.includes(each.id))
+            .map((each) => each.name)
+            .join(", ");
+          setSending(true);
+          const id = yield* tryPromise(() => actions.rest(plan));
+          /* a write the device could not keep says so and leaves the choices where they are */
+          if (id === undefined) {
+            setSending(false);
+            return;
+          }
+          showToast({
+            message:
+              span === "today"
+                ? m.routine_rest_today_toast({ names, eun: eun(names) })
+                : m.routine_rest_made_toast({ names }),
+            action: { label: m.common_undo(), onClick: () => void actions.endRest(id) },
+          });
+          leave();
+        }
+      }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
+    );
 
   const change =
     <Value,>(set: (value: Value) => void) =>

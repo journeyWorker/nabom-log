@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Data, Schema } from "effect";
+import { Data, Effect, Schema } from "effect";
 import {
   ApiError,
   call,
@@ -14,6 +14,7 @@ import {
 } from "~/shared/api/index.ts";
 import { m, type Say } from "~/shared/i18n/index.ts";
 import { newId, uuidv7 } from "~/shared/lib/ids.ts";
+import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
 /**
  * What is read of a make's answer: the value, which is all the page shows. It is in this answer alone, so nothing else
@@ -21,7 +22,7 @@ import { newId, uuidv7 } from "~/shared/lib/ids.ts";
  */
 const MadeToken = Schema.Struct({ secret: Schema.String });
 export type MadeToken = typeof MadeToken.Type;
-const decodeMade = Schema.decodeUnknownSync(MadeToken);
+const decodeMade = Schema.decodeUnknownEffect(MadeToken);
 
 /** Why a make or a revoke did not go, as the message that says it with what to do next. */
 export class TokenFailure extends Data.TaggedError("TokenFailure")<{
@@ -73,28 +74,41 @@ export const useTokens = () => {
     isError: query.isError,
     retry: () => void query.refetch(),
     /** Makes a token; the answer holds its value. It throws a {@link TokenFailure} that says why not. */
-    create: async (name: string, mode: TokenMode): Promise<MadeToken> => {
-      try {
-        const issued = decodeMade(
-          await send(tokensCreate, { id: newId("tok"), name, mode }, uuidv7()),
-        );
-        void reread();
-        return issued;
-      } catch (error) {
-        // a limit or a refused name is the list's truth too: read it again
-        void reread();
-        throw new TokenFailure(reasonOf(error, CREATE_REASONS, m.tokens_error_create));
-      }
-    },
+    create: (name: string, mode: TokenMode): Promise<MadeToken> =>
+      runBrowser(
+        Effect.gen(function* () {
+          const raw = yield* tryPromise(() =>
+            send(tokensCreate, { id: newId("tok"), name, mode }, uuidv7()),
+          );
+          return yield* decodeMade(raw);
+        }).pipe(
+          Effect.catchTags({
+            BrowserOperationError: ({ cause }) =>
+              Effect.fail(new TokenFailure(reasonOf(cause, CREATE_REASONS, m.tokens_error_create))),
+            SchemaError: () => Effect.fail(new TokenFailure(m.tokens_error_create)),
+          }),
+          // a limit or a refused name is the list's truth too: read it again either way
+          Effect.ensuring(
+            Effect.sync(() => {
+              void reread();
+            }),
+          ),
+        ),
+      ),
     /** Revokes a token. Gone already is a TokenFailure too, and the list is read again either way. */
-    revoke: async (id: string): Promise<void> => {
-      try {
-        await send(tokensDelete, { id }, uuidv7());
-      } catch (error) {
-        throw new TokenFailure(reasonOf(error, REVOKE_REASONS, m.tokens_error_revoke));
-      } finally {
-        void reread();
-      }
-    },
+    revoke: (id: string): Promise<void> =>
+      runBrowser(
+        tryPromise(() => send(tokensDelete, { id }, uuidv7())).pipe(
+          Effect.asVoid,
+          Effect.catchTag("BrowserOperationError", ({ cause }) =>
+            Effect.fail(new TokenFailure(reasonOf(cause, REVOKE_REASONS, m.tokens_error_revoke))),
+          ),
+          Effect.ensuring(
+            Effect.sync(() => {
+              void reread();
+            }),
+          ),
+        ),
+      ),
   };
 };

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
 import {
   call,
@@ -30,9 +31,9 @@ const DEVICES_INPUT: ListInput = { limit: 20 };
  * good for any time (`staleTime` 0, so a screen that opens or a reload reads it again) and it is read again every 30
  * seconds, six times, while the app is seen (the first minutes of a place just chosen), then every 10 minutes as the rest.
  */
-const FORECAST_STALE_MS = 5 * 60_000;
-const FORECAST_POLL_MS = 10 * 60_000;
-const EMPTY_POLL_MS = 30_000;
+const FORECAST_STALE = Duration.minutes(5);
+const FORECAST_POLL = Duration.minutes(10);
+const EMPTY_POLL = Duration.seconds(30);
 const EMPTY_POLLS = 6;
 const NO_DAYS: ReadonlyMap<string, WeatherDay> = new Map();
 const NO_NOTICES: ReadonlyArray<RainNotice> = [];
@@ -47,7 +48,7 @@ export const weatherDaysOptions = (region: string | undefined) => ({
     call(weatherDaysList, DAYS_INPUT, signal),
   enabled: region !== undefined,
   staleTime: (query: { readonly state: { readonly data: Page<WeatherDay> | undefined } }) =>
-    isEmpty(query.state.data) ? 0 : FORECAST_STALE_MS,
+    isEmpty(query.state.data) ? 0 : Duration.toMillis(FORECAST_STALE),
   refetchInterval: (query: {
     readonly state: {
       readonly data: Page<WeatherDay> | undefined;
@@ -55,16 +56,16 @@ export const weatherDaysOptions = (region: string | undefined) => ({
     };
   }) =>
     isEmpty(query.state.data) && query.state.dataUpdateCount < EMPTY_POLLS
-      ? EMPTY_POLL_MS
-      : FORECAST_POLL_MS,
+      ? Duration.toMillis(EMPTY_POLL)
+      : Duration.toMillis(FORECAST_POLL),
   refetchIntervalInBackground: false,
   refetchOnWindowFocus: true,
   refetchOnReconnect: true,
 });
 
 const NOTICES_FRESH = {
-  staleTime: FORECAST_STALE_MS,
-  refetchInterval: FORECAST_POLL_MS,
+  staleTime: Duration.toMillis(FORECAST_STALE),
+  refetchInterval: Duration.toMillis(FORECAST_POLL),
   refetchIntervalInBackground: false,
   refetchOnWindowFocus: true,
   refetchOnReconnect: true,
@@ -75,7 +76,7 @@ export const useProfile = () =>
   useQuery({
     queryKey: queryKeyOf(profileGet),
     queryFn: ({ signal }) => call(profileGet, undefined, signal),
-    staleTime: FORECAST_STALE_MS,
+    staleTime: Duration.toMillis(FORECAST_STALE),
   });
 
 const useDaysQuery = () => {

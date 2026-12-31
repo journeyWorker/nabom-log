@@ -1,4 +1,6 @@
-# 0003. 한 번 선언한 port에서 API·CLI·MCP를 만든다
+# 0003. 선언한 port로 API·CLI·MCP
+
+한 번 선언한 port에서 API·CLI·MCP를 만든다.
 
 상태: 제안(2026-11-25에 고침). 근거: 지정. 사용자가 정한 것은 넷이다: CLI·MCP·API가 같은 계약, 응답은 atip, 읽기는 HTTP QUERY 메소드, query body는 MongoDB 규격. collection 이름과 operation 목록은 제안이다.
 

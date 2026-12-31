@@ -1,4 +1,6 @@
-# 0002. kernel과 plugin: better-auth식 setup, effectrum의 계약
+# 0002. kernel과 plugin 계약
+
+better-auth식 setup과 effectrum의 계약을 쓴다.
 
 상태: 제안(2026-11-25에 고침). 근거: microkernel의 뜻은 지정(사용자의 요청). kernel 계약의 모양과 plugin 계약의 칸은 제안.
 

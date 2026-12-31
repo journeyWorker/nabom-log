@@ -21,7 +21,7 @@ const GAP = {
  * no jump, and the form's gap before the button opens with it, not before it) and when the change is taken back the
  * button leaves in 150ms and what is under it comes up; with reduced motion the slot only fades. Nothing the person did not do
  * moves this (a status, a read that lands): that is the rule of D40 (docs/design/system/motion.md "사용자가 일으킨 것은
- * 자리를 내주고, 아닌 것은 움직이지 않는다"). `gap` is the gap of the form this stands in.
+ * 자리를 내준다"). `gap` is the gap of the form this stands in.
  *
  * The button comes while a field of the form has the focus, and on a phone the soft keyboard covers the foot of the
  * form: the page's layout shrinks above the keyboard (`interactive-widget=resizes-content`) and the page scrolls, but

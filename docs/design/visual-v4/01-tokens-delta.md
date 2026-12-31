@@ -166,7 +166,9 @@ Source: [00-direction.md](00-direction.md), 목업의 값 `mockups-v4/src/shared
 - 목업의 글꼴은 Pretendard다. 앱의 `--font-sans`는 기기 글꼴 그대로 둔다. 숫자와 영문만 Pretendard 부분집합(`--font-numeral`)으로 넣는 visual-v3의 제안을 유지한다. 사용자의 답을 기다린다([00-direction.md](00-direction.md) 8절의 5).
 - Android의 기기 글꼴에서 굵기 800이 어떻게 보이는지는 확인하지 못했다. 기기 글꼴에 800이 없으면 700으로 그려진다.
 
-## 5. 쓰는 규칙 (ds-v2 `tokens.md` 6–8절)
+## 5. 쓰는 규칙
+
+ds-v2 `tokens.md` 6–8절이다.
 
 | 지금 문장 | v4에서 |
 |---|---|

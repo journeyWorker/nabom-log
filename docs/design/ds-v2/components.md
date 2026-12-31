@@ -101,7 +101,7 @@ FullCalendar를 고른 이유:
 
 390px 폭에서 7일 시간 격자는 한 칸이 46px다. 주간을 7일 격자로 할지, 주 띠 + 하루 격자나 3일 격자로 할지는 서비스 설계가 정한다. 어댑터는 `days: 1 | 3 | 7`을 받는다.
 
-#### 계약: `ScheduleGrid`
+`ScheduleGrid`의 계약은 아래와 같다.
 
 화면은 FullCalendar를 모른다. `shared/ui/schedule/`의 어댑터가 아래 props만 내놓는다.
 
@@ -232,7 +232,7 @@ interface RecurrenceEditorProps {
 - `date-holidays`, `korean-holidays`: 규칙으로 계산하므로 정부가 그때그때 정하는 임시공휴일과 선거일을 알 수 없다. `date-holidays`는 데이터가 CC-BY-SA다.
 - Google 공개 캘린더: `holidays-kr` 저장소가 잘못된 공휴일 정보를 제작 동기로 적었다.
 
-#### 계약: 공휴일
+공휴일의 계약은 아래와 같다.
 
 ```ts
 interface Holiday {

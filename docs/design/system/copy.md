@@ -59,7 +59,9 @@ Source: `AGENTS.md`(UI는 스스로를 설명하지 않는다, 사용자의 용�
 
 조사가 받침에 따라 달라지는 문구(`'{title}'을/를`)는 제목이 사용자의 말이라 어느 쪽이 맞을지 모른다. 지금은 `'{title}'을 삭제할까요?`로 쓰고 있고, 받침에 맞게 고르는 규칙을 후속으로 남긴다.
 
-## 문구를 고치는 길: Paraglide JS (ADR 0011 결정 8)
+## 문구를 고치는 길: Paraglide JS
+
+ADR 0011 결정 8에 따른다.
 
 사용자의 요청(2026-11-27): 문구를 나중에 바꾸기 쉽게 Paraglide JS 같은 i18n 도구로 관리한다. 그래서 `apps/web/messages/ko/<group>.json`의 문구를 Paraglide JS(inlang)가 타입 있는 함수로 컴파일하고, 화면은 `apps/web/src/shared/i18n`이 내보내는 `m`으로 읽는다(`m.day_add()`, `m.day_row_done({ title })`). 이전의 자체 `t("group.key")`와 그 카탈로그는 없다.
 

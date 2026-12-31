@@ -1,4 +1,6 @@
-# 방향 A로 정해지면 바뀔 token (visual-v3)
+# visual-v3 방향 A의 token 변경
+
+방향 A로 정해지면 바뀔 token이다.
 
 Source: [01-directions.md](01-directions.md)의 방향 A, 현재 값 `docs/design/ds-v2/tokens.md`와 ds-base worktree의 `apps/web/src/app/styles/palette.css`·`tokens.css`·`product.css`. 작성일 2026-11-27. 코드는 고치지 않았다.
 
@@ -111,7 +113,9 @@ Source: [01-directions.md](01-directions.md)의 방향 A, 현재 값 `docs/desig
 
 카드 28에 안쪽 여백 12면 타일이 16이다. ds-v2의 안쪽 모서리 규칙(바깥 − 여백)과 맞는다. shadcn의 `--radius`(1rem)와 파생 스케일은 건드리지 않는다.
 
-### 3.2 규칙 문장 (ds-v2 `tokens.md` 6·7절)
+### 3.2 규칙 문장
+
+ds-v2 `tokens.md` 6·7절이다.
 
 | 지금 문장 | A에서 |
 |---|---|

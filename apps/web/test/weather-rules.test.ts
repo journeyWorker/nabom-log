@@ -60,7 +60,7 @@ describe("the web's weather operations are the contract's", () => {
       const path = (route?.path ?? "").replace("{id}", encodeURIComponent(input.id));
       expect(write.path(input as never)).toBe(path);
       const wire: object = JSON.parse(JSON.stringify(write.body?.(input as never) ?? {}));
-      const decoded = Schema.decodeUnknownResult(specOf(write.name)?.spec.input ?? Schema.Never)(
+      const decoded = Schema.decodeResult(specOf(write.name)?.spec.input ?? Schema.Never)(
         { ...wire, id: input.id },
         { onExcessProperty: "error" },
       );

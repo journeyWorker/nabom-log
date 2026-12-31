@@ -30,7 +30,7 @@ describe("the token operations of the web are the contract's", () => {
       expect(route?.method).toBe(write.method);
       expect(write.path(input as never)).toBe((route?.path ?? "").replace("{id}", TOKEN));
       const wire: object = JSON.parse(JSON.stringify(write.body?.(input as never) ?? {}));
-      const decoded = Schema.decodeUnknownResult(spec?.spec.input ?? Schema.Never)(
+      const decoded = Schema.decodeResult(spec?.spec.input ?? Schema.Never)(
         { ...wire, id: TOKEN },
         { onExcessProperty: "error" },
       );

@@ -49,6 +49,8 @@ scenario(
           plan(today, "책 반납 연장", { category: "todo" }),
           plan(today, "서류 검토", { category: "todo", outcome: "done", doneOn: today }),
         ] as never;
+        /* the seed's rule for the end of the month is one more plan of the day on the last one */
+        state.series = [];
       },
     });
     await openApp("/day");

@@ -11,6 +11,7 @@
  * draft written as their page closes, a write that was in flight) fails instead of making their database again.
  */
 import Dexie, { type EntityTable, type Table } from "dexie";
+import { Data } from "effect";
 
 /** A write waiting to go: it was put here before the screen said it was received. */
 export interface OutboxRow {
@@ -207,18 +208,16 @@ export const connectStore = (owner: string): NabomDb => {
 };
 
 /** The error of asking for the store of a person that is not the open one. */
-export class StoreClosed extends Error {
+export class StoreClosed extends Data.TaggedError("StoreClosed")<{ readonly message: string }> {
   constructor(owner: string) {
-    super(`the device's store is not open for ${owner}`);
-    this.name = "StoreClosed";
+    super({ message: `the device's store is not open for ${owner}` });
   }
 }
 
 /** The error of a write that gave up waiting for the store to answer (`enqueue`): it was not kept, and is not kept when the store answers late. */
-export class StoreSilent extends Error {
+export class StoreSilent extends Data.TaggedError("StoreSilent")<{ readonly message: string }> {
   constructor(owner: string) {
-    super(`the device's store did not answer for ${owner}`);
-    this.name = "StoreSilent";
+    super({ message: `the device's store did not answer for ${owner}` });
   }
 }
 

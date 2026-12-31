@@ -7,6 +7,7 @@
  * server's own rule (`checkJpeg`), so a file the server would refuse is never put on the device to be sent.
  */
 import { checkJpeg } from "@nabom/domain";
+import { Data } from "effect";
 
 export const IMAGE_SIDE = 2048;
 export const THUMBNAIL_SIDE = 512;
@@ -37,16 +38,13 @@ export const photoErrorName = (error: unknown): string =>
   error instanceof Error || error instanceof DOMException ? error.name : "UnknownError";
 
 /** The file cannot be read as a picture, or cannot be made small enough, or what was written is not a clean JPEG. */
-export class PhotoUnreadable extends Error {
+export class PhotoUnreadable extends Data.TaggedError("PhotoUnreadable")<{
+  readonly message: string;
   readonly why: UnreadableWhy;
-  constructor(
-    message: string,
-    why: UnreadableWhy = "other",
-    readonly failure?: PhotoProcessingFailure,
-  ) {
-    super(message);
-    this.name = "PhotoUnreadable";
-    this.why = why;
+  readonly failure: PhotoProcessingFailure | undefined;
+}> {
+  constructor(message: string, why: UnreadableWhy = "other", failure?: PhotoProcessingFailure) {
+    super({ message, why, failure });
   }
 }
 

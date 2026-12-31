@@ -14,9 +14,9 @@ export interface ReducedPhoto {
   readonly thumbnail: Blob;
 }
 
-const REDUCE_TIMEOUT = Duration.seconds(40);
+const REDUCE_TIMEOUT = /*#__PURE__*/ Duration.seconds(40);
 /** The longest a photo is given to be made small: past it the worker is ended, the person is told, and the rest of the photos go on. */
-export const REDUCE_TIMEOUT_MS = Duration.toMillis(REDUCE_TIMEOUT);
+export const REDUCE_TIMEOUT_MS = /*#__PURE__*/ Duration.toMillis(REDUCE_TIMEOUT);
 
 /**
  * The two JPEGs of a picked file. A file that is not a picture, that is too large, or that cannot be made small enough, is `PhotoUnreadable` (with its `why`).

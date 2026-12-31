@@ -75,7 +75,7 @@ export interface PhotoIntakeHooks {
   readonly detached: () => void;
 }
 
-const READ_TIMEOUT = Duration.seconds(40);
+const READ_TIMEOUT = /*#__PURE__*/ Duration.seconds(40);
 
 const markOriginal = (store: NabomDb, id: string): Effect.Effect<void, BrowserOperationError> =>
   Effect.gen(function* () {
@@ -91,7 +91,7 @@ const failStorage = (stage: Stage, id: string, cause: unknown) =>
   });
 
 /** A file picked now: its read has begun, its place is being written. Keeps the original once both have ended. */
-const stagePickedEffect = Effect.fnUntraced(function* (
+const stagePickedEffect = /*#__PURE__*/ Effect.fnUntraced(function* (
   stage: Stage,
   date: DateFields,
   { id, source, reading, owned }: PickedFile,
@@ -135,7 +135,7 @@ const stagePickedEffect = Effect.fnUntraced(function* (
 });
 
 /** A photo asked for again, from the original the device or this page still has. */
-const stageAgainEffect = Effect.fnUntraced(function* (
+const stageAgainEffect = /*#__PURE__*/ Effect.fnUntraced(function* (
   stage: Stage,
   date: DateFields,
   id: string,
@@ -198,7 +198,7 @@ const stageAgainEffect = Effect.fnUntraced(function* (
  * An original whose place the device had not taken gets it here, in the same transaction, so none is let go or left with
  * nothing to say it. False when the original was done with meanwhile.
  */
-const failReductionEffect = Effect.fnUntraced(function* (
+const failReductionEffect = /*#__PURE__*/ Effect.fnUntraced(function* (
   stage: Stage,
   row: PhotoIntakeRow,
   why: PhotoSlotFailure,
@@ -329,7 +329,7 @@ const markLostSlot = (store: NabomDb, id: string) =>
  * was never filled, held by no pick, is one the app closed on before it kept the file: it says so. Each row is judged
  * under its own lock, so this waits for no reducer.
  */
-const judgePlacesEffect = Effect.fnUntraced(function* (stage: Stage, held: string[]) {
+const judgePlacesEffect = /*#__PURE__*/ Effect.fnUntraced(function* (stage: Stage, held: string[]) {
   const { store, owner } = stage;
   if (!current(stage)) return;
   // a store that does not answer ends this judging, so the ones waiting their turn are made
@@ -356,7 +356,7 @@ const judgePlacesEffect = Effect.fnUntraced(function* (stage: Stage, held: strin
 });
 
 /** Makes the kept originals small: one with no failure; a failed one waits for the person. */
-const resumeEffect = Effect.fnUntraced(function* (
+const resumeEffect = /*#__PURE__*/ Effect.fnUntraced(function* (
   stage: Stage,
   held: string[],
   onLine: PhotoIntakeHooks["onLine"],
@@ -400,7 +400,7 @@ const resumeEffect = Effect.fnUntraced(function* (
   );
 });
 
-const runPick = Effect.fnUntraced(function* (
+const runPick = /*#__PURE__*/ Effect.fnUntraced(function* (
   stage: Stage,
   pick: PhotoPick,
   batch: string,

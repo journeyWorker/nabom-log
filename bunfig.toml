@@ -1,0 +1,5 @@
+# These come from the public registry, whatever the machine's own npm settings say: bun.lock names no other host.
+[install.scopes]
+kantoregion = "https://registry.npmjs.org/"
+monotide = "https://registry.npmjs.org/"
+journeykit = "https://registry.npmjs.org/"

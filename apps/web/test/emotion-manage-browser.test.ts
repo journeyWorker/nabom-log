@@ -102,7 +102,7 @@ describe("record.emotions.16: 감정 관리 is in sight on the choice of the loo
       if (lab === undefined) throw new Error("the lab did not start");
       await lab.fresh();
       const tab = await lab.open(width, height);
-      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 2}-12-31`;
       await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
       await untilTrue(
         tab,
@@ -154,7 +154,7 @@ describe("record.emotions.39: the big face keeps the size of the window without 
     if (lab === undefined) throw new Error("the lab did not start");
     await lab.fresh();
     const tab = await lab.open(411, 980);
-    const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+    const day = `${Number((await todayIn(tab)).slice(0, 4)) - 2}-12-31`;
     await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
     await untilTrue(tab, `document.querySelector("[data-slot=mood-tile]") !== null`);
     await press(tab, m.record_choose());
@@ -190,7 +190,7 @@ describe("record.emotions.41: in a wide and low window the big face stands left 
       if (lab === undefined) throw new Error("the lab did not start");
       await lab.fresh();
       const tab = await lab.open(width, height);
-      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 1}-12-31`;
+      const day = `${Number((await todayIn(tab)).slice(0, 4)) - 2}-12-31`;
       await tab.goto(`${await tab.evaluate<string>("location.origin")}/day/${day}/review`);
       await untilTrue(tab, `document.querySelectorAll("${PAGE} [role=radio]").length >= 14`);
       const seen = await tab.evaluate<{

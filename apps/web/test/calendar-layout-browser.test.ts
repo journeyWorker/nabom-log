@@ -556,10 +556,12 @@ describe("app.calendar.31: a calendar that is chosen from has the head of the ta
 });
 
 describe("app.calendar.32: the name of another year is one line", () => {
+  const nextYear = Number(NOW.slice(0, 4)) + 1;
+  const otherMonth = `${nextYear}-07`;
   for (const width of [390, 360] as const) {
-    test(`app.calendar.32: at ${width}px the head of 2027년 7월 is one line and everything in it is inside the window`, async () => {
+    test(`app.calendar.32: at ${width}px the head of ${nextYear}년 7월 is one line and everything in it is inside the window`, async () => {
       if (lab === undefined) throw new Error("the lab did not start");
-      const tab = await lab.openCalendar(width, 740, "2027-07");
+      const tab = await lab.openCalendar(width, 740, otherMonth);
       const seen = await tab.evaluate<{
         lines: number;
         outside: ReadonlyArray<string>;

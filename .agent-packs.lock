@@ -1,7 +1,7 @@
 {
   "schema": "agent-packs-lock/1",
-  "writer": "forca 0.160.69",
-  "declaration": "sha256:e4bcb9d362be3916268b7a7fc9948ce44ea9021bdb9cda39c841da6fa09c0d41",
+  "writer": "forca 0.160.149",
+  "declaration": "sha256:c14a02bdfce7b2317234fcfa1de7552782004981ca2ae4e54b68e75e85f756e4",
   "harnesses": [],
   "packs": {
     "cli-design": {
@@ -49,14 +49,14 @@
       "skill": "stack-standard"
     },
     "writing": {
-      "version": "1.2.0",
-      "artifact": "@kantoregion/pack-writing@1.2.0",
-      "integrity": "sha512-cM6Y6n/wOktsHIdRLZT8kUja+D0xwhUV4PEzP0SFK39qeqP5jkgk6UcmK+lUix8NNUCw/esvJ2VaKrw0IFvmgw==",
+      "version": "3.1.3",
+      "artifact": "@kantoregion/pack-writing@3.1.3",
+      "integrity": "sha512-G5wc0kXpZ5k5fmx5ChdrwrXT7mO/jaAYg5pM/Nqd0/pB4w5E6gjia9mvvKR32J+xwbHAjJuXUIidIwC5E37kMA==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "ab9324746fed602395f5530aacbfcd619417dd7d"
+        "commit": "9eefc5fb3674c915251757cac7d46f06025cbe4e"
       },
-      "content": "682098307e1f64cda8a84073fa2a040975d867e6fd1396f872dba8e28e4a000a",
+      "content": "f21ad858fe263c97ceada94306289ddada3b05c8c2f147f69e40cbd4f5339ee1",
       "skill": "writing-standard"
     }
   },

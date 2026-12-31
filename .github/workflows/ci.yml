@@ -7,10 +7,10 @@
 # puts nothing on main without it and `atip` (GitHub itself does not require them yet: issue 149).
 # The real-Chrome tests are split the same way over the jobs of `e2e-tests`, which `e2e` holds.
 #
-# No pack: the team's `pack-effect-ts` lives on a private registry that a GitHub-hosted runner cannot reach, so the
-# same rules run as our own code: layers in .dependency-cruiser.cjs, the Effect and structure rules in
-# tools/arch-check (docs/agents/architecture-backend.md). Nothing here needs a secret or a private package, and nothing
-# deploys: the dev Worker is deployed by hand with the `cf` CLI.
+# The Effect and structure rules run as our own code: layers in .dependency-cruiser.cjs, the rest in tools/arch-check
+# (docs/agents/architecture-backend.md). Of the packs, `writing` runs here, by a public action that carries its files.
+# Nothing here needs a secret or a private package, and nothing deploys: the dev Worker is deployed by hand with the
+# `cf` CLI.
 #
 # `bun run test` leaves out tools/test/real-tree.test.ts: that file runs `bun run check` on a copy of the checkout
 # (scenario app.checks.01), which this workflow runs as a step of its own.
@@ -111,6 +111,12 @@ jobs:
         run: bun audit --audit-level=high
       - if: matrix.shard == 1
         run: bun run check
+      # The prose of the documents. The action carries the check's own files, so it needs no registry and no token.
+      - name: Check the documents' prose
+        if: matrix.shard == 1
+        uses: monotide-haus/ci/actions/pack-check@de62eaf7a996311aaaf36ac953b7e3f88a8be173 # v1.13.0
+        with:
+          pack: writing
       # Each job writes the list it split and its junit. A failure is annotated and written into the job's summary the
       # moment it happens (tools/ci-failures.ts, in place of vitest's `github-actions` reporter, which speaks when the
       # whole run is over), and the step ends before the job's limit: a run out of time is then a failed job that still

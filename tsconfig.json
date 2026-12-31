@@ -43,8 +43,7 @@
           "experimentalApiUsage": "warning",
           // Schema.Number admits NaN and ±Infinity, which no stored or wire number may be: Schema.Finite (or Int)
           "schemaNumber": "error",
-          // a value already typed as the schema's Encoded side is decoded with the typed decoder (decodeEffect…);
-          // tests decode fixtures as untyped input on purpose and are exempt (override below)
+          // a value already typed as the schema's Encoded side is decoded with the typed decoder (decodeEffect…)
           "preferTypedSchemaDecoder": "error",
           // every flagged class is a Schema.TaggedError: nominal by its unique literal _tag (check:arch tagged-error-tags)
           "schemaClassMissingBrand": "off"
@@ -73,21 +72,6 @@
                 "nodeBuiltinImport": "error",
                 "globalJson": "error",
                 "globalJsonInEffect": "error"
-              }
-            }
-          },
-          {
-            "include": [
-              "apps/*/src/main.ts",
-              "apps/*/src/app-layer.ts",
-              "**/test/**/*.ts",
-              "tools/**/*.ts"
-            ],
-            "options": {
-              "diagnosticSeverity": {
-                "strictEffectProvide": "off",
-                "multipleEffectProvide": "off",
-                "preferTypedSchemaDecoder": "off"
               }
             }
           }

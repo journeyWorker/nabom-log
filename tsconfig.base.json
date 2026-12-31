@@ -90,17 +90,6 @@
                 "globalJsonInEffect": "error"
               }
             }
-          },
-          {
-            // composition roots and tests provide layers by hand
-            "include": ["apps/*/src/main.ts", "apps/*/src/**/app-layer.ts", "**/test/**/*.ts"],
-            "options": {
-              "diagnosticSeverity": {
-                "strictEffectProvide": "off",
-                "multipleEffectProvide": "off",
-                "preferTypedSchemaDecoder": "off"
-              }
-            }
           }
         ]
       }

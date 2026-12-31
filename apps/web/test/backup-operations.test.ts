@@ -46,7 +46,7 @@ describe("the data operations of the web are the contract's", () => {
       expect(write.path(input as never)).toBe(path);
       const wire: object = JSON.parse(JSON.stringify(write.body?.(input as never) ?? {}));
       const sent = { ...wire, id: input.id };
-      const decoded = Schema.decodeUnknownResult(spec?.spec.input ?? Schema.Never)(sent, {
+      const decoded = Schema.decodeResult(spec?.spec.input ?? Schema.Never)(sent, {
         onExcessProperty: "error",
       });
       expect(Result.isSuccess(decoded)).toBe(true);

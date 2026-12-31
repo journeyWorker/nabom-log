@@ -37,4 +37,6 @@ interface 모드의 verdict는 "interface checks passed"이고 "L2를 충족했�
 | `occurrence … <SERIES_ID> <DAY>` | `occurrence … <ID> <DAY>` (ID는 반복의 id) |
 | `emotion delete --today DAY` | 없다. 오늘은 nabom이 넣는다 |
 | `schema plan-item move` | `schema plan-item.move`, 찾기는 `schema --search` |
+| `list --sort JSON` | `list --sort PATHS`. 쉼표로 나열하고 내림차순은 `-field`다. `-`로 시작하면 `--sort=-on,name`처럼 붙여 쓴다 |
+| `list --include RELATION` | `list --include JSON`, 예: `--include '{"moods":{}}'` |
 | 펼칠 관계가 없는 collection의 `list --include` | 없다 |

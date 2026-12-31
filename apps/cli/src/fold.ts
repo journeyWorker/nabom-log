@@ -334,7 +334,7 @@ export const foldInput = (operation: ContractOperation, routePath: string): Fold
           if (value !== undefined) body[name] = value;
           else if (typeof given["on"] === "string") body[name] = { kind: "date", on: given["on"] };
           else if (given["someday"] === true) body[name] = { kind: "someday" };
-        } else if (value !== undefined && value !== false) body[name] = value;
+        } else if (value !== undefined) body[name] = value;
       }
       if (made.today !== undefined) body["today"] = made.today;
       return { path, body };

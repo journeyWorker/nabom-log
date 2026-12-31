@@ -2,7 +2,7 @@ import { DEFAULT_DAY_START, DEFAULT_ZONE, dayOf } from "@nabom/domain";
 import { Clock, Effect, Random } from "effect";
 import { TodayRequired } from "./failures.ts";
 
-/** A UUIDv7 in its lowercase 36-character form: version 7, variant 10xx. The form of `--operation` and of every id. */
+/** A UUIDv7 in its lowercase 36-character form: version 7, variant 10xx. The form of `--idempotency-key` and of every id. */
 export const UUID_V7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 
 /** A day as the commands take it: `YYYY-MM-DD`. The server judges that it is a day that exists. */

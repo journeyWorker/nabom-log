@@ -144,10 +144,21 @@ module.exports = {
     {
       name: "only-edges-import-transport",
       comment:
-        "effect's HTTP, HTTP API and AI (MCP) modules are the edges' transport: only apps/api/src/edge-* imports them.",
+        "effect's HTTP module is the edges' transport: only apps/api/src/edge-* and the CLI's HTTP boundary (apps/cli/src/client.ts, apps/cli/src/main.ts) import it.",
+      severity: "error",
+      from: {
+        path: "^(packages|apps)/",
+        pathNot: "^(apps/api/src/edge-[a-z0-9-]+(/|\\.ts$)|apps/cli/src/(client|main)\\.ts$)",
+      },
+      to: { path: effectEngine("http") },
+    },
+    {
+      name: "only-edges-import-transport",
+      comment:
+        "effect's HTTP API and AI (MCP) modules are the server edges' transport: only apps/api/src/edge-* imports them.",
       severity: "error",
       from: { path: "^(packages|apps)/", pathNot: "^apps/api/src/edge-[a-z0-9-]+(/|\\.ts$)" },
-      to: { path: effectEngine("http|http-api|ai") },
+      to: { path: effectEngine("http-api|ai") },
     },
     {
       name: "drizzle-only-in-sql",

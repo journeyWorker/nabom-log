@@ -12,14 +12,13 @@ import { jsonArgument } from "@monotide/atip/effect";
 import { type ContractOperation, isRecord } from "@nabom/contract";
 import { Effect, Ref, Result, Schema } from "effect";
 import { Base64Url } from "effect/encoding";
-import type { HttpClient } from "effect/http";
-import { Api, call, MadeKey } from "./client.ts";
+import { call, type ClientRequirements, MadeKey } from "./client.ts";
 import { rowOfFailure, rowOf, ServerUnavailable, TodayRequired } from "./failures.ts";
 import { foldInput } from "./fold.ts";
 import { DAY, todayHere, UUID_V7, uuidV7 } from "./ids.ts";
 
 /** What the commands need: the server, its transport, and where a made key is told. */
-export type Requires = Api | HttpClient.HttpClient | MadeKey;
+export type Requires = ClientRequirements;
 
 /** The standard verbs of atip: a command of another verb says what it acts on. */
 const STANDARD_VERBS: ReadonlyArray<string> = ["list", "get", "create", "update", "delete"];

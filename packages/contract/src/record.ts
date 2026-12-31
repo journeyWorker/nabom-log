@@ -17,7 +17,7 @@ import { definePort, InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Schema } from "effect";
 import { EmotionConflict, EmotionNotFound, PhotoConflict, PhotoNotFound } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
-import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, KEY_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 /** What a calendar reads of a day: the mood, the line and how long the diary and the memo are. The texts themselves are `days.get`. */
 export { DaySummary };
@@ -101,7 +101,7 @@ const read = {
 } as const;
 
 const dayErrors = [
-  ...AUTH_ERRORS,
+  ...WRITE_AUTH_ERRORS,
   ...KEY_ERRORS,
   InputInvalid,
   EmotionNotFound,
@@ -110,7 +110,7 @@ const dayErrors = [
 ] as const;
 
 const emotionErrors = [
-  ...AUTH_ERRORS,
+  ...WRITE_AUTH_ERRORS,
   ...KEY_ERRORS,
   EmotionNotFound,
   EmotionConflict,
@@ -118,7 +118,7 @@ const emotionErrors = [
 ] as const;
 
 const photoErrors = [
-  ...AUTH_ERRORS,
+  ...WRITE_AUTH_ERRORS,
   ...KEY_ERRORS,
   PhotoNotFound,
   PhotoConflict,

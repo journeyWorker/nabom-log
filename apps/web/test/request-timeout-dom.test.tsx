@@ -7,7 +7,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 // before the store: dexie reads the page's IndexedDB when it is first imported, and the support puts a fake one in the page
 import { emptyDevice, rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
-import { daysGet, NetworkError } from "~/shared/api/index.ts";
+import { daysGet, emotionsList, NetworkError } from "~/shared/api/index.ts";
 import { REQUEST_TIMEOUT_MS, UPLOAD_TIMEOUT_MS, call, upload } from "~/shared/api/call.ts";
 import { logoutWaiting, settleLogout, startLogout } from "~/shared/auth/device.ts";
 import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
@@ -136,5 +136,57 @@ describe("app.offline.21: a request that is never answered", () => {
     await until(() => asked.length === 2);
     await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
     expect(await again).toBe(false);
+  });
+});
+
+describe("api read decoding", () => {
+  test("call accepts answers whose loosened length or pattern checks exceed this build's schema, and refuses wrong shapes", async () => {
+    const longName = "가".repeat(20);
+    vi.stubGlobal("fetch", () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            data: {
+              items: [
+                {
+                  id: "emo_01950000-0000-7000-8000-000000000001",
+                  name: longName,
+                  emoji: "😊",
+                  order: 1,
+                  hidden: false,
+                  face: "emoji",
+                },
+              ],
+            },
+            meta: { requestId: "req_test" },
+          }),
+          {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          },
+        ),
+      ),
+    );
+    const decoded = await call(emotionsList, {});
+    expect(decoded.items).toHaveLength(1);
+    expect(decoded.items[0]?.name).toBe(longName);
+
+    vi.stubGlobal("fetch", () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            data: { items: [{ id: "emo_01950000-0000-7000-8000-000000000001" }] },
+            meta: { requestId: "req_test" },
+          }),
+          {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          },
+        ),
+      ),
+    );
+    await expect(call(emotionsList, {})).rejects.toThrow("is not what the contract says");
   });
 });

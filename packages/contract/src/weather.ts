@@ -13,7 +13,7 @@ import { definePort, idSchema, InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Schema } from "effect";
 import { PlanItemNotFound } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
-import { AUTH_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 /**
  * You: the one profile a person has. It holds the city, county or district the weather is read for, and the hour the
@@ -168,7 +168,7 @@ export const WeatherSpec = definePort("weather/Weather", {
             "Choose the city, county or district you live in (the weather is read for it, and an outdoor plan with no place of its own is judged by it) and the hour your day begins at (today changes then; what was written keeps its day). Send one or both",
           input: ProfileChange,
           output: Profile,
-          errors: [...AUTH_ERRORS, InputInvalid, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, InputInvalid, StoreFailed],
           examples: [],
         },
       },
@@ -192,7 +192,7 @@ export const WeatherSpec = definePort("weather/Weather", {
             "Let a device take notifications: the browser's address and keys; the same address is one line and gives its keys again",
           input: NewPushSubscription,
           output: PushSubscription,
-          errors: [...AUTH_ERRORS, InputInvalid, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, InputInvalid, StoreFailed],
           examples: [],
         },
         delete: {
@@ -201,7 +201,7 @@ export const WeatherSpec = definePort("weather/Weather", {
           summary: "Stop notifications to a device",
           input: PushSubscriptionRef,
           output: PushSubscriptionRef,
-          errors: [...AUTH_ERRORS, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, StoreFailed],
           examples: [],
         },
       },
@@ -227,7 +227,7 @@ export const WeatherSpec = definePort("weather/Weather", {
             "Leave the plan where it is: its line does not come back and no notification is sent for it as it is now; a new day or time asks again",
           input: RainNoticeRef,
           output: RainNotice,
-          errors: [...AUTH_ERRORS, InputInvalid, PlanItemNotFound, StoreFailed],
+          errors: [...WRITE_AUTH_ERRORS, InputInvalid, PlanItemNotFound, StoreFailed],
           examples: [],
         },
       },

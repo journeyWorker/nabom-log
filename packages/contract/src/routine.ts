@@ -21,7 +21,7 @@ import {
   StickerNotFound,
 } from "./errors.ts";
 import { QueryInvalid } from "./failures.ts";
-import { AUTH_ERRORS, KEY_ERRORS } from "./operation-errors.ts";
+import { AUTH_ERRORS, KEY_ERRORS, WRITE_AUTH_ERRORS } from "./operation-errors.ts";
 
 /** A routine as the screens read it, with the weekday history that keeps a past day's occurrences from changing. */
 export const Routine = RoutineState;
@@ -117,7 +117,7 @@ const read = {
 } as const;
 
 const routineWrite = [
-  ...AUTH_ERRORS,
+  ...WRITE_AUTH_ERRORS,
   ...KEY_ERRORS,
   RoutineNotFound,
   RoutineConflict,

@@ -9,6 +9,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import type * as ImageModule from "~/shared/lib/image/index.ts";
 import { screen, useApp, waitFor, within } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { rowsInTable } from "./support/device-store.ts";
 import { eraseFromSheet, sheet, sheetGone } from "./support/photo-pick.ts";
 import {
@@ -53,8 +54,7 @@ beforeEach(() => {
 test("record.photo.21 record.photo.22 record.photo-status.40: every picked file is read in the picking event, and one the device cannot keep does not stop the others and goes into its own place on a second try", async () => {
   await startDiary();
   takeUploads();
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const add = IDBObjectStore.prototype.add;
+  const add = methodOf(IDBObjectStore.prototype, "add");
   const full = vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,
     ...asked
@@ -210,8 +210,7 @@ test("record.photo.25 record.photo-status.10: only 지우기 with its question a
 
 /** The device takes nothing new into `tables` from here on, as a full one. */
 const refuseNew = (tables: ReadonlyArray<string>) => {
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const add = IDBObjectStore.prototype.add;
+  const add = methodOf(IDBObjectStore.prototype, "add");
   return vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,
     ...asked

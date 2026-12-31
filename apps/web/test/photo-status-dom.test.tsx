@@ -23,6 +23,7 @@ import {
   waitFor,
   within,
 } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { rowsInTable } from "./support/device-store.ts";
 import { eraseFromSheet, photoIdIn, sheet, sheetGone } from "./support/photo-pick.ts";
 import {
@@ -277,8 +278,7 @@ test("record.photo-status.08 record.photo-status.12 record.photo-status.21 recor
   await user.click(within(open).getByText(m.record_photo_first()));
   await waitFor(() => expect(open.textContent).toContain(m.record_photo_why_format()));
 
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const remove = IDBObjectStore.prototype.delete;
+  const remove = methodOf(IDBObjectStore.prototype, "delete");
   const full = vi.spyOn(IDBObjectStore.prototype, "delete").mockImplementation(function (
     this: IDBObjectStore,
     ...asked

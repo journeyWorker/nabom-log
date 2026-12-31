@@ -23,6 +23,7 @@ import {
 } from "./dom.tsx";
 import { rowsInTable, SEED_OWNER } from "./device-store.ts";
 import { installLocks, removeLocks } from "./locks.ts";
+import { methodOf } from "./method-of.ts";
 import { chooseOther, chooser, photoIdIn, sheet } from "./photo-pick.ts";
 import { jpeg } from "./photos.ts";
 import { toReviewStep } from "./review.ts";
@@ -93,8 +94,7 @@ export const readsLanded = async (): Promise<void> => {
 
 /** The device cannot read the files tagged in `tags` (the picker lost them), or, with `never`, does not finish reading them. */
 export const refuseReads = (tags: ReadonlyArray<string>, never = false) => {
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the active FileReader as receiver.
-  const read = FileReader.prototype.readAsArrayBuffer;
+  const read = methodOf(FileReader.prototype, "readAsArrayBuffer");
   return vi.spyOn(FileReader.prototype, "readAsArrayBuffer").mockImplementation(function (
     this: FileReader,
     file,

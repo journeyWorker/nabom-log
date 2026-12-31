@@ -31,6 +31,7 @@ import {
   waitingWrites,
   within,
 } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import { cellSays, diary, openSheet, retryAll } from "./support/photo-order.ts";
 import { rowsInTable } from "./support/device-store.ts";
 import {
@@ -97,8 +98,7 @@ test("app.review.22: a photo that went wrong on the way says why, in words, and 
 });
 
 function refusePickedRead(target: File, refused: () => boolean = () => true) {
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the active FileReader as receiver.
-  const read = FileReader.prototype.readAsArrayBuffer;
+  const read = methodOf(FileReader.prototype, "readAsArrayBuffer");
   return vi.spyOn(FileReader.prototype, "readAsArrayBuffer").mockImplementation(function (
     this: FileReader,
     file,

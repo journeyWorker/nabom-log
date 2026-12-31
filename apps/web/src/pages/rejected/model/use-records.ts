@@ -1,7 +1,7 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { FeedbackKind } from "@nabom/domain";
 import { Option, Schema } from "effect";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useReducer, useRef, useState } from "react";
 import { DAILY_LIMIT_CODE } from "~/shared/api/index.ts";
 import { useViewer } from "~/shared/auth/index.ts";
 import { m } from "~/shared/i18n/index.ts";
@@ -181,6 +181,12 @@ interface Acted {
   readonly replaced: ReadonlySet<string>;
 }
 
+/** The list of one person, as it is held while it is open. */
+interface Kept extends Acted {
+  readonly owner: string | undefined;
+  lines: Lines | undefined;
+}
+
 /**
  * The lines as the list holds them, one for each photo: its line stays in the part and the place where the list first
  * showed it, whatever the sending does (it goes up, the server refuses it, another picture takes its place), until the
@@ -248,16 +254,18 @@ export const useRecords = () => {
   const lists = useRecordLists(owner, attempt);
   const today = useToday();
   /* what the list holds of the photos' lines, and what the person did to them: all of one person's, and let go with them */
-  const kept = useRef<{
-    readonly owner: string | undefined;
-    lines: Lines | undefined;
-    readonly erased: Set<string>;
-    readonly replaced: Set<string>;
-  }>(undefined);
+  const kept = useRef<Kept>(undefined);
   if (kept.current === undefined || kept.current.owner !== owner)
     kept.current = { owner, lines: undefined, erased: new Set(), replaced: new Set() };
   const held = kept.current;
-  const [edited, setEdited] = useState(0);
+  const [, redraw] = useReducer((count: number) => count + 1, 0);
+  /* a line is told what the person did with it: what is held is another object then, so the lines are made again */
+  const edit = (change: (now: Kept) => Partial<Kept>): void => {
+    const now = kept.current;
+    if (now === undefined || now.owner !== owner) return;
+    kept.current = { ...now, ...change(now) };
+    redraw();
+  };
 
   const views = useMemo(() => {
     if (lists.status !== "ready") return undefined;
@@ -284,8 +292,7 @@ export const useRecords = () => {
     if (views === undefined) return undefined;
     held.lines = linesOver(held.lines, views, held);
     return held.lines;
-    // `edited`: a line was told what the person did with it
-  }, [views, held, edited]);
+  }, [views, held]);
 
   return {
     status: lists.status,
@@ -293,21 +300,23 @@ export const useRecords = () => {
     refused: lines?.refused ?? [],
     /** The person erases the photo `id`: its line folds once the device has let it go. */
     erasing: (id: string) => {
-      held.erased.add(id);
-      setEdited((count) => count + 1);
+      edit(({ erased }) => ({ erased: new Set(erased).add(id) }));
     },
     /** `to` stands where the photo `from` stood: so does its line. */
     replaced: (from: string, to: string) => {
-      held.replaced.add(from);
       const swap = (part: ReadonlyArray<RecordView>): ReadonlyArray<RecordView> =>
         part
           .filter((view) => view.photo?.id !== to)
           .map((view) =>
             view.photo?.id === from ? { ...view, photo: { ...view.photo, id: to } } : view,
           );
-      if (held.lines !== undefined)
-        held.lines = { waiting: swap(held.lines.waiting), refused: swap(held.lines.refused) };
-      setEdited((count) => count + 1);
+      edit(({ lines: drawn, replaced }) => ({
+        replaced: new Set(replaced).add(from),
+        lines:
+          drawn === undefined
+            ? undefined
+            : { waiting: swap(drawn.waiting), refused: swap(drawn.refused) },
+      }));
     },
     retry: () => setAttempt((count) => count + 1),
     resend: (id: number) => {

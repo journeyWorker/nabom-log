@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import { useDayRecord } from "~/entities/day-record/index.ts";
 import {
   countedOn,
@@ -167,10 +167,10 @@ export function DayPage({
   };
 
   const [askRoom, setAskRoom] = useAskRoom();
-  const { openBand } = scroll;
+  /* once, as something is taken in hand */
+  const openForIt = useEffectEvent((): void => scroll.openBand());
   useLayoutEffect(() => {
-    if (placing.coming) openBand();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once, as something is taken in hand
+    if (placing.coming) openForIt();
   }, [placing.coming]);
   const doors = useDayDoors({ date, replaces: selected !== undefined, onOpenEntry });
 

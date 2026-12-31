@@ -9,6 +9,7 @@ import type { PhotoReplaced } from "~/shared/outbox/index.ts";
 import type { NabomDb, PhotoSlotRow } from "~/shared/outbox/db.ts";
 import { newId } from "~/shared/lib/ids.ts";
 import { serverIs, useApp } from "./support/dom.tsx";
+import { methodOf } from "./support/method-of.ts";
 import {
   attachRow,
   launch,
@@ -115,8 +116,7 @@ const line = async (store: NabomDb): Promise<ReadonlyArray<string>> => {
 
 /** The device takes nothing new into `table`, as a full one. */
 const refuseNew = (table: string) => {
-  // oxlint-disable-next-line typescript/unbound-method -- Called with the store as receiver.
-  const add = IDBObjectStore.prototype.add;
+  const add = methodOf(IDBObjectStore.prototype, "add");
   const full = vi.spyOn(IDBObjectStore.prototype, "add").mockImplementation(function (
     this: IDBObjectStore,
     ...asked
@@ -211,8 +211,7 @@ describe("record.photo-status.36: the old photo went up, or another window took 
     const { erasePhoto } = await import("~/shared/outbox/photo-erase.ts");
     const reads = vi.spyOn(FileReader.prototype, "readAsArrayBuffer");
     onTestFinished(() => reads.mockRestore());
-    // oxlint-disable-next-line typescript/unbound-method -- Called with the active FileReader as receiver.
-    const read = Blob.prototype.arrayBuffer;
+    const read = methodOf(Blob.prototype, "arrayBuffer");
     reads.mockImplementation(function (this: FileReader, file) {
       void erasePhoto(OWNER, pressed, WITHIN)
         .then(() => read.call(file))

@@ -1,27 +1,23 @@
 /**
- * The operations of the contract the web sends, by name. The inputs are the contract's own types (`import type`: no
- * Schema runtime comes with them); the path and the body follow its routes (ADR 0003). The outbox stores a name and an
- * input and finds the operation in {@link WRITE_OPERATIONS}.
+ * The operations of the contract the web sends, by name. The inputs are the contract's own types; what a read answers is
+ * checked with the contract's output Schema; the path and the body follow its routes (ADR 0003). The outbox stores a
+ * name and an input and finds the operation in {@link WRITE_OPERATIONS}.
  */
+import { FeedbackReport, Invite, ListOrder, Occurrence, PlanItem, Whoami } from "@nabom/contract";
 import type {
   AttachPlanItem,
   CompleteOccurrence,
   CompletePlanItem,
   EndPlanSeries,
   ExpandInput,
-  FeedbackReport,
-  Invite,
   InviteRef,
-  ListOrder,
   MoveOccurrence,
   MovePlanItem,
   NewFeedbackReport,
   NewInvite,
   NewPlanItem,
   NewPlanSeries,
-  Occurrence,
   OccurrenceRef,
-  PlanItem,
   PlanItemChange,
   PlanItemRef,
   RecordOccurrenceTime,
@@ -30,27 +26,38 @@ import type {
   RepeatPlanItem,
   RevertMove,
   RevertOccurrenceMove,
-  Whoami,
 } from "@nabom/contract";
-import { read, write, type ListInput, type Page, type WriteOperation } from "./operation.ts";
+import {
+  asText,
+  pageOf,
+  read,
+  write,
+  type ListInput,
+  type Members,
+  type Page,
+  type WriteOperation,
+} from "./operation.ts";
 import { RECORD_WRITES } from "./operations-record.ts";
 import { ROUTINE_WRITES } from "./operations-routine.ts";
 
-const item = (input: { readonly id: string }): string => `/v1/plan-items/${input.id}`;
-const occurrence = (input: { readonly seriesId: string; readonly date: string }): string =>
-  `/v1/plan-series/${input.seriesId}/occurrences/${input.date}`;
+const item = (input: Members<{ readonly id: string }>): string =>
+  `/v1/plan-items/${asText(input.id)}`;
+const occurrence = (input: Members<{ readonly seriesId: string; readonly date: string }>): string =>
+  `/v1/plan-series/${asText(input.seriesId)}/occurrences/${asText(input.date)}`;
 
-export const whoami = read<void, Whoami>("whoami", "GET", () => "/v1/whoami");
+export const whoami = read<void, Whoami>("whoami", "GET", () => "/v1/whoami", Whoami);
 
 export const planItemsList = read<ListInput, Page<PlanItem>>(
   "plan-items.list",
   "QUERY",
   () => "/v1/plan-items",
+  pageOf(PlanItem),
 );
 export const planSeriesExpand = read<ExpandInput, Page<Occurrence>>(
   "plan-series.expand",
   "QUERY",
   () => "/v1/plan-series/expand",
+  pageOf(Occurrence),
   ({ from, to }) => ({ from, to }),
 );
 /** The orders a person gave the lists of the schedule (D100), by the list's name (`list-order.ts` of the plan items). */
@@ -58,17 +65,20 @@ export const listOrdersList = read<ListInput, Page<ListOrder>>(
   "list-orders.list",
   "QUERY",
   () => "/v1/list-orders",
+  pageOf(ListOrder),
 );
 export const invitesList = read<ListInput, Page<Invite>>(
   "invites.list",
   "GET",
   () => "/v1/invites",
+  pageOf(Invite),
 );
 
 export const feedbackReportsList = read<ListInput, Page<FeedbackReport>>(
   "feedback-reports.list",
   "GET",
   () => "/v1/feedback-reports",
+  pageOf(FeedbackReport),
 );
 
 const planItemsCreate = write<NewPlanItem>(
@@ -149,7 +159,7 @@ const planSeriesCreate = write<NewPlanSeries>(
 const planSeriesDelete = write<EndPlanSeries>(
   "plan-series.delete",
   "DELETE",
-  (i) => `/v1/plan-series/${i.id}`,
+  (i) => `/v1/plan-series/${asText(i.id)}`,
   ({ today }) => ({ today }),
 );
 
@@ -207,10 +217,13 @@ const listOrdersReorder = write<ReorderList>(
   () => "/v1/list-orders/reorder",
   (i) => i,
 );
-const invitesDelete = write<InviteRef>("invites.delete", "DELETE", (i) => `/v1/invites/${i.id}`);
+const invitesDelete = write<InviteRef>(
+  "invites.delete",
+  "DELETE",
+  (i) => `/v1/invites/${asText(i.id)}`,
+);
 
-/** Every write operation by name: the outbox stores a name and an input and finds the operation here. */
-export const WRITE_OPERATIONS = {
+const WRITES = {
   "plan-items.create": planItemsCreate,
   "plan-items.update": planItemsUpdate,
   "plan-items.delete": planItemsDelete,
@@ -238,6 +251,20 @@ export const WRITE_OPERATIONS = {
   ...RECORD_WRITES,
 } as const;
 
-export type WriteName = keyof typeof WRITE_OPERATIONS;
+export type WriteName = keyof typeof WRITES;
 export type WriteInput<Name extends WriteName> =
-  (typeof WRITE_OPERATIONS)[Name] extends WriteOperation<infer In> ? In : never;
+  (typeof WRITES)[Name] extends WriteOperation<infer In> ? In : never;
+
+/**
+ * Every write operation by name: the outbox stores a name and an input and finds the operation here. Typed by name, so
+ * the operation of `Name` is known to take the input of `Name`.
+ */
+export const WRITE_OPERATIONS: {
+  readonly [Name in WriteName]: WriteOperation<WriteInput<Name>>;
+} = WRITES;
+
+const isWriteName = (name: string): name is WriteName => Object.hasOwn(WRITES, name);
+
+/** The operation a kept row names, to send what the row holds; none for a name this build does not know. */
+export const operationOf = (name: string): WriteOperation<object> | undefined =>
+  isWriteName(name) ? WRITE_OPERATIONS[name] : undefined;

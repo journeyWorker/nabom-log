@@ -60,7 +60,7 @@ export const resendRejected = async (owner: string, id: number): Promise<boolean
         input: refused.input,
         createdAt: Date.now(),
       };
-      const seq = (await store.outbox.add(row)) as number;
+      const seq = await store.outbox.add(row);
       await store.rejected.delete(id);
       await dropRefusedDraft(store, refused);
       return { refused, row: { ...row, seq } };

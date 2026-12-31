@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 import { openStoreOf } from "./db.ts";
 import { photoBlob } from "./photos.ts";
 
@@ -21,10 +22,12 @@ export const usePendingPhotoUrl = (
     if (!wanted || owner === undefined) return undefined;
     let made: string | undefined;
     let gone = false;
-    // failure-policy: a store that does not answer, or a photo that has gone up meanwhile, leaves the tile as a place held for it
-    void openStoreOf(owner)
-      ?.photos.get(id)
-      .then((row) => {
+    /* a store that does not answer leaves the tile as a place held for the photo */
+    const show = async (): Promise<void> => {
+      try {
+        const store = openStoreOf(owner);
+        if (store === undefined) return;
+        const row = await store.photos.get(id);
         if (gone) return;
         if (row === undefined) {
           setUrl(null);
@@ -32,8 +35,11 @@ export const usePendingPhotoUrl = (
         }
         made = URL.createObjectURL(photoBlob(row[file]));
         setUrl(made);
-      })
-      .catch(() => undefined);
+      } catch (error) {
+        reportHandled("photo-file", error, STORE_GONE);
+      }
+    };
+    void show();
     return () => {
       gone = true;
       if (made !== undefined) URL.revokeObjectURL(made);

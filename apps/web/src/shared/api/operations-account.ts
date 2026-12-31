@@ -8,8 +8,14 @@
  * sent later (the outbox would hold its input, and an answer nobody saw would be a token nobody can use). With no
  * connection neither can begin, and the screen says so. They are sent with `send`, which carries the `Idempotency-Key`.
  */
-import type { AccessToken, IssuedToken, NewToken, TokenMode, TokenRef } from "@nabom/contract";
-import { read, write, type ListInput, type Page } from "./operation.ts";
+import {
+  AccessToken,
+  type IssuedToken,
+  type NewToken,
+  type TokenMode,
+  type TokenRef,
+} from "@nabom/contract";
+import { asText, pageOf, read, write, type ListInput, type Page } from "./operation.ts";
 
 export type { AccessToken, IssuedToken, NewToken, TokenMode, TokenRef };
 
@@ -17,6 +23,7 @@ export const tokensList = read<ListInput, Page<AccessToken>>(
   "tokens.list",
   "GET",
   () => "/v1/tokens",
+  pageOf(AccessToken),
 );
 
 export const tokensCreate = write<NewToken>(
@@ -29,5 +36,5 @@ export const tokensCreate = write<NewToken>(
 export const tokensDelete = write<TokenRef>(
   "tokens.delete",
   "DELETE",
-  (input) => `/v1/tokens/${input.id}`,
+  (input) => `/v1/tokens/${asText(input.id)}`,
 );

@@ -93,8 +93,8 @@ const envelopeOf = async (response: Response): Promise<Envelope> => {
   let body: unknown;
   try {
     body = await response.json();
-  } catch {
-    throw new NetworkError();
+  } catch (cause) {
+    throw new NetworkError({ cause });
   }
   if (!isEnvelope(body)) throw new NetworkError();
   return body;

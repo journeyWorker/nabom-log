@@ -1,4 +1,4 @@
-import type { NabomDb, OutboxRow } from "./db.ts";
+import type { NabomDb, OutboxRow, StoredOutboxRow } from "./db.ts";
 import { lineIdOf } from "./photo-line.ts";
 import { turnOf } from "./photo-progress.ts";
 
@@ -12,7 +12,7 @@ export const nextOnLine = async (
   store: NabomDb,
   owner: string,
   after: number | undefined,
-): Promise<ReadonlyArray<OutboxRow>> => {
+): Promise<ReadonlyArray<StoredOutboxRow>> => {
   const line =
     after === undefined
       ? store.outbox.where("owner").equals(owner)

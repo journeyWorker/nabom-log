@@ -11,6 +11,7 @@
  * again by itself waits for it, and what was typed is not cut by the reload (D82, code review 2026.12.04-1 arch-041-02).
  */
 import { Result, Schema } from "effect";
+import { reportHandled, STORE_GONE } from "../telemetry/index.ts";
 
 /** The device's rows of a draft: its text, under an owner and a key. */
 export interface DraftStore {
@@ -96,7 +97,8 @@ export const createPageDraftKeeper = <T extends DraftFields>({
       let row: { readonly text: string } | undefined;
       try {
         row = await store.load(owner, key);
-      } catch {
+      } catch (error) {
+        reportHandled("page-draft", error, STORE_GONE);
         return undefined;
       }
       if (row === undefined) return undefined;

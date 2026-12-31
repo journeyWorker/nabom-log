@@ -33,6 +33,9 @@ export interface OutboxRow {
   readonly day?: string;
 }
 
+/** A row of the line as the store holds it: `++seq` gives every one its number. */
+export type StoredOutboxRow = OutboxRow & { readonly seq: number };
+
 /** A write the server refused. The app never deletes one; the person does. */
 export interface RejectedRow {
   readonly id?: number;
@@ -46,6 +49,9 @@ export interface RejectedRow {
   readonly message: string;
   readonly createdAt: number;
 }
+
+/** A refused row as the store holds it: `++id` gives every one its number. */
+export type StoredRejectedRow = RejectedRow & { readonly id: number };
 
 export interface CacheRow {
   readonly key: string;
@@ -126,16 +132,6 @@ export interface DraftRow {
   readonly updatedAt: number;
 }
 
-export type NabomDb = Dexie & {
-  outbox: EntityTable<OutboxRow, "seq">;
-  rejected: EntityTable<RejectedRow, "id">;
-  queryCache: EntityTable<CacheRow, "key">;
-  photos: EntityTable<PhotoRow, "id">;
-  photoIntake: EntityTable<PhotoIntakeRow, "id">;
-  photoSlots: EntityTable<PhotoSlotRow, "id">;
-  drafts: Table<DraftRow, [string, string]>;
-};
-
 const PREFIX = "nabom:";
 
 /**
@@ -147,6 +143,17 @@ export const storeNameOf = (owner: string): string => {
   if (owner === "") throw new Error("a store is a person's: the owner is empty");
   return `${PREFIX}${encodeURIComponent(owner)}`;
 };
+
+/** A person's database. Its tables are the stores `connectStore` declares, which Dexie puts on the instance. */
+export class NabomDb extends Dexie {
+  declare outbox: EntityTable<StoredOutboxRow, "seq">;
+  declare rejected: EntityTable<StoredRejectedRow, "id">;
+  declare queryCache: EntityTable<CacheRow, "key">;
+  declare photos: EntityTable<PhotoRow, "id">;
+  declare photoIntake: EntityTable<PhotoIntakeRow, "id">;
+  declare photoSlots: EntityTable<PhotoSlotRow, "id">;
+  declare drafts: Table<DraftRow, [string, string]>;
+}
 
 interface Open {
   readonly owner: string;
@@ -164,7 +171,7 @@ let open: Open | undefined;
  * a window that cannot answer (for example, a frozen window) would keep every connection behind that request waiting.
  */
 export const connectStore = (owner: string): NabomDb => {
-  const store = new Dexie(storeNameOf(owner)) as NabomDb;
+  const store = new NabomDb(storeNameOf(owner));
   store.version(1).stores({
     outbox: "++seq, owner",
     rejected: "++id, owner",

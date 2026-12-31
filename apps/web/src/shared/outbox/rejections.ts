@@ -5,6 +5,7 @@
  * tables decide it once: the section an operation belongs to, and the sentence a code is.
  */
 import type { PlanItemConflictReason } from "@nabom/contract";
+import { Predicate } from "effect";
 import { useMemo } from "react";
 import { m, type Say } from "../i18n/index.ts";
 import type { RejectedRow } from "./db.ts";
@@ -42,9 +43,9 @@ export const sectionOf = (operation: string): Section | undefined => {
 
 /** The day a refused write named, when it names one (a mood, a line, a diary, a memo, a photo put on a day, a sticker). */
 export const dayOf = (row: Pick<RejectedRow, "operation" | "input">): string | undefined => {
-  const input = row.input as Readonly<Record<string, unknown>>;
+  const { input } = row;
   const named = (key: string): string | undefined =>
-    typeof input[key] === "string" ? input[key] : undefined;
+    Predicate.hasProperty(input, key) && typeof input[key] === "string" ? input[key] : undefined;
   switch (row.operation) {
     case "days.mood":
     case "days.clear-mood":

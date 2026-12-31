@@ -9,6 +9,7 @@
  * after the sign-out or the server's 403 took the person's store. Nobody is left to keep it for, and nothing here makes
  * their store again (`openStoreOf` has none for them).
  */
+import { Predicate } from "effect";
 import { openStoreOf, type NabomDb, type OutboxRow } from "./db.ts";
 import { personalKey } from "../auth/personal.ts";
 
@@ -103,8 +104,12 @@ export const textOfWrite = (
   const kind = Object.hasOwn(TEXT_OPERATIONS, row.operation)
     ? TEXT_OPERATIONS[row.operation]
     : undefined;
-  const input = row.input as { readonly id?: unknown; readonly text?: unknown };
-  return kind !== undefined && typeof input.id === "string" && typeof input.text === "string"
+  const { input } = row;
+  return kind !== undefined &&
+    Predicate.hasProperty(input, "id") &&
+    typeof input.id === "string" &&
+    Predicate.hasProperty(input, "text") &&
+    typeof input.text === "string"
     ? { key: textDraftKey(kind, input.id), text: input.text }
     : undefined;
 };

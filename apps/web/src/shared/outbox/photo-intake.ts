@@ -477,7 +477,10 @@ export async function pickPhotoIntake(
       stage,
       date,
       batch,
-      reads.slice(0, lead).map((each, index) => ({ picked: each, old: olds[index] as string })),
+      reads.slice(0, lead).flatMap((each, index) => {
+        const old = olds[index];
+        return old === undefined ? [] : [{ picked: each, old }];
+      }),
       async (each, index) => {
         await placed;
         const behind = added[0] === undefined ? undefined : orderOfPlace(store, owner, added[0]);

@@ -187,11 +187,12 @@ export const createTelemetry = (
   };
 };
 
-export const telemetry: Telemetry = createTelemetry(() =>
-  config?.production === true && config.key !== "" && config.apiHost !== ""
-    ? () => startPostHog(config as TelemetryConfig)
-    : undefined,
-);
+export const telemetry: Telemetry = createTelemetry(() => {
+  const given = config;
+  return given?.production === true && given.key !== "" && given.apiHost !== ""
+    ? () => startPostHog(given)
+    : undefined;
+});
 
 /** Hears the errors nobody caught until PostHog is there to hear them itself: one that keeps the first screen from being drawn is told, and loads PostHog. */
 export const hearUncaught = (): void => {

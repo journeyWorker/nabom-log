@@ -1,4 +1,5 @@
 import { QueryClient, onlineManager, type Query } from "@tanstack/react-query";
+import { Effect } from "effect";
 import {
   daysGet,
   daysList,
@@ -18,6 +19,7 @@ import {
 } from "~/shared/api/index.ts";
 import { rememberReadNames } from "~/shared/outbox/index.ts";
 import { bringReadsBack, keepReadsOnDevice, KEEP_FOR, prepareCache } from "~/shared/auth/index.ts";
+import { nowMillis, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { askBehindJournal, orderReads, touches } from "~/shared/sync/index.ts";
 
 /**
@@ -79,7 +81,7 @@ const KEPT_READS: ReadonlySet<string> = new Set([
 
 /** Whether a read is kept on the device: one of the kinds above, read within the last 30 days (a read whose latest try failed still holds what was read before: that is what a closed app shows). */
 const isKept = (query: Query): boolean =>
-  KEPT_READS.has(String(query.queryKey[0])) && Date.now() - query.state.dataUpdatedAt <= KEEP_FOR;
+  KEPT_READS.has(String(query.queryKey[0])) && nowMillis() - query.state.dataUpdatedAt <= KEEP_FOR;
 
 /* what keeps the reads now: a restore made again (a test opening the app again in one process) stops it first */
 let keeping: { readonly stop: () => void } | undefined;
@@ -92,28 +94,31 @@ let keeping: { readonly stop: () => void } | undefined;
  * A read brought back is as fresh as its age says; who is signed in is asked at every open all the same, and its answer
  * says how far the journal is: the reads behind it are asked again, and only they (`askBehindJournal`).
  */
-export const restoreQueryCache = async (): Promise<void> => {
-  if ((await prepareCache()) === "restore") {
-    await bringReadsBack(queryClient);
-    for (const query of queryClient.getQueryCache().findAll())
-      rememberReadNames(query.queryKey[0], query.state.data);
-    void queryClient.invalidateQueries({ queryKey: [whoami.name], refetchType: "none" });
-    askBehindJournal(queryClient);
-  }
-  keeping?.stop();
-  const kept = keepReadsOnDevice(queryClient, isKept, touches);
-  // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now
-  const saveNow = (): void => void kept.saveNow();
-  const hidden = (): void => {
-    if (document.visibilityState === "hidden") saveNow();
-  };
-  document.addEventListener("visibilitychange", hidden);
-  window.addEventListener("pagehide", saveNow);
-  keeping = {
-    stop: () => {
-      kept.stop();
-      document.removeEventListener("visibilitychange", hidden);
-      window.removeEventListener("pagehide", saveNow);
-    },
-  };
-};
+export const restoreQueryCache = (): Promise<void> =>
+  runBrowser(
+    Effect.gen(function* () {
+      if ((yield* tryPromise(() => prepareCache())) === "restore") {
+        yield* tryPromise(() => bringReadsBack(queryClient));
+        for (const query of queryClient.getQueryCache().findAll())
+          rememberReadNames(query.queryKey[0], query.state.data);
+        void queryClient.invalidateQueries({ queryKey: [whoami.name], refetchType: "none" });
+        askBehindJournal(queryClient);
+      }
+      keeping?.stop();
+      const kept = keepReadsOnDevice(queryClient, isKept, touches);
+      // the app goes to the back or away: the saves wait a second after each other, and a closed app shows the last copy that was saved, so what changed is saved now
+      const saveNow = (): void => void kept.saveNow();
+      const hidden = (): void => {
+        if (document.visibilityState === "hidden") saveNow();
+      };
+      document.addEventListener("visibilitychange", hidden);
+      window.addEventListener("pagehide", saveNow);
+      keeping = {
+        stop: () => {
+          kept.stop();
+          document.removeEventListener("visibilitychange", hidden);
+          window.removeEventListener("pagehide", saveNow);
+        },
+      };
+    }),
+  );

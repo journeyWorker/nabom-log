@@ -33,9 +33,17 @@ packs:
             generator: "apps/web/vite.config.ts"
             reason: "TanStack Router writes the route tree again at every build"
       scopes:
-        entry: ["apps/*/src/main*.ts", "apps/*/src/app-layer*.ts", "apps/*/vite.config.ts"]
+        entry:
+          - "apps/*/src/main*.ts"
+          - "apps/*/src/main*.tsx"
+          - "apps/*/src/app-layer*.ts"
+          - "apps/*/src/**/app-layer*.ts"
+          - "apps/web/src/shared/pwa/adapters/boot-guard.ts"
+          - "apps/web/src/shared/lib/image/reduce.worker.ts"
+          - "apps/*/vite.config.ts"
         backend: ["packages/*/src/**", "apps/{api,cli,track}/src/**"]
-        browser: ["apps/web/**"]
+        browser: ["apps/web/mocks/**", "apps/web/notices/**"]
+        browserEffect: ["apps/web/src/**"]
       layers:
         - name: kernel
           paths: ["packages/kernel/src/**"]

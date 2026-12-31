@@ -78,25 +78,20 @@
         // Braces (`{ts,tsx}`) match nothing in effect-tsgo 0.78.0.
         "overrides": [
           {
-            // apps/web is not in this list yet (#204): its findings are fixed in the step after this one.
             // Effect application/module/package source layers: ambient capabilities and Promise/fetch/JSON/sync-schema APIs use Effect services
             "include": [
               "${configDir}/modules/*/src/**/*.ts",
               "${configDir}/modules/*/src/**/*.tsx",
               "${configDir}/packages/*/src/**/*.ts",
               "${configDir}/packages/*/src/**/*.tsx",
-              "${configDir}/apps/api/src/**/*.ts",
-              "${configDir}/apps/cli/src/**/*.ts",
-              "${configDir}/apps/files/src/**/*.ts",
-              "${configDir}/apps/track/src/**/*.ts",
+              "${configDir}/apps/*/src/**/*.ts",
+              "${configDir}/apps/*/src/**/*.tsx",
               "${configDir}/../../modules/*/src/**/*.ts",
               "${configDir}/../../modules/*/src/**/*.tsx",
               "${configDir}/../../packages/*/src/**/*.ts",
               "${configDir}/../../packages/*/src/**/*.tsx",
-              "${configDir}/../../apps/api/src/**/*.ts",
-              "${configDir}/../../apps/cli/src/**/*.ts",
-              "${configDir}/../../apps/files/src/**/*.ts",
-              "${configDir}/../../apps/track/src/**/*.ts"
+              "${configDir}/../../apps/*/src/**/*.ts",
+              "${configDir}/../../apps/*/src/**/*.tsx"
             ],
             "exclude": [
               "${configDir}/**/main.ts",

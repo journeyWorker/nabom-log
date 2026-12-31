@@ -16,12 +16,19 @@ test("account.qa-run.06 — reports the upstream authentication rejection withou
         mayJoin: () => Promise.resolve(false),
       },
       reportFailure,
+      () => Date.UTC(2026, 10, 25, 2, 10),
     );
     const run = "report-auth";
     const headers = new Headers();
     expect(await qa.reserve(run, ["empty"])).toBe(true);
     const joined = await qa.join(run, "empty", headers);
     expect(joined.status).toBe(201);
+    expect(
+      await fixture.db
+        .prepare("SELECT created_at FROM invites WHERE email = ?")
+        .bind("qa-empty+report-auth@qa.nabom.test")
+        .first(),
+    ).toEqual({ created_at: Date.UTC(2026, 10, 25, 2, 10) });
     const cookie = joined.headers
       .getSetCookie()
       .map((line) => line.split(";")[0])

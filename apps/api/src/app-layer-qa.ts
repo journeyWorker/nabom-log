@@ -48,6 +48,9 @@ const finishInput = z.strictObject({ ready: z.boolean() });
 // failure-policy: malformed JSON is an invalid QA request, before any database writes
 const bodyOf = (request: Request): Promise<unknown> => request.json().catch(() => undefined);
 
+/** What the dev Worker times its log lines with: `main-qa.ts` is no entry of `no-ambient-time`, so it is handed this. */
+export const elapsedMs = (): number => performance.now();
+
 /** The app of the dev Worker: the product's app, the test routes, and the request clock. */
 export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
   const qa = makeQa(
@@ -63,6 +66,7 @@ export const qaWebHandler = (bindings: Bindings, options: Options = {}) => {
       Effect.runSync(
         Effect.logError("dev QA authentication rejected").pipe(Effect.annotateLogs(failure)),
       ),
+    nowMs,
   );
   const web = webHandler(bindings, {
     ...options,

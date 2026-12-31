@@ -50,7 +50,7 @@ oqa의 결정을 그대로 쓴다(ADR 0001 결정 4).
 이어서:
 
 - **port method와 use case는 `Effect.fn("Impl.method")`다.** adapter와 `apps/api`에서 `Port.of({...})`나 `Layer.succeed(Port, {...})`의 method는 맨 화살표 함수가 아니다(`effect-fn-port-methods`).
-- **시간은 `Clock`이다.** `Date.now()`, `new Date()`, `performance.now()`, `setTimeout`, `setInterval`, `Bun.sleep`은 entry에서만, 아니면 `// ambient-time: <이유>` 주석과 함께 쓴다(`no-ambient-time`). domain과 application은 tsgo의 `globalDate`, `globalRandom`, `globalTimers`, `globalConsole`, `globalFetch`, `processEnv`, `nodeBuiltinImport`가 막는다.
+- **시간은 `Clock`이다.** `Date.now()`, `new Date()`, `performance.now()`, `setTimeout`, `setInterval`, `Bun.sleep`은 entry에서만 쓴다(`no-ambient-time`). 그 밖의 코드는 `Clock`을 읽거나 entry가 건넨 시계를 받는다. 주석으로는 통과하지 않는다. domain과 application은 tsgo의 `globalDate`, `globalRandom`, `globalTimers`, `globalConsole`, `globalFetch`, `processEnv`, `nodeBuiltinImport`가 막는다.
 - **Promise와 throw의 경계:** `Effect.tryPromise({ try, catch })`와 tagged error를 쓴다. `Effect.promise`는 쓰지 않는다(`no-effect-promise`). `node:fs`의 `*Sync` 호출은 entry 밖에서 `Effect.try` 안에만 둔다(`no-sync-fs-outside-try`).
 - **JSON은 Schema로 읽는다.** `JSON.parse`는 packages와 apps의 src에서 쓰지 않는다. test와 tools는 써도 된다(`no-json-parse`).
 - **실행은 entry에서만 한다.** `Effect.run*`과 `ManagedRuntime.make`(`effect-run-only-at-entry`), `process.env`와 `Bun.env`(`env-only-at-entry`)는 `apps/*/src/main.ts`와 `app-layer*.ts`에서만 쓴다. 나머지는 `Config`를 읽는다. 웹(`apps/web`)은 제외한다.

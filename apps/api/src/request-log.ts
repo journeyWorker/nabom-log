@@ -111,11 +111,11 @@ const refusedLoginOf = async (request: Request, response: Response) => {
 export const logged = async (
   request: Request,
   serve: (request: Request) => Promise<Response>,
+  now: () => number,
 ): Promise<Response> => {
-  // ambient-time: the wall time one request took is a log field, not a use case's clock
-  const started = performance.now();
+  const started = now();
   const response = await serve(request);
-  const durationMs = Math.round(performance.now() - started);
+  const durationMs = Math.round(now() - started);
   console.log({
     ...requestLineOf(request, response, durationMs),
     ...(await refusedLoginOf(request, response)),

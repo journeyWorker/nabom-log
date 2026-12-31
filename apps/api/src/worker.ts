@@ -97,7 +97,7 @@ export const jobsOf = (web: Web) =>
  * forecast zone list are taken again, and kept as they were when that fails.
  */
 export const scheduledOf =
-  (web: Web) =>
+  (web: Web, now: () => number) =>
   (controller: ScheduledController, _env: Env, ctx: ExecutionContext): void => {
     ctx.waitUntil(
       runCron(
@@ -114,8 +114,7 @@ export const scheduledOf =
           cronFailed: (task, error) => web.cronFailed(task, error),
         },
         controller.scheduledTime,
-        // ambient-time: how long a task took is a log field, not a use case's clock
-        () => performance.now(),
+        now,
         (line) => console.log(line),
       ),
     );

@@ -98,14 +98,18 @@ describe("the line the Worker logs for a request", () => {
       },
       "https://nabom.chorok.day/v1/plan-items?cursor=abc&email=a@b.c",
     );
-    const answer = await logged(request, () =>
-      Promise.resolve(new Response("{}", { status: 503 })),
+    let tick = 100;
+    const answer = await logged(
+      request,
+      () => Promise.resolve(new Response("{}", { status: 503 })),
+      () => (tick += 7),
     );
     expect(answer.status).toBe(503);
     expect(log).toHaveBeenCalledOnce();
     const text = JSON.stringify(log.mock.calls[0]);
     expect(text).toContain('"path":"/v1/plan-items"');
     expect(text).toContain('"status":503');
+    expect(text).toContain('"duration_ms":7');
     for (const secret of ["secret", "203.0.113.7", "a@b.c", "cursor", "Mozilla"])
       expect(text).not.toContain(secret);
   });

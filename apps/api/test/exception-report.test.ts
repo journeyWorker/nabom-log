@@ -1,7 +1,9 @@
 import { Cause, Effect, Logger } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 import {
+  ExceptionPostFailed,
   type ExceptionReport,
+  ExceptionSender,
   exceptionEventOf,
   exceptionLogger,
   exceptionReporterOf,
@@ -62,8 +64,7 @@ describe("the exceptions the Worker tells PostHog", () => {
         key: "phc_test",
         host: "https://us.i.posthog.com",
         build: "abc1234",
-        send: () => Promise.resolve(),
-        waitUntil: () => undefined,
+        later: () => undefined,
       },
       {
         type: "Error",
@@ -85,23 +86,21 @@ describe("the exceptions the Worker tells PostHog", () => {
   });
 
   test("with no key nothing is reported, and with one the post goes to the capture endpoint and a failed post is dropped", async () => {
-    expect(
-      exceptionReporterOf(
-        { APP_BUILD: "x" },
-        { send: () => Promise.resolve(), waitUntil: () => undefined },
-      ),
-    ).toBeUndefined();
+    expect(exceptionReporterOf({ APP_BUILD: "x" }, () => undefined)).toBeUndefined();
     const posts: Array<{ url: string; body: string }> = [];
     const waiting: Promise<unknown>[] = [];
+    const offline = ExceptionSender.of({
+      post: Effect.fn("ExceptionSenderOffline.post")(function* (url: string, body: string) {
+        posts.push({ url, body });
+        return yield* new ExceptionPostFailed({ cause: new Error("offline") });
+      }),
+    });
     const report = exceptionReporterOf(
       { APP_BUILD: "abc", POSTHOG_KEY: "phc_test" },
-      {
-        send: (url, init) => {
-          posts.push({ url, body: typeof init.body === "string" ? init.body : "" });
-          return Promise.reject(new Error("offline"));
-        },
-        waitUntil: (promise) => void waiting.push(promise),
-      },
+      (post) =>
+        void waiting.push(
+          Effect.runPromise(post.pipe(Effect.provideService(ExceptionSender, offline))),
+        ),
     );
     report?.({ type: "Error", value: "x", stack: undefined, properties: {} });
     await expect(Promise.all(waiting)).resolves.toBeDefined();

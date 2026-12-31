@@ -13,7 +13,7 @@ export default defineConfig({
       );
     return {
       name: "nabom-files",
-      entrypoint: "src/index.ts",
+      entrypoint: "src/main.ts",
       compatibilityDate: "2026-11-17",
       workersDev: false,
       assets: { notFoundHandling: "none" },

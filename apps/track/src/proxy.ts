@@ -4,6 +4,8 @@
  * `/flags`, `/s` for session recordings) is sent on to the ingest host. The `Host` is the target's (a `fetch` to the
  * target's URL sets it), and the cookies the page sent to this domain are not passed on.
  */
+import { Effect, Schema } from "effect";
+
 export const INGEST_HOST = "us.i.posthog.com";
 export const ASSET_HOST = "us-assets.i.posthog.com";
 
@@ -25,6 +27,14 @@ export interface Upstream {
   readonly cache: Pick<Cache, "match" | "put">;
 }
 
+/** PostHog, or the edge cache in front of it, did not answer: `cause` is what it threw. */
+export class UpstreamFailed extends Schema.TaggedError<UpstreamFailed>()("UpstreamFailed", {
+  cause: Schema.Defect(),
+}) {}
+
+const askUpstream = <A>(ask: () => Promise<A>) =>
+  Effect.tryPromise({ try: ask, catch: (cause) => new UpstreamFailed({ cause }) });
+
 const refuse = (status: number, text: string): Response =>
   new Response(text, { status, headers: { "content-type": "text/plain" } });
 
@@ -35,37 +45,32 @@ const forwardedOf = (request: Request, target: URL): Request => {
   return forwarded;
 };
 
-export const proxy = async (
+export const proxy = (
   request: Request,
   upstream: Upstream,
   ctx: Pick<ExecutionContext, "waitUntil">,
-): Promise<Response> => {
-  const url = new URL(request.url);
-  if (!METHODS.has(request.method)) return refuse(405, "method not allowed");
-  if (!ALLOWED.test(url.pathname)) return refuse(404, "not found");
-  if (Number(request.headers.get("content-length") ?? "0") > MAX_BODY_BYTES)
-    return refuse(413, "too large");
-  const isStatic = url.pathname.startsWith(STATIC_PREFIX);
-  const target = new URL(
-    url.pathname + url.search,
-    `https://${isStatic ? ASSET_HOST : INGEST_HOST}`,
+): Effect.Effect<Response> =>
+  Effect.gen(function* () {
+    const url = new URL(request.url);
+    if (!METHODS.has(request.method)) return refuse(405, "method not allowed");
+    if (!ALLOWED.test(url.pathname)) return refuse(404, "not found");
+    if (Number(request.headers.get("content-length") ?? "0") > MAX_BODY_BYTES)
+      return refuse(413, "too large");
+    const isStatic = url.pathname.startsWith(STATIC_PREFIX);
+    const target = new URL(
+      url.pathname + url.search,
+      `https://${isStatic ? ASSET_HOST : INGEST_HOST}`,
+    );
+    const forward = askUpstream(() => upstream.fetch(forwardedOf(request, target)));
+    if (!isStatic || request.method !== "GET") return yield* forward;
+    const kept = yield* askUpstream(() => upstream.cache.match(request));
+    if (kept !== undefined) return kept;
+    const answer = yield* forward;
+    if (answer.ok) ctx.waitUntil(upstream.cache.put(request, answer.clone()));
+    return answer;
+  }).pipe(
+    // PostHog not answering is the app's loss of events, not the proxy's crash: a 502 the page's SDK retries or drops
+    Effect.catchTag("UpstreamFailed", () =>
+      Effect.succeed(refuse(502, "the analytics service did not answer")),
+    ),
   );
-  try {
-    if (isStatic && request.method === "GET") {
-      const kept = await upstream.cache.match(request);
-      if (kept !== undefined) return kept;
-      const answer = await upstream.fetch(forwardedOf(request, target));
-      if (answer.ok) ctx.waitUntil(upstream.cache.put(request, answer.clone()));
-      return answer;
-    }
-    return await upstream.fetch(forwardedOf(request, target));
-  } catch {
-    // failure-policy: PostHog not answering is the app's loss of events, not the proxy's crash: a 502 the page's SDK retries or drops
-    return refuse(502, "the analytics service did not answer");
-  }
-};
-
-export default {
-  fetch: (request: Request, _env: unknown, ctx: ExecutionContext): Promise<Response> =>
-    proxy(request, { fetch: (forwarded) => fetch(forwarded), cache: caches.default }, ctx),
-} satisfies ExportedHandler;

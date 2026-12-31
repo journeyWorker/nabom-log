@@ -1,3 +1,4 @@
+import { Effect } from "effect";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { logged, requestLineOf } from "../src/request-log.ts";
 
@@ -99,10 +100,12 @@ describe("the line the Worker logs for a request", () => {
       "https://nabom.chorok.day/v1/plan-items?cursor=abc&email=a@b.c",
     );
     let tick = 100;
-    const answer = await logged(
-      request,
-      () => Promise.resolve(new Response("{}", { status: 503 })),
-      () => (tick += 7),
+    const answer = await Effect.runPromise(
+      logged(
+        request,
+        () => Promise.resolve(new Response("{}", { status: 503 })),
+        () => (tick += 7),
+      ),
     );
     expect(answer.status).toBe(503);
     expect(log).toHaveBeenCalledOnce();

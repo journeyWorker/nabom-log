@@ -4,15 +4,17 @@ import {
   failureOf,
   failureParts,
   isKnownFailure,
+  isRecord,
   QueryInvalid,
   successOf,
 } from "@nabom/contract";
 import { type AppOperation, IdempotencyKey, InputInvalid, StoreFailed } from "@nabom/kernel";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { Cause, Effect, Result, Schema } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
-import { z } from "zod";
 import { PromiseBridge } from "../promise-bridge.ts";
 import { checkClient, logFailure, respond } from "../respond.ts";
 import { runOperation } from "../run.ts";
@@ -21,11 +23,12 @@ import { isTextRequest, redactTexts } from "./redact.ts";
 import { type Tool, toolsOf } from "./tools.ts";
 
 /**
- * MCP over HTTP (no `sessionIdGenerator`, so stateless): the official SDK's `McpServer` behind `WebStandardStreamableHTTPServerTransport`, stateless (a server
+ * MCP over HTTP (no `sessionIdGenerator`, so stateless): the official SDK's `Server` behind `WebStandardStreamableHTTPServerTransport`, stateless (a server
  * and a transport for each request, no session) and answering JSON. The protocol (the `Accept` and
- * `MCP-Protocol-Version` headers, JSON-RPC, `tools/list`) is the SDK's. What is ours is here: a token is the only way
- * in, a tool is a plugin and `{op, args}` names one of its operations, and the answer is the HTTP document of that
- * operation. Everything MCP is in this folder, so that a new revision of the protocol is a change of one place.
+ * `MCP-Protocol-Version` headers, JSON-RPC) is the SDK's. What is ours is here: a token is the only way in, a tool is a
+ * plugin and `{op, args}` names one of its operations (`tools/list` says so in JSON Schema), and the answer is the HTTP
+ * document of that operation. Everything MCP is in this folder, so that a new revision of the protocol is a change of
+ * one place.
  */
 const SERVER_NAME = "nabom-log";
 const INSTRUCTIONS =
@@ -102,13 +105,69 @@ const failedBody = (failure: unknown) =>
     ? failureParts(failure)
     : ({ code: "INTERNAL", message: "the service failed; the cause is in its logs" } as const);
 
-const textOf = (envelope: unknown): string => JSON.stringify(envelope);
+/** The envelope as the text of a tool's answer. */
+const encodeText = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+/** A tool as `tools/list` answers it: its arguments are `{op, args}`, `op` one of its operations. */
+const listed = <R>(tool: Tool<R>) => ({
+  name: tool.name,
+  description: tool.description,
+  inputSchema: {
+    $schema: "http://json-schema.org/draft-07/schema#",
+    type: "object" as const,
+    properties: {
+      op: { type: "string", enum: [...tool.operations.keys()] },
+      args: { type: "object", propertyNames: { type: "string" }, additionalProperties: {} },
+    },
+    required: ["op"],
+  },
+  execution: { taskSupport: "forbidden" as const },
+});
+
+/** What a value of a JSON request is called where an argument is refused. */
+const kindOfValue = (value: unknown): string => {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "array";
+  // a JSON number past a double's range is read as ±Infinity
+  if (typeof value === "number" && !Number.isFinite(value)) return String(value);
+  return typeof value;
+};
+
+/** `{op, args}` of a call, or every argument that is not of its kind, a line each. Other members are not read. */
+const argumentsOf = (given: Readonly<Record<string, unknown>>) => {
+  const { op, args = {} } = given;
+  if (typeof op === "string" && isRecord(args))
+    // a member named `__proto__` is no argument of an operation
+    return Result.succeed({
+      op,
+      args: Object.fromEntries(Object.entries(args).filter(([name]) => name !== "__proto__")),
+    });
+  return Result.fail(
+    [
+      ...(typeof op === "string"
+        ? []
+        : [`Invalid input: expected string, received ${kindOfValue(op)} at op`]),
+      ...(isRecord(args)
+        ? []
+        : [`Invalid input: expected record, received ${kindOfValue(args)} at args`]),
+    ].join("\n"),
+  );
+};
+
+/** A call that did not succeed, as the answer of its tool. */
+const errorResult = (text: string) => ({
+  content: [{ type: "text" as const, text }],
+  isError: true,
+});
+
+/** A call that names no tool, or arguments a tool does not take: told in the words of JSON-RPC's invalid params. */
+const invalidParams = (message: string) => errorResult(`MCP error -32602: ${message}`);
 
 export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
   const tools = toolsOf(operations);
   const handler = (request: HttpServerRequest.HttpServerRequest) =>
     Effect.gen(function* () {
-      const requestId = `req_${crypto.randomUUID()}`;
+      const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
       const program = Effect.gen(function* () {
         const url = new URL(request.url, "http://worker.invalid");
         yield* checkClient(request);
@@ -129,64 +188,50 @@ export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
         const run = yield* PromiseBridge;
         // the status a refused call must have: who may not is HTTP's answer too, the SDK answers 200
         let refusal: number | undefined;
-        const server = new McpServer(
+        const server = new Server(
           { name: SERVER_NAME, version: "1.0" },
-          { instructions: INSTRUCTIONS },
+          { capabilities: { tools: { listChanged: true } }, instructions: INSTRUCTIONS },
         );
-        for (const tool of tools)
-          server.registerTool(
-            tool.name,
-            {
-              description: tool.description,
-              inputSchema: {
-                op: z.string().meta({ enum: [...tool.operations.keys()] }),
-                args: z.record(z.string(), z.unknown()).optional(),
-              },
-            },
-            async ({ op, args }) => {
-              const done = await run(
-                services,
-                callOperation(tool, who, requestId, op, args ?? {}).pipe(
-                  Effect.map((output) => ({ ok: true as const, ...output })),
-                  // failure-policy: a call that fails is an answer of the tool: a known failure by its code, a defect logged and told as INTERNAL
-                  Effect.catchCause((cause) => {
-                    const failure = Cause.squash(cause);
-                    return logFailure("an MCP call failed", cause).pipe(
-                      Effect.as({ ok: false as const, failure }),
-                    );
-                  }),
-                ),
-              );
-              if (done.ok)
-                return {
-                  content: [
-                    {
-                      type: "text" as const,
-                      text: textOf(successOf(done.data, requestId, done.acked)),
-                    },
-                  ],
-                };
-              const parts = failedBody(done.failure);
-              const status = HTTP_STATUS[parts.code];
-              if (status === 401 || status === 403) refusal = status;
-              return {
-                content: [{ type: "text" as const, text: textOf(failureOf(parts, requestId)) }],
-                isError: true,
-              };
-            },
+        server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: tools.map(listed) }));
+        server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
+          const tool = tools.find((each) => each.name === params.name);
+          if (tool === undefined) return invalidParams(`Tool ${params.name} not found`);
+          const given = argumentsOf(params.arguments ?? {});
+          if (Result.isFailure(given))
+            return invalidParams(
+              `Input validation error: Invalid arguments for tool ${tool.name}: ${given.failure}`,
+            );
+          return run(
+            services,
+            callOperation(tool, who, requestId, given.success.op, given.success.args).pipe(
+              Effect.flatMap(({ data, acked }) => encodeText(successOf(data, requestId, acked))),
+              Effect.map((text) => ({ content: [{ type: "text" as const, text }] })),
+              // failure-policy: a call that fails is an answer of the tool: a known failure by its code, a defect logged and told as INTERNAL
+              Effect.catchCause((cause) => {
+                const parts = failedBody(Cause.squash(cause));
+                const status = HTTP_STATUS[parts.code];
+                if (status === 401 || status === 403) refusal = status;
+                return logFailure("an MCP call failed", cause).pipe(
+                  Effect.andThen(encodeText(failureOf(parts, requestId))),
+                  Effect.map(errorResult),
+                  Effect.orDie,
+                );
+              }),
+            ),
           );
+        });
         const transport = new WebStandardStreamableHTTPServerTransport({
           enableJsonResponse: true,
         });
         const web = yield* HttpServerRequest.toWeb(request).pipe(
           Effect.mapError(() => new InputInvalid({ message: "the request could not be read" })),
         );
+        const serveFailed = (cause: unknown) =>
+          new StoreFailed({ message: `serve MCP: ${String(cause)}` });
+        yield* Effect.tryPromise({ try: () => server.connect(transport), catch: serveFailed });
         const response = yield* Effect.tryPromise({
-          try: async () => {
-            await server.connect(transport);
-            return await transport.handleRequest(web);
-          },
-          catch: (cause) => new StoreFailed({ message: `serve MCP: ${String(cause)}` }),
+          try: () => transport.handleRequest(web),
+          catch: serveFailed,
         });
         yield* Effect.tryPromise({
           try: () => Promise.all([transport.close(), server.close()]),
@@ -214,17 +259,15 @@ export const mcpRoutes = <R>(operations: ReadonlyArray<AppOperation<R>>) => {
       );
     });
   const refused = () =>
-    Effect.succeed(
-      respond(
+    Effect.gen(function* () {
+      const requestId = `req_${yield* (yield* SecureRandom.SecureRandom).uuidV4()}`;
+      return respond(
         405,
-        failureOf(
-          { code: "ROUTE_NOT_FOUND", message: "MCP here is POST /mcp" },
-          `req_${crypto.randomUUID()}`,
-        ),
+        failureOf({ code: "ROUTE_NOT_FOUND", message: "MCP here is POST /mcp" }, requestId),
         false,
         { allow: "POST" },
-      ),
-    );
+      );
+    });
   return [
     HttpRouter.route("POST", "/mcp", handler),
     // no stream is opened by the server and there is no session to end: the spec answers these with 405

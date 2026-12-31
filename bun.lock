@@ -37,7 +37,6 @@
         "@nabom/domain": "workspace:*",
         "@nabom/kernel": "workspace:*",
         "effect": "catalog:",
-        "zod": "catalog:",
       },
       "devDependencies": {
         "@cloudflare/vite-plugin": "catalog:",
@@ -308,7 +307,6 @@
     "vite-plus": "^1.12.0",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1",
-    "zod": "^4.6.7",
     "zustand": "^5.1.1",
   },
   "packages": {

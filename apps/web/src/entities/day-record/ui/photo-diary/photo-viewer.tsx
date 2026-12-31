@@ -40,6 +40,7 @@ export function PhotoViewer({
   onOpenId,
   onDetach,
   above = true,
+  appear,
 }: {
   readonly date: LocalDate;
   readonly photos: ReadonlyArray<DayPhoto>;
@@ -51,6 +52,8 @@ export function PhotoViewer({
   readonly onDetach?: ((photo: DayPhoto) => void) | undefined;
   /** Over a page (`FullLayer` `above`): the look back and the day are pages. */
   readonly above?: boolean;
+  /** `FullLayer` `appear`. */
+  readonly appear?: boolean;
 }) {
   const add = useAddPhotos(date);
   const reducing = add.reducing > 0 ? m.record_photo_reducing() : undefined;
@@ -102,6 +105,7 @@ export function PhotoViewer({
       onIndexChange={(next) => onOpenId(photos[next]?.id ?? `${SLOT}${next}`)}
       onClose={() => onOpenId(undefined)}
       above={above}
+      appear={appear}
       labels={photoViewerLabels()}
       actions={
         <>

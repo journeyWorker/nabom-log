@@ -3,6 +3,8 @@
  * and deploys what was built: first the app's files as `nabom-files` (`apps/files`, the route nabom.chorok.day/assets/*), so
  * they are there before a page names them, then `nabom-log` on nabom.chorok.day (custom domain) with its assets
  * (`apps/web/dist`). Personal profile only (`lib/cf-profile.ts`). The secrets are not touched: they are set with `cf workers secrets update`.
+ * Both are given the files of the build that is live too, so a page of that build still finds them (`lib/previous-assets.ts`);
+ * it does not start to change anything when it cannot read their names.
  *
  * Before anything changes it refuses a migration that does not only add (`lib/migration-safety.ts`), and keeps the way back
  * in `.deploy-bookmarks.log` (`lib/deploy-guards.ts`): the D1 Time Travel bookmark of the moment, and the version of the
@@ -12,16 +14,17 @@
  *
  * Smoke check after it: `curl https://nabom.chorok.day/v1/status`.
  * Rollback of the Worker (NOT YET TRIED): the command printed before the deploy. The migrations only add, so the previous
- * version runs on the new schema; data is not rolled back by it. The files need no rollback with it: what `nabom-files` does
- * not have it asks of `nabom-log`. To be without it, delete it: `node_modules/.bin/cf workers delete nabom-files --profile
- * personal` takes its route away too, and `nabom-log` answers for its files as before, until
- * the next deploy:prod makes it again.
+ * version runs on the new schema; data is not rolled back by it. The files need no rollback with it: `nabom-files` holds
+ * those of the version before too, and what it does not have it asks of `nabom-log`. To be without it, delete it:
+ * `node_modules/.bin/cf workers delete nabom-files --profile personal` takes its route away too, and `nabom-log` answers for
+ * its files as before, until the next deploy:prod makes it again.
  */
 import { resolve } from "node:path";
 import { personalCf } from "./lib/cf-profile.ts";
 import { DATABASES, migrationCommands } from "./lib/d1.ts";
 import { keepWayBack, keepWayBackOrNone, refuseWaitingMigrations } from "./lib/deploy-guards.ts";
 import { unsafeMigrationsIn } from "./lib/migration-safety.ts";
+import { carryLiveAssets } from "./lib/previous-assets.ts";
 import { bin, ROOT, run } from "./lib/run.ts";
 
 const API = resolve(ROOT, "apps/api");
@@ -54,6 +57,7 @@ keepWayBackOrNone(cf, "deploy:prod", "nabom-files");
 // The production web build never carries the test sign-in, whatever the shell exports.
 const { VITE_QA_LOGIN: _qa, ...webEnv } = process.env;
 run(bin("vp"), ["build"], { cwd: resolve(ROOT, "apps/web"), env: webEnv });
+await carryLiveAssets("deploy:prod", "https://nabom.chorok.day", resolve(ROOT, "apps/web/dist"));
 cf.run(["build", "--mode", "prod"], { cwd: API });
 cf.run(["build", "--mode", "prod"], { cwd: FILES });
 

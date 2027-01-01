@@ -1,7 +1,7 @@
 {
   "schema": "agent-packs-lock/1",
-  "writer": "forca 0.160.151",
-  "declaration": "sha256:c0f511c34105d423e70a9cc443a503a3ee79150aafc42c4a7822aaceb2e08abb",
+  "writer": "forca 0.160.157",
+  "declaration": "sha256:695c010a41d322337b61a4ceb515ae6a4a1ce062d032bee1c8d496249573fe56",
   "harnesses": [],
   "packs": {
     "cli-design": {
@@ -16,25 +16,25 @@
       "skill": "cli-interface-design"
     },
     "docs": {
-      "version": "3.11.2",
-      "artifact": "@kantoregion/pack-docs@3.11.2",
-      "integrity": "sha512-PSBCb49aRQcvTy3++HQ/6YOtkghXKBZfSpMLfv8iY01LyZXYj+cVbcjkAS+Q2xF/SG5ZLnvIdn+7tmLR8n90fw==",
+      "version": "14.5.2",
+      "artifact": "@kantoregion/pack-docs@14.5.2",
+      "integrity": "sha512-l0fMR4qjtjHxFIefmUA7axWor9x/N0K9n79U8nhrLfU5dkBeYdyF7Oh3hQ6FxF4+B0mY3oh5OemNrOW4IV773g==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "c7c8e4a75a45a7e50c4ade0cec7added70ecd998"
+        "commit": "b53de29bc677a32697ca428976cb4272dd315218"
       },
-      "content": "543282983538fe3c897663e2f8c61a6861dc1742a5aafe5b989824103306c220",
+      "content": "e23b799e6e085d3f676e13e3a7eef49aa36e5f7ba3a6c222500f2142a4cd8780",
       "skill": "document-standard"
     },
     "effect-ts": {
-      "version": "38.0.1",
-      "artifact": "@kantoregion/pack-effect-ts@38.0.1",
-      "integrity": "sha512-q2ElXJJ47fG8kDOiy0SF1d1OtOpyxDgwOzi2g7wSleFhF6tituoIcFN1DDct2jkk5Tjxj4LxqbvLK7ebbI7R2w==",
+      "version": "39.0.0",
+      "artifact": "@kantoregion/pack-effect-ts@39.0.0",
+      "integrity": "sha512-8lgebTpsGzCZ4S06GVP1AhE4C4D+7pAZxGQRAxBpuJ0r48GwzRGy52f4zNr5IyJcXLXWYpq+ipuN7larJB1J5A==",
       "source": {
         "repo": "KantoRegion/agent-catalog",
-        "commit": "dbc8e6fa71a6040b2e73f96ae65ff336aa1fc67d"
+        "commit": "75bbc1b47927d308d0a4a98b45fe445f48c5af8a"
       },
-      "content": "d84f168519e15fa73cfdce8248e04e7afddaa94833ca873efb16148d17eb6666",
+      "content": "4b7b04230800e498786ee0da22e3248690e4eaee04c3db6876cb023985ef2174",
       "skill": "effect-dev-guide"
     },
     "stack-standard": {

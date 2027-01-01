@@ -20,7 +20,13 @@ import {
   useRejectedRows,
   writtenTextOf,
 } from "~/shared/outbox/index.ts";
-import { encodeJsonSync, runBrowser, tryPromise } from "~/shared/runtime/index.ts";
+import {
+  encodeJsonSync,
+  forkBrowser,
+  logWarn,
+  runBrowser,
+  tryPromise,
+} from "~/shared/runtime/index.ts";
 import { useSync } from "~/shared/sync/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { buildContext } from "./context.ts";
@@ -40,7 +46,18 @@ const decodeKept = Schema.decodeUnknownOption(Schema.Struct({ kind: FeedbackKind
 const usePersisted = (): boolean => {
   const [persisted, setPersisted] = useState(false);
   useEffect(() => {
-    void navigator.storage?.persisted?.().then(setPersisted, () => undefined);
+    const storage = navigator.storage;
+    if (storage?.persisted === undefined) return;
+    return forkBrowser(
+      tryPromise(() => storage.persisted()).pipe(
+        Effect.tap((value) => Effect.sync(() => setPersisted(value))),
+        Effect.catchTag("BrowserOperationError", ({ cause }) =>
+          Effect.sync(() => {
+            logWarn("storage.persisted check failed", cause);
+          }),
+        ),
+      ),
+    );
   }, []);
   return persisted;
 };

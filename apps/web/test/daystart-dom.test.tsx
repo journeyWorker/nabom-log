@@ -9,6 +9,7 @@ import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { DEFAULT_DAY_START, setDayStart } from "~/shared/lib/day/index.ts";
 import {
+  deviceHolds,
   forgetSentRequests,
   goTo,
   mockState,
@@ -222,10 +223,11 @@ test("app.daystart.13: a plan at four in the morning of a day that begins at six
 
 test("saving the hour reads again what is on the screen and leaves no error for the reads no screen shows, which are read again when their screen opens", async () => {
   at(5, 30);
-  dayHolds("2026-12-10", [plan("2026-12-10", "아침 산책")]);
+  dayHolds("2026-12-09", [plan("2026-12-09", "아침 산책")]);
   await openApp("/day");
   await theDayAsDrawn("2026-12-09");
   await waitUntilSaved("아침 산책");
+  expect(await deviceHolds('["days.get","2026-12-09"]')).toBe(true);
   // opened again in the settings: the device brings the day's reads back, and no screen has asked for them
   const { user } = await openApp("/settings/day-start");
   // what `main.tsx` adds: the reads that fail are told. Dynamic on purpose, as `openApp`'s are: this launch's own modules
@@ -237,7 +239,7 @@ test("saving the hour reads again what is on the screen and leaves no error for 
   const track = vi.spyOn(telemetry, "track").mockImplementation(() => undefined);
   startTelemetry(router, queryClient);
   // written elsewhere since the device's copy was made: only a read made again shows it
-  mockState().items.push(plan("2026-12-10", "새벽에 더한 일정") as never);
+  mockState().items.push(plan("2026-12-09", "새벽에 더한 일정") as never);
   await user.click(await optionOf(5));
   await waitFor(async () => expect((await optionOf(5)).getAttribute("aria-selected")).toBe("true"));
   forgetSentRequests();
@@ -246,10 +248,12 @@ test("saving the hour reads again what is on the screen and leaves no error for 
   expect(requestsSent()).toContain("GET /v1/profiles/me");
   expect(exception).not.toHaveBeenCalled();
   expect(track).not.toHaveBeenCalledWith(Event.ReadRefreshFailed, expect.anything());
-  // at half past five a day that begins at five is the 10th, and what the device held of it is read again
-  await goTo("/day");
-  const day = await theDayAsDrawn("2026-12-10");
+  // at half past five a day that begins at five is the 10th: no screen shows the 9th, and nothing of it is asked yet
+  expect(requestsSent()).not.toContain("GET /v1/days/2026-12-09");
+  await goTo("/day/2026-12-09");
+  const day = await theDayAsDrawn("2026-12-09");
   expect(await within(day).findByText("새벽에 더한 일정")).toBeTruthy();
+  expect(requestsSent()).toContain("GET /v1/days/2026-12-09");
 });
 
 /** The time of a plan on the axis: an hour long when no end is given. */

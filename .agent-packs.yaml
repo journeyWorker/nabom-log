@@ -24,8 +24,16 @@ packs:
       vocabulary: { file: docs/cli/vocabulary/vocabulary.jsonl }
       valueNameCase: UPPER_SNAKE
   effect-ts:
-    version: 38.0.1
+    version: 39.0.0
     config:
+      sqlRowType: {}
+      numericDuration: {}
+      handRetry: {}
+      sleepLoop: {}
+      listenerSet: {}
+      joseCall: {}
+      nodeFsCall: {}
+      nodeCryptoCall: {}
       lintScope:
         excludes:
           - path: "apps/web/src/routeTree.gen.ts"

@@ -11,8 +11,11 @@
  * A new build's worker waits: it takes over only when the page says so (`SKIP_WAITING`, which Serwist listens for), and
  * does not claim the open pages.
  */
+import { Duration } from "effect";
 import { NetworkFirst, type PrecacheEntry, Serwist } from "serwist";
 import { NOTICES_FILE } from "./notices-file.ts";
+
+const NOTICES_NETWORK_TIMEOUT = Duration.seconds(5);
 
 declare const self: ServiceWorkerGlobalScope & {
   /** The build's files, as the build lists them. */
@@ -36,7 +39,7 @@ new Serwist({
       matcher: `/${NOTICES_FILE}`,
       handler: new NetworkFirst({
         cacheName: "notices",
-        networkTimeoutSeconds: 5,
+        networkTimeoutSeconds: Duration.toSeconds(NOTICES_NETWORK_TIMEOUT),
         plugins: [
           {
             // an error of the server, or a page in the file's place, is no answer: it is not kept, and the kept one is given

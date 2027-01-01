@@ -118,7 +118,7 @@ jobs:
       # token. One that fails does not keep the next from saying what it found.
       - name: Check the Effect rules
         if: matrix.shard == 1 && !cancelled()
-        uses: &pack-check monotide-haus/ci/actions/pack-check@18087e88caf2cb769d6ea5b1df4717ca89774bf9 # v1.15.0
+        uses: &pack-check monotide-haus/ci/actions/pack-check@96b338e48d0e1411b02fbd1c9d2d80097b87cba8 # v1.17.0
         with:
           pack: effect-ts
       - name: Check the stack's packages and versions

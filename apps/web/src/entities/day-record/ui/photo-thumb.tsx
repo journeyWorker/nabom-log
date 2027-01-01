@@ -19,7 +19,7 @@ interface Unread {
 /**
  * A photo of the person: the small picture (`GET /v1/photos/{id}/thumbnail`, which only its owner's session opens)
  * or the big one. `waiting` is a photo that has not gone up: its file is what the device still holds, and it is drawn from there
- * (one `sent` since, whose file the device let go of before it was read, is drawn from the server). A
+ * (one `sent` since, whose file the device can no longer give, is drawn from the server). A
  * picture that cannot be opened is a tile of the paper's own tone, so a row of photos keeps its shape, with a mark and,
  * where the tile has the room, the words of why: no connection (the photo is on the server and shows when the
  * connection is back) or it could not be opened. Each time the connection comes back the picture is asked for again, as

@@ -8,7 +8,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render } from "@testing-library/react";
 import { m } from "~/shared/i18n/index.ts";
 import { todayOf } from "~/shared/lib/dates.ts";
-import { afterEach, expect, vi } from "vite-plus/test";
+import { afterEach, expect, test, vi } from "vite-plus/test";
 import { scenario } from "./support/day-world.ts";
 import { SEED_OWNER } from "./support/device-store.ts";
 
@@ -114,6 +114,39 @@ scenario(
     expect(view.container.querySelector("img")).toBeNull();
     // a place held for it, not a picture that failed to open
     expect(view.container.querySelector("[role=img]")).toBeNull();
+    view.unmount();
+    await settle(100);
+  },
+);
+
+test.each(["cannot be read", "is closed"])(
+  "a photo that has gone up is the server's when the device's store %s, and one still waiting keeps its place (#172)",
+  async (store) => {
+    const { queryClient } = await import("~/app/query-client.ts");
+    await openApp("/settings");
+    const { closeDeviceStore, deviceStore } = await import("~/shared/outbox/db.ts");
+    const { PhotoThumb } = await import("~/entities/day-record/index.ts");
+    if (store === "is closed") closeDeviceStore();
+    else
+      vi.spyOn(deviceStore(SEED_OWNER).photos, "get").mockImplementation(() => {
+        throw new DOMException("the store failed", "UnknownError");
+      });
+    const view = render(
+      <QueryClientProvider client={queryClient}>
+        <div data-testid="up">
+          <PhotoThumb photoId="pht_up" size="fill" waiting sent />
+        </div>
+        <div data-testid="waiting">
+          <PhotoThumb photoId="pht_waiting" size="fill" waiting />
+        </div>
+      </QueryClientProvider>,
+    );
+    await waitFor(() =>
+      expect(view.getByTestId("up").querySelector("img")?.getAttribute("src")).toContain(
+        "/v1/photos/pht_up/thumbnail",
+      ),
+    );
+    expect(view.getByTestId("waiting").querySelector("img, [role=img]")).toBeNull();
     view.unmount();
     await settle(100);
   },

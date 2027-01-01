@@ -230,6 +230,9 @@
     "@typescript/typescript-darwin-arm64",
     "workerd",
   ],
+  "patchedDependencies": {
+    "@tanstack/router-core@1.173.0": "patches/@tanstack%2Frouter-core@1.173.0.patch",
+  },
   "overrides": {
     "ws": "^8.23.4",
   },

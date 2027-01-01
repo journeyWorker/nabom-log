@@ -1,0 +1,34 @@
+diff --git a/dist/cjs/router.cjs b/dist/cjs/router.cjs
+index 88636523777a9bd6499aeb517fde5b2fe7931730..853ca3bc5b29eeb5e898d1dad6dcec1bda63c8e6 100644
+--- a/dist/cjs/router.cjs
++++ b/dist/cjs/router.cjs
+@@ -508,7 +508,11 @@ var RouterCore = class {
+ 						types: resolvedViewTransitionTypes
+ 					};
+ 				} else startViewTransitionParams = fn;
+-				return document.startViewTransition(startViewTransitionParams).updateCallbackDone;
++				const transition = document.startViewTransition(startViewTransitionParams);
++				// TanStack/router#8802: an early end rejects `ready`, a failed update both; that failure still goes out below
++				transition.ready?.catch(() => {});
++				transition.finished?.catch(() => {});
++				return transition.updateCallbackDone;
+ 			}
+ 			return fn();
+ 		};
+diff --git a/dist/esm/router.js b/dist/esm/router.js
+index e14d8c0f0b8eadb124c7999a374740f62ca2489e..778502bbcf2910c47190390183eacec5ef520498 100644
+--- a/dist/esm/router.js
++++ b/dist/esm/router.js
+@@ -508,7 +508,11 @@ var RouterCore = class {
+ 						types: resolvedViewTransitionTypes
+ 					};
+ 				} else startViewTransitionParams = fn;
+-				return document.startViewTransition(startViewTransitionParams).updateCallbackDone;
++				const transition = document.startViewTransition(startViewTransitionParams);
++				// TanStack/router#8802: an early end rejects `ready`, a failed update both; that failure still goes out below
++				transition.ready?.catch(() => {});
++				transition.finished?.catch(() => {});
++				return transition.updateCallbackDone;
+ 			}
+ 			return fn();
+ 		};

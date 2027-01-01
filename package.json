@@ -140,6 +140,9 @@
     "@inlang/paraglide-js": "^3.2.2",
     "@inlang/plugin-message-format": "^4.6.2"
   },
+  "patchedDependencies": {
+    "@tanstack/router-core@1.173.0": "patches/@tanstack%2Frouter-core@1.173.0.patch"
+  },
   "trustedDependencies": [
     "@oxlint/binding-darwin-arm64",
     "@oxlint/binding-linux-x64-gnu",

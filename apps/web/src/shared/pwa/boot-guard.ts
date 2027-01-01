@@ -1,10 +1,10 @@
 export {
   bootGuard,
-  RELOAD_GAP_MS,
+  RELOAD_GAP,
   RELOADED_KEY,
-  STATUS_EVERY_MS,
+  STATUS_EVERY,
   STATUS_PATH,
-  STATUS_WAIT_MS,
+  STATUS_WAIT,
   type BootColours,
   type BootGuard,
 } from "./adapters/boot-guard.ts";

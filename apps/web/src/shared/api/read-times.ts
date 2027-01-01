@@ -6,8 +6,5 @@
  */
 import { Duration } from "effect";
 
-const MONTH_FRESH = Duration.minutes(2);
-const MONTH_GC = Duration.minutes(30);
-
-export const MONTH_FRESH_MS = Duration.toMillis(MONTH_FRESH);
-export const MONTH_GC_MS = Duration.toMillis(MONTH_GC);
+export const MONTH_FRESH = Duration.minutes(2);
+export const MONTH_GC = Duration.minutes(30);

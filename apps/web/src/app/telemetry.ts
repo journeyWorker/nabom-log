@@ -22,10 +22,8 @@ import {
 import { afterFirstScreen } from "./first-screen.ts";
 
 const BUILD_KEY = "nabom.build";
-const FIRST_SCREEN_WAIT = Duration.seconds(10);
-
 /** PostHog is loaded once the first screen is drawn, or when it has not been for this long: an open that draws nothing is told too. */
-export const FIRST_SCREEN_WAIT_MS = Duration.toMillis(FIRST_SCREEN_WAIT);
+export const FIRST_SCREEN_WAIT = Duration.seconds(10);
 
 /** The build this device opened last, so an open of a different one says it was updated. */
 const noteBuild = (): void => {

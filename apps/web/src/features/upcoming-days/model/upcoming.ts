@@ -5,7 +5,8 @@ import type { Category } from "~/shared/api/index.ts";
 import { addDays, type LocalDate } from "~/shared/lib/dates.ts";
 
 /** How far ahead the days that are coming are looked for. */
-export const UPCOMING_DAYS = Duration.toDays(Duration.days(30));
+export const UPCOMING_WINDOW = Duration.days(30);
+const ONE_DAY = Duration.days(1);
 /** How many of them the 할 일 tab shows before `다가오는 날 모두 보기`, which opens the sheet that has all of them (the calendar's head opens the same sheet). */
 export const UPCOMING_ROWS = 3;
 
@@ -25,8 +26,7 @@ export interface UpcomingDay {
 /** How many days from `from` to `to` (negative when `to` is before). */
 export const daysBetween = (from: LocalDate, to: LocalDate): number =>
   Math.round(
-    (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) /
-      Duration.toMillis(Duration.days(1)),
+    (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / Duration.toMillis(ONE_DAY),
   );
 
 /** What a line of the days that are coming needs of one (the card's and the sheet's line, `UpcomingLine`): the calendar gives {@link lineOf} its days, the 할 일 tab gives its cards. */
@@ -69,7 +69,7 @@ export const upcomingOf = (
   entries: ReadonlyArray<Entry>,
   holidays: ReadonlyMap<LocalDate, string>,
 ): ReadonlyArray<UpcomingDay> => {
-  const last = addDays(today, UPCOMING_DAYS);
+  const last = addDays(today, Duration.toDays(UPCOMING_WINDOW));
   const found = new Map<string, UpcomingDay>();
   const put = (
     key: string,

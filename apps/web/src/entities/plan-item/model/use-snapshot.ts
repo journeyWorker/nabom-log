@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
-import { call, callAll, MONTH_FRESH_MS, MONTH_GC_MS, queryKeyOf } from "~/shared/api/index.ts";
+import { call, callAll, MONTH_FRESH, MONTH_GC, queryKeyOf } from "~/shared/api/index.ts";
 import {
   firstFailure,
   planItemsList,
@@ -44,16 +45,16 @@ export const usePlanSnapshot = (
     queryFn: ({ signal }) => callAll(planItemsList, stretchInput(from, to), signal),
     placeholderData: (previous) => previous,
     enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   const occurrences = useQuery({
     queryKey: occurrencesKey,
     queryFn: ({ signal }) => call(planSeriesExpand, { from, to }, signal),
     placeholderData: (previous) => previous,
     enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   /* the writes the reads lack: those waiting to go, and those the server applied after the older of the two was asked */
   const pending = useShownWrites(viewer.data?.id, [itemsKey, occurrencesKey]);

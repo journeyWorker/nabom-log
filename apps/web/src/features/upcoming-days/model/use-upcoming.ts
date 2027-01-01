@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { useMemo } from "react";
 import { useHolidays } from "~/entities/holiday/index.ts";
 import { UPCOMING_LIST } from "@nabom/domain";
@@ -8,7 +9,7 @@ import {
   type ListOrdering,
 } from "~/entities/plan-item/index.ts";
 import { addDays, monthOf, todayOf } from "~/shared/lib/dates.ts";
-import { UPCOMING_DAYS, upcomingOf, type UpcomingDay } from "./upcoming.ts";
+import { UPCOMING_WINDOW, upcomingOf, type UpcomingDay } from "./upcoming.ts";
 
 export interface UpcomingDays {
   /** The days in date order, the nearest first: what the calendar's head counts (`D-n`), whatever the order. */
@@ -22,10 +23,10 @@ export interface UpcomingDays {
   readonly refetch: () => void;
 }
 
-/** The days that are coming, with the writes waiting on the device applied (`upcomingOf` on the next {@link UPCOMING_DAYS} days). */
+/** The days that are coming, with the writes waiting on the device applied (`upcomingOf` on the next {@link UPCOMING_WINDOW}). */
 export const useUpcomingDays = (): UpcomingDays => {
   const today = todayOf();
-  const last = addDays(today, UPCOMING_DAYS);
+  const last = addDays(today, Duration.toDays(UPCOMING_WINDOW));
   const { snapshot, status, refetch } = usePlanSnapshot(today, last);
   const here = useHolidays(monthOf(today));
   const later = useHolidays(monthOf(last));

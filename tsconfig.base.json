@@ -1,5 +1,5 @@
 {
-  // The settings of @kantoregion/pack-effect-ts 39.0.0 (tsconfig.compiler.json and tsconfig.base.json), kept here because
+  // The settings of @kantoregion/pack-effect-ts 41.0.0 (tsconfig.compiler.json and tsconfig.base.json), kept here because
   // the pack is on no public registry. A new version of the pack is copied over this file whole.
   "compilerOptions": {
     "target": "ES2024",

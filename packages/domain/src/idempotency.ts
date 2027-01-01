@@ -14,7 +14,7 @@ export const RECORD_RETENTION = Duration.days(90);
 export const KEY_EXPIRY = Duration.subtract(RECORD_RETENTION, ONE_DAY);
 
 /** A key made this far ahead of the server's clock is refused; the same day as the difference of the two limits above. */
-export const KEY_AHEAD_LIMIT_MS = Duration.toMillis(ONE_DAY);
+export const KEY_AHEAD_LIMIT = ONE_DAY;
 
 export type KeyVerdict = "ok" | "ahead" | "expired";
 
@@ -25,7 +25,7 @@ export type KeyVerdict = "ok" | "ahead" | "expired";
  */
 export const judgeKey = (key: string, nowMs: number): KeyVerdict => {
   const made = keyMillis(key);
-  if (made > nowMs + KEY_AHEAD_LIMIT_MS) return "ahead";
+  if (made > nowMs + Duration.toMillis(KEY_AHEAD_LIMIT)) return "ahead";
   if (made < nowMs - Duration.toMillis(KEY_EXPIRY)) return "expired";
   return "ok";
 };

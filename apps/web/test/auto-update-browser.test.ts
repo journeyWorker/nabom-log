@@ -10,8 +10,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Duration } from "effect";
 import { afterAll, beforeAll, describe, expect, test } from "vite-plus/test";
-import { RELOAD_GAP_MS, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
+import { RELOAD_GAP, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
 import { launchBrowser, type Tab } from "./support/browser.ts";
 import { serveBuild } from "./support/static-server.ts";
 
@@ -213,7 +214,7 @@ describe("app.pwa.12: the app is drawn again from a newer build by itself", () =
 
       // the 30 seconds are over (the moment the page keeps is put back by as much), and the app is seen again
       await tab.evaluate(
-        `sessionStorage.setItem("${RELOADED_KEY}", String(Date.now() - ${RELOAD_GAP_MS}))`,
+        `sessionStorage.setItem("${RELOADED_KEY}", String(Date.now() - ${Duration.toMillis(RELOAD_GAP)}))`,
       );
       await seen();
       await until(async () => (await active()) === "build-3", "the build after it active");

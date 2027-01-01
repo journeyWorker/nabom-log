@@ -22,6 +22,8 @@ const unansweredNow = (error: unknown): boolean =>
   error instanceof NetworkError ||
   (error instanceof ApiError && !endsSession(error.code) && error.retryable);
 
+const VIEWER_STALE = Duration.minutes(5);
+
 export const viewerQuery = queryOptions({
   queryKey: ["whoami"],
   queryFn: ({ signal, client }) =>
@@ -39,7 +41,7 @@ export const viewerQuery = queryOptions({
         }),
       ),
     ),
-  staleTime: Duration.toMillis(Duration.minutes(5)),
+  staleTime: Duration.toMillis(VIEWER_STALE),
   retry: false,
   networkMode: "always",
 });

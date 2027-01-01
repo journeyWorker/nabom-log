@@ -4,8 +4,9 @@
  * is taken when it is, with nothing more happening on the page. And an install that was told as interrupted is not
  * watched any more.
  */
+import { Duration } from "effect";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
-import { RELOAD_GAP_MS, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
+import { RELOAD_GAP, RELOADED_KEY } from "~/shared/pwa/boot-guard.ts";
 import { aNewBuildIsReady, theBrowserHasANewBuild } from "./support/new-build.ts";
 
 beforeEach(() => {
@@ -32,7 +33,7 @@ describe("app.pwa.12: a build that is ready just after the page was drawn again 
     await vi.advanceTimersByTimeAsync(10_000);
     document.dispatchEvent(new Event("visibilitychange"));
     document.dispatchEvent(new Event("pointerup"));
-    await vi.advanceTimersByTimeAsync(RELOAD_GAP_MS - 5000 - 10_000 - 1);
+    await vi.advanceTimersByTimeAsync(Duration.toMillis(RELOAD_GAP) - 5000 - 10_000 - 1);
     expect(build.tookOver()).toBe(false);
 
     await vi.advanceTimersByTimeAsync(1);
@@ -54,7 +55,7 @@ describe("app.pwa.12: a build that is ready just after the page was drawn again 
     drawnAgain(5000);
     const build = await aNewBuildIsReady();
     field.focus();
-    await vi.advanceTimersByTimeAsync(RELOAD_GAP_MS);
+    await vi.advanceTimersByTimeAsync(Duration.toMillis(RELOAD_GAP));
     expect(build.tookOver()).toBe(false);
 
     field.blur();
@@ -64,7 +65,7 @@ describe("app.pwa.12: a build that is ready just after the page was drawn again 
   });
 
   test("app.pwa.12: a page drawn again longer ago, or at a time that is still to come on the device's clock, does not hold it", async () => {
-    drawnAgain(RELOAD_GAP_MS);
+    drawnAgain(Duration.toMillis(RELOAD_GAP));
     expect((await aNewBuildIsReady()).tookOver()).toBe(true);
     vi.resetModules();
     drawnAgain(-3_600_000);

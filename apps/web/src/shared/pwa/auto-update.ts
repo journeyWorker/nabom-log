@@ -37,7 +37,7 @@ import {
   runBrowser,
   tryPromise,
 } from "../runtime/index.ts";
-import { RELOAD_GAP_MS, RELOADED_KEY } from "./boot-guard.ts";
+import { RELOAD_GAP, RELOADED_KEY } from "./boot-guard.ts";
 import { isInFlight, onAllEnded, whenIdle } from "./in-flight.ts";
 import { isSpareOnItsWay, takeSpareFailure } from "./spare-load.ts";
 import {
@@ -48,10 +48,8 @@ import {
   watchInstall,
 } from "./update-report.ts";
 
-const CHECK_EVERY = Duration.minutes(10);
-
 /** How often the app looks for a new build while it is in front of the person. */
-export const CHECK_EVERY_MS = Duration.toMillis(CHECK_EVERY);
+export const CHECK_EVERY = Duration.minutes(10);
 
 /** A field a person writes in; a button, a box to tick or a file field is not writing. */
 const WRITING =
@@ -92,8 +90,9 @@ export const isBusy = (): boolean =>
 const heldFor = (): number => {
   try {
     const since = nowMillis() - Number(sessionStorage.getItem(RELOADED_KEY));
+    const gap = Duration.toMillis(RELOAD_GAP);
     // a moment that is still to come (the device's clock was put back) holds nothing: it could hold for days
-    return since >= 0 && since < RELOAD_GAP_MS ? RELOAD_GAP_MS - since : 0;
+    return since >= 0 && since < gap ? gap - since : 0;
   } catch {
     // failure-policy: a page that cannot keep the time is not drawn again for an update more than the browser lets it
     return 0;

@@ -3,14 +3,15 @@
  * hour long outline it would stand in, on a quarter of an hour), the band over the axis or the day shown as its list (the
  * day, with no time), a day of the small month of the place column (that day, with no time), or nowhere.
  */
+import { Duration } from "effect";
 import {
   AXIS_TOP_ROOM,
   axisEnd,
   axisStart,
   HOUR_PX,
   lastEndFor,
-  MIN_MINUTES,
-  NEW_MINUTES,
+  MIN_SPAN,
+  NEW_SPAN,
 } from "./day-axis.ts";
 import { DRAG_STEP, type Span } from "./time-steps.ts";
 
@@ -63,10 +64,12 @@ export const landingAt = ({ x, y }: Point): Landing | undefined => {
   const top = axis.getBoundingClientRect().top + AXIS_TOP_ROOM;
   if (y < top) return { kind: "untimed" };
   const minutes = axisStart() + ((y - top) / HOUR_PX) * 60;
+  const minSpan = Duration.toMinutes(MIN_SPAN);
+  const newSpan = Duration.toMinutes(NEW_SPAN);
   const start = Math.min(
     Math.floor(minutes / DRAG_STEP) * DRAG_STEP,
-    lastEndFor(minutes) - MIN_MINUTES,
-    axisEnd() - NEW_MINUTES,
+    lastEndFor(minutes) - minSpan,
+    axisEnd() - newSpan,
   );
-  return { kind: "time", span: { start, end: Math.min(start + NEW_MINUTES, lastEndFor(start)) } };
+  return { kind: "time", span: { start, end: Math.min(start + newSpan, lastEndFor(start)) } };
 };

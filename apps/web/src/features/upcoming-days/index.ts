@@ -1,6 +1,6 @@
 export {
-  UPCOMING_DAYS,
   UPCOMING_ROWS,
+  UPCOMING_WINDOW,
   awayText,
   lineOf,
   upcomingOf,

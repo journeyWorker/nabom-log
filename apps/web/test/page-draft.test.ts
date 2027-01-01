@@ -1,8 +1,8 @@
-import { Schema } from "effect";
+import { Duration, Schema } from "effect";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import {
   createPageDraftKeeper,
-  PAGE_DRAFT_AFTER_MS,
+  PAGE_DRAFT_AFTER,
   pageDraftKey,
   type DraftStore,
 } from "~/shared/outbox/page-draft.ts";
@@ -42,7 +42,7 @@ const open = (store: DraftStore, owner = "usr_a", page = "schedule-new:2026-11-2
   createPageDraftKeeper({ store, owner, page, schema: Fields });
 
 /** The timers run and what they started has settled. */
-const rest = async (ms = PAGE_DRAFT_AFTER_MS): Promise<void> => {
+const rest = async (ms = Duration.toMillis(PAGE_DRAFT_AFTER)): Promise<void> => {
   await vi.advanceTimersByTimeAsync(ms);
 };
 
@@ -75,10 +75,11 @@ describe("what is typed on a page of its own is there when the page is opened ag
   test("it waits for the typing to rest, and writes only the last of it", async () => {
     const store = memoryStore();
     const keeper = open(store);
+    const pageDraftAfter = Duration.toMillis(PAGE_DRAFT_AFTER);
     keeper.keep({ ...BLANK, title: "a" }, BLANK);
-    await rest(PAGE_DRAFT_AFTER_MS - 100);
+    await rest(pageDraftAfter - 100);
     keeper.keep({ ...BLANK, title: "ab" }, BLANK);
-    await rest(PAGE_DRAFT_AFTER_MS - 100);
+    await rest(pageDraftAfter - 100);
     expect(store.rows.size).toBe(0);
 
     await rest(100);

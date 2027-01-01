@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
 /** What `openDevice` and `restoreQueryCache` do, as the test says: they are the two things the first screen waits on. */
@@ -8,7 +9,7 @@ const device = vi.hoisted(() => ({
 vi.mock("~/app/open-device.ts", () => ({ openDevice: () => device.open() }));
 vi.mock("~/app/query-client.ts", () => ({ restoreQueryCache: () => device.restore() }));
 
-import { startDevice, STORE_WAIT_MS } from "~/app/start-device.ts";
+import { startDevice, STORE_WAIT } from "~/app/start-device.ts";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -24,7 +25,8 @@ describe("app.logout.09: the first screen does not wait on the device's store fo
     void waiting.then(() => {
       settled = true;
     });
-    await vi.advanceTimersByTimeAsync(STORE_WAIT_MS - 1);
+    const storeWait = Duration.toMillis(STORE_WAIT);
+    await vi.advanceTimersByTimeAsync(storeWait - 1);
     expect(settled).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     expect(await waiting).toBe("held");
@@ -33,7 +35,7 @@ describe("app.logout.09: the first screen does not wait on the device's store fo
     device.open = () => Promise.resolve("ready");
     device.restore = () => new Promise<never>(() => {});
     const second = startDevice();
-    await vi.advanceTimersByTimeAsync(STORE_WAIT_MS);
+    await vi.advanceTimersByTimeAsync(storeWait);
     expect(await second).toBe("held");
 
     // a store that refuses (a browser that does not let the page keep data) ends the wait at once, as a device with nothing in it

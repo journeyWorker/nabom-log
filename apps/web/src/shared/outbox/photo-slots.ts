@@ -7,7 +7,7 @@
  * What the screens draw is the store's rows, and over them the places this page holds itself: a pick's places before
  * the store has said it kept them, and the ones it would not take.
  */
-import { PHOTO_ORDER_AHEAD_MS } from "@nabom/domain";
+import { PHOTO_ORDER_AHEAD } from "@nabom/domain";
 import { Duration, Effect } from "effect";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { afterDelay, nowMillis, tryPromise } from "../runtime/index.ts";
@@ -34,7 +34,7 @@ let lastGiven = 0;
  * day ahead of this clock is passed over: the server would not take an order after it.
  */
 const orderAfter = (from: number, known: Iterable<number>): number => {
-  const reach = nowMillis() + PHOTO_ORDER_AHEAD_MS;
+  const reach = nowMillis() + Duration.toMillis(PHOTO_ORDER_AHEAD);
   let at = from;
   for (const order of known) if (order >= at && order <= reach) at = order + 1;
   return at;
@@ -423,10 +423,8 @@ export const watchOthersPlaces = (owner: string, turnedUp: () => void): (() => v
   });
 };
 
-const PLACES_WAIT = Duration.seconds(3);
-
 /** How long the first drawing of a day waits for the store's places. */
-export const PLACES_WAIT_MS = Duration.toMillis(PLACES_WAIT);
+export const PLACES_WAIT = Duration.seconds(3);
 
 const subscribePaged = (listener: () => void): (() => void) => {
   pagedEvents.addEventListener("change", listener);

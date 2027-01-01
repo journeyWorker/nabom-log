@@ -67,7 +67,7 @@ import { lastViewer } from "./device.ts";
 
 export const CACHE_VERSION = String(CONTRACT_VERSION);
 /** How long a copy that nothing was sent from stays on a device nobody opens. */
-export const KEEP_FOR = Duration.toMillis(Duration.days(30));
+export const KEEP_FOR = Duration.days(30);
 
 /** The row of a read is `q:<queryHash>`. */
 const READ_ROW = "q:";
@@ -457,9 +457,10 @@ export const bringReadsBack = (client: QueryClient): Promise<void> =>
       const appliedRows = yield* tryPromise(() =>
         store.queryCache.where("key").startsWith(APPLIED_ROW).toArray(),
       );
+      const keepFor = Duration.toMillis(KEEP_FOR);
       for (const row of appliedRows) {
         const decoded = decodeApplied(row.value);
-        if (Result.isFailure(decoded) || now - (row.at ?? 0) > KEEP_FOR) dropped.push(row.key);
+        if (Result.isFailure(decoded) || now - (row.at ?? 0) > keepFor) dropped.push(row.key);
         else if (decoded.success.owner === owner) brought.push(decoded.success);
       }
       if (dropped.length > 0) yield* tryPromise(() => store.queryCache.bulkDelete(dropped));
@@ -473,7 +474,7 @@ export const bringReadsBack = (client: QueryClient): Promise<void> =>
         store.queryCache.where("key").startsWith(READ_ROW).toArray(),
       );
       const gone = new Set(
-        rows.filter((row) => now - (row.at ?? 0) > KEEP_FOR).map((row) => row.key),
+        rows.filter((row) => now - (row.at ?? 0) > keepFor).map((row) => row.key),
       );
       if (gone.size > 0) yield* tryPromise(() => store.queryCache.bulkDelete([...gone]));
       const cache = client.getQueryCache();
@@ -529,7 +530,7 @@ export const verdictOf = (input: {
   const { meta, viewer, now, waiting } = input;
   if (meta === undefined || meta.version !== CACHE_VERSION) return "drop";
   if (viewer === undefined || meta.owner !== viewer) return "drop";
-  if (now - meta.openedAt > KEEP_FOR && !waiting) return "drop";
+  if (now - meta.openedAt > Duration.toMillis(KEEP_FOR) && !waiting) return "drop";
   return "restore";
 };
 

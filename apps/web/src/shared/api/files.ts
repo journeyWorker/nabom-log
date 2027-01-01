@@ -25,15 +25,17 @@ const isEnvelope = (value: unknown): value is Envelope =>
 
 /** How long a file transfer waits for the server's answer (its headers) before it gives up: the connection did not carry it. */
 const ANSWER_TIMEOUT = Duration.seconds(30);
-const ANSWER_MS = Duration.toMillis(ANSWER_TIMEOUT);
-/** The least a line is taken to carry, in bytes for each second: past `ANSWER_MS` a body is given the time it would take at this rate (50 KB/s, a poor mobile line). */
+/** The least a line is taken to carry, in bytes for each second: past `ANSWER_TIMEOUT` a body is given the time it would take at this rate (50 KB/s, a poor mobile line). */
 const SLOWEST_BYTES_PER_SECOND = 50 * 1024;
 /** What a body of unknown length (no `Content-Length`) is taken to be, for the time it is given. */
 const UNKNOWN_BYTES = 16 * 1024 * 1024;
 
 /** The time a body of `bytes` is given: the wait for an answer, and what the size needs at the slowest line. */
 const bodyDuration = (bytes: number): Duration.Duration =>
-  Duration.millis(ANSWER_MS + Math.ceil((bytes / SLOWEST_BYTES_PER_SECOND) * 1000));
+  Duration.sum(
+    ANSWER_TIMEOUT,
+    Duration.millis(Math.ceil((bytes / SLOWEST_BYTES_PER_SECOND) * 1000)),
+  );
 
 /**
  * A transfer's own signal: it ends when the timer `arm` runs out, or when the caller's `signal` does (a person who
@@ -121,7 +123,7 @@ const refusalOf = (body: FailureEnvelope, status: number): ApiError => {
 
 /**
  * A file the server gives to its owner: its bytes, or the failure it answered with. `signal` stops the transfer. It
- * ends in any case: the answer is waited for `ANSWER_MS`, and the body for the time its size needs at the slowest line
+ * ends in any case: the answer is waited for `ANSWER_TIMEOUT`, and the body for the time its size needs at the slowest line
  * (`Content-Length`).
  */
 export const download = (path: string, signal?: AbortSignal): Promise<Blob> =>

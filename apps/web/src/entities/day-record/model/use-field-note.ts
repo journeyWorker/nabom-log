@@ -18,9 +18,8 @@ import {
 } from "~/shared/outbox/index.ts";
 import { afterDelay } from "~/shared/runtime/index.ts";
 
-const SAVED = Duration.seconds(2);
 /** How long `저장했어요` stays under the field. */
-export const SAVED_MS = Duration.toMillis(SAVED);
+export const SAVED = Duration.seconds(2);
 
 export interface FieldNote {
   /** What is true of the text now, one line: refused, or not sent yet. */

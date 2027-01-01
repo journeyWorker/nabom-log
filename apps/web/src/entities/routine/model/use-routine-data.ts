@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
 import type { RestRow, RoutineState, RoutineWorld, StickerState } from "@nabom/domain";
 import {
   callAll,
-  MONTH_FRESH_MS,
-  MONTH_GC_MS,
+  MONTH_FRESH,
+  MONTH_GC,
   queryKeyOf,
   restPeriodsList,
   routinesList,
@@ -74,14 +75,14 @@ export const useRoutineData = (
   const asked = useQuery({
     ...listQuery(stickersList, stickersInput(month)),
     enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   const now = useQuery({
     ...listQuery(stickersList, stickersInput(current)),
     enabled: other && enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   /* the writes the reads lack: those waiting to go, and those the server applied after the oldest of the reads was asked
      (this month's stickers are one of them only when another month is shown) */

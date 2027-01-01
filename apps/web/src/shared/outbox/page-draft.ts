@@ -25,7 +25,7 @@ export interface DraftStore {
 export type DraftFields = Readonly<Record<string, unknown>>;
 
 /** How long the typing rests before the draft is written. */
-export const PAGE_DRAFT_AFTER_MS = Duration.toMillis(Duration.millis(400));
+export const PAGE_DRAFT_AFTER = Duration.millis(400);
 
 /** The key of the draft of a page; the `page:` in front keeps it apart from the day's `line:`, `diary:` and `memo:`. */
 export const pageDraftKey = (page: string): string => `page:${page}`;
@@ -46,7 +46,7 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   owner,
   page,
   schema,
-  delay = PAGE_DRAFT_AFTER_MS,
+  delay = PAGE_DRAFT_AFTER,
   hold = () => undefined,
 }: {
   readonly store: DraftStore;
@@ -54,7 +54,7 @@ export const createPageDraftKeeper = <T extends DraftFields>({
   /** The page's own name, as `routine:<id>`; the key adds `page:`. */
   readonly page: string;
   readonly schema: Schema.Codec<T, unknown>;
-  readonly delay?: number;
+  readonly delay?: Duration.Input;
   /** Takes the keeping, from what is typed until the device has it, as work in flight (`holdWhile`). */
   readonly hold?: (work: Promise<void>) => void;
 }): PageDraftKeeper<T> => {
@@ -123,7 +123,7 @@ export const createPageDraftKeeper = <T extends DraftFields>({
       waiting = sameFields(now, first) ? null : now.success;
       cancelTimer?.();
       const token = ++generation;
-      cancelTimer = afterDelay(Duration.millis(delay), () => {
+      cancelTimer = afterDelay(delay, () => {
         if (token === generation) write();
       });
       holding();

@@ -37,14 +37,16 @@ export const useChosenDayStart = () => {
             Effect.catchTag("BrowserOperationError", () => Effect.succeed(false)),
           );
           if (!sent) return false;
-          // the server has the hour: today changes with it at once on this device, and what was read for the old today is read again
+          // the server has the hour: today changes with it at once on this device, and what was read for the old today is read
+          // again: what is on the screen now, the rest when its screen opens (a read brought back from the device has no way to
+          // be asked until a screen takes it)
           client.setQueryData<Profile>(queryKeyOf(profileGet), (held) => ({
             ...(held ?? { id: "me" }),
             dayStart: chosen,
           }));
           setDayStart(chosen);
           telemetry.track(Event.SettingChanged, { setting_name: "day_start" });
-          yield* tryPromise(() => client.invalidateQueries({ refetchType: "all" }));
+          yield* tryPromise(() => client.invalidateQueries());
           return true;
         }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
       ),

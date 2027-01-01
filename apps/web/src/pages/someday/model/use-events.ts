@@ -1,5 +1,6 @@
 import { parentKey } from "@nabom/domain";
 import { useQuery } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
 import { applyPending, childKeyOf, type Entry, type Snapshot } from "~/entities/plan-item/index.ts";
 import {
@@ -14,7 +15,7 @@ import { useViewer } from "~/shared/auth/index.ts";
 import { addDays, todayOf, type LocalDate } from "~/shared/lib/dates.ts";
 import { useShownWrites } from "~/shared/outbox/index.ts";
 import {
-  UPCOMING_DAYS,
+  UPCOMING_WINDOW,
   useUpcomingDays,
   type UpcomingDay,
 } from "~/features/upcoming-days/index.ts";
@@ -22,7 +23,7 @@ import {
 /** One page of plan items is the most the collection gives; a longer answer is read page by page (`callAll`). */
 const PAGE = 200;
 
-/** The events from today on: the ones past the next {@link UPCOMING_DAYS} days are cards too while a to-do is left to do for them. */
+/** The events from today on: the ones past the next {@link UPCOMING_WINDOW} are cards too while a to-do is left to do for them. */
 export const upcomingInput = (today: LocalDate): ListInput => ({
   where: { category: "anniversary", placement: "date", moved: false, endOn: { $gte: today } },
   sort: [{ field: "on", dir: "asc" }],
@@ -102,7 +103,7 @@ export const useEvents = () => {
       };
     };
 
-    const near = addDays(today, UPCOMING_DAYS);
+    const near = addDays(today, Duration.toDays(UPCOMING_WINDOW));
     const shown = new Set(coming.days.flatMap((day) => (day.entry === undefined ? [] : [day.key])));
     const ofDay = (day: UpcomingDay): EventCard => {
       const { left: _left, ...count } = counted(day.entry?.childKey);

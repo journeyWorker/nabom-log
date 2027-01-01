@@ -5,18 +5,18 @@ import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { Schema } from "effect";
+import { Duration, Schema } from "effect";
 import { defineConfig, type Plugin } from "vite-plus";
 import { VitePWA } from "vite-plugin-pwa";
 import { parseColor } from "../../tools/arch-check/rules-tokens.ts";
 import { buildId, posthogEnv } from "../../tools/lib/posthog-env.ts";
 import {
   bootGuard,
-  RELOAD_GAP_MS,
+  RELOAD_GAP,
   RELOADED_KEY,
-  STATUS_EVERY_MS,
+  STATUS_EVERY,
   STATUS_PATH,
-  STATUS_WAIT_MS,
+  STATUS_WAIT,
   type BootColours,
   type BootGuard,
 } from "./src/shared/pwa/boot-guard.ts";
@@ -110,14 +110,14 @@ const guardBoot = (): Plugin => ({
     const guard: BootGuard = {
       key: RELOADED_KEY,
       sheet: APP_SHEET,
-      gap: RELOAD_GAP_MS,
+      gap: Duration.toMillis(RELOAD_GAP),
       title: word("errors", "errors_boot_title"),
       detail: word("errors", "errors_boot_detail"),
       retry: word("common", "common_retry"),
       waiting: word("errors", "errors_boot_waiting"),
       status: STATUS_PATH,
-      statusWait: STATUS_WAIT_MS,
-      statusEvery: STATUS_EVERY_MS,
+      statusWait: Duration.toMillis(STATUS_WAIT),
+      statusEvery: Duration.toMillis(STATUS_EVERY),
       light: colours(":root"),
       dark: colours(".dark"),
     };

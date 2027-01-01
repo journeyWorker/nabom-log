@@ -1,3 +1,4 @@
+import { Duration } from "effect";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
 /** What the old database's move and the mark of who the device is for do, as the test says. */
@@ -19,7 +20,7 @@ vi.mock("~/shared/auth/index.ts", () => ({
   lastViewer: () => ({ id: "usr_seed001", name: "사용자", operator: false }),
 }));
 
-import { LEGACY_WAIT_MS, openDevice } from "~/app/open-device.ts";
+import { LEGACY_WAIT, openDevice } from "~/app/open-device.ts";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -32,7 +33,7 @@ describe("app.logout.10: the store is opened whatever the old database does", ()
     vi.useFakeTimers();
     device.move = () => new Promise<never>(() => {});
     const opening = openDevice();
-    await vi.advanceTimersByTimeAsync(LEGACY_WAIT_MS - 1);
+    await vi.advanceTimersByTimeAsync(Duration.toMillis(LEGACY_WAIT) - 1);
     expect(device.opened).toEqual([]);
     expect(device.signal?.aborted).toBe(false);
     await vi.advanceTimersByTimeAsync(1);

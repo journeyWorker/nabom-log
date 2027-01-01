@@ -11,7 +11,7 @@
 import type { Whoami } from "@nabom/contract";
 import { Effect, Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
-import { REQUEST_TIMEOUT_MS, withTimeout } from "../api/call.ts";
+import { REQUEST_TIMEOUT, withTimeout } from "../api/call.ts";
 import { whenIdle } from "../pwa/in-flight.ts";
 import { registerServiceWorker } from "../pwa/index.ts";
 import {
@@ -212,7 +212,7 @@ export const useLogoutWaiting = (): boolean =>
 
 /**
  * The server's own sign-out. It is done when the server answered at all but for a failure of its own. It waits for the
- * answer no longer than any request does (`REQUEST_TIMEOUT_MS`): every other request waits for this one, so one that is
+ * answer no longer than any request does (`REQUEST_TIMEOUT`): every other request waits for this one, so one that is
  * never answered would hold them all.
  */
 const signOutOnServer = (): Promise<boolean> =>
@@ -221,7 +221,7 @@ const signOutOnServer = (): Promise<boolean> =>
       // the browser knows it has no connection: asking would only fail, and nothing else may leave in the meantime
       if (!navigator.onLine) return false;
       const response = yield* tryPromise(() =>
-        withTimeout(REQUEST_TIMEOUT_MS, undefined, (signal) =>
+        withTimeout(REQUEST_TIMEOUT, undefined, (signal) =>
           runBrowser(
             fetchEffect("/api/auth/sign-out", {
               method: "POST",

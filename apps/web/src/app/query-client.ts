@@ -1,5 +1,5 @@
 import { QueryClient, onlineManager, type Query } from "@tanstack/react-query";
-import { Effect } from "effect";
+import { Duration, Effect } from "effect";
 import {
   daysGet,
   daysList,
@@ -81,7 +81,8 @@ const KEPT_READS: ReadonlySet<string> = new Set([
 
 /** Whether a read is kept on the device: one of the kinds above, read within the last 30 days (a read whose latest try failed still holds what was read before: that is what a closed app shows). */
 const isKept = (query: Query): boolean =>
-  KEPT_READS.has(String(query.queryKey[0])) && nowMillis() - query.state.dataUpdatedAt <= KEEP_FOR;
+  KEPT_READS.has(String(query.queryKey[0])) &&
+  nowMillis() - query.state.dataUpdatedAt <= Duration.toMillis(KEEP_FOR);
 
 /* what keeps the reads now: a restore made again (a test opening the app again in one process) stops it first */
 let keeping: { readonly stop: () => void } | undefined;

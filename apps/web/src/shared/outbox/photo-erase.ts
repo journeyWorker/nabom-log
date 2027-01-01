@@ -350,7 +350,6 @@ export const readyLine = (store: NabomDb, owner: string): Promise<void> =>
 
 /** How long the files of a photo taken off before it went up are left on the device. */
 const DROPPED_FOR = Duration.hours(24);
-const DROPPED_FOR_MS = Duration.toMillis(DROPPED_FOR);
 
 /** As the app opens: the files that were left for `되돌리기` a day ago or more are deleted. */
 export const sweepDropped = (owner: string): Promise<void> =>
@@ -374,7 +373,7 @@ export const sweepDropped = (owner: string): Promise<void> =>
               for (const id of ids.filter((each) => !named.has(each))) {
                 const droppedAt = (yield* tryPromise(() => store.photos.get(id)))?.droppedAt;
                 const now = yield* Clock.currentTimeMillis;
-                if (droppedAt !== undefined && now - droppedAt > DROPPED_FOR_MS)
+                if (droppedAt !== undefined && now - droppedAt > Duration.toMillis(DROPPED_FOR))
                   yield* tryPromise(() => store.photos.delete(id));
               }
             }),

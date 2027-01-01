@@ -4,11 +4,12 @@
  * later flush, and a read held the screen's no-connection line. The clock is the test's: the fetch here is one that is
  * never answered and, as the browser's, ends when it is aborted.
  */
+import { Duration } from "effect";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 // before the store: dexie reads the page's IndexedDB when it is first imported, and the support puts a fake one in the page
 import { emptyDevice, rowsIn, SEED_OWNER, storeNameOf } from "./support/device-store.ts";
 import { daysGet, emotionsList, NetworkError } from "~/shared/api/index.ts";
-import { REQUEST_TIMEOUT_MS, UPLOAD_TIMEOUT_MS, call, upload } from "~/shared/api/call.ts";
+import { REQUEST_TIMEOUT, UPLOAD_TIMEOUT, call, upload } from "~/shared/api/call.ts";
 import { logoutWaiting, settleLogout, startLogout } from "~/shared/auth/device.ts";
 import { closeDeviceStore, openDeviceStore } from "~/shared/outbox/db.ts";
 import { enqueue, flush } from "~/shared/outbox/outbox.ts";
@@ -66,7 +67,8 @@ describe("app.offline.21: a request that is never answered", () => {
     void first.then(() => {
       ended = true;
     });
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS - 1);
+    const requestTimeout = Duration.toMillis(REQUEST_TIMEOUT);
+    await vi.advanceTimersByTimeAsync(requestTimeout - 1);
     expect(ended).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     expect(await first).toBe("unreachable");
@@ -77,7 +79,7 @@ describe("app.offline.21: a request that is never answered", () => {
     await until(() => asked.length === 2);
     expect(asked[1]?.key).toBe(row.key);
     expect(asked[0]?.key).toBe(row.key);
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await vi.advanceTimersByTimeAsync(requestTimeout);
     expect(await second).toBe("unreachable");
   });
 
@@ -88,7 +90,7 @@ describe("app.offline.21: a request that is never answered", () => {
       (error: unknown) => error,
     );
     await until(() => asked.length === 1);
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await vi.advanceTimersByTimeAsync(Duration.toMillis(REQUEST_TIMEOUT));
     expect(await caught).toBeInstanceOf(NetworkError);
 
     const stop = new AbortController();
@@ -116,9 +118,10 @@ describe("app.offline.21: a request that is never answered", () => {
       void sending.then(() => {
         ended = true;
       });
-      await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      const requestTimeout = Duration.toMillis(REQUEST_TIMEOUT);
+      await vi.advanceTimersByTimeAsync(requestTimeout);
       expect(ended).toBe(false);
-      await vi.advanceTimersByTimeAsync(UPLOAD_TIMEOUT_MS - REQUEST_TIMEOUT_MS);
+      await vi.advanceTimersByTimeAsync(Duration.toMillis(UPLOAD_TIMEOUT) - requestTimeout);
       expect(await sending).toBeInstanceOf(NetworkError);
     } finally {
       restoreXhr();
@@ -126,15 +129,16 @@ describe("app.offline.21: a request that is never answered", () => {
   });
 
   test("app.offline.21: a sign-out the server does not answer is still waiting after the limit and does not hold the next try", async () => {
+    const requestTimeout = Duration.toMillis(REQUEST_TIMEOUT);
     const leaving = startLogout();
     await until(() => asked.length === 1);
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await vi.advanceTimersByTimeAsync(requestTimeout);
     expect(await leaving).toBe("pending");
     expect(logoutWaiting()).toBe(true);
 
     const again = settleLogout();
     await until(() => asked.length === 2);
-    await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+    await vi.advanceTimersByTimeAsync(requestTimeout);
     expect(await again).toBe(false);
   });
 });

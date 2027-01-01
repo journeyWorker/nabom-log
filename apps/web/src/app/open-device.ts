@@ -3,22 +3,20 @@ import { lastViewer } from "~/shared/auth/index.ts";
 import { moveLegacyStore, openDeviceStore } from "~/shared/outbox/index.ts";
 import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 
-const LEGACY_WAIT = Duration.millis(1500);
-
 /**
  * How long the app waits for the old database's move before it opens the store without it. The old database answers
  * when nothing holds it, in a moment; when a tab of an older build holds it, or a window of this build left a question
  * to it unanswered, it does not answer at all (`shared/outbox/legacy-store.ts`), and what the person writes must not
  * wait on that.
  */
-export const LEGACY_WAIT_MS = Duration.toMillis(LEGACY_WAIT);
+export const LEGACY_WAIT = Duration.millis(1500);
 
 /**
  * What the app does with the device's store as it opens, before anything reads it (`start-device.ts`, ahead of
  * `restoreQueryCache`):
  *
  * - the old single database, if the device still has it, is moved into the databases of the people it belongs to, once
- *   (`shared/outbox/legacy-store.ts`, which says when this step can go), for at most `LEGACY_WAIT_MS`. A tab of the
+ *   (`shared/outbox/legacy-store.ts`, which says when this step can go), for at most `LEGACY_WAIT`. A tab of the
  *   build before this one that still holds it open leaves it unmoved (`held`, which the screen says); one that does not
  *   answer in time is let go the same way, and moves nothing from then on. The first open after that tab is closed
  *   moves it;

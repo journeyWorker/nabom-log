@@ -12,13 +12,13 @@ import type { Entry } from "./entry.ts";
 
 /** An hour is 56px (`--spacing-hour`), so a quarter of an hour is 14px. */
 export const HOUR_PX = 56;
-export const DAY_MINUTES = Duration.toMinutes(Duration.days(1));
+export const DAY_SPAN = Duration.days(1);
 /** A press on a free place begins its block at the half hour before it. */
-export const SNAP_MINUTES = Duration.toMinutes(Duration.minutes(30));
+export const SNAP_STEP = Duration.minutes(30);
 /** A block of a new plan is an hour long. */
-export const NEW_MINUTES = Duration.toMinutes(Duration.hours(1));
+export const NEW_SPAN = Duration.hours(1);
 /** No block is shorter than a quarter of an hour. */
-export const MIN_MINUTES = Duration.toMinutes(Duration.minutes(15));
+export const MIN_SPAN = Duration.minutes(15);
 /** A block is at least 44px tall to be pressed: how many minutes that is. Blocks that would touch it are drawn side by side. */
 export const TARGET_MINUTES = Math.ceil((44 / HOUR_PX) * 60);
 /** More than this many plans at one time and the rest is `+N`. */
@@ -26,7 +26,7 @@ export const SIDE_BY_SIDE = 2;
 /** The minute of the calendar day the axis begins at: the hour the person's day begins at. */
 export const axisStart = (): number => dayStartMinutes();
 /** Where the axis ends: the next day begins, a whole day after it began. */
-export const axisEnd = (): number => axisStart() + DAY_MINUTES;
+export const axisEnd = (): number => axisStart() + Duration.toMinutes(DAY_SPAN);
 /** The hours of the axis from its first, 24 of them: the ones past 23 are the next morning's. */
 export const axisHours = (): ReadonlyArray<number> =>
   Array.from({ length: 24 }, (_, at) => axisStart() / 60 + at);
@@ -35,8 +35,10 @@ export const axisHours = (): ReadonlyArray<number> =>
  * it begins before midnight; a plan does not pass midnight (a time is a time of one calendar day). Begun after midnight
  * it can go as far as the axis does.
  */
-export const lastEndFor = (start: number): number =>
-  start < DAY_MINUTES ? DAY_MINUTES - 5 : axisEnd();
+export const lastEndFor = (start: number): number => {
+  const day = Duration.toMinutes(DAY_SPAN);
+  return start < day ? day - 5 : axisEnd();
+};
 
 /** The room above the first hour's line, where its label is half over the line. */
 export const AXIS_TOP_ROOM = 12;
@@ -94,13 +96,14 @@ export const toMinutes = (time: ClockTime): number => {
 };
 /** A place on the axis as a time of day: the minutes below midnight are the next morning's (1530 is 01:30). */
 export const toTime = (minutes: number): ClockTime => {
-  const at = ((minutes % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+  const day = Duration.toMinutes(DAY_SPAN);
+  const at = ((minutes % day) + day) % day;
   return makeTime(Math.floor(at / 60), at % 60);
 };
 /** A time of day as its place on the axis: before the hour the day begins at it is the next morning's, below midnight. */
 export const shownMinutes = (time: ClockTime): number => {
   const at = toMinutes(time);
-  return at < axisStart() ? at + DAY_MINUTES : at;
+  return at < axisStart() ? at + Duration.toMinutes(DAY_SPAN) : at;
 };
 
 export interface TimeBlock {
@@ -121,13 +124,13 @@ export const spanOf = (
   from: ClockTime,
   to: ClockTime | undefined,
 ): { start: number; end: number } => {
-  const start = Math.min(shownMinutes(from), axisEnd() - MIN_MINUTES);
-  const given =
-    to === undefined ? undefined : toMinutes(to) + (start >= DAY_MINUTES ? DAY_MINUTES : 0);
+  const day = Duration.toMinutes(DAY_SPAN);
+  const start = Math.min(shownMinutes(from), axisEnd() - Duration.toMinutes(MIN_SPAN));
+  const given = to === undefined ? undefined : toMinutes(to) + (start >= day ? day : 0);
   const end =
     given !== undefined && given > start
       ? Math.min(given, axisEnd())
-      : Math.min(start + NEW_MINUTES, axisEnd());
+      : Math.min(start + Duration.toMinutes(NEW_SPAN), axisEnd());
   return { start, end };
 };
 
@@ -221,20 +224,22 @@ export const newSlot = (
   minutes: number,
   blocks: ReadonlyArray<TimeBlock>,
 ): { readonly start: number; readonly end: number } => {
-  let start = Math.min(Math.floor(minutes / SNAP_MINUTES) * SNAP_MINUTES, axisEnd() - SNAP_MINUTES);
+  const snapStep = Duration.toMinutes(SNAP_STEP);
+  const minSpan = Duration.toMinutes(MIN_SPAN);
+  let start = Math.min(Math.floor(minutes / snapStep) * snapStep, axisEnd() - snapStep);
   for (;;) {
     const over = blocks.find((block) => block.start <= start && start < block.end);
     if (over === undefined) break;
     start = over.end;
   }
-  start = Math.min(start, axisEnd() - MIN_MINUTES);
+  start = Math.min(start, axisEnd() - minSpan);
   const last = lastEndFor(start);
   const next = Math.min(
     axisEnd(),
     ...blocks.filter((block) => block.start > start).map((block) => block.start),
   );
-  const end = Math.min(start + NEW_MINUTES, next, last);
-  return { start, end: Math.max(end, Math.min(start + MIN_MINUTES, last)) };
+  const end = Math.min(start + Duration.toMinutes(NEW_SPAN), next, last);
+  return { start, end: Math.max(end, Math.min(start + minSpan, last)) };
 };
 
 /**

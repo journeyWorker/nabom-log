@@ -35,9 +35,8 @@ import {
 import { holdWhile } from "~/shared/pwa/index.ts";
 import { afterDelay } from "~/shared/runtime/index.ts";
 
-const SAVE_AFTER = Duration.millis(1500);
 /** How long the typing rests before the text is saved. */
-export const SAVE_AFTER_MS = Duration.toMillis(SAVE_AFTER);
+export const SAVE_AFTER = Duration.millis(1500);
 
 const DRAFT_AFTER = Duration.millis(400);
 

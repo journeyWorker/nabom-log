@@ -2,7 +2,7 @@
  * The one place that talks to the server: `call(operation, input)` takes the HTTP method and path from the
  * operation, sends `QUERY` with a `{ where, sort, include }` body for a conditional read, and returns the envelope's
  * `data`. A write carries its `Idempotency-Key`. Every request ends: with the server's answer, or as a `NetworkError`
- * when none comes in `REQUEST_TIMEOUT_MS` (`UPLOAD_TIMEOUT_MS` for a photo's files); a write that timed out after the
+ * when none comes in `REQUEST_TIMEOUT` (`UPLOAD_TIMEOUT` for a photo's files); a write that timed out after the
  * server took it is sent again with the same key, and the server applies it once.
  */
 import type { ErrorBody, HttpMeta } from "@nabom/contract";
@@ -36,13 +36,10 @@ type Envelope =
 const isEnvelope = (value: unknown): value is Envelope =>
   typeof value === "object" && value !== null && "ok" in value && "meta" in value;
 
-const REQUEST_TIMEOUT = Duration.seconds(15);
-const UPLOAD_TIMEOUT = Duration.seconds(60);
-
 /** The longest a request waits for the server to answer, headers and body; past it the request is a `NetworkError`. */
-export const REQUEST_TIMEOUT_MS = Duration.toMillis(REQUEST_TIMEOUT);
+export const REQUEST_TIMEOUT = Duration.seconds(15);
 /** The same for a photo's files: two JPEGs go up over the slowest line the app is used on. */
-export const UPLOAD_TIMEOUT_MS = Duration.toMillis(UPLOAD_TIMEOUT);
+export const UPLOAD_TIMEOUT = Duration.seconds(60);
 
 class ContractAnswerError extends Data.TaggedError("ContractAnswerError")<{
   readonly message: string;
@@ -80,12 +77,12 @@ const withTimeoutEffect = <Result, E>(
  * hand: `AbortSignal.any` and `AbortSignal.timeout` are not on every iOS the app is installed on.
  */
 export const withTimeout = <Result>(
-  ms: number,
+  duration: Duration.Input,
   signal: AbortSignal | undefined,
   run: (own: AbortSignal) => Promise<Result>,
 ): Promise<Result> =>
   runBrowser(
-    withTimeoutEffect(Duration.millis(ms), signal, (own) =>
+    withTimeoutEffect(duration, signal, (own) =>
       tryPromise(() => run(own)).pipe(
         Effect.catchTag("BrowserOperationError", (error) => Effect.die(error.cause)),
       ),
@@ -330,7 +327,7 @@ export const upload = (
                 const headers = new Headers({ Accept: "application/json" });
                 clientHeaders(headers);
                 headers.forEach((value, name) => xhr.setRequestHeader(name, value));
-                xhr.timeout = UPLOAD_TIMEOUT_MS;
+                xhr.timeout = Duration.toMillis(UPLOAD_TIMEOUT);
                 xhr.ontimeout = xhr.onerror;
               },
               onAfterResponse: (xhr) => {

@@ -1,2 +1,2 @@
 export { photoErrorName, PhotoUnreadable, type UnreadableWhy } from "./jpeg.ts";
-export { reducePhoto, REDUCE_TIMEOUT_MS, type ReducedPhoto } from "./reduce.ts";
+export { reducePhoto, REDUCE_TIMEOUT, type ReducedPhoto } from "./reduce.ts";

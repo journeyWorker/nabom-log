@@ -2,7 +2,7 @@ schema: agent-packs/1
 harnesses: []
 packs:
   docs:
-    version: 14.5.2
+    version: 14.5.3
     config:
       exclude:
         - "docs/design/schemas/**"
@@ -14,7 +14,7 @@ packs:
         - "docs/cli/atip-fixture.ci.json"
         - "docs/cli/nabom.cli.json"
   writing:
-    version: 3.1.5
+    version: 3.3.0
   stack-standard:
     version: 11.0.0
   cli-design:
@@ -24,7 +24,7 @@ packs:
       vocabulary: { file: docs/cli/vocabulary/vocabulary.jsonl }
       valueNameCase: UPPER_SNAKE
   effect-ts:
-    version: 39.0.0
+    version: 41.0.0
     config:
       sqlRowType: {}
       numericDuration: {}

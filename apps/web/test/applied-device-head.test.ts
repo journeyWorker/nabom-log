@@ -10,6 +10,7 @@
  */
 import "./support/dom-env.ts";
 import { QueryClient } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import {
   bringReadsBack,
@@ -147,7 +148,7 @@ describe("app.pwa.32: the applied writes the device keeps cost what they change,
     await store.queryCache.put({
       key: "nabom-applied-writes:k-1",
       value: JSON.stringify(WRITE),
-      at: Date.now() - KEEP_FOR - 60_000,
+      at: Date.now() - Duration.toMillis(KEEP_FOR) - 60_000,
     });
     await bringReadsBack(new QueryClient());
     expect(await appliedOnDevice()).toEqual([]);

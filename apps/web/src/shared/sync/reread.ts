@@ -11,8 +11,8 @@ import { NetworkError } from "~/shared/api/index.ts";
 import { sayRereading } from "~/shared/lib/window/index.ts";
 import { afterDelay, runBrowser, tryPromise } from "../runtime/index.ts";
 
-export const FIRST_REREAD_MS = Duration.toMillis(Duration.seconds(2));
-export const LONGEST_REREAD_MS = Duration.toMillis(Duration.seconds(30));
+export const FIRST_REREAD = Duration.seconds(2);
+export const LONGEST_REREAD = Duration.seconds(30);
 
 /** The reads a screen has open whose last try ended for want of a connection (not one the server answered with a refusal). */
 const failedForWantOfConnection: QueryFilters = {
@@ -31,7 +31,7 @@ export interface Rereading {
 export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rereading => {
   let cancelTimer: (() => void) | undefined;
   let generation = 0;
-  let wait = FIRST_REREAD_MS;
+  let wait = FIRST_REREAD;
   let stopped = false;
 
   const reread = (): void => {
@@ -55,13 +55,13 @@ export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rere
           !canReach() ||
           client.getQueryCache().findAll(failedForWantOfConnection).length === 0
         ) {
-          wait = FIRST_REREAD_MS;
+          wait = FIRST_REREAD;
           sayRereading(false);
           return;
         }
         const delay = wait;
-        wait = Math.min(wait * 2, LONGEST_REREAD_MS);
-        cancelTimer = afterDelay(Duration.millis(delay), () => {
+        wait = Duration.min(Duration.times(wait, 2), LONGEST_REREAD);
+        cancelTimer = afterDelay(delay, () => {
           if (token === generation && !stopped) reread();
         });
       }).pipe(Effect.catchTag("BrowserOperationError", (err) => Effect.die(err.cause))),
@@ -70,7 +70,7 @@ export const rereadFailed = (client: QueryClient, canReach: () => boolean): Rere
 
   return {
     now: () => {
-      wait = FIRST_REREAD_MS;
+      wait = FIRST_REREAD;
       reread();
     },
     stop: () => {

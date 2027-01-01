@@ -10,6 +10,7 @@ import {
   type QueryKey,
   type UseQueryResult,
 } from "@tanstack/react-query";
+import { Duration } from "effect";
 import { useMemo } from "react";
 import {
   type DayState,
@@ -24,8 +25,8 @@ import {
   daysGet,
   daysList,
   emotionsList,
-  MONTH_FRESH_MS,
-  MONTH_GC_MS,
+  MONTH_FRESH,
+  MONTH_GC,
   photosList,
   queryKeyOf,
   firstFailure,
@@ -158,8 +159,8 @@ export const useMonthDays = (
     placeholderData: (previous) => previous,
     select: (page) => page.items,
     enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   const photos = useQuery({
     queryKey: photosKey,
@@ -167,8 +168,8 @@ export const useMonthDays = (
     placeholderData: (previous) => previous,
     select: (page) => page.items,
     enabled,
-    gcTime: MONTH_GC_MS,
-    staleTime: MONTH_FRESH_MS,
+    gcTime: Duration.toMillis(MONTH_GC),
+    staleTime: Duration.toMillis(MONTH_FRESH),
   });
   const emotions = useEmotionList();
   const writes = useWrites({ days: daysKey, photos: photosKey, emotions: EMOTIONS_KEY });

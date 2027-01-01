@@ -18,7 +18,7 @@ import {
 import {
   decideRecord,
   evolveRecord,
-  PHOTO_ORDER_AHEAD_MS,
+  PHOTO_ORDER_AHEAD,
   recordEventScopes,
   spanDays,
   summaryOfDay,
@@ -27,7 +27,7 @@ import {
   type RecordRefusal,
   type RecordWorld,
 } from "@nabom/domain";
-import { Result } from "effect";
+import { Duration, Result } from "effect";
 import { implement, type Implementation, type Outcome } from "../outcome.ts";
 import { listOf } from "../query.ts";
 import { Failed } from "../schedule.ts";
@@ -287,7 +287,8 @@ export const recordImplementations: Readonly<Record<string, Implementation>> = {
     ),
   })),
   "photos.attach": implement(photoOps.attach, (state, input) => {
-    const placed = input.order !== undefined && input.order <= Date.now() + PHOTO_ORDER_AHEAD_MS;
+    const placed =
+      input.order !== undefined && input.order <= Date.now() + Duration.toMillis(PHOTO_ORDER_AHEAD);
     const written = run(
       state,
       {

@@ -30,15 +30,15 @@
 import { Duration } from "effect";
 
 /** The page is not drawn again by itself more than once in this time: a build the server keeps turning away must not loop. */
-export const RELOAD_GAP_MS = Duration.toMillis(Duration.seconds(30));
+export const RELOAD_GAP = Duration.seconds(30);
 /** Where the page keeps the moment it was last drawn again by itself (`sessionStorage`: the tab's own). */
 export const RELOADED_KEY = "nabom.update-reloaded-at";
 /** Where the server says it is there: a JSON `200` from the server itself (D133: the app's worker never answers it). */
 export const STATUS_PATH = "/v1/status";
 /** How long the server is given to answer its status before it counts as not reached. */
-export const STATUS_WAIT_MS = Duration.toMillis(Duration.seconds(3));
+export const STATUS_WAIT = Duration.seconds(3);
 /** How often a card that waits for the server asks it again. */
-export const STATUS_EVERY_MS = Duration.toMillis(Duration.seconds(5));
+export const STATUS_EVERY = Duration.seconds(5);
 
 /** The roles the card is drawn with, as values (`tokens.css` read by the build: the page's style sheet may be gone too). */
 export interface BootColours {
@@ -59,7 +59,7 @@ export interface BootGuard {
   readonly retry: string;
   /** What the card says once `다시 시도` was pressed and the server was not reached (`errors_boot_waiting`). */
   readonly waiting: string;
-  /** The server's status (`STATUS_PATH`), how long it is given (`STATUS_WAIT_MS`) and how often it is asked again (`STATUS_EVERY_MS`). */
+  /** The server's status (`STATUS_PATH`), how long it is given (`STATUS_WAIT`) and how often it is asked again (`STATUS_EVERY`). */
   readonly status: string;
   readonly statusWait: number;
   readonly statusEvery: number;

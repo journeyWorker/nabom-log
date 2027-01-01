@@ -266,14 +266,12 @@ export const closeDeviceStore = (): void => {
   open = undefined;
 };
 
-const ERASE_WAIT = Duration.seconds(4);
-
 /**
  * How long a sign-out waits for the browser to delete a database. The browser deletes it once every window has let go of
  * it, and a window that does not answer never does: the sign-out must not wait for that, and does not need to (`erase`
  * has emptied the database by then).
  */
-export const ERASE_WAIT_MS = Duration.toMillis(ERASE_WAIT);
+export const ERASE_WAIT = Duration.seconds(4);
 
 /**
  * Takes the database of `owner` off the device: emptied, then deleted. Emptying is one transaction of the connection
@@ -301,7 +299,7 @@ const eraseEffect = (owner: string): Effect.Effect<void, BrowserOperationError> 
 
 /**
  * Deletes the database of `owner` whole, and closes it first when it is the open one: it is nobody's store from the
- * moment this is called. Resolves when the browser has deleted it, or after `ERASE_WAIT_MS` when a window that does not
+ * moment this is called. Resolves when the browser has deleted it, or after `ERASE_WAIT` when a window that does not
  * answer keeps it from deleting (the database is empty by then, and the browser deletes it when that window lets go or
  * is closed). A person who signs in again after it has a new, empty database.
  */

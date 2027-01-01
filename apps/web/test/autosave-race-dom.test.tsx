@@ -6,6 +6,7 @@
  * the hook asks of them is the matter.
  */
 import { act, renderHook } from "@testing-library/react";
+import { Duration } from "effect";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import "./support/dom-env.ts";
 
@@ -27,7 +28,7 @@ vi.mock("~/shared/outbox/index.ts", () => ({
   useSettlingRows: () => server.applied,
 }));
 
-import { SAVE_AFTER_MS, useAutosavedText } from "~/entities/day-record/model/use-autosave.ts";
+import { SAVE_AFTER, useAutosavedText } from "~/entities/day-record/model/use-autosave.ts";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -97,7 +98,7 @@ describe("app.offline.47: the draft of a text that was typed while the last was 
     });
     act(() => result.current.onChange("A"));
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS);
+      await vi.advanceTimersByTimeAsync(Duration.toMillis(SAVE_AFTER));
     });
     expect(save).toHaveBeenCalledWith("A");
     // B's draft is kept after the shorter draft delay, before its outbox save starts.
@@ -137,7 +138,7 @@ test("record.memo.11: a memo this device has sent, or typed and took back, gives
   );
   const rest = () =>
     act(async () => {
-      await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS);
+      await vi.advanceTimersByTimeAsync(Duration.toMillis(SAVE_AFTER));
     });
   await rest();
   act(() => result.current.onChange("처음 글"));

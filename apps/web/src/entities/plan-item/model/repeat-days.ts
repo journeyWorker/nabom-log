@@ -15,10 +15,8 @@ import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 /** The writes that make a repeat. */
 const MAKES_REPEAT: ReadonlySet<string> = new Set(["plan-series.create", "plan-items.repeat"]);
 
-const REPEAT_DAYS_WAIT = Duration.seconds(3);
-
 /** How long a screen waits for the library, as it does for the device's rows (`warmDeviceRows`): a request that hangs does not hold it for longer. */
-export const REPEAT_DAYS_WAIT_MS = Duration.toMillis(REPEAT_DAYS_WAIT);
+export const REPEAT_DAYS_WAIT = Duration.seconds(3);
 
 let expand: typeof expandRrule | undefined;
 let coming: Promise<void> | undefined;
@@ -56,7 +54,7 @@ const waitForIt = (): Promise<void> =>
     ),
   );
 
-/** Ready once the days of every repeat among `rows` can be drawn: at once when none of them makes one. It never fails, and ends within `REPEAT_DAYS_WAIT_MS`. */
+/** Ready once the days of every repeat among `rows` can be drawn: at once when none of them makes one. It never fails, and ends within `REPEAT_DAYS_WAIT`. */
 export const repeatDaysFor = (rows: ReadonlyArray<OutboxRow>): Promise<void> => {
   if (expand === undefined && rows.some((row) => MAKES_REPEAT.has(row.operation)))
     return (waited ??= waitForIt());

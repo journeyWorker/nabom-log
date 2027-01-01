@@ -8,13 +8,10 @@ import { Duration } from "effect";
 import type { LocalDate } from "../lib/dates.ts";
 import { afterDelay } from "../runtime/index.ts";
 
-const SENT_DURATION = Duration.seconds(3);
-const SLOW_DURATION = Duration.seconds(10);
-
 /** How long a photo is said to have just gone up. */
-export const SENT_MS = Duration.toMillis(SENT_DURATION);
+export const SENT_DURATION = Duration.seconds(3);
 /** How long after a pick its making small is said to take a while. */
-export const SLOW_MS = Duration.toMillis(SLOW_DURATION);
+export const SLOW_DURATION = Duration.seconds(10);
 
 export interface DayWork {
   /** The photos being read and made small now. */
@@ -24,7 +21,7 @@ export interface DayWork {
   /** Of all the photos made small since none was, what a closed app left too: how many are done, and how many there are. */
   readonly done: number;
   readonly total: number;
-  /** The first of them was picked more than `SLOW_MS` ago. */
+  /** The first of them was picked more than `SLOW_DURATION` ago. */
   readonly slow: boolean;
   /** The photos that go together, from the pick (or the press that sends them again) until each went up or did not. */
   readonly going: ReadonlySet<string>;
@@ -32,9 +29,9 @@ export interface DayWork {
   readonly line: ReadonlySet<string>;
   /** Of those, the ones the server took. */
   readonly sent: ReadonlySet<string>;
-  /** All of them were over less than `SENT_MS` ago. */
+  /** All of them were over less than `SENT_DURATION` ago. */
   readonly justOver: boolean;
-  /** The photos the server took less than `SENT_MS` ago, each with its order on the day. */
+  /** The photos the server took less than `SENT_DURATION` ago, each with its order on the day. */
   readonly taken: ReadonlyMap<string, number>;
   /** How many of them did not get on with the large view over the app bar, and whether that was told. */
   readonly missed: number;

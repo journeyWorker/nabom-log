@@ -31,6 +31,7 @@ test("a first frame timed before the step leaves the bar and its number between 
     act(() => {
       for (const tick of frames.splice(0)) tick(time);
     });
+  const asked = performance.now();
   render(
     <RoutineBars
       month="2026-12"
@@ -40,8 +41,9 @@ test("a first frame timed before the step leaves the bar and its number between 
     />,
   );
   const bar = screen.getByRole("progressbar");
-  // a browser tells a frame the time it began, which can be before the step that asked for it
-  frameAt(performance.now() - 50);
+  // a browser tells a frame the time it began, which can be before the step that asked for it: counted from before the
+  // bars were drawn, so it is early however long the drawing took
+  frameAt(asked - 50);
   // a bar given a value out of its range carries none
   expect(bar.getAttribute("aria-valuenow")).toBe("20");
   expect(bar.getAttribute("aria-label")).toBe(

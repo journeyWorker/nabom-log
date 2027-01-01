@@ -8,13 +8,18 @@ import { afterEach, beforeEach, describe, expect, test } from "vite-plus/test";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import { centre, hold, wait } from "./support/list-order.ts";
 import type { Tab } from "./support/browser.ts";
+import { holdPagesAt } from "./support/test-clock.ts";
 
 let lab: DayLab | undefined;
+let release: (() => void) | undefined;
 beforeEach(async () => {
+  // a page open as six strikes has yesterday for its chosen day, which is barred and no place to put a row on
+  release = holdPagesAt("2026-12-15T14:00:00+09:00");
   lab = await openDayLab();
 }, 120_000);
 afterEach(async () => {
   await lab?.quit();
+  release?.();
 });
 
 const CHOSEN = `document.querySelector("[data-place-day][aria-current=date]")`;

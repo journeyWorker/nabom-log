@@ -9,8 +9,11 @@ import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import { DEFAULT_DAY_START, setDayStart } from "~/shared/lib/day/index.ts";
 import {
+  forgetSentRequests,
+  goTo,
   mockState,
   openApp,
+  requestsSent,
   screen,
   serverCannotTakeWrites,
   serverIs,
@@ -18,6 +21,7 @@ import {
   theDayAsDrawn,
   useApp,
   waitFor,
+  waitUntilSaved,
   within,
 } from "./support/dom.tsx";
 import { blocks, dayHolds, plan, slots, daysOpenAsTimetable } from "./support/day-world.ts";
@@ -214,6 +218,38 @@ test("app.daystart.13: a plan at four in the morning of a day that begins at six
   const kept = mockState().items.find((item) => item.title === "야식");
   expect(kept?.placement).toEqual({ kind: "date", on: "2026-12-10" });
   expect(kept?.when).toMatchObject({ kind: "timed", start: "01:00" });
+});
+
+test("saving the hour reads again what is on the screen and leaves no error for the reads no screen shows, which are read again when their screen opens", async () => {
+  at(5, 30);
+  dayHolds("2026-12-10", [plan("2026-12-10", "아침 산책")]);
+  await openApp("/day");
+  await theDayAsDrawn("2026-12-09");
+  await waitUntilSaved("아침 산책");
+  // opened again in the settings: the device brings the day's reads back, and no screen has asked for them
+  const { user } = await openApp("/settings/day-start");
+  // what `main.tsx` adds: the reads that fail are told. Dynamic on purpose, as `openApp`'s are: this launch's own modules
+  const { startTelemetry } = await import("~/app/telemetry.ts");
+  const { queryClient } = await import("~/app/query-client.ts");
+  const { router } = await import("~/app/router.tsx");
+  const { Event, telemetry } = await import("~/shared/telemetry/index.ts");
+  const exception = vi.spyOn(telemetry, "exception").mockImplementation(() => undefined);
+  const track = vi.spyOn(telemetry, "track").mockImplementation(() => undefined);
+  startTelemetry(router, queryClient);
+  // written elsewhere since the device's copy was made: only a read made again shows it
+  mockState().items.push(plan("2026-12-10", "새벽에 더한 일정") as never);
+  await user.click(await optionOf(5));
+  await waitFor(async () => expect((await optionOf(5)).getAttribute("aria-selected")).toBe("true"));
+  forgetSentRequests();
+  await user.click(screen.getByRole("button", { name: m.common_save() }));
+  await screen.findByRole("heading", { name: m.settings_title() });
+  expect(requestsSent()).toContain("GET /v1/profiles/me");
+  expect(exception).not.toHaveBeenCalled();
+  expect(track).not.toHaveBeenCalledWith(Event.ReadRefreshFailed, expect.anything());
+  // at half past five a day that begins at five is the 10th, and what the device held of it is read again
+  await goTo("/day");
+  const day = await theDayAsDrawn("2026-12-10");
+  expect(await within(day).findByText("새벽에 더한 일정")).toBeTruthy();
 });
 
 /** The time of a plan on the axis: an hour long when no end is given. */

@@ -25,7 +25,8 @@ export function useCountUp(target: number, from: number | undefined): number {
     const length = DURATIONS.base * 1000;
     let frame = 0;
     const tick = (at: number): void => {
-      const t = Math.min(1, (at - start) / length);
+      /* a frame can be told a time just before the step it follows */
+      const t = Math.min(1, Math.max(0, (at - start) / length));
       setNow(t >= 1 ? undefined : run.from + (run.to - run.from) * easeOutCubic(t));
       if (t < 1) frame = requestAnimationFrame(tick);
     };

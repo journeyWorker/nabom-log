@@ -8,7 +8,7 @@ import { useLogout } from "../model/use-logout.ts";
  * nothing left it signs out. With records left it asks first, in the same dialog as every act that cannot be taken back
  * (the list of the settings is not where a question goes): how many there are, that they go from this device with the
  * sign-out, and 지우고 로그아웃 or 취소. Once the sign-out is made and the server has not heard it (no connection), the
- * row is an `Alert` that says so instead and has nothing to press: it is 로그아웃 대기 until the server has signed out.
+ * row is an `Alert` that says so instead and has nothing to press, until the server has signed out.
  */
 export function LogoutRow() {
   const logout = useLogout();

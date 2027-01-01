@@ -189,6 +189,41 @@ describe("a wait for the first picture that ends early leaves the new screen who
     expect(await tab.evaluate("window.__held")).toBe(true);
   }, 120_000);
 
+  test("the window changes its size before the transition is ready: the screen is whole and no error is left (#212)", async () => {
+    const tab = await openDay();
+    await tab.evaluate(
+      `(() => {
+        window.__unheard = [];
+        addEventListener("unhandledrejection", ({ reason }) => window.__unheard.push(String(reason)));
+        const drawn = Promise.withResolvers();
+        const resized = Promise.withResolvers();
+        window.__drawn = drawn.promise;
+        window.__resized = resized.resolve;
+        const start = document.startViewTransition;
+        document.startViewTransition = function (asked) {
+          return start.call(this, {
+            ...asked,
+            update: async () => {
+              await asked.update();
+              drawn.resolve();
+              await resized.promise;
+            },
+          });
+        };
+        ${goTo("/growth")};
+      })()`,
+    );
+    await tab.evaluate("window.__drawn");
+    await tab.viewport(390, 600);
+    // said from here: the page has no frame, and so no `resize` event, while its transition waits for the update
+    await tab.evaluate("window.__resized()");
+    await standsWhole(tab, "/growth");
+    // it never ran: the screen before was not faded out. `ready` itself is not asked, which would hear its rejection
+    const frames = await tab.evaluate<ReadonlyArray<Frame>>("window.__move.frames");
+    expect(frames.filter(({ leaving }) => leaving !== null)).toEqual([]);
+    expect(await tab.evaluate("window.__unheard")).toEqual([]);
+  }, 120_000);
+
   test("another move is made", async () => {
     const tab = await openDay();
     await tab.evaluate(

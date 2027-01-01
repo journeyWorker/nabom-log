@@ -9,7 +9,8 @@ import { photoBlob } from "./photos.ts";
  * The address of the file of one photo that is waiting on the device (`image` or `thumbnail`), made when the tile that
  * draws it is, and let go when it goes. The file is read for this photo alone, once: the photos that come after it
  * (the list of waiting photos holds no files) do not read it again and do not change its address. `null`: the device was
- * asked and has no file of it (it went up, or is still being made); none yet while it is asked.
+ * asked and has no file of it to give (it went up, is still being made, or the store is closed or failed to read it);
+ * none yet while it is asked.
  */
 export const usePendingPhotoUrl = (
   owner: string | undefined,
@@ -24,11 +25,13 @@ export const usePendingPhotoUrl = (
     if (!wanted || owner === undefined) return undefined;
     let made: string | undefined;
     let gone = false;
-    /* a store that does not answer leaves the tile as a place held for the photo */
     const cancel = forkBrowser(
       Effect.gen(function* () {
         const store = openStoreOf(owner);
-        if (store === undefined) return;
+        if (store === undefined) {
+          setUrl(null);
+          return;
+        }
         const row = yield* tryPromise(() => store.photos.get(id));
         if (gone) return;
         if (row === undefined) {
@@ -42,7 +45,10 @@ export const usePendingPhotoUrl = (
         setUrl(made);
       }).pipe(
         Effect.catchTag("BrowserOperationError", ({ cause }) =>
-          Effect.sync(() => reportHandled("photo-file", cause, STORE_GONE)),
+          Effect.sync(() => {
+            reportHandled("photo-file", cause, STORE_GONE);
+            if (!gone) setUrl(null);
+          }),
         ),
       ),
     );

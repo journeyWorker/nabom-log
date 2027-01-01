@@ -109,7 +109,7 @@ export function MonthCards({
                 }
           }
           /* it stands where a month's first card does: the cards have no room above them (C-14 of the design review of 2026.12.02-7) */
-          className="mt-0"
+          className="pt-0"
         />
       );
 

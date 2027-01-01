@@ -5,6 +5,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { partsOf } from "~/shared/lib/dates.ts";
 import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { BottomSheet, Button, DrawerTitle, PickRow, Tile, usePageBack } from "~/shared/ui/index.ts";
+import { Collapse } from "~/shared/ui/motion/index.ts";
 
 /**
  * Whether a plan can become a repeat: one on a day (its own, not a repeat's day), at a time or all day, that was not put
@@ -56,9 +57,9 @@ export function RepeatRow({
         locked={locked}
         onPress={() => setOpen(true)}
       />
-      {locked && (
+      <Collapse show={locked} duration="base">
         <p className="px-4 pb-2 text-caption text-muted-foreground">{m.repeat_after_save()}</p>
-      )}
+      </Collapse>
       <BottomSheet open={open} onOpenChange={setOpen}>
         <div className="flex flex-col gap-3">
           <DrawerTitle className="text-title font-bold">{m.repeat_sheet_title()}</DrawerTitle>

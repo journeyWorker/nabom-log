@@ -21,16 +21,18 @@ export function EmptyStart({
   readonly className?: string;
 }) {
   return (
-    <Item
-      variant="card"
-      media={picture}
-      title={line}
-      actions={
-        <Button size="touch" onClick={start.onClick}>
-          {start.label}
-        </Button>
-      }
-      className={cn("mx-margin my-6 w-auto", className)}
-    />
+    /* the room around the card is padding: a `Fade fit` measures no margin of what it holds, and cut the card's foot by it */
+    <div className={cn("px-margin py-6", className)}>
+      <Item
+        variant="card"
+        media={picture}
+        title={line}
+        actions={
+          <Button size="touch" onClick={start.onClick}>
+            {start.label}
+          </Button>
+        }
+      />
+    </div>
   );
 }

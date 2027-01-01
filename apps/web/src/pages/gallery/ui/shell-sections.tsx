@@ -138,7 +138,7 @@ export function ShellSections() {
               picture={<ImageFade src={characters.redPanda.sit} alt="" className="h-16 w-auto" />}
               line="A month of days gathers here."
               start={{ label: "Write today", onClick: noop }}
-              className="mx-0 my-0"
+              className="p-0"
             />
           ),
         }}

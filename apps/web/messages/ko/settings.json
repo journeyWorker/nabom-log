@@ -4,6 +4,7 @@
   "settings_export": "내보내기",
   "settings_import": "가져오기",
   "settings_tokens": "접근 키",
+  "settings_logins": "로그인한 기기",
   "settings_licenses": "오픈소스 라이선스",
   "settings_licenses_source_open": "{url}, 새 탭에서 열려요",
   "settings_licenses_whole_repository": "이 패키지가 들어 있는 소스 저장소 전체의 라이선스 파일이에요.",

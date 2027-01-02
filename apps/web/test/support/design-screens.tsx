@@ -63,6 +63,7 @@ export const SCREENS: ReadonlyArray<DesignScreen> = [
   { name: "settings", path: () => "/settings", head: "entered" },
   { name: "access keys", path: () => "/settings/tokens", head: "entered" },
   { name: "a new access key", path: () => "/settings/tokens/new", head: "entered" },
+  { name: "logins", path: () => "/settings/logins", head: "entered" },
   { name: "export", path: () => "/settings/export", head: "entered" },
   { name: "import", path: () => "/settings/import", head: "entered" },
   { name: "invites", path: () => "/invites", head: "entered" },

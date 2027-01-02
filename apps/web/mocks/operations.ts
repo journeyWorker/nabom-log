@@ -23,7 +23,7 @@ import {
   spanDays,
 } from "@nabom/domain";
 import { Result } from "effect";
-import { tokenImplementations } from "./account/index.ts";
+import { loginImplementations, tokenImplementations } from "./account/index.ts";
 import { dataImplementations } from "./data/index.ts";
 import { feedbackImplementations } from "./feedback/index.ts";
 import { holidayImplementations } from "./holiday/index.ts";
@@ -88,6 +88,7 @@ const operator = (state: MockState): void => {
 
 export const implementations: Readonly<Record<string, Implementation>> = {
   ...tokenImplementations,
+  ...loginImplementations,
   ...dataImplementations,
   ...routineImplementations,
   ...holidayImplementations,

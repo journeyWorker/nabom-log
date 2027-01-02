@@ -19,6 +19,8 @@ afterAll(async () => {
 
 interface Frame {
   readonly at: number;
+  /** How long the mark's glide has run, by the glide's own start; null before it is seen to run. */
+  readonly ran: number | null;
   /** The tops of the head, the week's strip, the date and the choice; the left of the mark; the two choices' lefts. */
   readonly v: ReadonlyArray<number>;
 }
@@ -38,9 +40,12 @@ const READ = `[
 /** Resolves once what `READ` reads has not changed for 20 frames: the page has come to rest (the weather, the routines, the install guide). */
 const STILL = `new Promise((done) => { let last = ""; let still = 0; const look = () => { const now = JSON.stringify(${READ}); still = now === last ? still + 1 : 0; last = now; if (still >= 20) done(true); else requestAnimationFrame(look); }; look(); })`;
 
-/** Presses the choice `name` and reads `READ` at each frame for 400ms after it. */
+/**
+ * Presses the choice `name` and reads `READ` at each frame until 400ms after the mark's glide began: a slow runner can
+ * begin it late after the press. One that never begins is given five seconds.
+ */
 const follow = (name: string): string =>
-  `new Promise((done) => { const frames = []; const start = performance.now(); ${RADIO(name)}.click(); const look = () => { const at = performance.now() - start; frames.push({ at, v: ${READ} }); if (at < 400) requestAnimationFrame(look); else done(frames); }; requestAnimationFrame(look); })`;
+  `new Promise((done) => { const frames = []; const start = performance.now(); let began = null; ${RADIO(name)}.click(); const look = () => { const now = performance.now(); began ??= ${MARK}.getAnimations()[0]?.startTime ?? null; frames.push({ at: now - start, ran: began === null ? null : now - began, v: ${READ} }); if (began === null ? now - start < 5000 : now - began < 400) requestAnimationFrame(look); else done(frames); }; requestAnimationFrame(look); })`;
 
 const near = (a: number, b: number, by = 0.5): boolean => Math.abs(a - b) <= by;
 
@@ -84,8 +89,8 @@ describe("schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날
     const settled = toTimetable.find((frame) =>
       near(frame.v[4] as number, last.v[6] as number, 0.5),
     );
-    expect(settled?.at ?? 0).toBeGreaterThan(100);
-    expect(settled?.at ?? 999).toBeLessThan(300);
+    expect(settled?.ran ?? 0).toBeGreaterThan(100);
+    expect(settled?.ran ?? 999).toBeLessThan(300);
 
     // and back: the list again, the line still where it was
     const toList = await tab.evaluate<ReadonlyArray<Frame>>(follow("목록"));

@@ -1,4 +1,4 @@
-/** The state the mock keeps for the `account` plugin's access tokens. Types only: `types.ts` imports this. */
+/** The state the mock keeps for the `account` plugin's access tokens and logins. */
 import type { TokenMode } from "@nabom/contract";
 
 /**
@@ -16,8 +16,29 @@ export interface TokenMockRow {
   lastUsedOn?: string;
 }
 
-export interface AccountMock {
-  tokens: TokenMockRow[];
+/** A login as the sign-in keeps it. Times are epoch milliseconds. */
+export interface LoginMockRow {
+  id: string;
+  userAgent: string;
+  createdAt: number;
+  lastUsedAt: number;
 }
 
-export const emptyAccount = (): AccountMock => ({ tokens: [] });
+/** The login every request of the mock comes with: who asks is always this browser. */
+export const CURRENT_LOGIN = "mockLoginOfThisBrowser";
+
+export interface AccountMock {
+  tokens: TokenMockRow[];
+  logins: LoginMockRow[];
+}
+
+/** An account with nothing in it is still signed in here. */
+export const emptyAccount = (): AccountMock => {
+  const now = Date.now();
+  return {
+    tokens: [],
+    logins: [
+      { id: CURRENT_LOGIN, userAgent: navigator.userAgent, createdAt: now, lastUsedAt: now },
+    ],
+  };
+};

@@ -22,11 +22,11 @@ export const getState = (today: string): MockState => {
   if (stored === null) state = seedState(today);
   else {
     const kept = readKeptState(stored);
-    // a state kept before the `data` plugin was mocked has none
+    // a state kept before a plugin, or a part of it, was mocked has none of it
     state = {
       ...kept,
       data: kept.data ?? emptyData(),
-      account: kept.account ?? emptyAccount(),
+      account: { ...emptyAccount(), ...kept.account },
       weather: kept.weather ?? emptyWeather(),
       orders: kept.orders ?? [],
     };

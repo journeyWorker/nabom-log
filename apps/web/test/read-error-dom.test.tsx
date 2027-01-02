@@ -83,6 +83,7 @@ const SCREENS: ReadonlyArray<Unread> = [
     path: () => "/settings/tokens",
     title: m.tokens_load_title,
   },
+  { ...unread, name: "the logins", path: () => "/settings/logins", title: m.logins_load_title },
   {
     ...unread,
     name: "the export",

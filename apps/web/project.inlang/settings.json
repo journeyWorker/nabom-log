@@ -16,6 +16,7 @@
       "./messages/{locale}/growth.json",
       "./messages/{locale}/install.json",
       "./messages/{locale}/josa.json",
+      "./messages/{locale}/logins.json",
       "./messages/{locale}/plan.json",
       "./messages/{locale}/qa.json",
       "./messages/{locale}/record.json",

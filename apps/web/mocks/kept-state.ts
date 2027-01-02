@@ -60,6 +60,13 @@ const TokenRow = Schema.Struct({
   lastUsedOn: Schema.optionalKey(Schema.String),
 });
 
+const LoginRow = Schema.Struct({
+  id: Schema.String,
+  userAgent: Schema.String,
+  createdAt: Schema.Finite,
+  lastUsedAt: Schema.Finite,
+});
+
 const FeedbackRow = Schema.Struct({
   owner: Schema.String,
   report: FeedbackReport,
@@ -71,7 +78,13 @@ const FeedbackRow = Schema.Struct({
 const Weather = Schema.Struct({
   homeRegion: Schema.optionalKey(Schema.String),
   dayStart: Schema.optionalKey(Schema.Finite),
-  devices: rows(Schema.Struct({ id: Schema.String, endpoint: Schema.String })),
+  devices: rows(
+    Schema.Struct({
+      id: Schema.String,
+      endpoint: Schema.String,
+      login: Schema.optionalKey(Schema.String),
+    }),
+  ),
   dismissed: rows(Schema.String),
 });
 
@@ -101,7 +114,9 @@ const KeptState = Schema.Struct({
     uploads: rows(Schema.String),
   }),
   data: Schema.optionalKey(Schema.Struct({ exports: rows(ExportRow), imports: rows(ImportRow) })),
-  account: Schema.optionalKey(Schema.Struct({ tokens: rows(TokenRow) })),
+  account: Schema.optionalKey(
+    Schema.Struct({ tokens: rows(TokenRow), logins: Schema.optionalKey(rows(LoginRow)) }),
+  ),
   feedback: rows(FeedbackRow),
   weather: Schema.optionalKey(Weather),
   head: Schema.Finite,

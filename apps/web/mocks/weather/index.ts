@@ -28,6 +28,7 @@ import {
   weatherDays,
 } from "@nabom/domain";
 import { Result } from "effect";
+import { CURRENT_LOGIN } from "../account/index.ts";
 import { implement, type Implementation } from "../outcome.ts";
 import { Failed } from "../schedule.ts";
 import type { MockState } from "../types.ts";
@@ -176,16 +177,23 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       },
     };
   }),
-  // the mock has one login, so every device it keeps is that login's
   "push-subscriptions.list": (state) => ({
-    data: { items: state.weather.devices.map((device) => ({ ...device, current: true })) },
+    data: {
+      items: state.weather.devices.map(({ login, ...device }) => ({
+        ...device,
+        current: login === CURRENT_LOGIN,
+      })),
+    },
   }),
   "push-subscriptions.create": implement(deviceOps.create, (state, input) => {
-    const known = state.weather.devices.find((device) => device.endpoint === input.endpoint);
-    if (known !== undefined) return { data: { ...known, current: true } };
-    const device = { id: input.id, endpoint: input.endpoint };
-    state.weather.devices.push(device);
-    return { data: { ...device, current: true } };
+    const { devices } = state.weather;
+    let device = devices.find((each) => each.endpoint === input.endpoint);
+    if (device === undefined) {
+      device = { id: input.id, endpoint: input.endpoint };
+      devices.push(device);
+    }
+    device.login = CURRENT_LOGIN;
+    return { data: { id: device.id, endpoint: device.endpoint, current: true } };
   }),
   "push-subscriptions.delete": implement(deviceOps.delete, (state, input) => {
     state.weather.devices = state.weather.devices.filter((device) => device.id !== input.id);

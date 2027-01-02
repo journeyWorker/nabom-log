@@ -52,7 +52,8 @@ function DevicePicture({ id, onDevice }: { readonly id: string; readonly onDevic
  *
  * What becomes of the day's photos is said by a status cell laid over the card, so the card is as tall with it as
  * without: over the foot of the pile, where `+2장` gives way to it, or over the last line of a card of words. It is one
- * cell that changes its place, so a reader hears the first thing it says as the pile comes.
+ * cell that changes its place, so a reader hears the first thing it says as the pile comes. In the page it stands as it
+ * is seen, before the words or after them, so Tab and a reader meet the three in that order.
  */
 export function MomentCard({
   card,
@@ -108,6 +109,59 @@ export function MomentCard({
   const pile = card.photos.length > 0 || emptied;
   const whole = useRef<HTMLDivElement>(null);
   useCardRoom(whole, pile);
+  const words = (
+    <Pressable
+      key="words"
+      aria-label={m.growth_moments_open({ date })}
+      onClick={() => {
+        openDayAnew(card.day);
+        void navigate({ to: "/day/$date", params: { date: card.day } });
+      }}
+      className="flex flex-col gap-1 rounded-control p-2 text-left transition-colors duration-instant ease-out hover:bg-accent active:bg-accent motion-reduce:transition-none"
+    >
+      <span className="flex min-h-7 items-center justify-between gap-2">
+        <span className="tabular text-label font-bold text-muted-foreground">{date}</span>
+        {card.mood !== undefined && <EmotionFaceById emotionId={card.mood} size={28} />}
+      </span>
+      {lines.map((line, index) => (
+        <span key={index} title={line} className="line-clamp-2 break-words text-body">
+          {line}
+        </span>
+      ))}
+    </Pressable>
+  );
+  const told = (
+    <div
+      key="told"
+      data-slot="card-photo-status"
+      className={cx(
+        "pointer-events-none absolute inset-x-0 h-target",
+        pile ? "bottom-full mb-[9px]" : "-bottom-1",
+        plain && (pile ? !large && "pr-4" : "pr-2"),
+      )}
+    >
+      {/* the card's own face under what is said, so it does not read as one with the words below it */}
+      {!pile && (
+        <span
+          aria-hidden
+          className={cx(
+            "absolute inset-x-0 bg-tile transition-opacity duration-fast motion-reduce:transition-none",
+            large ? "bottom-0 h-9" : "inset-y-1",
+            said === undefined && "opacity-0",
+          )}
+        />
+      )}
+      <div className="relative">
+        <PhotoStatusCell
+          date={card.day}
+          place="card"
+          quiet={quiet}
+          onOpenSheet={(id) => onOpenSheet(card.day, id, addButton)}
+          onRetry={() => addButton()?.focus({ preventScroll: true })}
+        />
+      </div>
+    </div>
+  );
   return (
     /* the cell comes down with the pile's foot as the room opens: what of it is over the card's top is not drawn */
     <Card
@@ -151,55 +205,7 @@ export function MomentCard({
           </div>
         </Collapse>
       </div>
-      <div className="relative flex flex-col">
-        <Pressable
-          aria-label={m.growth_moments_open({ date })}
-          onClick={() => {
-            openDayAnew(card.day);
-            void navigate({ to: "/day/$date", params: { date: card.day } });
-          }}
-          className="flex flex-col gap-1 rounded-control p-2 text-left transition-colors duration-instant ease-out hover:bg-accent active:bg-accent motion-reduce:transition-none"
-        >
-          <span className="flex min-h-7 items-center justify-between gap-2">
-            <span className="tabular text-label font-bold text-muted-foreground">{date}</span>
-            {card.mood !== undefined && <EmotionFaceById emotionId={card.mood} size={28} />}
-          </span>
-          {lines.map((line, index) => (
-            <span key={index} title={line} className="line-clamp-2 break-words text-body">
-              {line}
-            </span>
-          ))}
-        </Pressable>
-        <div
-          data-slot="card-photo-status"
-          className={cx(
-            "pointer-events-none absolute inset-x-0 h-target",
-            pile ? "bottom-full mb-[9px]" : "-bottom-1",
-            plain && (pile ? !large && "pr-4" : "pr-2"),
-          )}
-        >
-          {/* the card's own face under what is said, so it does not read as one with the words below it */}
-          {!pile && (
-            <span
-              aria-hidden
-              className={cx(
-                "absolute inset-x-0 bg-tile transition-opacity duration-fast motion-reduce:transition-none",
-                large ? "bottom-0 h-9" : "inset-y-1",
-                said === undefined && "opacity-0",
-              )}
-            />
-          )}
-          <div className="relative">
-            <PhotoStatusCell
-              date={card.day}
-              place="card"
-              quiet={quiet}
-              onOpenSheet={(id) => onOpenSheet(card.day, id, addButton)}
-              onRetry={() => addButton()?.focus({ preventScroll: true })}
-            />
-          </div>
-        </div>
-      </div>
+      <div className="relative flex flex-col">{pile ? [told, words] : [words, told]}</div>
       <div ref={add} className="mt-1">
         <DayPhotoAdd
           date={card.day}

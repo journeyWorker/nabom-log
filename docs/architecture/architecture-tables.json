@@ -809,8 +809,8 @@
       "id": "r11",
       "module": "`account-better-auth`",
       "kind": "adapter(`account`을 섬김)",
-      "publishedPort": "`account/Sessions`",
-      "needs": "D1 binding(composition root가 넘긴다. `sql-d1`을 import하지 않는다), 초대 확인 함수",
+      "publishedPort": "`account/Sessions`, 로그인이 남아 있는지를 보는 조건 함수(`sql-d1`의 구독 등록이 받는다)",
+      "needs": "D1 binding(composition root가 넘긴다. `sql-d1`을 import하지 않는다), 초대 확인 함수, 로그인의 알림 구독을 지우는 문장 함수(`sql-d1`이 만든다)",
       "ownedTables": "`auth_*`"
     },
     {

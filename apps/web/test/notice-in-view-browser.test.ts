@@ -117,6 +117,29 @@ test("account.logins-screen.07: asked about another row while the answer is awai
   expect(seen.bottom).toBeLessThan(seen.head);
 }, 120_000);
 
+test("account.logins-screen.07: the question about another row is left after the reason has opened above it, and the row stays where it is", async () => {
+  const tab = await openAccess(lab, "/settings/logins", 20, { change: manyLogins });
+  await refuses(tab);
+  await toTheFoot(tab);
+  await end(tab, LAST, m.logins_logout());
+  await tab.evaluate(`[...${ROWS}].at(-2).click()`);
+  await untilTrue(tab, `document.querySelector("[role=alertdialog]") !== null`);
+  await answer(tab);
+  await whereIs(tab, ERROR);
+  const top = `[...${ROWS}].at(-2).getBoundingClientRect().top`;
+  const asked = await tab.evaluate<number>(top);
+  await tab.evaluate(
+    `[...document.querySelectorAll("[role=alertdialog] button")].find((each) => each.textContent === ${JSON.stringify(m.common_cancel())}).click()`,
+  );
+  /* the question's entry of the history is stepped back over, and what follows that step has been drawn */
+  await untilTrue(
+    tab,
+    `document.querySelector("[role=alertdialog]") === null && history.state.layers === undefined`,
+  );
+  await atRest(tab);
+  expect(await tab.evaluate<number>(top)).toBeCloseTo(asked, 0);
+}, 120_000);
+
 test("account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar", async () => {
   const tab = await openAccess(lab, "/settings/tokens", 18, { change: manyTokens });
   await refuses(tab);

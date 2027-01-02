@@ -316,10 +316,32 @@ describe("D150: photos picked on a card of words", () => {
     const high = await seen(tab, MIDDLE);
     expect(Math.abs(high.top - high.head)).toBeLessThanOrEqual(1);
     // the browser puts the scroll right again for what the person did not do
-    expect(
-      await tab.evaluate("getComputedStyle(document.querySelector('main')).overflowAnchor"),
-    ).toBe("auto");
+    expect(await tab.evaluate("getComputedStyle(document.documentElement).overflowAnchor")).toBe(
+      "auto",
+    );
   }, 60_000);
+
+  /* each is the first thing of its column's day that is seen: what the browser would hold on to is on the card */
+  test.each([
+    ["left", FIRST],
+    ["right", LOWER],
+  ])(
+    "record.photo-status.56: a card of words in the %s column, half behind the app bar, comes under it from where the page was",
+    async (_, day) => {
+      // low enough that the page can be scrolled to halve the lower card
+      const tab = await openAlbum(384, 540);
+      const { top, foot } = await seen(tab, day);
+      await putCard(tab, day, "top", -Math.round((foot - top) / 2));
+      const from = await scrolled(tab);
+      // read before a frame of the slide: the pick itself has moved nothing
+      expect(await tab.evaluate(`${pickGood(pickerOf(day))}.then(() => scrollY)`)).toBe(from);
+      await untilSays(tab, cellOf(day), "1장 올렸어요");
+      await atRest(tab, CARDS);
+      const at = await seen(tab, day);
+      expect(Math.abs(at.top - at.head)).toBeLessThanOrEqual(1);
+    },
+    60_000,
+  );
 
   test("record.photo-status.56: the page goes one way as the room opens: the browser does not hold on to what the pile pushes down", async () => {
     const tab = await openAlbum();
@@ -348,9 +370,9 @@ describe("D150: photos picked on a card of words", () => {
     await untilSays(tab, cellOf(MIDDLE), "1장 올렸어요");
     await atRest(tab, CARDS);
     expect(Math.abs((await scrolled(tab)) - from)).toBeLessThanOrEqual(1);
-    expect(
-      await tab.evaluate("getComputedStyle(document.querySelector('main')).overflowAnchor"),
-    ).toBe("auto");
+    expect(await tab.evaluate("getComputedStyle(document.documentElement).overflowAnchor")).toBe(
+      "auto",
+    );
   }, 60_000);
 
   test("record.photo-status.56: a card taller than what is seen has its top under the app bar", async () => {

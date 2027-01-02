@@ -1,0 +1,36 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:53:54.271188Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:b419b00b9a21edc7c4a20a8aa105852509883c19cbff83619c8d26fba5bf1292",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-01T23:53:54.271188Z",
+    "by": {
+      "agent_id": "BriefReview145",
+      "role": "reviewer",
+      "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+    }
+  },
+  "kind": "finding",
+  "resolution_code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "resolution_sha": "d3c5597d72521a5c1eadd8c74e1ddb60d7cb5b6e",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9TAVRHBBCH1N5MV4W3FADT",
+  "reviewed_sha": "31cf15a25adb3d5c859ba4e36a4d0107befc519d",
+  "reviewer": "BriefReview145",
+  "round": 2,
+  "schema": 3,
+  "seq": 2,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 design.md 7절, 9절 문서 줄. F2 확인 창의 모양(제목에 동작과 대상, 설명 한 문장, 동작 동사 단추)은 03-copy.md 3.1의 6과 맞지만, 같은 항의 `삭제와 버리기, 반복 일정의 삭제만 묻는다`에 다른 기기 로그아웃이 없다. 고침: 9절 문서 줄에 3.1의 6에 `다른 기기 로그아웃`을 더한다고 적는다.",
+  "worktree_dirty": false
+}

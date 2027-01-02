@@ -7,7 +7,7 @@ import {
   todayOf,
   type YearMonth,
 } from "~/shared/lib/dates.ts";
-import { useAskedMonth } from "~/shared/lib/history/index.ts";
+import { scrollKeyOf, useAskedMonth } from "~/shared/lib/history/index.ts";
 import { AppBar, MonthSteps, MonthTitle } from "~/shared/ui/index.ts";
 import { SettingsLink } from "~/widgets/app-shell/index.ts";
 import { useGrowth } from "../model/use-growth.ts";
@@ -23,7 +23,7 @@ export function GrowthPage() {
   const { cards, moments } = useGrowth(month);
   /* closing a day opened from a card comes back to the card's place: the router remembers where the page was left, but it
      puts it back before the cards are drawn, when the page is still short, so it is put back again once they are */
-  const left = useElementScrollRestoration({ getElement: () => window });
+  const left = useElementScrollRestoration({ getElement: () => window, getKey: scrollKeyOf });
   const ready = cards.status !== "pending" && moments.status !== "pending";
   const putBack = useRef(false);
   useLayoutEffect(() => {

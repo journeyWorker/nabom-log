@@ -66,6 +66,8 @@ interface Step {
   readonly hasMore?: boolean;
   readonly device: ReadonlyArray<DevicePhoto>;
   readonly takenOff?: ReadonlyArray<number>;
+  /** Picked on the card itself while it had no picture, from this step on. */
+  readonly asked?: ReadonlyArray<number>;
   /** The card of the day after the step: its pictures and its `+N`; `null` for no card; `empty` for a pile with none. */
   readonly card: readonly [ReadonlyArray<number>, number] | "empty" | null;
 }
@@ -74,16 +76,19 @@ const walk = (steps: ReadonlyArray<Step>): void => {
   let visit: VisitCards = NO_VISIT;
   let months: ReadonlyArray<Month> = [];
   let hasMore = false;
+  const asked = new Set<string>();
   for (const [index, step] of steps.entries()) {
     months = step.months ?? months;
     hasMore = step.hasMore ?? hasMore;
     const gone = (step.takenOff ?? []).map(pho);
+    for (const n of step.asked ?? []) asked.add(pho(n));
     const input = {
       months,
       upTo: step.upTo ?? "2026-12",
       hasMore,
       device: step.device,
       takenOff: (id: string) => gone.includes(id),
+      asked,
     };
     const composed = composeCards(visit, input);
     visit = composed.visit;
@@ -124,11 +129,55 @@ describe("D150: the cards of a visit", () => {
       ],
     ],
     [
-      "record.photo-status.46: a card of words with nothing on its way grows no pile",
+      "record.photo-status.59: a card of words grows no pile for a photo that was not picked on it, and the next visit has it",
       [
         { months: [served([])], device: [], card: [[], 0] },
         { device: [device(2, "sending")], card: [[], 0] },
         { device: [], card: [[], 0] },
+      ],
+    ],
+    [
+      "record.photo-status.49 record.photo-status.50: photos picked on a card of words stand on it at once, the three picked first and how many more",
+      [
+        { months: [served([])], device: [], card: [[], 0] },
+        {
+          asked: [1, 2, 3, 4, 5],
+          device: [1, 2, 3, 4, 5].map((n) => device(n, "reducing")),
+          card: [[1, 2, 3], 2],
+        },
+        { device: [device(4, "sending"), device(5, "failed")], card: [[1, 2, 3], 2] },
+        { device: [], card: [[1, 2, 3], 2] },
+      ],
+    ],
+    [
+      "record.photo-status.46: one added to a card of words that got its pile by a pick waits for the day's photos, as on any pile",
+      [
+        { months: [served([])], device: [], card: [[], 0] },
+        { asked: [1], device: [device(1, "sending")], card: [[1], 0] },
+        { device: [device(1, "sending"), device(2, "reducing")], card: [[1], 0] },
+        { device: [], card: [[1, 2], 0] },
+      ],
+    ],
+    [
+      "record.photo-status.52: a refused one of them is drawn and not counted",
+      [
+        { months: [served([])], device: [], card: [[], 0] },
+        {
+          asked: [1, 2, 3, 4],
+          device: [1, 2, 3, 4].map((n) => device(n, "sending")),
+          card: [[1, 2, 3], 1],
+        },
+        { device: [1, 2, 3, 4].map((n) => device(n, "refused")), card: [[1, 2, 3], 0] },
+      ],
+    ],
+    [
+      "record.photo-status.55: a pile with every photo erased keeps its room, and one picked on it then stands there at once",
+      [
+        { months: [served([])], device: [], card: [[], 0] },
+        { asked: [1], device: [device(1, "failed")], card: [[1], 0] },
+        { device: [], takenOff: [1], card: "empty" },
+        { asked: [2], device: [device(2, "reducing")], takenOff: [1], card: [[2], 0] },
+        { device: [], takenOff: [1], card: [[2], 0] },
       ],
     ],
     [

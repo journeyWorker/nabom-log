@@ -64,6 +64,17 @@ const todayHasACard = () => {
   acceptPhotoUpload();
 };
 
+/** Today has a card of words: a diary and no photo. */
+const todayHasWords = () => {
+  serverIs({
+    empty: true,
+    seed: (state) => {
+      state.record.days = [{ day: today, diary: "처음 적은 일기" }];
+    },
+  });
+  acceptPhotoUpload();
+};
+
 const card = (): HTMLElement =>
   screen.getByRole("button", { name: cardName }).closest("[data-slot=moment-card]") as HTMLElement;
 const cardShown = () => screen.findByRole("button", { name: cardName }).then(card);
@@ -273,13 +284,7 @@ describe("D150: a visit while a photo is on its way", () => {
 
   test("record.photo-status.45 record.photo-status.46: a card of words keeps the pile it was given as that photo and one added on it go up", async () => {
     drawFromDevice();
-    serverIs({
-      empty: true,
-      seed: (state) => {
-        state.record.days = [{ day: today, diary: "처음 적은 일기" }];
-      },
-    });
-    acceptPhotoUpload();
+    todayHasWords();
     const release = holdUploads();
     const { user } = await openApp("/album");
     await cardShown();
@@ -298,6 +303,52 @@ describe("D150: a visit while a photo is on its way", () => {
     await waitFor(() => expect(pileOf(card()).querySelectorAll("img")).toHaveLength(2), {
       timeout: 5000,
     });
+  });
+
+  test("record.photo-status.49 record.photo-status.46: a photo picked on a card of words stands on it while it goes up, said by the cell that was there, and one added then waits for the day's", async () => {
+    drawFromDevice();
+    todayHasWords();
+    const release = holdUploads();
+    await openApp("/album");
+    const shown = await cardShown();
+    await untilReadsHaveLanded();
+    expect(pileOf(shown)).toBeNull();
+    const cell = shown.querySelector("[data-slot=photo-status] [role=status]");
+    pickIn(shown, "one.jpg");
+    // at once: neither the file nor the server is waited for
+    expect(pileOf(card())).not.toBeNull();
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sending({ count: 1 })), {
+      timeout: 5000,
+    });
+    expect(card().querySelector("[data-slot=photo-status] [role=status]")).toBe(cell);
+    await waitFor(() => expect(pileOf(card()).querySelector("img[src^='blob:']")).not.toBeNull());
+    expect(card().textContent).toContain("처음 적은 일기");
+
+    pickIn(card(), "two.jpg");
+    await waitFor(() => expect(says(card())).toBe(m.record_photo_status_sending({ count: 2 })), {
+      timeout: 5000,
+    });
+    expect(pileOf(card()).querySelectorAll("img")).toHaveLength(1);
+    release();
+    await allSent();
+    expect(card()).toBe(shown);
+    await waitFor(() => expect(pileOf(card()).querySelectorAll("img")).toHaveLength(2), {
+      timeout: 5000,
+    });
+  });
+
+  test("record.photo-status.59: a photo picked at the head line for a card of words makes no pile on it until the next visit", async () => {
+    todayHasWords();
+    await openApp("/album");
+    await cardShown();
+    await untilReadsHaveLanded();
+    pickIn(headLine(), "one.jpg");
+    await waitFor(() => expect(mockState().record.photos).toHaveLength(1), { timeout: 5000 });
+    await allSent();
+    expect(pileOf(card())).toBeNull();
+    await goTo("/calendar");
+    await goTo("/album");
+    await waitFor(() => expect(pictures(card())).toBe(1), { timeout: 5000 });
   });
 
   test("record.photo-status.48: another account that signs in while a photo goes up sees neither its card nor its picture", async () => {

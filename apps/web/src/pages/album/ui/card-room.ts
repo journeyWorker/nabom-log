@@ -27,18 +27,21 @@ const HANDS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
  * goes this once: nothing that comes of the photos later moves the page.
  *
  * While the room opens the browser does not put the scroll right for what grew (scroll anchoring): it would keep what is
- * under the pile in its place, and push the pile out at the top. At any other time it does (D40). `data-opens` is on the
- * room as long, for what is drawn otherwise meanwhile.
+ * under the pile in its place, and push the pile out at the top. At any other time it does (D40). It is off from before
+ * the first layout with the pile in the page: the status cell has gone up from the foot of the card, and a browser that
+ * holds on to it (it can be the first thing seen of a card half behind the app bar) scrolls after it there and then.
+ * `data-opens` is on the room as long, for what is drawn otherwise meanwhile.
  */
 export const useCardRoom = (card: RefObject<HTMLElement | null>, pile: boolean): void => {
   const reduce = useReducedMotion();
   const had = useRef(pile);
   const make = useEffectEvent((): (() => void) | undefined => {
-    const main = card.current?.closest("main");
     const opening = card.current?.querySelector<HTMLElement>("[data-slot=card-room]");
     const content = opening?.firstElementChild?.firstElementChild;
-    if (card.current === null || main == null || opening == null || content == null)
-      return undefined;
+    if (card.current === null || opening == null || content == null) return undefined;
+    /* the page is what scrolls; off before anything here is measured, which lays it out */
+    const page = document.documentElement;
+    page.style.overflowAnchor = "none";
     const sight = sightOf(card.current);
     const { top, bottom } = card.current.getBoundingClientRect();
     const grows = content.getBoundingClientRect().height - opening.getBoundingClientRect().height;
@@ -49,14 +52,12 @@ export const useCardRoom = (card: RefObject<HTMLElement | null>, pile: boolean):
         : Math.max(0, Math.ceil(foot - sight.bottom));
 
     opening.dataset["opens"] = "";
-    main.style.overflowAnchor = "none";
     const hands = new AbortController();
     const end = (): void => {
       hands.abort();
       delete opening.dataset["opens"];
-      main.style.overflowAnchor = "";
+      page.style.overflowAnchor = "";
     };
-    const page = document.documentElement;
     let stop = moveScroll(page, page.scrollTop + by, !reduce, { stood: end, gaveUp: end });
     /* the page is the person's from here on, and the room goes on opening */
     const letGo = (): void => {

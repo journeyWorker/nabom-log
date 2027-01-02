@@ -1,12 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Data, Effect, Schema } from "effect";
 import {
-  ApiError,
   call,
-  endsSession,
-  NetworkError,
   queryKeyOf,
+  reasonOf,
   send,
+  type AccessToken,
   tokensCreate,
   tokensDelete,
   tokensList,
@@ -33,15 +32,6 @@ export class TokenFailure extends Data.TaggedError("TokenFailure")<{
     super({ message: say(), say });
   }
 }
-
-const reasonOf = (error: unknown, own: Readonly<Record<string, Say>>, fallback: Say): Say => {
-  if (error instanceof NetworkError) return own["network"] ?? fallback;
-  if (error instanceof ApiError) {
-    if (endsSession(error.code)) return own["signedOut"] ?? fallback;
-    return own[error.code] ?? fallback;
-  }
-  return fallback;
-};
 
 const CREATE_REASONS: Readonly<Record<string, Say>> = {
   network: m.tokens_error_offline,
@@ -96,7 +86,7 @@ export const useTokens = () => {
         ),
       ),
     /** Revokes a token. Gone already is a TokenFailure too, and the list is read again either way. */
-    revoke: (id: string): Promise<void> =>
+    revoke: ({ id }: AccessToken): Promise<void> =>
       runBrowser(
         tryPromise(() => send(tokensDelete, { id }, uuidv7())).pipe(
           Effect.asVoid,

@@ -186,6 +186,14 @@ export const formatShort = (date: LocalDate): string => {
   return m.common_short_date({ month, day });
 };
 
+/** `11/26`, and with its year (`2027/2/24`) when it is not this year's. */
+export const formatShortWithYear = (date: LocalDate): string => {
+  const { year, month, day } = partsOf(date);
+  return year === partsOf(todayOf()).year
+    ? formatShort(date)
+    : m.common_short_date_with_year({ year, month, day });
+};
+
 /** `11/25 수`. */
 export const formatShortWeekday = (date: LocalDate): string => {
   const { month, day } = partsOf(date);

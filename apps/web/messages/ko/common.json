@@ -37,6 +37,7 @@
   "common_month_short": "{month}월",
   "common_full_date": "{month}월 {day}일 {weekday}",
   "common_short_date": "{month}/{day}",
+  "common_short_date_with_year": "{year}/{month}/{day}",
   "common_short_date_weekday": "{month}/{day} {weekday}",
   "common_category_todo": "할 일",
   "common_category_appointment": "약속",

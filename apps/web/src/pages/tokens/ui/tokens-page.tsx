@@ -6,6 +6,7 @@ import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.t
 import {
   AddLine,
   Alert,
+  AnswerNotice,
   Card,
   ConfirmDialog,
   ReadError,
@@ -70,11 +71,9 @@ export function TokensPage() {
             />
           </div>
         </Fade>
-        <Fade face={ending.error !== undefined && "error"} fit className="-mb-4">
-          <div className="pb-4">
-            <Alert tone="error" title={ending.error} />
-          </div>
-        </Fade>
+        <AnswerNotice told={ending.error} stayed={ending.stayed}>
+          <Alert tone="error" title={ending.error?.words} />
+        </AnswerNotice>
         <Fade
           face={tokens !== undefined ? "list" : isError ? "error" : "pending"}
           fit

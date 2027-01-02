@@ -2,6 +2,7 @@ import { m } from "~/shared/i18n/index.ts";
 import { useBackTo } from "~/shared/lib/history/index.ts";
 import {
   Alert,
+  AnswerNotice,
   AppBar,
   Card,
   ConfirmDialog,
@@ -35,16 +36,12 @@ export function LoginsPage() {
             <Alert role="status" tone="info" title={m.logins_offline()} />
           </div>
         </Fade>
-        <Fade face={ending.error !== undefined && "error"} fit className="-mb-4">
-          <div className="pb-4">
-            <Alert tone="error" title={ending.error} />
-          </div>
-        </Fade>
-        <Fade face={unboundDropped && "unbound"} fit className="-mb-4">
-          <div className="pb-4">
-            <Alert role="status" tone="info" title={m.logins_unbound_dropped()} />
-          </div>
-        </Fade>
+        <AnswerNotice told={ending.error} stayed={ending.stayed}>
+          <Alert tone="error" title={ending.error?.words} />
+        </AnswerNotice>
+        <AnswerNotice told={unboundDropped} stayed={ending.stayed}>
+          <Alert role="status" tone="info" title={m.logins_unbound_dropped()} />
+        </AnswerNotice>
         <Fade face={logins !== undefined ? "list" : isError ? "error" : "pending"} fit>
           {logins === undefined && !isError && (
             <Skeleton aria-label={m.common_loading()} className="h-24" />

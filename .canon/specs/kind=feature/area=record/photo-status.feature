@@ -527,10 +527,12 @@ Feature: record photo-status
   @case:edge
   @flow:photo-status.F6
   @record.photo-status.46
-  Scenario: 머무는 동안 카드는 없어지지 않고 더한 사진은 그날 사진이 끝난 뒤 얹힌다
-    Given 사진첩에서 더미가 있는 카드에 사진을 더한다
+  Scenario: 머무는 동안 카드는 없어지지 않고, 사진이 있는 더미에 더한 사진은 그날 사진이 끝난 뒤 얹힌다
+    Given 사진첩에 더미에 사진이 있는 카드가 있다. 처음부터 있었거나, 글만 있던 카드에서 고른 사진으로 선 것이다
+    And 그 카드에 사진을 더한다
     When 그날 사진이 다 올라가거나 실패한다
     Then 같은 카드의 더미와 장수에 그 사진이 들고 카드는 없어지지 않는다
+    And 카드의 크기와 자리는 바뀌지 않는다
 
   # canon: {"schema":1,"at":"2026-12-23T14:43:00Z","actor":{"agent_id":"PhotoJudgeFix","session_id":"01a2a2a1-fa48-73f7-ba86-86cfc0a60d77"}}
   @subject:record
@@ -553,3 +555,138 @@ Feature: record photo-status
     Given 두 계정이 쓰는 기기의 사진첩에서 한 계정의 사진이 올라가는 중이다
     When 다른 계정이 들어온다
     Then 앞 계정의 카드와 사진이 나가는 화면 말고는 보이지 않고 늦게 온 앞 계정의 쓰기가 새 계정의 카드에 얹히지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:50Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:happy
+  @flow:album-words-card-photo.F1
+  @record.photo-status.49
+  Scenario: 글만 있는 카드에서 고른 사진이 고른 때 자리를 내고 보인다
+    Given 사진첩에 글만 있는 카드가 있고 같은 칸 아래에 다른 카드가 있다
+    When 그 카드의 `사진 추가`로 사진 한 장을 고른다
+    Then 올리기를 기다리지 않고 카드가 200ms 안팎으로 이어서 늘어 더미 자리를 낸다
+    And 기기가 줄인 그 사진이 더미에 옅게 나타나고 글은 남는다
+    And 올라간 뒤에도 카드의 높이와 모든 카드의 y가 1px도 바뀌지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:51Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:album-words-card-photo.F1
+  @record.photo-status.50
+  Scenario: 여러 장을 골라도 자리는 한 번이고 셋까지 겹친다
+    Given 사진첩에 글만 있는 카드가 있다
+    When 그 카드의 `사진 추가`로 다섯 장을 고른다
+    Then 카드는 한 번만 늘고 높이는 한 장을 골랐을 때와 같다
+    And 고른 순서의 앞 셋이 겹치고, 상태 칸이 말을 마치면 `+2장`이 보인다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:52Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F1
+  @record.photo-status.51
+  Scenario: 고르기를 취소하면 아무것도 움직이지 않는다
+    Given 사진첩에 글만 있는 카드가 있다
+    When 그 카드의 `사진 추가`를 누르고 고르기를 취소한다
+    Then 모든 카드의 높이와 y, 스크롤 자리가 그대로다
+    And 더미가 없고 상태 칸은 말이 없다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:52Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F2
+  @record.photo-status.52
+  Scenario: 보내기가 실패하거나 거절돼도 카드의 크기와 자리는 그대로다
+    Given 글만 있던 카드에서 사진을 골라 더미 자리가 났다
+    When 올리기가 끊기거나 서버가 그 사진을 거절한다
+    Then 모든 카드의 높이와 y가 그대로이고 더미의 사진이 남는다
+    And 상태 칸이 못 올렸다고 말하고 누르면 시트가 열린다
+    And 거절된 사진은 `+N장`에 세지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:53Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F2
+  @record.photo-status.53
+  Scenario: 기기가 못 읽는 파일을 골라도 난 자리는 줄지 않는다
+    Given 사진첩에 글만 있는 카드가 있다
+    When 그 카드의 `사진 추가`로 기기가 열 수 없는 파일 하나를 고른다
+    Then 더미 자리에 빈 타일이 남고 상태 칸이 못 올렸다고 말한다
+    And 고른 때 난 뒤로 카드의 높이는 바뀌지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:54Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F2
+  @record.photo-status.54
+  Scenario: 연결 없이 골라도 고른 때 보이고 이어도 카드는 그대로다
+    Given 사진첩을 읽은 뒤 연결이 끊겼고 글만 있는 카드가 있다
+    When 그 카드의 `사진 추가`로 사진 한 장을 고른다
+    Then 카드가 자리를 내고 기기의 사진이 보이며 상태 칸이 `연결되면 1장 올려요`를 말한다
+    And 연결해 올라간 뒤에도 모든 카드의 높이와 y가 그대로다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:54Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F2
+  @record.photo-status.55
+  Scenario: 못 올린 사진을 다 지우면 빈 자리가 남고 다시 고르면 바로 선다
+    Given 글만 있던 카드에서 고른 사진 한 장을 못 올렸다
+    When 시트에서 `지우기`를 확인한다
+    Then 더미 자리는 빈 타일로 남고 카드의 높이는 그대로다
+    And 같은 카드에서 다시 고르면 올라가기를 기다리지 않고 새 사진이 그 자리에 보인다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:55Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:album-words-card-photo.F3
+  @record.photo-status.56
+  Scenario: 자리를 낸 카드가 가려지면 다 보이는 데까지만 스크롤한다
+    Given 글만 있는 카드의 윗부분이 앱 바에, 또는 아랫부분이 탭 막대에 가려 있다
+    When 그 카드에서 사진을 고른다
+    Then 자리를 다 낸 카드가 앱 바와 탭 막대 사이에 보이는 데까지만 스크롤하고, 그보다 큰 카드는 윗변이 앱 바 바로 아래에 온다
+    And 자리를 낸 카드가 처음부터 다 보이면 스크롤 자리가 0px도 바뀌지 않는다
+    And 파일이 늦게 생기거나 올라가거나 실패할 때에는 스크롤하지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:55Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:album-words-card-photo.F3
+  @record.photo-status.57
+  Scenario: 다른 칸의 카드는 움직이지 않고 옆 칸으로 옮겨 가는 카드가 없다
+    Given 두 칸으로 선 사진첩이고 글만 있는 카드 뒤에 카드가 여러 장 있다
+    When 그 카드에서 사진을 고른다
+    Then 같은 칸의 아래 카드만 이어서 내려간다
+    And 다른 칸의 카드는 y가 그대로이고 어느 카드도 옆 칸으로 옮겨 가지 않는다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:56Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:edge
+  @flow:album-words-card-photo.F1
+  @record.photo-status.58
+  Scenario: 움직임 줄이기에서는 자리가 바로 나고 사진만 옅게 나타난다
+    Given 움직임 줄이기를 켰고 사진첩에 글만 있는 카드가 있다
+    When 그 카드에서 사진을 고른다
+    Then 첫 프레임에 더미 자리가 다 나 있고 아래 카드는 이미 옮겨 가 있다
+    And 사진만 옅게 나타난다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:36:57Z","actor":{"agent_id":"AlbumBrief218","role":"planner"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F4
+  @record.photo-status.59
+  Scenario: 그 카드에서 고르지 않은 사진은 다음에 들어올 때 그린다
+    Given 사진첩에 글만 있는 카드가 있다
+    When 윗줄의 `사진 추가`로 그날의 사진을 고르거나 다른 창에서 그날에 사진을 더한다
+    Then 그 카드에 더미가 생기지 않고 모든 카드의 높이와 y가 그대로다
+    And 사진첩에 다시 들어오면 그 카드에 사진이 있다

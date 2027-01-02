@@ -14,12 +14,19 @@ interface Prefs {
   readonly outdoorClosed: ReadonlyArray<string>;
   /** `괜찮아요` was said to the offer of notifications on this device: it is not asked again (the settings turn them on). */
   readonly notifyAsked: boolean;
+  /**
+   * Who turned the notifications on on this device, by their id, and `""` once they were turned off here; none on a
+   * device that has not said. It is the device's and stays as a login ends: the address the browser still has is the one
+   * of the person who turned them on, and is not given for another who signs in.
+   */
+  readonly notifyOwner: string | undefined;
   /** The newest refused record the person has seen on the list of them: the red warning in the head is for what is newer. */
   readonly rejectedSeen: number;
   /** The view the day was last shown in here: the day opens in it again, another day and a reopened app too. */
   readonly dayView: DayView;
   readonly dismissInstall: () => void;
   readonly askedNotify: () => void;
+  readonly setNotifyOwner: (owner: string | undefined) => void;
   readonly markSuggestShown: (period: string) => void;
   readonly closeOutdoor: (key: string) => void;
   readonly markRejectedSeen: (newest: number) => void;
@@ -33,12 +40,14 @@ export const usePrefs = create<Prefs>()(
       suggestShown: [],
       outdoorClosed: [],
       notifyAsked: false,
+      notifyOwner: undefined,
       rejectedSeen: 0,
       dayView: "list",
       markRejectedSeen: (newest) =>
         set((state) => (newest > state.rejectedSeen ? { rejectedSeen: newest } : state)),
       dismissInstall: () => set({ installDismissed: true }),
       askedNotify: () => set({ notifyAsked: true }),
+      setNotifyOwner: (notifyOwner) => set({ notifyOwner }),
       setDayView: (dayView) => set({ dayView }),
       closeOutdoor: (key) =>
         set((state) =>

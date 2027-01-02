@@ -44,6 +44,16 @@ export interface SubscriptionParts {
   readonly auth: string;
 }
 
+/** What the server keeps of `subscription`, under an id of its own; none when the browser gives no keys for it. */
+export const partsOf = (subscription: PushSubscription): SubscriptionParts | undefined => {
+  const { endpoint, keys } = subscription.toJSON();
+  const p256dh = keys?.["p256dh"];
+  const auth = keys?.["auth"];
+  return endpoint === undefined || p256dh === undefined || auth === undefined
+    ? undefined
+    : { id: newId("psb"), endpoint, p256dh, auth };
+};
+
 /** Subscribes this device (the permission is already given) and names what the server keeps of it. */
 export const subscribe = (publicKey: string): Promise<SubscriptionParts> =>
   runBrowser(
@@ -58,13 +68,11 @@ export const subscribe = (publicKey: string): Promise<SubscriptionParts> =>
             applicationServerKey: keyBytes(publicKey),
           }),
         ));
-      const json = subscription.toJSON();
-      const p256dh = json.keys?.["p256dh"];
-      const auth = json.keys?.["auth"];
-      if (json.endpoint === undefined || p256dh === undefined || auth === undefined)
+      const parts = partsOf(subscription);
+      if (parts === undefined)
         return yield* Effect.fail(
           new PushSubscriptionKeysError({ message: "the browser's subscription has no keys" }),
         );
-      return { id: newId("psb"), endpoint: json.endpoint, p256dh, auth };
+      return parts;
     }).pipe(Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause))),
   );

@@ -2,7 +2,7 @@ import { Outlet, useCanGoBack, useRouter, useRouterState } from "@tanstack/react
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rereadAlbum } from "~/entities/insight/index.ts";
-import { useDayStartSync } from "~/features/weather/index.ts";
+import { useDayStartSync, useKeptDevice } from "~/features/weather/index.ts";
 import { cx } from "~/shared/lib/classes/index.ts";
 import { useDayStart } from "~/shared/lib/day/index.ts";
 import { useRememberFocusedOpener, useRestoreOpenerOnReturn } from "~/shared/lib/opener-focus.ts";
@@ -75,6 +75,7 @@ export function AppShell() {
   );
   const cancel = useCallback((operation: string) => cancelTouched(client, operation), [client]);
   useDayStartSync();
+  useKeptDevice();
   const dayStart = useDayStart();
   const tabs = useTabs();
   const pathname = useRouterState({ select: (state) => state.location.pathname });

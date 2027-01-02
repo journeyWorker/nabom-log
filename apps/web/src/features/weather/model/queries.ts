@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { Duration } from "effect";
 import { useMemo } from "react";
 import {
@@ -121,8 +121,9 @@ export const usePushKey = () =>
   });
 
 /** The devices of the person that take notifications. */
-export const useDevices = () =>
-  useQuery({
-    queryKey: queryKeyOf(pushSubscriptionsList, DEVICES_INPUT),
-    queryFn: ({ signal }) => call(pushSubscriptionsList, DEVICES_INPUT, signal),
-  });
+export const devicesOptions = queryOptions({
+  queryKey: queryKeyOf(pushSubscriptionsList, DEVICES_INPUT),
+  queryFn: ({ signal }) => call(pushSubscriptionsList, DEVICES_INPUT, signal),
+});
+
+export const useDevices = () => useQuery(devicesOptions);

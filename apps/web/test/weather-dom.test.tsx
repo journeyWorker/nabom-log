@@ -19,6 +19,7 @@ import {
   waitFor,
 } from "./support/dom.tsx";
 import { daysOpenAsTimetable } from "./support/day-world.ts";
+import { ENDPOINT, withPush } from "./support/push.ts";
 
 useApp();
 daysOpenAsTimetable();
@@ -153,47 +154,6 @@ describe("the weather of the day", () => {
   });
 });
 
-const KEYS = {
-  p256dh: "BJnP977IHoXkuG1dDyTS7_wAjLoQblLikhgfsaNpso9KMVauS68_Lcbmx97SdSUnrmibhdnyRYCNRJyHBTOWgeE",
-  auth: "abcdefghijklmnopqrstuv",
-};
-
-/** A browser that takes notifications: a worker with a push manager, and a permission that is given when asked. */
-const withPush = async (
-  answer: NotificationPermission,
-  body: () => Promise<void>,
-): Promise<void> => {
-  let current: object | null = null;
-  const subscription = {
-    endpoint: "https://push.example.test/device-1",
-    toJSON: () => ({ endpoint: "https://push.example.test/device-1", keys: KEYS }),
-    unsubscribe: async () => {
-      current = null;
-      return true;
-    },
-  };
-  const registration = {
-    pushManager: {
-      getSubscription: async () => current,
-      subscribe: async () => (current = subscription),
-    },
-  };
-  const notification = { permission: "default", requestPermission: async () => answer };
-  Object.defineProperty(navigator, "serviceWorker", {
-    value: { ready: Promise.resolve(registration) },
-    configurable: true,
-  });
-  Object.defineProperty(window, "PushManager", { value: class {}, configurable: true });
-  Object.defineProperty(window, "Notification", { value: notification, configurable: true });
-  try {
-    await body();
-  } finally {
-    Reflect.deleteProperty(navigator, "serviceWorker");
-    Reflect.deleteProperty(window, "PushManager");
-    Reflect.deleteProperty(window, "Notification");
-  }
-};
-
 const withHome = (state: MockState): void => {
   state.weather.homeRegion = MAPO;
 };
@@ -233,7 +193,7 @@ describe("the notifications of rain and snow", () => {
       expect(toggle.getAttribute("aria-checked")).toBe("false");
       await user.click(toggle);
       await waitFor(() => expect(mockState().weather.devices).toHaveLength(1));
-      expect(mockState().weather.devices[0]?.endpoint).toBe("https://push.example.test/device-1");
+      expect(mockState().weather.devices[0]?.endpoint).toBe(ENDPOINT);
       await waitFor(async () =>
         expect((await notifySwitch()).getAttribute("aria-checked")).toBe("true"),
       );

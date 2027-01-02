@@ -7,7 +7,9 @@ import {
   pushSubscriptionsList,
   send,
 } from "~/shared/api/index.ts";
+import { useViewer } from "~/shared/auth/index.ts";
 import { uuidv7 } from "~/shared/lib/ids.ts";
+import { usePrefs } from "~/shared/prefs/index.ts";
 import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import { currentSubscription, pushSupported, subscribe } from "./push.ts";
 import { useDevices, usePushKey } from "./queries.ts";
@@ -24,12 +26,15 @@ export type NotifyState =
 /**
  * Whether this device takes the notifications of rain and snow, and the one press that turns it on or off. The browser
  * asks for the permission inside the press (it will not outside one). A device that cannot (no `PushManager`, no key
- * on the server) is `hidden`: no row, no word.
+ * on the server) is `hidden`: no row, no word. Who turned it on, or that it was turned off, is kept on the device: it
+ * says whether the address may be given again as the app opens (`useKeptDevice`).
  */
 export const useNotifications = () => {
   const client = useQueryClient();
   const key = usePushKey();
   const devices = useDevices();
+  const viewer = useViewer().data?.id;
+  const setNotifyOwner = usePrefs((prefs) => prefs.setNotifyOwner);
   const supported = pushSupported();
   const [own, setOwn] = useState<{ readonly read: boolean; readonly endpoint?: string }>({
     read: false,
@@ -83,6 +88,7 @@ export const useNotifications = () => {
           if (state === "on") {
             if (mine !== undefined)
               yield* tryPromise(() => send(pushSubscriptionsDelete, { id: mine.id }, uuidv7()));
+            setNotifyOwner("");
             const current = yield* tryPromise(() => currentSubscription());
             if (current !== null) yield* tryPromise(() => current.unsubscribe());
             setOwn({ read: true });
@@ -93,6 +99,7 @@ export const useNotifications = () => {
             if (asked === "granted") {
               const parts = yield* tryPromise(() => subscribe(publicKey));
               yield* tryPromise(() => send(pushSubscriptionsCreate, parts, uuidv7()));
+              setNotifyOwner(viewer);
               setOwn({ read: true, endpoint: parts.endpoint });
               telemetry.track(Event.NotificationsToggled, { is_enabled: true });
             }

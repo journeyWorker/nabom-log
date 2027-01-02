@@ -246,6 +246,23 @@ describe("D150: photos picked on a card of words", () => {
     expect(await boxes(tab, CARDS)).toEqual(open);
   }, 60_000);
 
+  test("record.photo-status.54: picked with no connection, no card moves or changes its height as the connection comes back and the photo goes up", async () => {
+    const tab = await openAlbum();
+    await tab.offline(true);
+    await tab.evaluate(pickGood(pickerOf(FIRST)));
+    await untilSays(tab, cellOf(FIRST), "연결되면 1장 올려요");
+    await untilTrue(tab, `${pictureOf(FIRST)} !== null`);
+    const open = await atRest(tab, CARDS);
+    await note(tab);
+    await tab.offline(false);
+    await untilSays(tab, cellOf(FIRST), "1장 올렸어요");
+    await untilTrue(tab, `${cellOf(FIRST)}.textContent === ""`);
+    expect(await atRest(tab, CARDS)).toEqual(open);
+    const frames = await noted(tab);
+    expect(new Set(frames.map((frame) => JSON.stringify(frame.cards))).size).toBe(1);
+    expect(await tab.evaluate(`${pictureOf(FIRST)} !== null`)).toBe(true);
+  }, 60_000);
+
   test("record.photo-status.53 record.photo-status.55: a file that cannot be read leaves an empty place, erased too, and the next one picked stands there at once", async () => {
     const tab = await openAlbum();
     await tab.evaluate(pickUnreadable(pickerOf(FIRST)));
@@ -446,15 +463,113 @@ describe("D150: photos picked on a card of words", () => {
     expect(await columns()).toBe(2);
   }, 60_000);
 
-  test("record.photo-status.58: with reduced motion the room is there whole in its first frame", async () => {
+  test("record.photo-status.58: with reduced motion the room is there whole in its first frame, the cards under it have moved, and the photo alone fades in", async () => {
     const tab = await openAlbum(384, 778, true);
-    await note(tab);
+    /* what each frame showed, read once it was painted: a message posted in the frame is heard after it */
+    await tab.evaluate(`(() => {
+      const { promise: first, resolve: started } = Promise.withResolvers();
+      const card = document.querySelector('${cardOf(FIRST)}');
+      const box = card.getBoundingClientRect();
+      const under = [...document.querySelectorAll('${CARDS}')].filter((each) => {
+        const at = each.getBoundingClientRect();
+        return at.left === box.left && at.top > box.top;
+      });
+      const shown = (element) => {
+        let opacity = 1;
+        for (let at = element; at !== null; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity);
+        return opacity;
+      };
+      const frames = [];
+      const painted = new MessageChannel();
+      let next;
+      painted.port1.onmessage = () => {
+        const picture = ${pictureOf(FIRST)};
+        frames.push({
+          pile: ${pileOf(FIRST)} !== null,
+          height: card.getBoundingClientRect().height,
+          under: under.map((each) => each.getBoundingClientRect().top + scrollY),
+          photo: picture === null ? null : shown(picture),
+          others: [card.querySelector("[data-slot=card-room] + div > [data-slot=pressable]"), ...under].map(shown),
+        });
+        started();
+      };
+      const look = () => { painted.port2.postMessage(null); next = requestAnimationFrame(look); };
+      next = requestAnimationFrame(look);
+      window.nabomPainted = frames;
+      window.nabomUnpaint = () => cancelAnimationFrame(next);
+      return first;
+    })()`);
     await tab.evaluate(pickGood(pickerOf(FIRST)));
     await untilSays(tab, cellOf(FIRST), "1장 올렸어요");
-    await untilTrue(tab, `getComputedStyle(${pictureOf(FIRST)}).opacity === "1"`);
+    await untilTrue(tab, "window.nabomPainted.at(-1).photo === 1");
+    const frames = await tab.evaluate<
+      ReadonlyArray<{
+        readonly pile: boolean;
+        readonly height: number;
+        readonly under: ReadonlyArray<number>;
+        readonly photo: number | null;
+        readonly others: ReadonlyArray<number>;
+      }>
+    >("(window.nabomUnpaint(), window.nabomPainted)");
+    const [before, after] = [frames[0], frames.at(-1)];
+    if (before === undefined || after === undefined) throw new Error("no frame was painted");
+
+    expect(after.height - before.height).toBeGreaterThan(150);
+    expect(before.under.length).toBeGreaterThan(0);
+    expect(after.under.every((top, at) => top > (before.under[at] ?? top))).toBe(true);
+    // painted at once: no frame has the room without the cards under it moved, or a step between
+    expect([...new Set(frames.map((each) => JSON.stringify([each.height, each.under])))]).toEqual([
+      JSON.stringify([before.height, before.under]),
+      JSON.stringify([after.height, after.under]),
+    ]);
+    expect(frames.find((each) => each.pile)?.height).toBe(after.height);
+    const photo = frames.flatMap((each) => (each.photo === null ? [] : [each.photo]));
+    expect(photo).toEqual(photo.toSorted((a, b) => a - b));
+    expect(photo.some((each) => each > 0 && each < 1)).toBe(true);
+    // the words and the cards under do not fade
+    expect([...new Set(frames.flatMap((each) => each.others))]).toEqual([1]);
+  }, 60_000);
+
+  test("record.photo-status.59: a photo picked at the head line or in another window for a card of words moves no card, and the next visit has it", async () => {
+    const tab = await openAlbum();
+    await tab.evaluate(
+      `document.querySelector("[data-slot=album-photo-add] [aria-haspopup=dialog]").click()`,
+    );
+    const dayOfSheet = `document.querySelector('[role=dialog] button[data-date="${FIRST}"]')`;
+    await untilTrue(tab, `${dayOfSheet} !== null`);
+    await tab.evaluate(`${dayOfSheet}.click()`);
+    await untilTrue(tab, "document.querySelector('[role=dialog]') === null");
+    const open = await atRest(tab, CARDS);
+    await tab.evaluate(HOLD_UPLOADS);
+    await note(tab);
+
+    await tab.evaluate(pickGood("[data-slot=album-photo-add] input[type=file][multiple]"));
+    await untilSays(tab, cellOf(FIRST), "1장 올리는 중");
+
+    const line = "[data-slot=day-photo-line] input[type=file][multiple]";
+    const other = await lab.openWhen(
+      `/day/${MIDDLE}`,
+      384,
+      778,
+      `document.querySelector("${line}") !== null`,
+    );
+    await other.evaluate(HOLD_UPLOADS);
+    await other.evaluate(pickGood(line));
+    await untilSays(tab, cellOf(MIDDLE), "1장 올리는 중");
+
+    await tab.evaluate("window.nabomSend()");
+    await other.evaluate("window.nabomSend()");
+    for (const day of [FIRST, MIDDLE]) await untilTrue(tab, `${cellOf(day)}.textContent === ""`);
+    expect(await atRest(tab, CARDS)).toEqual(open);
     const frames = await noted(tab);
-    const heights = frames.map((frame) => spotOf(frame, FIRST)[3]);
-    expect([...new Set(heights)]).toEqual([heights[0], heights.at(-1)]);
-    expect((heights.at(-1) ?? 0) - (heights[0] ?? 0)).toBeGreaterThan(150);
+    expect(new Set(frames.map((frame) => JSON.stringify(frame.cards))).size).toBe(1);
+
+    await other.close();
+    await tab.reload();
+    for (const day of [FIRST, MIDDLE])
+      await untilTrue(
+        tab,
+        `document.querySelector('${cardOf(day)} [data-slot=memories-stack] img') !== null`,
+      );
   }, 60_000);
 });

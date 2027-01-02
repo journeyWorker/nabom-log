@@ -268,7 +268,7 @@ describe("record.photo-status.04 record.photo-status.05: what the cell says move
       await walk(tab, section, `${section} ul`, "textarea", DIARY_PICKER);
     }, 120_000);
 
-    test(`record.photo-status.22 record.photo-status.30: the album's cards and the record lines stand still at ${width}px with ${text} text`, async () => {
+    test(`record.photo-status.22 record.photo-status.30 record.photo-status.46: the album's cards and the record lines stand still at ${width}px with ${text} text`, async () => {
       await lab.fresh();
       // the seeded month has its cards from a few days in
       const clock = clockShim(Date.parse("2026-12-06T12:00:00+09:00") - Date.now());

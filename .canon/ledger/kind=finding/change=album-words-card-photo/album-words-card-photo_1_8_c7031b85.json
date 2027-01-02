@@ -1,0 +1,33 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2"
+  },
+  "at": "2027-01-02T08:10:32.775481Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:81277eab5f526efbedd273646978b46f61634e1bb95c8997045ded624a175efc",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "  test(\"record.photo-status.59: a photo picked at the head line for a card of words makes no pile on it until the next visit\", async () => {",
+    "prefix": "  timeout: 5000,\n    });\n  });\n\n",
+    "suffix": "\n    todayHasWords();\n    await "
+  },
+  "file_ref": "apps/web/test/album-photo-status-dom.test.tsx:340",
+  "kind": "finding",
+  "reviewed_sha": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "reviewer": "AlbumReview218",
+  "round": 1,
+  "scenario_ids": [
+    "record.photo-status.59"
+  ],
+  "schema": 3,
+  "seq": 8,
+  "severity": "note",
+  "stage": "code",
+  "summary": "P3 59의 `모든 카드의 높이와 y가 그대로다`는 배치가 없는 jsdom에서 더미가 없는 것으로만 본다. 고침: 브라우저 시험에서 윗줄로 그날을 골라 boxes를 견준다.",
+  "worktree_dirty": false
+}

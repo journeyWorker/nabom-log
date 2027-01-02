@@ -1,0 +1,39 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T08:09:13.787326Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:fd602fa34842820c031166ebd42bca04bd5811b609f02553c8681746ab3e2b98",
+  "kind": "review",
+  "pin": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: a visit while a photo is on its way > record.photo-status.49 record.photo-status.46: a photo picked on a card of words stands on it while it goes up, said by the cell that was there, and one added then waits for the day's",
+          "junit:D150: photos picked on a card of words > record.photo-status.49 record.photo-status.57: the card opens smoothly for the photo, its column alone gives way, and nothing moves as it goes up",
+          "junit:D150: the cards of a visit > record.photo-status.49 record.photo-status.50: photos picked on a card of words stand on it at once, the three picked first and how many more"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "04f4fb4821048e7fab74f83050ab148c2428fa89bf2d14eb555cba47dfe43f99",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAQ45SWJE0VHQGQFM17PF2Q",
+  "reviewer": "AlbumReview218",
+  "scenario_id": "record.photo-status.49",
+  "schema": 3,
+  "worktree_dirty": false
+}

@@ -1,0 +1,57 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T08:09:13.787326Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:859a70c9ecfb5d1afba858fd941b69fe766b54b2d57adaf70c3ef06e542323e6",
+  "kind": "review",
+  "pin": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: the cards of a visit > record.photo-status.46: a card of words with a photo on its way keeps its pile as that one and another go up",
+          "junit:D150: the cards of a visit > record.photo-status.46: a card of words with nothing on its way grows no pile",
+          "junit:D150: the cards of a visit > record.photo-status.46: a day with no card when its month was read gets none",
+          "junit:D150: the cards of a visit > record.photo-status.46: a day with no card: one is added on it while the first goes up, and the card never goes",
+          "junit:D150: the cards of a visit > record.photo-status.46: one added that fails is in the pile once nothing is on the way, a refused one drawn and not counted",
+          "junit:D150: the cards of a visit > record.photo-status.46: one that failed, tried again after the others went up, does not leave the pile"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      },
+      {
+        "checks": [
+          "junit:D150: a visit while a photo is on its way > record.photo-status.45 record.photo-status.46: a card of words keeps the pile it was given as that photo and one added on it go up",
+          "junit:D150: a visit while a photo is on its way > record.photo-status.45 record.photo-status.46: the day with no card has one from the first frame, and keeps it as that photo and one added on it go up",
+          "junit:D150: a visit while a photo is on its way > record.photo-status.49 record.photo-status.46: a photo picked on a card of words stands on it while it goes up, said by the cell that was there, and one added then waits for the day's",
+          "junit:D150: the cards of a visit > record.photo-status.46: a card of words with a photo on its way keeps its pile as that one and another go up",
+          "junit:D150: the cards of a visit > record.photo-status.46: a day with no card when its month was read gets none",
+          "junit:D150: the cards of a visit > record.photo-status.46: a day with no card: one is added on it while the first goes up, and the card never goes",
+          "junit:D150: the cards of a visit > record.photo-status.46: one added that fails is in the pile once nothing is on the way, a refused one drawn and not counted",
+          "junit:D150: the cards of a visit > record.photo-status.46: one added to a card of words that got its pile by a pick waits for the day's photos, as on any pile",
+          "junit:D150: the cards of a visit > record.photo-status.46: one that failed, tried again after the others went up, does not leave the pile"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "89dfead7c7e8967de42e19772598938371812b6b0dd85e04da1bfda099250270",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAQ45SWJE0VHQGQFM17PF2Q",
+  "reviewer": "AlbumReview218",
+  "scenario_id": "record.photo-status.46",
+  "schema": 3,
+  "worktree_dirty": false
+}

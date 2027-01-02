@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 /** Giving the server this browser's notification address again as the app opens, and when not to (#145). */
+import { http, HttpResponse } from "msw";
 import { describe, expect, test } from "vite-plus/test";
 import { CURRENT_LOGIN } from "../mocks/account/index.ts";
 import type { MockState } from "../mocks/types.ts";
@@ -13,8 +14,10 @@ import {
   requestsSent,
   restoreConnection,
   screen,
+  serverBackToMock,
   serverIs,
   serverSaysViewerIs,
+  serverUses,
   settle,
   untilReadsHaveLanded,
   useApp,
@@ -104,6 +107,49 @@ describe("a browser that takes notifications", () => {
 
       serverIs();
       serverSaysViewerIs({ id: "usr_other", name: "봄이" });
+      await opened();
+      expect(given()).toBe(0);
+      expect(mockState().weather.devices).toEqual([]);
+    });
+  });
+
+  test("account.logins-screen.16: an address the server has from before who turned them on was noted is not given for another person", async () => {
+    serverIs({
+      seed: (state) =>
+        (state.weather.devices = [{ id: newId("psb"), endpoint: ENDPOINT, login: CURRENT_LOGIN }]),
+    });
+    await withPush(
+      "granted",
+      async () => {
+        await opened();
+        expect(given()).toBe(0);
+
+        serverIs();
+        serverSaysViewerIs({ id: "usr_other", name: "봄이" });
+        await opened();
+        expect(given()).toBe(0);
+        expect(mockState().weather.devices).toEqual([]);
+      },
+      { subscribed: true },
+    );
+  });
+
+  test("account.logins-screen.16: turned off with the server's answer lost, they stay off", async () => {
+    serverIs({ seed: withHome });
+    await withPush("granted", async () => {
+      const { user } = await turnOn();
+      serverUses(
+        http.delete("*/v1/push-subscriptions/:id", () => {
+          mockState().weather.devices = [];
+          return HttpResponse.error();
+        }),
+      );
+      await user.click(await notifySwitch());
+      await waitFor(async () =>
+        expect((await notifySwitch()).getAttribute("aria-checked")).toBe("false"),
+      );
+      serverBackToMock();
+
       await opened();
       expect(given()).toBe(0);
       expect(mockState().weather.devices).toEqual([]);

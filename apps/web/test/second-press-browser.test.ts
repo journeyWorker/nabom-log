@@ -147,10 +147,13 @@ test("app.review.29: `다음 주` pressed again and again goes on a week at ever
   );
   await untilTrue(tab, `location.pathname === "/day/2027-02-03"`);
   await settled(tab);
-  // and the day still drawn, pressed before the next week is, is gone back to and shown
-  await tab.evaluate(
-    `(() => { const drawn = document.querySelector('[role=group][aria-label="${m.day_week_strip()}"] button[aria-current=date]'); ${NEXT_WEEK}.click(); drawn.click(); })()`,
+  // and the day still drawn, pressed before the next week is, is gone back to and shown. The strip turns to a week once the day's page is drawn (D154): until then its days are the week's before
+  const drawn = `document.querySelector('[role=group][aria-label="${m.day_week_strip()}"] [data-fade-active] button[aria-current=date]')`;
+  await untilTrue(
+    tab,
+    `${drawn}.getAttribute("aria-label").startsWith(${JSON.stringify(formatFullDate("2027-02-03"))})`,
   );
+  await tab.evaluate(`(() => { const day = ${drawn}; ${NEXT_WEEK}.click(); day.click(); })()`);
   await settled(tab);
   expect(await path(tab)).toBe("/day/2027-02-03");
   await untilTrue(tab, `document.querySelector("[data-slot=day-scroll][aria-busy=true]") === null`);

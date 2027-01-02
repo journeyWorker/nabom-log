@@ -1,4 +1,9 @@
-import type { AnyRouter, HistoryLocation, RouterHistory } from "@tanstack/react-router";
+import type {
+  AnyRouter,
+  HistoryLocation,
+  ParsedLocation,
+  RouterHistory,
+} from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { randomUuid } from "../../runtime/index.ts";
@@ -25,6 +30,9 @@ import { randomUuid } from "../../runtime/index.ts";
  *   the back from it is the screen without them; an address the screen replaces keeps its layers.
  * - An entry of a layer that is not open (a reload, the app drawn again, the forward to a closed layer) is stepped back
  *   over, to the screen with the layers that are open.
+ * - A layer's entry is no place of its own: the screen's scroll is kept under one key on all of them (`scrollKeyOf`), and
+ *   a step between them puts no scroll back (`steppedOverLayers`). The page stays where the person is looking, also when
+ *   something opened above that place while the layer stood.
  *
  * Every write and step of the layers is made here, one at a time: a step is waited for (its `popstate`) before the next,
  * and a step that has no entry to land on (nothing before the first entry the history holds) is not taken.
@@ -32,6 +40,8 @@ import { randomUuid } from "../../runtime/index.ts";
 
 /** The key of the entry's state that names its layers. */
 const KEY = "layers";
+/** The key of a layer entry's state that holds its screen entry's key (`scrollKeyOf`). */
+const SCREEN = "screen";
 
 type Options = Parameters<RouterHistory["go"]>[1];
 
@@ -73,6 +83,10 @@ let timer: number | undefined;
 const held: Array<Move> = [];
 /** A write of the layers through the router is going on: the history lets it through as it is. */
 let writing = false;
+/** The screen the history was last on (`screenOf`). */
+let on = "";
+/** The last move was a step between the entries of one screen: a layer closed, or the entry of one was stepped to. */
+let overLayers = false;
 
 const layersAt = ({ state }: HistoryLocation): ReadonlyArray<string> => {
   if (!(KEY in state)) return [];
@@ -80,14 +94,26 @@ const layersAt = ({ state }: HistoryLocation): ReadonlyArray<string> => {
   return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string") : [];
 };
 
-/** `state` (a history state: an object the router wrote) naming `layers`, or none. */
+/** `state` (a history state: an object the router wrote) naming `layers`, or none: it says nothing of its screen. */
 const withLayers = <State extends object>(
-  state: State & { readonly [KEY]?: unknown },
+  state: State & { readonly [KEY]?: unknown; readonly [SCREEN]?: unknown },
   layers: ReadonlyArray<string>,
 ) => {
-  const { [KEY]: _gone, ...rest } = state;
+  const { [KEY]: _gone, [SCREEN]: _screen, ...rest } = state;
   return layers.length === 0 ? rest : { ...rest, [KEY]: layers };
 };
+
+/** The key a screen's scroll is kept under: its entry's own, on that entry and on the entries of its layers. */
+export const scrollKeyOf = ({ state, href }: HistoryLocation | ParsedLocation): string => {
+  const screen: unknown = SCREEN in state ? state[SCREEN] : undefined;
+  return typeof screen === "string" ? screen : (state.__TSR_key ?? href);
+};
+
+/**
+ * Whether the history is where it is by a step between the entries of one screen's layers: a layer closed, or one that
+ * is kept open was stepped to again. No screen was left, and none is to be put back where it stood.
+ */
+export const steppedOverLayers = (): boolean => overLayers;
 
 /** Where the screen of an entry stands in the history: the entries of its layers over it are not counted. */
 export const screenIndex = (location: HistoryLocation): number =>
@@ -163,7 +189,11 @@ const write = (layers: ReadonlyArray<string>, replace: boolean): void => {
   if (installed === undefined) return;
   const { router } = installed;
   const { location } = router.history;
-  const next = router.parseLocation({ ...location, state: withLayers(location.state, layers) });
+  const state = withLayers(location.state, layers);
+  const next = router.parseLocation({
+    ...location,
+    state: layers.length === 0 ? state : { ...state, [SCREEN]: scrollKeyOf(location) },
+  });
   writing = true;
   try {
     void router.commitLocation({ ...next, replace, resetScroll: false, ignoreBlocker: true });
@@ -296,9 +326,13 @@ export function installLayerHistory(router: AnyRouter): () => void {
   const unsubscribe = history.subscribe(({ location, action }) => {
     const before = shown;
     const beforeAt = shownAt;
+    const screen = screenOf(location);
+    const written = action.type === "PUSH" || action.type === "REPLACE";
+    overLayers = !written && screen === on;
+    on = screen;
     shown = layersAt(location);
     shownAt = location.state.__TSR_index;
-    if (action.type === "PUSH" || action.type === "REPLACE") return;
+    if (written) return;
     moving = false;
     /* the person went back past these layers' entries: they close as Esc closes them, the top one first, each drawn
        closed before the next is asked */
@@ -312,6 +346,7 @@ export function installLayerHistory(router: AnyRouter): () => void {
   });
   shown = layersAt(history.location);
   shownAt = history.location.state.__TSR_index;
+  on = screenOf(history.location);
   /* only when there are layers to settle: until it has settled, every move of the app waits for it */
   if (shown.length > 0 || open.size > 0) schedule();
   return () => {
@@ -325,6 +360,8 @@ export function installLayerHistory(router: AnyRouter): () => void {
     open.clear();
     shown = [];
     shownAt = 0;
+    on = "";
+    overLayers = false;
   };
 }
 

@@ -170,7 +170,7 @@ describe("logging another one out", () => {
     expect(isDisabled(logoutOf(PHONE))).toBe(false);
   });
 
-  test("account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is over the list, and nothing goes by itself later", async () => {
+  test("account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later", async () => {
     serverIs({ seed: threeLogins });
     const { user } = await openLogins();
     act(cutConnection);
@@ -179,7 +179,7 @@ describe("logging another one out", () => {
     const line = await screen.findByText(reason);
     expect(isDisabled(logoutOf(PHONE))).toBe(true);
     expect(
-      line.compareDocumentPosition(screen.getByText(m.logins_current())) &
+      screen.getByText(m.logins_current()).compareDocumentPosition(line) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     await user.click(logoutOf(PHONE));

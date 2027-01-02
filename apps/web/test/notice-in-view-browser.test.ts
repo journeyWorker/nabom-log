@@ -6,13 +6,15 @@
 import { failureOf } from "@nabom/contract";
 import { afterAll, beforeAll, beforeEach, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
-import { seedState } from "../mocks/seed.ts";
-import type { MockState } from "../mocks/types.ts";
 import type { Tab } from "./support/browser.ts";
+import {
+  manyLogins,
+  manyTokens,
+  openAccess,
+  ROWS,
+  toTheFoot as scrollToTheFoot,
+} from "./support/access-lab.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
-import { holdPagesAt } from "./support/test-clock.ts";
-
-const TODAY = "2026-12-01";
 
 let lab: DayLab;
 beforeAll(async () => {
@@ -25,59 +27,8 @@ afterAll(async () => {
   await lab.quit();
 });
 
-/** The buttons that end a row, in the rows' order. */
-const ROWS = `document.querySelectorAll("main li button")`;
 const LAST = `[...${ROWS}].at(-1)`;
 const ERROR = "[data-slot=alert][data-tone=error]";
-
-/** A page of the app holding the seeded account as `change` leaves it, once it has `rows` rows that can be ended. */
-const open = async (
-  path: string,
-  rows: number,
-  change: (state: MockState) => void = () => {},
-  height = 844,
-): Promise<Tab> => {
-  const state = seedState(TODAY);
-  change(state);
-  const release = holdPagesAt(`${TODAY}T12:00:00+09:00`);
-  try {
-    return await lab.openWhen(
-      path,
-      390,
-      height,
-      `${ROWS}.length === ${rows}`,
-      `if (sessionStorage.getItem("seeded") === null) { sessionStorage.setItem("seeded", "1"); localStorage.setItem("nabom.mock.db.v3", ${JSON.stringify(JSON.stringify(state))}); }`,
-    );
-  } finally {
-    release();
-  }
-};
-
-/** This browser and twenty other logins: a list longer than the phone. */
-const manyLogins = (state: MockState): void => {
-  const [here, other] = state.account.logins;
-  if (here === undefined || other === undefined) throw new Error("the seed has no logins");
-  state.account.logins = [
-    here,
-    ...Array.from({ length: 20 }, (_, at) => ({
-      ...other,
-      id: `mockLogin${at}`,
-      lastUsedAt: other.lastUsedAt - at,
-    })),
-  ];
-};
-
-/** The seeded keys and fifteen more past their day: they are not counted against the five. */
-const manyTokens = (state: MockState): void => {
-  const past = state.account.tokens.at(-1);
-  if (past === undefined) throw new Error("the seed has no keys");
-  state.account.tokens.push(
-    ...Array.from({ length: 15 }, (_, at) => ({
-      ...past,
-      id: `${past.id.slice(0, -4)}${9000 + at}`,
-    })),
-  );
-};
 
 /** From now on the end of a row is not answered until `window.__answer()`, which refuses it. */
 const refuses = (tab: Tab): Promise<unknown> => {
@@ -103,12 +54,8 @@ const end = async (tab: Tab, row: string, act: string): Promise<void> => {
   await untilTrue(tab, `document.querySelector("[role=alertdialog]") === null`);
 };
 
-/** To the end of the page, where the head of the list is off the screen. */
 const toTheFoot = async (tab: Tab): Promise<void> => {
-  const scrolled = await tab.evaluate<number>(
-    "window.scrollTo(0, document.documentElement.scrollHeight), window.scrollY",
-  );
-  expect(scrolled).toBeGreaterThan(200);
+  expect(await scrollToTheFoot(tab)).toBeGreaterThan(200);
 };
 
 interface Seen {
@@ -139,7 +86,7 @@ const expectWhole = (seen: Seen): void => {
 
 for (const reduceMotion of [false, true])
   test(`account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: ${reduceMotion})`, async () => {
-    const tab = await open("/settings/logins", 20, manyLogins);
+    const tab = await openAccess(lab, "/settings/logins", 20, { change: manyLogins });
     await tab.media({ reduceMotion });
     await refuses(tab);
     await toTheFoot(tab);
@@ -150,7 +97,7 @@ for (const reduceMotion of [false, true])
 
 test("account.logins-screen.07: on a short list, where the reason is seen as it comes, the page does not move", async () => {
   /* a window so short that the page can scroll once the band has come */
-  const tab = await open("/settings/logins", 2, undefined, 400);
+  const tab = await openAccess(lab, "/settings/logins", 2, { height: 400 });
   await refuses(tab);
   await end(tab, `${ROWS}[0]`, m.logins_logout());
   await answer(tab);
@@ -160,7 +107,7 @@ test("account.logins-screen.07: on a short list, where the reason is seen as it 
 }, 120_000);
 
 test("account.logins-screen.07: asked about another row while the answer is awaited, the page stays where that row is", async () => {
-  const tab = await open("/settings/logins", 20, manyLogins);
+  const tab = await openAccess(lab, "/settings/logins", 20, { change: manyLogins });
   await refuses(tab);
   await toTheFoot(tab);
   await end(tab, LAST, m.logins_logout());
@@ -172,7 +119,7 @@ test("account.logins-screen.07: asked about another row while the answer is awai
 }, 120_000);
 
 test("account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar", async () => {
-  const tab = await open("/settings/tokens", 18, manyTokens);
+  const tab = await openAccess(lab, "/settings/tokens", 18, { change: manyTokens });
   await refuses(tab);
   await toTheFoot(tab);
   await end(tab, LAST, m.tokens_revoke());
@@ -181,9 +128,11 @@ test("account.logins-screen.07: a revoke of a key that the server refused far do
 }, 120_000);
 
 test("account.logins-screen.10: the line about the other device's notifications is brought into view too", async () => {
-  const tab = await open("/settings/logins", 20, (state) => {
-    manyLogins(state);
-    state.weather.devices = [{ id: "psb_old", endpoint: "https://push.example.test/old" }];
+  const tab = await openAccess(lab, "/settings/logins", 20, {
+    change: (state) => {
+      manyLogins(state);
+      state.weather.devices = [{ id: "psb_old", endpoint: "https://push.example.test/old" }];
+    },
   });
   await toTheFoot(tab);
   await end(tab, LAST, m.logins_logout());

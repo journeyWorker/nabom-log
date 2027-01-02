@@ -418,20 +418,22 @@ describe("a device registered while its login ends", () => {
     const me = await twice("lg12");
     await subscribe(me.second, "lost");
     const lost = await loginOf(me.second);
-    // the devices are taken first in the batch: the failure of the second statement must give them back
-    await api.db
-      .prepare(
-        "CREATE TRIGGER logout_fails BEFORE DELETE ON auth_session BEGIN SELECT RAISE(ABORT, 'no'); END",
-      )
-      .run();
-    try {
-      const failed = await logOut(me.first, lost);
-      expect(failed.status).toBe(500);
-      expect(failed.body.error.code).toBe("STORE_FAILED");
-      expect(await keptAddresses()).toEqual([address("lost")]);
-      expect((await as(api, me.second).get("/v1/whoami")).status).toBe(200);
-    } finally {
-      await api.db.prepare("DROP TRIGGER logout_fails").run();
+    // either of the two writes failing must leave the other undone, whichever runs first
+    for (const table of ["auth_session", "push_subscriptions"]) {
+      await api.db
+        .prepare(
+          `CREATE TRIGGER logout_fails BEFORE DELETE ON ${table} BEGIN SELECT RAISE(ABORT, 'no'); END`,
+        )
+        .run();
+      try {
+        const failed = await logOut(me.first, lost);
+        expect(failed.status).toBe(500);
+        expect(failed.body.error.code).toBe("STORE_FAILED");
+        expect(await keptAddresses()).toEqual([address("lost")]);
+        expect((await as(api, me.second).get("/v1/whoami")).status).toBe(200);
+      } finally {
+        await api.db.prepare("DROP TRIGGER logout_fails").run();
+      }
     }
     expect((await logOut(me.first, lost)).status).toBe(200);
     expect(await keptAddresses()).toEqual([]);
@@ -463,6 +465,28 @@ describe("a device registered while its login ends", () => {
     expect(await listedBy(me.first)).toEqual([{ ...moved, current: false }]);
     await forgetLogin("phone");
     expect(await listedBy(me.second)).toEqual([{ ...moved, current: false }]);
+  });
+
+  test("account.logins.14: the same address given by another person, or a new address under the same id, is kept for the login that gave it", async () => {
+    const me = await twice("lg14b");
+    const them = await person(api, boss, "lg14c");
+    const shared = await subscribe(me.first, "shared");
+    // one browser, signed in as someone else: what it is told is theirs from now on, not the person's before
+    expect((await subscribe(them.cookie, "shared")).id).toBe(shared.id);
+    expect(await kept()).toMatchObject([{ owner: them.id, login: await loginOf(them.cookie) }]);
+    expect((await as(api, me.first).get("/v1/push-subscriptions")).body.data.items).toEqual([]);
+
+    await api.db.prepare("DELETE FROM push_subscriptions").run();
+    const input = deviceInput("before");
+    await as(api, me.first).write("POST", "/v1/push-subscriptions", input);
+    const moved = await as(api, me.second).write("POST", "/v1/push-subscriptions", {
+      ...input,
+      endpoint: address("after"),
+    });
+    expect(moved.status).toBe(200);
+    expect(await kept()).toMatchObject([
+      { id: input.id, endpoint: address("after"), login: await loginOf(me.second) },
+    ]);
   });
 
   test("account.logins.15: a login that lapsed keeps its device and is still told of rain, through another logout too", async () => {

@@ -6,9 +6,8 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import type { Tab } from "./support/browser.ts";
-import { manyLogins, manyTokens, openAccess, toTheFoot } from "./support/access-lab.ts";
+import { atRest, manyLogins, manyTokens, openAccess, toTheFoot } from "./support/access-lab.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
-import { wait } from "./support/list-order.ts";
 
 let lab: DayLab;
 beforeAll(async () => {
@@ -33,7 +32,7 @@ const said = async (tab: Tab, words: string, there: boolean): Promise<void> => {
     tab,
     `[...document.querySelectorAll("main [data-slot=alert]")].some((each) => each.textContent.includes(${JSON.stringify(words)})) === ${there}`,
   );
-  await wait(600);
+  await atRest(tab);
 };
 
 for (const { path, rows, change, words } of [
@@ -42,13 +41,12 @@ for (const { path, rows, change, words } of [
 ])
   test(`account.logins-screen.06: a connection that goes and comes while ${path} is looked at moves no row`, async () => {
     const tab = await openAccess(lab, path, rows, { change });
-    await wait(600);
     const before = await tops(tab);
     await tab.offline(true);
     await said(tab, words, true);
     expect(await tops(tab)).toEqual(before);
     /* the line is seen at the foot, and the connection comes back while it is */
-    await toTheFoot(tab);
+    expect(await toTheFoot(tab)).toBeGreaterThan(200);
     const atTheFoot = await tops(tab);
     await tab.offline(false);
     await said(tab, words, false);
@@ -101,15 +99,15 @@ test("account.logins-screen.01: a login that a late read brings comes after the 
   await tab.evaluate(`document.querySelector("[data-way-back]").click()`);
   const door = `document.querySelector('a[href="/settings/logins"]')`;
   await untilTrue(tab, `location.pathname === "/settings" && ${door} !== null`);
-  await wait(600);
+  await atRest(tab);
   await tab.evaluate(`${door}.click()`);
   /* what was read before stands while the new read is on its way */
   await untilTrue(tab, `window.__asked() && document.querySelectorAll("main li").length === 3`);
-  await wait(600);
+  await atRest(tab);
   const before = await tab.evaluate<ReadonlyArray<Row>>(NAMED_TOPS);
   await tab.evaluate("window.__answer()");
   await untilTrue(tab, `document.querySelectorAll("main li").length === 4`);
-  await wait(600);
+  await atRest(tab);
   const after = await tab.evaluate<ReadonlyArray<Row>>(NAMED_TOPS);
   expect(after.slice(0, 3)).toEqual(before);
   expect(after[3]?.name).toBe("Windows PC · Edge");
@@ -144,7 +142,7 @@ interface Names {
 /** The names of the rows at 200% text on a phone 360px wide. */
 const largeNames = async (tab: Tab): Promise<Names> => {
   await tab.evaluate(`document.documentElement.style.fontSize = "200%", true`);
-  await wait(600);
+  await atRest(tab);
   return tab.evaluate<Names>(NAMES);
 };
 

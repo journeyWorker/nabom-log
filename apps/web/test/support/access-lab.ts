@@ -13,7 +13,17 @@ const TODAY = "2026-12-01";
 /** The buttons that end a row, in the rows' order. */
 export const ROWS = `document.querySelectorAll("main li button")`;
 
-/** A phone's page of the app holding the seeded account as `change` leaves it, once it has `rows` rows that can be ended. */
+/**
+ * Resolves once what is drawn has come to rest: every room that opens (`Fade fit`) is as tall as what it holds, nothing
+ * is on its way out, and the scroll, the page's height and the rows have stood for half a second of frames. A row is in
+ * the document before its room has opened: a page scrolled then is still as short as the skeleton left it.
+ */
+export const atRest = (tab: Tab): Promise<unknown> =>
+  tab.evaluate(
+    `new Promise((done, fail) => { const end = Date.now() + 20_000; let last = ""; let still = 0; const look = () => { const open = document.querySelector("[data-fade-leaving]") === null && [...document.querySelectorAll(".overflow-y-clip > [data-fade-active]")].every((face) => face.parentElement.getBoundingClientRect().height >= face.getBoundingClientRect().height - 0.5); const now = JSON.stringify([window.scrollY, document.documentElement.scrollHeight, ...[...document.querySelectorAll("main li, main h2")].map((each) => Math.round(each.getBoundingClientRect().top))]); still = open && now === last ? still + 1 : 0; last = now; if (still >= 30) return done(true); if (Date.now() > end) return fail(new Error("never at rest: " + open + " " + now)); requestAnimationFrame(look); }; look(); })`,
+  );
+
+/** A phone's page of the app holding the seeded account as `change` leaves it, once it has `rows` rows that can be ended and has come to rest. */
 export const openAccess = async (
   lab: DayLab,
   path: string,
@@ -32,13 +42,15 @@ export const openAccess = async (
   change(state);
   const release = holdPagesAt(`${TODAY}T12:00:00+09:00`);
   try {
-    return await lab.openWhen(
+    const tab = await lab.openWhen(
       path,
       width,
       height,
       `${ROWS}.length === ${rows}`,
       `if (sessionStorage.getItem("seeded") === null) { sessionStorage.setItem("seeded", "1"); localStorage.setItem("nabom.mock.db.v3", ${JSON.stringify(JSON.stringify(state))}); }`,
     );
+    await atRest(tab);
+    return tab;
   } finally {
     release();
   }

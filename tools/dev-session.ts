@@ -38,11 +38,13 @@ const id = option("id", "usr_devverify");
 const out = option("out");
 const now = Date.now();
 const token = `tok_${id}_${now}`;
+// the shape of the id the sign-in library makes, letters and digits: the contract's list of logins refuses another
+const session = crypto.randomUUID().replaceAll("-", "");
 
 const sql = [
   `INSERT OR IGNORE INTO invites (id, email, invited_by, created_at) VALUES ('inv_${uuid7()}', '${email}', 'dev-session', ${now});`,
   `INSERT OR IGNORE INTO auth_user (id, name, email, email_verified, created_at, updated_at) VALUES ('${id}', '${id}', '${email}', 1, ${now}, ${now});`,
-  `INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES ('ses_${token}', ${now + 86_400_000}, '${token}', ${now}, ${now}, '${id}');`,
+  `INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES ('${session}', ${now + 86_400_000}, '${token}', ${now}, ${now}, '${id}');`,
 ].join(" ");
 
 personalCf("dev-session").read(["d1", "raw", DATABASES.dev.id, "--sql", sql]);

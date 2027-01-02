@@ -20,10 +20,12 @@ const id = `usr_${name}`;
 const email = `${name}@example.test`;
 const now = Date.now();
 const token = `tok_${id}_${now}`;
+// the shape of the id the sign-in library makes, letters and digits: the contract's list of logins refuses another
+const session = crypto.randomUUID().replaceAll("-", "");
 const sql = [
   `INSERT OR IGNORE INTO invites (id, email, invited_by, created_at) VALUES ('inv_${name}', '${email}', 'local', ${now});`,
   `INSERT OR IGNORE INTO auth_user (id, name, email, email_verified, created_at, updated_at) VALUES ('${id}', '${id}', '${email}', 1, ${now}, ${now});`,
-  `INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES ('ses_${token}', ${now + 86_400_000}, '${token}', ${now}, ${now}, '${id}');`,
+  `INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES ('${session}', ${now + 86_400_000}, '${token}', ${now}, ${now}, '${id}');`,
 ].join(" ");
 // in apps/api: the local D1 is the one beside its cloudflare.config.ts, which the local Worker reads too
 const ran = spawnSync(bin("cf"), ["d1", "raw", DATABASES.dev.id, "--local", "--sql", sql], {

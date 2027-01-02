@@ -8,6 +8,7 @@ import { afterAll, beforeAll, beforeEach, expect, test } from "vite-plus/test";
 import { m } from "~/shared/i18n/index.ts";
 import type { Tab } from "./support/browser.ts";
 import {
+  atRest,
   manyLogins,
   manyTokens,
   openAccess,
@@ -67,12 +68,10 @@ interface Seen {
   readonly scrolled: number;
 }
 
-/** Where the band `selector` is once it has come and the page has stood still for half a second (its room opens in 200ms, and only then does the page go to it). */
+/** Where the band `selector` is once it has come and the page has come to rest (its room opens, and only then does the page go to it). */
 const whereIs = async (tab: Tab, selector: string): Promise<Seen> => {
   await untilTrue(tab, `document.querySelector(${JSON.stringify(selector)}) !== null`);
-  await tab.evaluate(
-    `new Promise((done) => { let last = -1; let still = 0; const look = () => { still = window.scrollY === last ? still + 1 : 0; last = window.scrollY; if (still >= 30) done(true); else requestAnimationFrame(look); }; look(); })`,
-  );
+  await atRest(tab);
   return tab.evaluate<Seen>(
     `(() => { const band = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return { top: band.top, bottom: band.bottom, head: document.querySelector("[data-slot=app-bar]").getBoundingClientRect().bottom, window: window.innerHeight, scrolled: window.scrollY }; })()`,
   );

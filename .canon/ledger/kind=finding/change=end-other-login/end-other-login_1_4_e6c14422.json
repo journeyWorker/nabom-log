@@ -1,0 +1,37 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:46:02.841846Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:2338617a598e2a9e012c0a86f48b45759e8b8d062bd64468a58b426adf6a0cb2",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-01T23:46:02.841846Z",
+    "by": {
+      "agent_id": "BriefReview145",
+      "role": "reviewer",
+      "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+    }
+  },
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "resolution_sha": "31cf15a25adb3d5c859ba4e36a4d0107befc519d",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 4,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 brief.md:36, F3(:58). design.md:83의 `30일 동안 쓰지 않아 끝난 로그인의 기기에도 알림이 가지 않는다`(지금 받는 알림이 끊기고 구독을 지운다)가 brief에 없다. 반대로 로그인이 빈 옛 구독(design.md:78)은 로그인이 이미 끝났어도 계속 보내고, 그 로그인은 목록에 없어 다른 기기를 로그아웃할 때만 지워진다. 끊을 다른 기기가 없으면 길이 없다. 고침: F3에 `30일 동안 쓰지 않아 끝난 로그인에는 알림이 가지 않는다. 이 변경 전에 켜고 새 앱을 열지 않은 기기는 다른 기기를 로그아웃할 때 함께 끊긴다.`를 적는다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,38 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:46:02.191298Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:6c8b1e5f293d1437ea7058e089952754ae4422cdac36ca11a09a216c3e569770",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-01T23:46:02.191298Z",
+    "by": {
+      "agent_id": "BriefReview145",
+      "role": "reviewer",
+      "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+    },
+    "looked": true
+  },
+  "introduced_unknown": true,
+  "kind": "finding",
+  "resolution_code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "resolution_sha": "31cf15a25adb3d5c859ba4e36a4d0107befc519d",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 2,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "P1 brief.md §Questions and assumptions(72-79), §Out of scope(84). 다른 기기 로그아웃은 접근 키를 끝내지 않는데 적혀 있지 않다. 잠금이 풀린 폰을 주운 사람은 끊기기 전에 설정에서 접근 키를 만들 수 있고(account/plugin.ts:111-118,141-142 로그인만 요구, 재인증 없음), 키는 90일(tokens.ts:10) 동안 세션과 무관하게(plugin.ts:59-91) 일기와 사진(photo-files.ts:118-121)을 읽는다. brief는 `다음 요청부터 거절`과 Google 재로그인 한계만 말해 주인은 끊었다고 안다. 계획한 시험(design 9절)은 세션의 401만 본다. 고침: 한계에 `로그아웃은 접근 키를 끝내지 않는다. 폰을 잃었으면 접근 키에서 모르는 키를 폐기한다. 남겨 두면 만료(90일)까지 일기와 사진을 읽을 수 있다.` 한 줄을 더한다.",
+  "worktree_dirty": false
+}

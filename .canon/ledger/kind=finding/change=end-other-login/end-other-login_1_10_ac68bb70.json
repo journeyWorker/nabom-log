@@ -1,0 +1,36 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:46:03.938211Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:7fea825a05596fae78e2dd4862240c033852bdc65290625d0288bffb273f9d12",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-01T23:46:03.938211Z",
+    "by": {
+      "agent_id": "BriefReview145",
+      "role": "reviewer",
+      "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+    }
+  },
+  "kind": "finding",
+  "resolution_code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "resolution_sha": "31cf15a25adb3d5c859ba4e36a4d0107befc519d",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 10,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 design.md:85(`사람이 끈 알림을 켜지 않는다`). 같은 브라우저에서 A의 로그인이 401로 끝난 뒤 B가 로그인하면 남은 브라우저 구독이 B의 것으로 다시 등록돼 B가 켠 적 없는 알림이 온다. 고침: 알림을 켠 사람을 기기에 적고 다른 사람의 것이면 다시 등록하지 않는다.",
+  "worktree_dirty": false
+}

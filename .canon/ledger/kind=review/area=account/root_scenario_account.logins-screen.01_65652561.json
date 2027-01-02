@@ -1,0 +1,46 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6",
+    "session_origin": "harness"
+  },
+  "artifacts": [
+    {
+      "path": "test-results/review-145/bound-tests.txt",
+      "sha256": "2bdfa4d7ca59690197480b2613716b75c418a87e15d843b6c739f33906625cec"
+    }
+  ],
+  "at": "2027-01-02T06:17:26.453247Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:1d3f4c8832cef65fe0d35e1073ec8d1a5cde7b60f3b5dd45313f836df44ba5fb",
+  "kind": "review",
+  "pin": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.logins-screen.01: a login that a late read brings comes after the rows already there, which stay where they are",
+          "junit:account.logins-screen.01: at 200% text a key's name with no space in it does not run past its row",
+          "junit:account.logins-screen.01: at 200% text on a 360px phone no word of a device's name is broken",
+          "junit:the list > account.logins-screen.01: the row under 접근 키 opens the logins: a name and two days each, this device first with its mark and no button"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "5e3260c07275e29e4e8c09ee2b9b2a3e923f41ec8e5a29044ed0ecc0779a667b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/end-other-login/brief.md"
+  },
+  "review_id": "01MBAGQFNNCQHD0JDF9P0ZK3PQ",
+  "reviewer": "CanonReview145",
+  "scenario_id": "account.logins-screen.01",
+  "schema": 3,
+  "worktree_dirty": false
+}

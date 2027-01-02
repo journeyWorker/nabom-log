@@ -1,0 +1,65 @@
+Reviewer run at a242dac3 (Linux sandbox, Chromium): the tests bound to account.logins and account.logins-screen.
+ ✓ apps/api/test/account-logins.test.ts > the list of logins > account.logins.01: a person with several logins sees them all, the one asking first and marked, then the ones used last
+ ✓ apps/api/test/account-logins.test.ts > the list of logins > account.logins.02: a login is answered by its device, browser and days; neither the user agent, the address nor the token is
+ ✓ apps/api/test/account-logins.test.ts > the list of logins > account.logins.03: another person's logins and a login that lapsed are not in the list
+ ✓ apps/api/test/account-logins.test.ts > the list of logins > account.logins.04: an access token reads no logins, and neither does a request with no login
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.05: the login that is ended is refused from its next request on and the one that ended it goes on
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.06: another person's login is the same 404 as no login, and nothing of anyone goes
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.07: an access token ends no login, and the login that asks does not end itself
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.08: a device that says no login goes with the login, and the answer says so
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.09: with no device that says no login, the answer says none was taken
+ ✓ apps/api/test/account-logins.test.ts > logging another login out > account.logins.10: only the ended login's devices and the ones with no login go, and rain is told to the ones left
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.11: a registration let in before the logout writes nothing after it, for a new address or a known one
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.12: when ending a login fails part way, the login and its devices both stay and can be ended again
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.13: an access token registers no device
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.14: a device is kept for the login that gives it; given again by another it keeps its id and moves
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.14: the same address given by another person, or a new address under the same id, is kept for the login that gave it
+ ✓ apps/api/test/account-logins.test.ts > a device registered while its login ends > account.logins.15: a login that lapsed keeps its device and is still told of rain, through another logout too
+ ✓ apps/api/test/account-logins.test.ts > a browser whose login ended > account.logins.16: its 401 clears the browser's cache and nothing else; a request with no login or a token clears nothing
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+ ✓ apps/web/test/logins-dom.test.tsx > the list > account.logins-screen.01: the row under 접근 키 opens the logins: a name and two days each, this device first with its mark and no button
+ ✓ apps/web/test/logins-dom.test.tsx > the list > account.logins-screen.02: what is not known is left out of the name, and a day of another year has its year
+ ✓ apps/web/test/login-ended-dom.test.tsx > a device that was logged out from another one > account.logins-screen.12: with the app open, the next thing done takes what was read off the device and opens the login, which does not say why
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.15: when the server has no address of it, opening the app gives it once
+ ✓ apps/web/test/login-ended-dom.test.tsx > a device that was logged out from another one > account.logins-screen.12: with the app closed, the next thing done takes what was read off the device and opens the login, which does not say why
+ ✓ apps/web/test/logins-dom.test.tsx > the list > account.logins-screen.03: a list that could not be read says so, and 다시 시도 reads it again
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.04: 로그아웃 asks with the name and the two days; answered, the row's button waits and the row goes
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.15: when the server has its address for a login that ended, opening the app gives it once
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.05: 취소 sends nothing and leaves the row
+ ✓ apps/web/test/login-ended-dom.test.tsx > a device that was logged out from another one > account.logins-screen.13: with no connection it opens what was read, and the login once it is connected
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.15: opened with no connection, it is given once the connection is back
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.07: when the connection is cut after the press the row stays and the reason is said
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.07: when the server cannot do it after the press the row stays and the reason is said
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.08: a login that had ended already is told so, and the list is read again without it
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.16: the address of who turned them on is not given for another person who signs in
+ ✓ apps/web/test/logins-dom.test.tsx > logging another one out > account.logins-screen.09: two quick presses on the row and on the question end that login alone, and a press where the next row came only asks
+ ✓ apps/web/test/logins-dom.test.tsx > the notifications of another device that went with a login > account.logins-screen.10: the line comes once the row has gone, and stays until the screen is left
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.16: an address the server has from before who turned them on was noted is not given for another person
+ ✓ apps/web/test/login-ended-dom.test.tsx > a device that was logged out from another one > account.logins-screen.14: two records and a photo that had not gone up stay, and go up when the same person signs in again
+ ✓ apps/web/test/logins-dom.test.tsx > the notifications of another device that went with a login > account.logins-screen.11: with none dropped the line does not come
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.16: turned off with the server's answer lost, they stay off
+ ✓ apps/web/test/kept-device-dom.test.tsx > a browser that takes notifications > account.logins-screen.16: notifications that were turned off stay off, though the browser kept its address
+ ✓ apps/web/test/login-ended-dom.test.tsx > one end of a login, told by many answers (#230) > the login is opened once, with where the person was going, and nothing of theirs is asked after the first refusal
+ ✓ apps/web/test/login-ended-dom.test.tsx > one end of a login, told by many answers (#230) > the invite found withdrawn after the login ran out still takes the person's store, and says so
+ ✓ apps/web/test/login-ended-dom.test.tsx > one end of a login, told by many answers (#230) > after the next sign-in the reads go out again, and the next end opens the login again
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: false)
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: true)
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: on a short list, where the reason is seen as it comes, the page does not move
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: asked about another row while the answer is awaited, the page stays where that row is
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: the question about another row is left after the reason has opened above it, and the row stays where it is
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar
+ ✓ apps/web/test/notice-in-view-browser.test.ts > account.logins-screen.10: the line about the other device's notifications is brought into view too
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.06: a connection that goes and comes while /settings/logins is looked at moves no row
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.06: a connection that goes and comes while /settings/tokens is looked at moves no row
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.06: with no connection the line a key is written on stays and takes nothing
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.01: a login that a late read brings comes after the rows already there, which stay where they are
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.01: at 200% text on a 360px phone no word of a device's name is broken
+ ✓ apps/web/test/rows-stay-browser.test.ts > account.logins-screen.01: at 200% text a key's name with no space in it does not run past its row
+ Test Files  1 passed (1)
+      Tests  6 passed (6)

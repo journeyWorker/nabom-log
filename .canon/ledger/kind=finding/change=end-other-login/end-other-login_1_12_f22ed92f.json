@@ -1,0 +1,29 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:17:17.319016Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:86b16ef0c817944df8026e18ed93bd1b3fa4c195793919aaf854ad1b5f0b5bcd",
+  "disposition": "open",
+  "file_ref": ".canon/specs/kind=feature/area=account/logins-screen.feature account.logins-screen.06",
+  "introduced_by": "b2fdc72105b42e31afcdc35a2fc005967b71b136",
+  "kind": "finding",
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins-screen.06"
+  ],
+  "schema": 3,
+  "seq": 12,
+  "severity": "should_fix",
+  "stage": "code",
+  "summary": "P2 시나리오 글. Then은 `목록 위에 연결이 없다는 말이 있으며`인데 b2fdc721부터 그 말은 목록 아래에 있고 같은 이름의 시험도 목록 뒤에 있는지를 본다. 설계의 `brief를 읽는 법`은 아래로 읽는다(위에 두면 보는 중에 끊길 때 목록이 밀린다, D40). brief F2 표도 옛 글 `목록 위에`다. 동작은 맞다. 고침: .06의 Then을 `목록 아래에`로 고친다.",
+  "worktree_dirty": false
+}

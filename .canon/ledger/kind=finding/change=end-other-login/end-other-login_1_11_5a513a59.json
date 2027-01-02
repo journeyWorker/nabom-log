@@ -1,0 +1,29 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:17:16.786141Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:0045b494ba952b0ef364d74f808d81f99e35dc1505903f8646805f617aa078ae",
+  "disposition": "open",
+  "file_ref": "apps/api/test/account-logins.test.ts account.logins.02 (expect.any(Number)); packages/adapters/src/account-better-auth/index.ts logins",
+  "introduced_by": "34774aef4067751264c2169b3273e6a8f1339af7",
+  "kind": "finding",
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins.02"
+  ],
+  "schema": 3,
+  "seq": 11,
+  "severity": "should_fix",
+  "stage": "code",
+  "summary": "P2 시험(Then). account.logins.02의 시험은 createdAt과 lastUsedAt이 수인지만 본다. adapter의 createdAt을 row.updatedAt으로 바꿔도 apps/api/test/account-logins.test.ts가 모두 통과한다(샌드박스에서 확인). 로그인한 날 자리에 마지막으로 쓴 날이 나가도 아무 시험이 잡지 못하고, 화면 시험은 mock이라 대신하지 못한다. 지금 코드는 맞다. 고침: .02 시험에서 각 로그인의 created_at과 updated_at을 서로 다른 알려진 값으로 두고 답의 createdAt, lastUsedAt이 그 값인지 본다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,42 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T08:09:13.787326Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:5b0d43dab8184462f60eb897bf18d95da589f2193d0165aa32be7eb65ba01c4d",
+  "kind": "review",
+  "pin": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: photos picked on a card of words > record.photo-status.56: a card of words in the left column, half behind the app bar, comes under it from where the page was",
+          "junit:D150: photos picked on a card of words > record.photo-status.56: a card of words in the right column, half behind the app bar, comes under it from where the page was",
+          "junit:D150: photos picked on a card of words > record.photo-status.56: a card taller than what is seen has its top under the app bar",
+          "junit:D150: photos picked on a card of words > record.photo-status.56: a card that is hidden is scrolled to as far as shows it whole, and one in sight is not",
+          "junit:D150: photos picked on a card of words > record.photo-status.56: a page the person takes as the room opens stays where they have it",
+          "junit:D150: photos picked on a card of words > record.photo-status.56: the page goes one way as the room opens: the browser does not hold on to what the pile pushes down"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "caecc2176ba21bb83acee58168d38f8e42b3e04e6daca0cddf1b1f9efdfcb6cd",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAQ45SWJE0VHQGQFM17PF2Q",
+  "reviewer": "AlbumReview218",
+  "scenario_id": "record.photo-status.56",
+  "schema": 3,
+  "worktree_dirty": false
+}

@@ -1,0 +1,24 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2"
+  },
+  "at": "2027-01-02T08:10:32.951681Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:1b44af627f608c18c299a7d9d28469f83bada1aa1c9b17071817dc4fa1bd3efa",
+  "disposition": "open",
+  "kind": "finding",
+  "reviewed_sha": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "reviewer": "AlbumReview218",
+  "round": 1,
+  "schema": 3,
+  "seq": 9,
+  "severity": "note",
+  "stage": "code",
+  "summary": "P3 브리프 Acceptance의 에뮬레이터 녹화 재기(360·384 폭, 글자 100%·150%)와 iOS Safari 스크롤 확인이 canon 증거에 없다. 증거는 CI 53266369442의 헤드리스 Chrome뿐이고 card-room 시험은 384 폭, 글자 100%다. iPhone Safari에서 확인했다고 전달받았지만(2/2) 기록은 없다. 시험이 보지 않는 범위: MasonryGrid의 칸 고정과 grid-flow-row-dense는 gallery에도 적용된다. 고침: 기기에서 잰 기록을 변경에 붙인다.",
+  "worktree_dirty": false
+}

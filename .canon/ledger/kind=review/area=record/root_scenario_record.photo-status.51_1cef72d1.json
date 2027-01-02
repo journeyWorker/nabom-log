@@ -1,0 +1,37 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T08:09:13.787326Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:969c2f80b1cbd9f3bfdd69a354964667de71b653506dc7a429cd36565ba402ab",
+  "kind": "review",
+  "pin": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: photos picked on a card of words > record.photo-status.51: a chooser left with nothing moves nothing"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "e3a26a799475b6917559dfe8948d0a9b4bf6ff42b9de7dda0874ed89bf370015",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAQ45SWJE0VHQGQFM17PF2Q",
+  "reviewer": "AlbumReview218",
+  "scenario_id": "record.photo-status.51",
+  "schema": 3,
+  "worktree_dirty": false
+}

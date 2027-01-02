@@ -1,0 +1,33 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2"
+  },
+  "at": "2027-01-02T08:10:32.600456Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:c6e90bfdd6844a8c051f7cc899055de5de44d22343c16bcd921731211ec82d9b",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "    test(`record.photo-status.22 record.photo-status.30: the album's cards and the record lines stand still at ${width}px with ${text} text`, async () => {",
+    "prefix": "IARY_PICKER);\n    }, 120_000);\n\n",
+    "suffix": "\n      await lab.fresh();\n      "
+  },
+  "file_ref": "apps/web/test/photo-strip-browser.test.ts:271",
+  "kind": "finding",
+  "reviewed_sha": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "reviewer": "AlbumReview218",
+  "round": 1,
+  "scenario_ids": [
+    "record.photo-status.46"
+  ],
+  "schema": 3,
+  "seq": 7,
+  "severity": "note",
+  "stage": "code",
+  "summary": "P3 46에 새로 더한 And `카드의 크기와 자리는 바뀌지 않는다`는 46에 묶인 시험(단위, jsdom)이 재지 않는다. 사진이 있는 더미에 더해도 카드가 그대로인 것은 photo-strip-browser의 22·30 시험이 보지만 46의 증거가 아니다. 리뷰어가 글만 있던 카드에 두 번 골라 따로 재면 그대로였다. 고침: 22·30 시험 이름에 record.photo-status.46을 더한다.",
+  "worktree_dirty": false
+}

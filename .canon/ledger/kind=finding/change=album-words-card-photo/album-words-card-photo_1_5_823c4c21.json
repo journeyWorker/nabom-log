@@ -1,0 +1,34 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "AlbumReview218",
+    "role": "reviewer",
+    "session_id": "01a2d4bd-577e-72cf-900f-1123873623b2"
+  },
+  "at": "2027-01-02T08:10:32.176019Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "104190fe5428b5241dd2e22499b656387740e3a9",
+  "digest": "sha256:dd972780b38be6a03e04e12c414f765933d3afe4b7fb5a36456b5f4b0c7d491c",
+  "disposition": "open",
+  "file_quote": {
+    "exact": "  test(\"record.photo-status.52 record.photo-status.54: picked with no connection it is there, and the connection, a failed send and a refusal leave the cards as they stand\", async () => {\n    const tab = await openAlbum();\n    await tab.evaluate(HOLD_UPLOADS);\n    await tab.offline(true);\n    expect(await met(tab, FIRST)).toEqual([\"pressable\", \"card-photo-status\"]);\n    await tab.evaluate(pickGood(pickerOf(FIRST)));\n    await untilSays(tab, cellOf(FIRST), \"연결되면 1장 올려요\");\n    await untilTrue(tab, `${pictureOf(FIRST)} !== null`);\n    const open = await atRest(tab, CARDS);\n    const stays = async (words: string): Promise<void> => {\n      await untilSays(tab, cellOf(FIRST), words);\n      expect({ words, cards: await boxes(tab, CARDS) }).toEqual({ words, cards: open });\n      expect(await tab.evaluate(`${pictureOf(FIRST)} !== null`)).toBe(true);\n    };\n    await tab.offline(false);\n    await stays(\"1장 올리는 중\");\n    await tab.evaluate(serverDoes(\"offline\"));\n    await tab.evaluate(\"window.nabomSend()\");\n    await stays(\"다시 해보기\");\n    await tab.evaluate(serverDoes(\"reject\"));\n    await tab.evaluate(BACK_ONLINE);\n    await stays(\"1장은 못 올렸어요\");\n    // in the page as they are seen: the pile, what is said of it, the words\n    expect(await met(tab, FIRST)).toEqual([\"memories-stack\", \"card-photo-status\", \"pressable\"]);\n    // pressed where it is seen: nothing of the card lies over it\n    const [x, y] = await tab.evaluate<readonly [number, number]>(\n      `(() => { const box = ${cellOf(FIRST)}.querySelector(\"button\").getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2]; })()`,\n    );\n    await tab.click(x, y);\n    await untilTrue(tab, \"document.querySelector('[role=dialog]') !== null\");\n    expect(await boxes(tab, CARDS)).toEqual(open);\n  }, 60_000);",
+    "prefix": "ent`)).toBe(\"\");\n  }, 60_000);\n\n",
+    "suffix": "\n\n  test(\"record.photo-status.53"
+  },
+  "file_ref": "apps/web/test/album-card-room-browser.test.ts:216-247",
+  "introduced_by": "af7e64b666b6c7333cf81b71f91ea61ace6e71ca",
+  "kind": "finding",
+  "reviewed_sha": "31b8745e33b2e4d797db8c4e594749c428132bc9",
+  "reviewer": "AlbumReview218",
+  "round": 1,
+  "scenario_ids": [
+    "record.photo-status.54"
+  ],
+  "schema": 3,
+  "seq": 5,
+  "severity": "should_fix",
+  "stage": "code",
+  "summary": "P2 record.photo-status.54 미서명(시험 대 시나리오). Then `연결해 올라간 뒤에도 모든 카드의 높이와 y가 그대로다`를 보는 시험이 없다. 52·54 시험은 다시 연결한 뒤 `1장 올리는 중`까지만 보고(:230), 붙잡은 올리기를 놓기 전에 서버를 끊김으로 바꿔(:232) 연결 없이 고른 사진이 올라가는 데에 닿지 않는다. 54의 다른 시험은 없다. 리뷰어가 같은 흐름을 따로 돌리면 올라간 뒤에도 카드는 그대로였다. 고침: 54 시험을 따로 두고 연결 뒤 `1장 올렸어요`까지 기다려 boxes를 자리를 다 낸 값과 견준다.",
+  "worktree_dirty": false
+}

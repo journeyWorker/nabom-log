@@ -20,9 +20,22 @@ export function UpcomingButton({
   readonly count?: ReactNode;
 }) {
   return (
-    <Button variant="ghost" size="touch" className={cx("gap-1 px-2", className)} {...props}>
-      {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`) */}
-      <span aria-hidden className={isOtherYear(month) ? "@max-[480px]/bar:hidden" : undefined}>
+    <Button
+      variant="ghost"
+      size="touch"
+      className={cx("relative gap-1 px-2", className)}
+      {...props}
+    >
+      {/* the words fold into the count when the head is short and the month's name is long (`2027년 7월`). They give their room up at once and fade where they stood, as the name of the other year comes (D154): out of the row, their end is the row's gap (4px) before the count, which is 4px inside the button. The head's width says whether they fold, so it is a transition and not a `Fade` */}
+      <span
+        aria-hidden
+        className={cx(
+          "whitespace-nowrap transition-opacity",
+          isOtherYear(month)
+            ? "pointer-events-none duration-fast ease-in motion-reduce:duration-instant! @max-[480px]/bar:absolute @max-[480px]/bar:right-[calc(100%-0.25rem)] @max-[480px]/bar:opacity-0"
+            : "duration-base ease-enter motion-reduce:duration-fast!",
+        )}
+      >
         {m.calendar_upcoming_title()}
       </span>
       {/* the count's place is held from the first frame (`D-30` at the most, `오늘` as wide): the count that is read later fills it and pushes nothing over (D40) */}

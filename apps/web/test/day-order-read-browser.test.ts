@@ -134,7 +134,7 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
     // tomorrow, pressed in the week strip: the day's page of a date
     const tomorrow = await open(tab, () =>
       tab.evaluate(
-        `(() => { const days = [...${STRIP}.children]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 1].click(); })()`,
+        `(() => { const days = [...${STRIP}.querySelectorAll("[data-fade-active] button")]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 1].click(); })()`,
       ),
     );
     expect(stood(tomorrow)).toHaveLength(1);
@@ -144,7 +144,7 @@ describe("schedule.list-order.33: a day whose order is read late", () => {
     // two days on, pressed: the same page, another day's read
     const later = await open(tab, () =>
       tab.evaluate(
-        `(() => { const days = [...${STRIP}.children]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 2].click(); })()`,
+        `(() => { const days = [...${STRIP}.querySelectorAll("[data-fade-active] button")]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 2].click(); })()`,
       ),
     );
     await keep(tab, "day-order-late-384-pressed");

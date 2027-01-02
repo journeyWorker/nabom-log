@@ -46,7 +46,7 @@
 | `Avatar` | 56 원 | Avara `ui-avatar`(Radix `Avatar`). 사진이 없으므로 이름의 첫 글자를 `brand` 옅은 면에. 읽는 이에게는 숨긴다 | 설정 맨 위 이름 카드 |
 | `Command`, `CommandGroup`, `CommandItem` | 찾는 칸 48, 줄은 `Item` | Avara `command`를 창이 아닌 페이지 안에 둔 것. 칸이 포커스를 쥐고 화살표가 남은 줄을 옮기고 Enter가 고른다(`combobox`, `aria-activedescendant`). 고른 줄은 `selected-mark`. 거르기는 부르는 쪽이 한다 | 동네 찾기 |
 | `CopyButton` | `Button`의 크기 | Avara `copy-button`: 복사 그림과 말. 복사되면 2초 동안 체크와 `복사했어요`(바뀐 말은 `aria-live`로 읽힌다). 막히면 `onCopy(false)`로 부르는 쪽이 직접 복사하는 길을 말한다 | 만든 접근 키 |
-| `StepperDots`, `StepperContent` | 점 12 | Avara `stepper`: 점이 이어진 머리(제자리)와 옆에서 24px·200ms 들어오는 본문 | 회고의 다섯 걸음, 가져오기의 네 걸음(머리만: 걸음이 저절로 바뀌는 곳은 본문을 움직이지 않는다) |
+| `StepperDots`, `StepperContent` | 점 12 | Avara `stepper`: 점이 이어진 머리(제자리)와 옆에서 24px·200ms 들어오는 본문 | 회고의 다섯 걸음, 가져오기의 네 걸음(머리만: 걸음이 저절로 바뀌는 곳은 본문을 움직이지 않는다), 하루의 주간 띠(본문만, D154) |
 | `Segmented` | 높이 44 | 하나만 고르는 줄. 라디오 그룹이라 화살표가 옮기고 고른다 | 제안/불편, 기간 |
 | `ChoiceGroup`·`Choice` | 높이 44(최소) | 호출부가 모양을 그리는 라디오 그룹. 포커스 링만 가진다 | 감정 얼굴 |
 | `ToggleGroup` | 높이 44(최소) | `type="single"`(한 번 고른 것은 다시 눌러도 남는다)이나 `type="multiple"`. 고른 칸은 `data-state="on"` | 카테고리·색·요일 고르기 |

@@ -13,6 +13,7 @@ export { GlideMark } from "./glide.tsx";
 export { Roll } from "./roll.tsx";
 export { lastPersonMove, takePersonMove, tellPersonMove } from "./person-move.ts";
 export { DURATIONS, EASES, EASING } from "./tokens.ts";
+export { useAfterDrawn } from "./after-drawn.ts";
 export { useCarry } from "./carry.ts";
 export { SHEET_NO_DRAG, useSheetDrag } from "./sheet-drag.ts";
 export { useCountUp } from "./count-up.ts";

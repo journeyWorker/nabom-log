@@ -20,7 +20,8 @@ afterAll(async () => {
 
 const NOW = monthOf(todayOf());
 const SCROLLER = `[...document.querySelectorAll("[class*='touch-pan-y'][class*='overflow-y-auto']")].find((each) => each.clientHeight > 0)`;
-const HEAD = `document.querySelector("[data-slot=app-bar] h1")?.textContent`;
+/** The name the head has now: that of another year stands over it for a moment as it leaves (D154). */
+const HEAD = `document.querySelector("[data-slot=app-bar] h1 [data-fade-active]")?.textContent`;
 const headIs = (month: string): string => `${HEAD} === ${JSON.stringify(formatMonthHead(month))}`;
 const groupOf = (month: string): string =>
   `document.querySelector("[role=group][aria-label='${Number(month.slice(0, 4))}년 ${Number(month.slice(5))}월 캘린더']")`;

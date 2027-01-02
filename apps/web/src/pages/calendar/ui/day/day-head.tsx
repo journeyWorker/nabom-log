@@ -64,6 +64,7 @@ export function DayHead({
  */
 export function DayWeek({
   date,
+  turning,
   onGo,
   onStep,
   arrangement,
@@ -71,6 +72,8 @@ export function DayWeek({
   onPlace,
 }: {
   readonly date: LocalDate;
+  /** Another day was asked for and is not drawn yet. */
+  readonly turning: boolean;
   readonly onGo: (target: LocalDate) => void;
   readonly onStep: (by: -1 | 1) => void;
   readonly arrangement: DayArrangement;
@@ -82,7 +85,14 @@ export function DayWeek({
   return (
     <Collapse show={!useFoldsForTyping(arrangement)} duration="base">
       {arrangement === "asIs" && <InstallGuide className="shrink-0 px-margin pt-2" />}
-      <WeekStrip date={date} onPick={onGo} onStep={onStep} over={over} onPlace={onPlace} />
+      <WeekStrip
+        date={date}
+        turning={turning}
+        onPick={onGo}
+        onStep={onStep}
+        over={over}
+        onPlace={onPlace}
+      />
     </Collapse>
   );
 }

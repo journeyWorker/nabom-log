@@ -575,7 +575,7 @@ describe("app.calendar.32: the name of another year is one line", () => {
         return {
           lines: Math.round(title.getBoundingClientRect().height / lineHeight),
           outside: buttons.filter((each) => each.getBoundingClientRect().right > innerWidth + 0.5 || each.getBoundingClientRect().left < 0).map((each) => each.getAttribute("aria-label") ?? each.textContent),
-          words: (upcoming?.textContent ?? "").includes("다가오는 날") && getComputedStyle(upcoming.querySelector("span")).display !== "none",
+          words: (upcoming?.textContent ?? "").includes("다가오는 날") && getComputedStyle(upcoming.querySelector("span")).opacity !== "0",
         };
       })()`);
       expect(seen.lines).toBeLessThanOrEqual(2);

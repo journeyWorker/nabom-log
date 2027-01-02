@@ -111,3 +111,5 @@ Source: `.canon/changes/end-other-login/design.md`
 - [아키텍처 4.7 인증](docs/architecture/000-architecture.md#47-인증)
 - [ADR 0009의 결정](docs/architecture/adr/0009-auth-better-auth.md#결정)
 - [설계](.canon/changes/end-other-login/design.md)
+
+Approved: journey 2027-01-01T23:58:14Z (approval) — "clean plan review: round 3 approve, no open blocker (review 01MB9TS781XP9SJTDRRPZGB300)" (delegated to orchestrator secretariat under policy sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2 after review 01MB9TS781XP9SJTDRRPZGB300) (code tree eb02958b21d7074af9a97e447b55b18c87804aab) (brief sha256:ef3c9fdca66867ff14f65fa8f2480d6029bf296848554f9b05d963db79492041)

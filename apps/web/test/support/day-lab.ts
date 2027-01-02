@@ -3,13 +3,15 @@
  * account (`VITE_MOCK=1`, the seeded day), and a Chrome of its own (`browser.ts`) at the size of a phone. jsdom has no
  * layout, so what a box cuts or where a scroll rests is asked here.
  */
-import { spawn, type ChildProcess } from "node:child_process";
+import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { todayOf, type LocalDate } from "~/shared/lib/dates.ts";
-import { launchBrowser, type Tab } from "./browser.ts";
+import { launchBrowser, type Browser, type Tab } from "./browser.ts";
 
 const web = new URL("../../", import.meta.url);
+/** How much of the last of what the dev server said is kept for the error of one that did not come up. */
+const SAID_CHARS = 8000;
 
 const freePort = (): Promise<number> =>
   new Promise((resolve, reject) => {
@@ -75,26 +77,42 @@ export const todayIn = async (tab: Tab): Promise<LocalDate> =>
 export const openDayLab = async (): Promise<DayLab> => {
   const port = await freePort();
   const vp = fileURLToPath(new URL("../../node_modules/.bin/vp", web));
-  const server: ChildProcess = spawn(vp, ["dev", "--port", String(port), "--host", "127.0.0.1"], {
+  const server = spawn(vp, ["dev", "--port", String(port), "--host", "127.0.0.1"], {
     cwd: fileURLToPath(web),
     env: { ...process.env, VITE_MOCK: "1" },
-    stdio: "ignore",
+    stdio: ["ignore", "pipe", "pipe"],
   });
+  /* read as long as it runs: a server whose pipe is full stops */
+  let said = "";
+  const hear = (chunk: Buffer): void => {
+    said = (said + chunk.toString()).slice(-SAID_CHARS);
+  };
+  server.stdout.on("data", hear);
+  server.stderr.on("data", hear);
   const origin = `http://127.0.0.1:${port}`;
-  const until = Date.now() + 60_000;
-  for (;;) {
-    const up = await fetch(origin).then(
-      (answer) => answer.ok,
-      () => false,
-    );
-    if (up) break;
-    if (Date.now() > until) {
-      server.kill();
-      throw new Error("the dev server did not come up in 60 s");
+  const start = async (): Promise<Browser> => {
+    const until = Date.now() + 60_000;
+    for (;;) {
+      // one that takes the connection and never answers is not up either
+      const up = await fetch(origin, {
+        signal: AbortSignal.timeout(Math.max(1, until - Date.now())),
+      }).then(
+        (answer) => answer.ok,
+        () => false,
+      );
+      if (up) return launchBrowser();
+      if (Date.now() >= until)
+        throw new Error(`the dev server did not come up in 60 s; it said:\n${said}`);
+      const { promise: rest, resolve } = Promise.withResolvers<void>();
+      setTimeout(resolve, 250);
+      await rest;
     }
-    await new Promise((resolve) => setTimeout(resolve, 250));
-  }
-  const browser = await launchBrowser();
+  };
+  // a start that fails at any step leaves no server behind
+  const browser = await start().catch((error: unknown) => {
+    server.kill();
+    throw error;
+  });
   /* the lab's tabs that are open: the app's pages */
   const open = new Set<Tab>();
   /*

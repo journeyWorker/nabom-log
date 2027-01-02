@@ -185,7 +185,7 @@
 | <a id="module-r08"></a>`sql-d1` | adapter(platform) | SQL client(읽기는 `drizzle-orm/effect-d1`, 원자적 쓰기는 `@effect/sql-d1`의 `D1Client.batch`), `JournalReader` | D1 binding | — |
 | <a id="module-r09"></a>`blobs-r2` | adapter(platform) | `Blobs` | R2 binding | — |
 | <a id="module-r10"></a>`runtime-cloudflare` | adapter(platform) | `Jobs`, `Scheduler` | Workflows binding, Cron | — |
-| <a id="module-r11"></a>`account-better-auth` | adapter(`account`을 섬김) | `account/Sessions` | D1 binding(composition root가 넘긴다. `sql-d1`을 import하지 않는다), 초대 확인 함수 | `auth_*` |
+| <a id="module-r11"></a>`account-better-auth` | adapter(`account`을 섬김) | `account/Sessions`, 로그인이 남아 있는지를 보는 조건 함수(`sql-d1`의 구독 등록이 받는다) | D1 binding(composition root가 넘긴다. `sql-d1`을 import하지 않는다), 초대 확인 함수, 로그인의 알림 구독을 지우는 문장 함수(`sql-d1`이 만든다) | `auth_*` |
 | <a id="module-r12"></a>`app-issues-github` | adapter(`app`을 섬김) | `app/IssueTracker` | fetch | — |
 | <a id="module-r13"></a>`data-ics` | adapter(`data`를 섬김) | `data/CalendarWriter` | — | — |
 | <a id="module-r14"></a>`edge-http`, `edge-mcp` | edge | — | 모든 published port, `Authenticator` | — |

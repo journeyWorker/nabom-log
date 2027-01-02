@@ -1,0 +1,38 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "LastReview218",
+    "role": "reviewer",
+    "session_id": "01a2d5b9-c17f-71f4-8935-852be09a0cf9"
+  },
+  "at": "2027-01-02T09:28:45.281019Z",
+  "authority": "policy:sha256:b6086edafecb02cc8ed5f52242e7615b77b64b72c9d618d5359814374f0c3e4e",
+  "change_id": "album-words-card-photo",
+  "code_tree": "38818e4f61e03ad880666c45e13e46c32dd5fa31",
+  "digest": "sha256:9c6f950512c532497bd1e3ff871964ff63f506543db640289c8ad9b39bbf0ff2",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-02T09:28:45.281019Z",
+    "by": {
+      "agent_id": "LastReview218",
+      "role": "reviewer",
+      "session_id": "01a2d5b9-c17f-71f4-8935-852be09a0cf9"
+    }
+  },
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "D150에 빈 더미에 다시 고른 사진은 바로 선다는 문장이 있고 compose-cards와 55 시나리오가 같다.",
+  "resolution_code_tree": "fe9a7b2c773968036b4929fda2bd0e342986f6d8",
+  "resolution_sha": "59ce851e9fa37a2dc866907a8635320f4450477f",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MBA1025VYPFQZN7B4Z6P1DEH",
+  "reviewed_sha": "e53885fca4f9a33c8ba555c3f86a70279cf776dd",
+  "reviewer": "BriefReview218",
+  "round": 1,
+  "schema": 3,
+  "seq": 1,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 brief.md:20, :54-57. 다 지워 빈 더미에 다시 고른 사진을 바로 세우는 것도 D150을 바꾸는데 고칠 문장 목록에 없다. D150은 `사진 더미가 있는 카드에 더한 사진은 그날 사진이 끝나면 들어간다`이고 지금 코드는 빈 더미도 더미로 친다(compose-cards.ts의 `pile`). 그대로 D150을 고치면 결정과 구현이 어긋난다. 고침: :20에 `다 지워 빈 더미에 다시 고른 사진은 바로 선다는 것도 D150에 적는다`를 더한다.",
+  "worktree_dirty": false
+}

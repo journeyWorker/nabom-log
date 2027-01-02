@@ -74,16 +74,14 @@ brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만�
 | 무엇 | 어떻게 |
 | --- | --- |
 | 구독에 로그인 적기 | `push_subscriptions`에 비어도 되는 `login` 열을 더하고, 구독을 만들 때 요청의 `login`을 적는다. `push-store.ts`의 `upsert`는 삽입과 같은 endpoint의 갱신 두 갈래라 둘 다에 적는다 |
-| 로그아웃할 때 | 그 사람의 구독 중 남는 로그인에 묶인 것만 두고 지운다. `login`이 비었거나 없어진 로그인의 것도 지운다 |
-| 한 번에 | 구독과 로그인을 D1 `batch` 하나로 지운다. 둘 다 되거나 둘 다 안 된다. 구독을 지우는 문장은 그 로그인이 그 사람의 것일 때만 듣게 해서, 404로 끝날 요청이 알림을 끊지 않는다 |
+| 로그아웃할 때 | 그 사람(`owner`)의 구독 중 `login`이 비었거나 끊는 로그인의 id인 것을 지운다. 이미 끝난 다른 로그인의 것은 보낼 때 지워진다 |
+| 한 번에 | `sql-d1`이 위 삭제를 D1 문장으로 만들고, `app-layer`가 `mayJoin`처럼 그 함수를 `account-better-auth`에 넘긴다. 그 adapter는 세션의 주인을 확인한 뒤 `db.batch([받은 문장, 세션 삭제])`로 돌린다. 둘 다 되거나 둘 다 안 된다. 그 사람의 로그인이 아니면 batch 없이 404라 알림이 끊기지 않는다 |
 | 보낼 때 | 구독의 `login`이 그 사람의 끝나지 않은 로그인일 때만 보낸다. 아니면 보내지 않고 그 구독을 지운다. `login`이 빈 옛 구독에는 지금처럼 보낸다 |
 | 남은 기기의 알림 지키기 | 앱을 열었을 때 알림 허락과 브라우저의 구독이 있는데 서버의 목록에 이 로그인의 것으로 없으면 한 번 다시 등록한다. 목록의 항목에 `current`를 더한다. 알림을 켠 사람을 기기에 적고, 적힌 사람이 지금 사람과 다르면 다시 등록하지 않는다. 지금 구독은 `features/weather/model/use-notifications.ts`에서 사람이 누를 때만 만들고 앱을 열 때 도는 자리는 없어 새로 둔다 |
 
 두 가지가 다 있어야 한다. 구독과 로그인을 따로 지우면 그 사이에 앱을 연 폰이 구독을 다시 등록한다. 한 번에 지워도, 지우기 전에 로그인 확인을 통과한 등록 요청이 지운 뒤에 행을 쓸 수 있다. 그 행에는 끝난 로그인이 적히므로 보낼 때 걸러진다.
 
-`auth_*` 표와 구독을 한 `batch`에 담는 것은 ADR 0009의 결정 3(그 표는 `account-better-auth`의 instance만 안다)에 닿는다. 짓는 때 그 adapter에 이 지우기 하나를 두고 ADR을 함께 고친다. 30일 동안 쓰지 않아 끝난 로그인의 기기에도 알림이 가지 않게 된다.
-
-그 지우기에는 `push_subscriptions`의 표 정의가 필요한데 adapter끼리는 import하지 못한다(BE-5, `adapters-do-not-import-each-other`). 표 정의를 `adapters/src/shared`로 옮겨 `sql-d1`과 `account-better-auth`가 함께 쓴다. `drizzle-orm`은 지금 두 adapter에서만 import할 수 있으므로 `.dependency-cruiser.cjs`의 `drizzle-only-in-sql`에 `shared`를 더하고, `drizzle.config.ts`의 schema 목록도 따라 고친다.
+`auth_*` 표와 구독을 한 `batch`에 담는 것은 ADR 0009의 결정 3(그 표는 `account-better-auth`의 instance만 안다)에 닿는다. 그 adapter는 구독 표를 모른 채 받은 문장만 batch에 담아, adapter끼리 import하지 않는다(BE-5). 짓는 때 ADR에 이것을 함께 적는다. 30일 동안 쓰지 않아 끝난 로그인의 기기에도 알림이 가지 않게 된다.
 
 알림을 끄면 브라우저의 구독도 없어지므로, 다시 등록하는 규칙이 사람이 끈 알림을 켜지 않는다. 로그인이 만료돼 같은 사람이 새로 로그인한 때도 이 규칙이 구독을 새 로그인에 묶는다.
 
@@ -151,9 +149,9 @@ Chrome은 Android 폰의 모델을 `K`로 가리고 폰과 태블릿은 `Mobile`
 | 몫 | 파일 |
 | --- | --- |
 | 계약과 kernel | `packages/contract/src/{account,errors,failures,failure-codes,failure-parts,client,weather}.ts`, `packages/kernel/src/call.ts`, `apps/api/src/edge-http/status.ts`, `bun run gen` |
-| 서버 | `packages/domain`의 기기 이름 함수, `application/src/ports/{sessions,authenticator,push-store}.ts`, `application/src/account/{plugin,access}.ts`, `application/src/weather/{plugin,send}.ts`, `adapters/src/account-better-auth/index.ts`, `adapters/src/sql-d1/{push-store.ts,schema/weather.ts}`, `adapters/src/shared`의 구독 표 정의, `packages/adapters/drizzle.config.ts`, `.dependency-cruiser.cjs`, `apps/api/src/edge-http/respond.ts`의 `Clear-Site-Data`, migration |
+| 서버 | `packages/domain`의 기기 이름 함수, `application/src/ports/{sessions,authenticator,push-store}.ts`, `application/src/account/{plugin,access}.ts`, `application/src/weather/{plugin,send}.ts`, `adapters/src/account-better-auth/index.ts`, `adapters/src/sql-d1/{push-store.ts,index.ts,schema/weather.ts}`, `apps/api/src/app-layer.ts`, `apps/api/src/edge-http/respond.ts`의 `Clear-Site-Data`, migration |
 | 웹 | `pages/logins/`(`pages/tokens`의 목록을 본뜬다), 경로 `/settings/logins`(`routes/_app.settings.logins.tsx`), `settings-page.tsx`, `settings-row.tsx`, 화면 이름(`routes/-app-pending.tsx`, `features/feedback-form/model/screen-names.ts`), 600px부터의 대화상자(`widgets/app-shell/model/tabs.ts`의 `opensAsDialog`), `shared/api/operations-account.ts`, 확인 창, 앱을 열 때 알림 다시 등록과 알림을 켠 사람의 기록, 문구와 `project.inlang/settings.json`, `apps/web/mocks`(`account/`, `envelope.ts`) |
-| 문서 | `docs/design/decisions/decisions.json`의 D152(`decisions.gen.md`를 다시 만든다), `docs/design/system/spec/03-copy.md` 3.2의 표, `docs/architecture/adr/0009-auth-better-auth.md`의 결정 3과 8, `docs/architecture/architecture-tables.json`의 module-r11, dep-rule r12, auth-dec-r01(생성 문서를 다시 만든다) |
+| 문서 | `docs/design/decisions/decisions.json`의 D152(`decisions.gen.md`를 다시 만든다), `docs/design/system/spec/03-copy.md` 3.1의 6번에 `다른 기기 로그아웃`을 더하고 3.2의 표, `docs/architecture/adr/0009-auth-better-auth.md`의 결정 3과 8, `docs/architecture/architecture-tables.json`의 module-r11(필요한 것에 구독 삭제 문장 함수를 더하고 생성 문서를 다시 만든다) |
 
 시험은 넷이다.
 

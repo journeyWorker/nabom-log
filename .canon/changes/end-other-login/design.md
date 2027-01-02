@@ -1,12 +1,12 @@
 # 설계: 다른 기기 로그아웃
 
-brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만들기와 확인 없이 끊기는 다른 제품에서 정한 것을 따른 가정이다. 코드는 `545ec0ed`에서 읽고 `eb45ba0e`에서 다시 맞췄다. 여기 적은 것은 코드를 읽어 정한 계획이며, 6절의 migration 검사 말고는 실행해 확인한 것이 없다.
+brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만드는 것은 다른 제품에서 정한 것을 따른 가정이다. 확인 창을 두는 것은 정했다(7절). 코드는 `545ec0ed`에서 읽고 `eb45ba0e`에서 다시 맞췄다. 여기 적은 것은 코드를 읽어 정한 계획이며, 6절의 migration 검사 말고는 실행해 확인한 것이 없다.
 
 ## 1. 그림
 
 설정의 줄과 로그인한 기기 목록의 그림은 비공개 자료의 logins-384.png다.
 
-왼쪽은 설정, 오른쪽은 `로그인한 기기`다. 폭 384px이고 앱의 `Item`, `Card`, `MotionRow`, `Button`, `AppBar`로 그렸다. 데이터는 지어낸 것이다. 데스크톱의 Chromium으로 찍어 실기기와 글꼴이 다를 수 있다.
+왼쪽은 설정, 오른쪽은 `로그인한 기기`다. 폭 384px이고 앱의 `Item`, `Card`, `MotionRow`, `Button`, `AppBar`로 그렸다. 데이터는 지어낸 것이다. 데스크톱의 Chromium으로 찍어 실기기와 글꼴이 다를 수 있다. 확인 창은 그림에 없다.
 
 ## 2. 요소마다 까닭
 
@@ -18,11 +18,12 @@ brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만�
 | `마지막으로 쓴 날` | 잃어버린 뒤에 누가 썼는지 본다 | 옅은 작은 글자 한 줄이다 | 접근 키 화면이 이미 쓰는 말이다 |
 | `로그인한 날` | 새 폰과 옛 폰을 가른다 | 위와 같은 글자라 한 덩어리로 읽힌다 | 브라우저가 폰의 모델 이름을 주지 않아 날짜가 대신한다 |
 | `로그아웃` 단추 | 그 로그인을 끝낸다 | 접근 키의 `폐기`와 같은 `ghost`, 높이 44px이다 | 앱이 이미 쓰는 말이다(`docs/design/system/spec/03-copy.md` 3.1의 3). 낭독 이름은 `Android 폰 · Chrome 로그아웃`이다 |
+| 확인 창 `ConfirmDialog` | 잘못 고른 줄을 끊기 전에 그만둔다 | 접근 키 `폐기`와 같은 창이다 | 누른 쪽에서 되돌릴 수 없고, 같은 모양의 목록은 같게 움직여야 한다 |
 | 연결 없음과 오류 `Alert` | 왜 안 되는지와 다음에 할 일을 말한다 | 접근 키와 같은 자리에서 `Fade`로 열린다 | 토스트로 띄우면 잃어버린 폰이 끊겼는지 모른 채 지나간다(같은 문서 3.1의 7) |
 
 두지 않은 것: 화면 위의 설명 문장, 기기 그림, 위치, 로그아웃한 뒤의 토스트. 줄이 사라지는 것으로 끝난 것을 안다.
 
-줄이 접히면 다음 줄이 손가락 밑으로 올라온다. 같은 자리에 0.35초 안에 이어진 누름은 D149가 거른다. 서버의 답이 늦어 그보다 뒤에 줄이 접히는 때는 D149의 밖이다. 확인 창이 없는 화면이므로 구현에서 답을 늦춰 두 번 눌러 보고, 다음 기기까지 로그아웃되면 접힌 뒤의 짧은 동안 단추를 받지 않게 한다.
+줄이 접히면 다음 줄이 손가락 밑으로 올라온다. 그때 다시 눌러도 확인 창이 열릴 뿐이라 다음 기기는 끊기지 않는다. 확인 창의 `로그아웃`을 0.35초 안에 두 번 누른 둘째 누름은 D149가 거른다.
 
 ## 3. 견준 화면
 
@@ -76,13 +77,30 @@ brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만�
 | 로그아웃할 때 | 그 사람의 구독 중 남는 로그인에 묶인 것만 두고 지운다. `login`이 비었거나 없어진 로그인의 것도 지운다 |
 | 한 번에 | 구독과 로그인을 D1 `batch` 하나로 지운다. 둘 다 되거나 둘 다 안 된다. 구독을 지우는 문장은 그 로그인이 그 사람의 것일 때만 듣게 해서, 404로 끝날 요청이 알림을 끊지 않는다 |
 | 보낼 때 | 구독의 `login`이 그 사람의 끝나지 않은 로그인일 때만 보낸다. 아니면 보내지 않고 그 구독을 지운다. `login`이 빈 옛 구독에는 지금처럼 보낸다 |
-| 남은 기기의 알림 지키기 | 앱을 열었을 때 알림 허락과 브라우저의 구독이 있는데 서버의 목록에 이 로그인의 것으로 없으면 한 번 다시 등록한다. 목록의 항목에 `current`를 더한다. 지금 구독은 `features/weather/model/use-notifications.ts`에서 사람이 누를 때만 만들고 앱을 열 때 도는 자리는 없어 새로 둔다 |
+| 남은 기기의 알림 지키기 | 앱을 열었을 때 알림 허락과 브라우저의 구독이 있는데 서버의 목록에 이 로그인의 것으로 없으면 한 번 다시 등록한다. 목록의 항목에 `current`를 더한다. 알림을 켠 사람을 기기에 적고, 적힌 사람이 지금 사람과 다르면 다시 등록하지 않는다. 지금 구독은 `features/weather/model/use-notifications.ts`에서 사람이 누를 때만 만들고 앱을 열 때 도는 자리는 없어 새로 둔다 |
 
 두 가지가 다 있어야 한다. 구독과 로그인을 따로 지우면 그 사이에 앱을 연 폰이 구독을 다시 등록한다. 한 번에 지워도, 지우기 전에 로그인 확인을 통과한 등록 요청이 지운 뒤에 행을 쓸 수 있다. 그 행에는 끝난 로그인이 적히므로 보낼 때 걸러진다.
 
 `auth_*` 표와 구독을 한 `batch`에 담는 것은 ADR 0009의 결정 3(그 표는 `account-better-auth`의 instance만 안다)에 닿는다. 짓는 때 그 adapter에 이 지우기 하나를 두고 ADR을 함께 고친다. 30일 동안 쓰지 않아 끝난 로그인의 기기에도 알림이 가지 않게 된다.
 
-알림을 끄면 브라우저의 구독도 없어지므로, 다시 등록하는 규칙이 사람이 끈 알림을 켜지 않는다. 로그인이 만료돼 새로 로그인한 때도 이 규칙이 구독을 새 로그인에 묶는다.
+그 지우기에는 `push_subscriptions`의 표 정의가 필요한데 adapter끼리는 import하지 못한다(BE-5, `adapters-do-not-import-each-other`). 표 정의를 `adapters/src/shared`로 옮겨 `sql-d1`과 `account-better-auth`가 함께 쓴다. `drizzle-orm`은 지금 두 adapter에서만 import할 수 있으므로 `.dependency-cruiser.cjs`의 `drizzle-only-in-sql`에 `shared`를 더하고, `drizzle.config.ts`의 schema 목록도 따라 고친다.
+
+알림을 끄면 브라우저의 구독도 없어지므로, 다시 등록하는 규칙이 사람이 끈 알림을 켜지 않는다. 로그인이 만료돼 같은 사람이 새로 로그인한 때도 이 규칙이 구독을 새 로그인에 묶는다.
+
+알림을 켠 사람의 기록은 켤 때 적고, 기록이 없는 기기는 서버의 목록에 이 브라우저의 구독이 지금 사람의 것으로 있을 때 적는다. 로그인이 끝나도 지우지 않는다. 그래서 A의 로그인이 끝난 브라우저에 B가 로그인해도 A가 켠 알림이 B의 것으로 등록되지 않는다. 기록이 없고 서버의 목록에도 없으면 옛 구독이 끊긴 남은 기기로 보고 다시 등록한다. A가 새 앱을 한 번도 열지 않은 브라우저에 B가 처음 로그인하는 때는 이 규칙으로 가리지 못한다.
+
+### 끝난 로그인의 사진
+
+cookie 로그인의 `AUTH_EXPIRED` 응답에 `Clear-Site-Data: "cache"`를 싣는다. 사진은 `private, immutable`로 1년까지 HTTP 캐시에 남고(`photo-files.ts`), 401에서 앱이 치우는 것은 Cache Storage와 읽기 사본뿐이다. `"storage"`는 싣지 않는다.
+
+| 확인한 것 | 근거 |
+| --- | --- |
+| `"cache"`는 network cache와 브라우저의 다른 캐시를 지운다. IndexedDB, `localStorage`, service worker 등록을 지우는 것은 `"storage"`다. 그래서 올리지 못한 기록과 사진의 저장소는 남는다 | [W3C 초안](https://w3c.github.io/webappsec-clear-site-data/) 4.2.3, 4.2.5, [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Clear-Site-Data) |
+| iPhone Safari는 17부터 `"cache"`를 지원한다. 홈 화면 앱에서 도는지는 자료에 없다 | [MDN 호환 자료](https://github.com/mdn/browser-compat-data/blob/main/http/headers/Clear-Site-Data.json) |
+| Android Chrome은 부분 지원이다. 127부터도 탭을 새로 읽거나 새 탭에서 열기 전에는 캐시에서 읽을 수 있고, 몇 초 멈출 수 있다(crbug 364634040, 40233601) | 같은 호환 자료 |
+| credentials를 실은 요청의 network 응답에서만 처리하고 service worker가 만든 응답에서는 처리하지 않는다. 지금 `sw.ts`는 `/v1`을 가로채지 않는다 | 같은 초안 3.2, 5.2 |
+
+로그인 cookie는 남으므로 그 기기의 다음 401에도 같은 header가 실린다. Chrome의 멈춤이 로그인 화면을 늦추는지는 실행해 보지 않았다.
 
 ## 6. 버전, 이전 데이터, 되돌리기
 
@@ -102,7 +120,7 @@ brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만�
 | 물음 | 정한 것 | 버린 길과 까닭 |
 | --- | --- | --- |
 | 연결이 없을 때 누르면 | 눌리지 않고 이유를 말한다 | 담아 두었다 보내기: 아직 안 끊겼는데 끊긴 줄 안다 |
-| 확인 창 (아직 정하지 않음) | brief의 가정은 두지 않는 것이다 | 다른 안은 한 번 확인하기다. 접근 키의 `폐기`는 `ConfirmDialog`를 거친다. `03-copy.md` 3.1의 6은 되돌릴 수 있으면 묻지 않고 삭제와 버리기만 묻는다고 한다 |
+| 확인 창 | 접근 키의 `폐기`처럼 한 번 묻는다. 제목에 동작과 대상, 설명에 잃는 것, 단추에 동작 동사를 쓴다(`03-copy.md` 3.1의 6) | 묻지 않기: 같은 모양의 목록이 다르게 움직이고, 누른 쪽에서 되돌릴 수 없고, 빠른 두 번 누름에 다음 기기가 끊긴다 |
 | 지금 이 기기 | 단추가 없고 서버도 거절한다 | 여기서도 로그아웃: 설정의 `로그아웃`은 올리지 못한 기록을 묻고 지운다. 같은 말이 두 가지로 움직인다 |
 | 끊긴 기기의 올리지 못한 기록 | 남긴다 | 지우기: 잘못 누르거나 폰을 찾으면 기록을 잃는다 |
 | 끊긴 기기의 말 | 없음 | 이유 말하기: 주운 사람에게 하는 말이 된다 |
@@ -111,8 +129,6 @@ brief: `.canon/changes/end-other-login/brief.md`. 이슈 145, 결정 D152. 만�
 | 목록을 읽고 지우는 길 | adapter가 `auth_session`을 직접 읽고 지운다 | better-auth의 API: 4절의 이유 |
 
 Chrome은 Android 폰의 모델을 `K`로 가리고 폰과 태블릿은 `Mobile`로 구별하게 한다([Chromium](https://www.chromium.org/updates/ua-reduction/)). iPad의 Safari는 Mac으로 알리는 때가 있어 `Mac · Safari`로 보일 수 있다 `[기억]`.
-
-사진 파일은 브라우저의 HTTP 캐시에 1년까지 남는다(`photo-files.ts`의 `private, immutable`). 앱은 로그인 화면만 보이지만, 사진의 주소를 아는 사람은 그 폰에서 열 수 있다 `[추론]`. 이 변경에서는 다루지 않는다.
 
 ## 8. 문구
 
@@ -124,9 +140,10 @@ Chrome은 Android 폰의 모델을 `K`로 가리고 폰과 태블릿은 `Mobile`
 | 지금 기기 | 지금 이 기기 |
 | 날짜 | 마지막으로 쓴 날 12/21 / 로그인한 날 11/28 |
 | 단추, 낭독 | 로그아웃 / {이름} 로그아웃 |
+| 확인 창 | ‘{이름}’ 로그아웃 / 마지막으로 쓴 날 {날짜}, 로그인한 날 {날짜}인 기기는 다시 로그인해야 쓸 수 있어요. / 로그아웃, 취소 |
 | 기기 | Android 폰, Android 태블릿, iPhone, iPad, Mac, Windows PC, 알 수 없는 기기 |
 | 브라우저 | Chrome, Safari, 삼성 인터넷, Edge, Firefox |
-| 목록을 읽지 못함 | 로그인한 기기를 불러오지 못했어요 / 연결을 확인하고 다시 시도해 주세요. |
+| 목록을 읽지 못함 | `ReadError`에 제목 `로그인한 기기를 불러오지 못했어요`만 준다. 둘째 줄과 단추는 그 컴포넌트의 것이다 |
 | 연결 없음과 오류 | brief의 F2 표 |
 
 ## 9. 구현 나누기
@@ -134,20 +151,25 @@ Chrome은 Android 폰의 모델을 `K`로 가리고 폰과 태블릿은 `Mobile`
 | 몫 | 파일 |
 | --- | --- |
 | 계약과 kernel | `packages/contract/src/{account,errors,failures,failure-codes,failure-parts,client,weather}.ts`, `packages/kernel/src/call.ts`, `apps/api/src/edge-http/status.ts`, `bun run gen` |
-| 서버 | `packages/domain`의 기기 이름 함수, `application/src/ports/{sessions,authenticator,push-store}.ts`, `application/src/account/{plugin,access}.ts`, `application/src/weather/{plugin,send}.ts`, `adapters/src/account-better-auth/index.ts`, `adapters/src/sql-d1/{push-store.ts,schema/weather.ts}`, migration |
-| 웹 | `pages/logins/`(`pages/tokens`의 목록을 본뜬다), 경로 `/settings/logins`(`routes/_app.settings.logins.tsx`), `settings-page.tsx`, `settings-row.tsx`, 화면 이름(`routes/-app-pending.tsx`, `features/feedback-form/model/screen-names.ts`), 600px부터의 대화상자(`widgets/app-shell/model/tabs.ts`의 `opensAsDialog`), `shared/api/operations-account.ts`, 앱을 열 때 알림 다시 등록, 문구와 `project.inlang/settings.json`, `apps/web/mocks`(`account/`, `envelope.ts`) |
-| 문서 | `docs/design/decisions/decisions.json`의 D152(`decisions.gen.md`를 다시 만든다), `docs/design/system/spec/03-copy.md` 3.2의 표, `docs/architecture/adr/0009-auth-better-auth.md`의 결정 3과 8 |
+| 서버 | `packages/domain`의 기기 이름 함수, `application/src/ports/{sessions,authenticator,push-store}.ts`, `application/src/account/{plugin,access}.ts`, `application/src/weather/{plugin,send}.ts`, `adapters/src/account-better-auth/index.ts`, `adapters/src/sql-d1/{push-store.ts,schema/weather.ts}`, `adapters/src/shared`의 구독 표 정의, `packages/adapters/drizzle.config.ts`, `.dependency-cruiser.cjs`, `apps/api/src/edge-http/respond.ts`의 `Clear-Site-Data`, migration |
+| 웹 | `pages/logins/`(`pages/tokens`의 목록을 본뜬다), 경로 `/settings/logins`(`routes/_app.settings.logins.tsx`), `settings-page.tsx`, `settings-row.tsx`, 화면 이름(`routes/-app-pending.tsx`, `features/feedback-form/model/screen-names.ts`), 600px부터의 대화상자(`widgets/app-shell/model/tabs.ts`의 `opensAsDialog`), `shared/api/operations-account.ts`, 확인 창, 앱을 열 때 알림 다시 등록과 알림을 켠 사람의 기록, 문구와 `project.inlang/settings.json`, `apps/web/mocks`(`account/`, `envelope.ts`) |
+| 문서 | `docs/design/decisions/decisions.json`의 D152(`decisions.gen.md`를 다시 만든다), `docs/design/system/spec/03-copy.md` 3.2의 표, `docs/architecture/adr/0009-auth-better-auth.md`의 결정 3과 8, `docs/architecture/architecture-tables.json`의 module-r11, dep-rule r12, auth-dec-r01(생성 문서를 다시 만든다) |
 
 시험은 넷이다.
 
-- API: 다른 사람의 번호, 접근 키, 지금 로그인의 거절. 지운 로그인의 다음 요청 401.
+- API: 다른 사람의 번호, 접근 키(목록 읽기와 지우기 둘 다), 지금 로그인의 거절. 지운 로그인의 다음 요청은 401이고 `Clear-Site-Data: "cache"`가 실린다.
 - API: 로그아웃한 기기의 구독만 없어진다. 다른 사람의 번호로는 아무 구독도 없어지지 않는다. 지우기가 실패하면 로그인과 구독이 둘 다 남는다.
 - API: 로그인 확인을 통과한 등록을 로그아웃 뒤에 쓰게 해도 그 구독으로는 알림이 가지 않고, 남은 기기에는 간다.
-- 웹: 연결 없을 때 단추, 이미 끝난 로그인, 같은 자리의 빠른 두 번 누름.
+- 웹: 연결 없을 때 단추, 확인 창의 `취소`, 이미 끝난 로그인, 같은 자리의 빠른 두 번 누름, 다른 사람이 켠 알림을 다시 등록하지 않음.
+
+운영 전 확인 절차:
+
+1. 이 변경 전 커밋의 Worker를 `login` 열을 더한 시험 DB에 붙여 한 번 돌린다. 알림 구독의 등록(새 endpoint와 같은 endpoint 다시), 목록, 해제, 비 소식 보내기가 도는지 본다. 이것을 하기 전에는 운영 DB에 열을 더하지 않는다.
+2. Android Chrome에서 끊긴 기기의 앱을 열어 로그인 화면이 뜨기까지의 시간을 보고, 전에 본 사진의 주소를 새 탭에서 열어 본다. iPhone에서 보지 못하면 `iPhone 미확인`으로 적는다.
 
 ## 10. D152에 적을 것
 
-- 제목: 다른 기기의 로그인은 확인 없이 끝낸다
-- 결정: 설정의 `접근 키` 아래 `로그인한 기기`에서 기기마다 이름, 마지막으로 쓴 날, 로그인한 날을 보인다. `로그아웃`을 누르면 확인 창 없이 그 로그인과 알림이 끝나고 다음 요청부터 거절된다. 지금 이 기기에는 단추가 없다. 끊긴 기기의 올리지 못한 기록은 남는다.
-- 까닭: 다른 제품에서 정한 것을 따른 가정이다. 폰을 잃었을 때는 빨리 끊는 것이 먼저이고, 잘못 끊어도 다시 로그인하면 돌아온다.
-- 버린 것: 확인을 받고 끊기, 모두 로그아웃, 연결 없을 때 담아 두기.
+- 제목: 다른 기기의 로그인은 확인 창에서 한 번 묻고 끝낸다
+- 결정: 설정의 `접근 키` 아래 `로그인한 기기`에서 기기마다 이름, 마지막으로 쓴 날, 로그인한 날을 보인다. `로그아웃`을 누르면 접근 키 `폐기`와 같은 확인 창이 뜬다. 거기서 `로그아웃`을 누르면 그 로그인과 알림이 끝나고 다음 요청부터 거절된다. 지금 이 기기에는 단추가 없다. 끊긴 기기의 올리지 못한 기록은 남는다.
+- 까닭: 같은 모양의 목록은 같게 동작해야 하고, 누른 쪽에서 되돌릴 수 없고, 빠르게 두 번 눌러 다음 기기가 끊기는 것을 막는다.
+- 버린 것: 확인 없이 끊기, 모두 로그아웃, 연결 없을 때 담아 두기.

@@ -1,0 +1,38 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:39:00.092125Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:1c590d9c78e3e05c24bbe2610d9cd52a34e452566bcb39fa91712fa48d6bbb92",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-02T06:39:00.092125Z",
+    "by": {
+      "agent_id": "CanonReview145",
+      "role": "reviewer",
+      "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+    }
+  },
+  "introduced_unknown": true,
+  "kind": "finding",
+  "reason": "brief 글은 그대로다. design.md 'brief를 읽는 법'의 brief.md:37 줄이 '접근 키를 말하는 글을 더하지 않는다'로 읽고, 화면도 확인 창 설명과 목록의 안내를 그렇게 둔다.",
+  "resolution_code_tree": "945f764a4bde87bc2c0a542838871fd85b1848f1",
+  "resolution_sha": "22ac8e1b901fded893f67ef9e653e1eeee944eb6",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9TS781XP9SJTDRRPZGB300",
+  "reviewed_sha": "d3c5597d72521a5c1eadd8c74e1ddb60d7cb5b6e",
+  "reviewer": "BriefReview145",
+  "round": 3,
+  "schema": 3,
+  "seq": 1,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 brief.md:37. 글자 수를 줄이며 뜻이 바뀌었다. `접근 키를 말하는 글을 더하지 않는다`가 `목록과 확인 창에 글을 더하지 않는다`가 돼, 목록 위의 새 한 줄(:56)과 확인 창 설명과 어긋난다. 고침: `접근 키를 말하는 글은 더하지 않는다`로 되돌린다.",
+  "worktree_dirty": false
+}

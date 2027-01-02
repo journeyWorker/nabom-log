@@ -1,0 +1,40 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:38:59.616381Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:2c966425e7cf36f278f152dbcd0980ee68e0ae69af54c33a69e7826a5f0dc16d",
+  "disposition": "fixed",
+  "file_ref": "apps/web/test/logins-dom.test.tsx account.logins-screen.10; apps/web/src/pages/logins/ui/logins-page.tsx",
+  "first_fixed": {
+    "at": "2027-01-02T06:38:59.616381Z",
+    "by": {
+      "agent_id": "CanonReview145",
+      "role": "reviewer",
+      "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+    }
+  },
+  "introduced_by": "927b33d2b6f15b0f62d5ba444fc6685f85c62d26",
+  "kind": "finding",
+  "resolution_code_tree": "cddbcf6a4f0210b10e90bb2921496e5b02ae1786",
+  "resolution_sha": "516a1467f578dd4b880c803f7a57198aa53cf49a",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins-screen.10"
+  ],
+  "schema": 3,
+  "seq": 14,
+  "severity": "should_fix",
+  "stage": "code",
+  "summary": "P2 시험(Then). Then의 `목록 위에`를 보는 시험이 없다. logins-page.tsx에서 안내 한 줄을 목록 아래로 옮겨도 logins-dom.test.tsx와 notice-in-view-browser.test.ts가 모두 통과한다(샌드박스에서 확인). 지금 코드는 위에 둔다. 고침: .10의 시험에서 그 한 줄이 `지금 이 기기`보다 앞에 있는지 compareDocumentPosition으로 본다.",
+  "worktree_dirty": false
+}

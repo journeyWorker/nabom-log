@@ -65,7 +65,7 @@ Feature: account logins-screen
   Scenario: 연결이 없으면 로그아웃 단추가 눌리지 않고 이유가 보이며 나중에 보내려고 담아 두지 않는다
     Given 연결이 없다
     When 로그인한 기기 목록을 보고 로그아웃을 누르려 한다
-    Then 단추가 눌리지 않고 목록 위에 연결이 없다는 말이 있으며 연결이 돌아와도 지우기 요청이 저절로 나가지 않는다
+    Then 단추가 눌리지 않고 목록 아래에 연결이 없다는 말이 있으며 연결이 돌아와도 지우기 요청이 저절로 나가지 않는다
 
   # canon: {"schema":1,"at":"2027-01-01T23:56:27Z","actor":{"agent_id":"BriefPrep145","role":"planner"}}
   @subject:account

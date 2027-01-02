@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="37" failures="0" errors="0" time="137.538145207">
+    <testsuite name="apps/api/test/account-logins.test.ts" timestamp="2027-01-02T06:34:36.224Z" tests="17" failures="0" errors="0" skipped="0" time="77.092791137">
+        <testcase classname="apps/api/test/account-logins.test.ts" name="the list of logins &gt; account.logins.01: a person with several logins sees them all, the one asking first and marked, then the ones used last" time="0.752549562">
+            <system-out>
+[06:33:39.770] INFO (#38) http.span=287ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:40.118] INFO (#49) http.span=75ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="the list of logins &gt; account.logins.02: a login is answered by its device, browser and days; neither the user agent, the address nor the token is" time="1.29717057">
+            <system-out>
+[06:33:40.476] INFO (#52) http.span=211ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:41.452] INFO (#57) http.span=92ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="the list of logins &gt; account.logins.03: another person&apos;s logins and a login that lapsed are not in the list" time="0.4723951">
+            <system-out>
+[06:33:41.588] INFO (#59) http.span=96ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:41.763] INFO (#64) http.span=104ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:41.914] INFO (#69) http.span=82ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="the list of logins &gt; account.logins.04: an access token reads no logins, and neither does a request with no login" time="0.79963272">
+            <system-out>
+[06:33:42.123] INFO (#71) http.span=168ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:42.411] INFO (#76) http.span=238ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[06:33:42.709] INFO (#81) http.span=291ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 403 }
+
+[06:33:42.725] INFO (#83) http.span=4ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.05: the login that is ended is refused from its next request on and the one that ended it goes on" time="2.054304947">
+            <system-out>
+[06:33:43.212] INFO (#85) http.span=366ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:43.811] INFO (#90) http.span=370ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/6c4d5d74bde542b59a8005582491d2be&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:43.897] INFO (#94) http.span=77ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+[06:33:44.204] INFO (#96) http.span=304ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[06:33:44.523] INFO (#98) http.span=310ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 200 }
+
+[06:33:44.782] INFO (#100) http.span=255ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/6c4d5d74bde542b59a8005582491d2be&apos;,
+  &apos;http.status&apos;: 404
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.06: another person&apos;s login is the same 404 as no login, and nothing of anyone goes" time="4.132059767">
+            <system-out>
+[06:33:45.436] INFO (#104) http.span=524ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:46.469] INFO (#109) http.span=664ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:47.330] INFO (#114) http.span=426ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:47.956] INFO (#120) http.span=489ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:48.181] INFO (#125) http.span=180ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/dcae5229f9a64fcfaf52f4efe39d19f4&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[06:33:48.331] INFO (#129) http.span=137ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/nologinhasthisid&apos;,
+  &apos;http.status&apos;: 404
+}
+
+[06:33:48.523] INFO (#133) http.span=184ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[06:33:48.889] INFO (#135) http.span=360ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.07: an access token ends no login, and the login that asks does not end itself" time="2.591505829">
+            <system-out>
+[06:33:49.358] INFO (#137) http.span=292ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:50.057] INFO (#142) http.span=348ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:50.338] INFO (#147) http.span=274ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:50.569] INFO (#152) http.span=219ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[06:33:51.018] INFO (#157) http.span=342ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/e76ffeb4d27a4a19ba65d76109f91fc5&apos;,
+  &apos;http.status&apos;: 403
+}
+
+[06:33:51.198] INFO (#161) http.span=90ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/31b9993c803b408b84c391c18c8dc5c0&apos;,
+  &apos;http.status&apos;: 409
+}
+
+[06:33:51.459] INFO (#165) http.span=234ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/logins&apos;, &apos;http.status&apos;: 200 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.08: a device that says no login goes with the login, and the answer says so" time="1.431518458">
+            <system-out>
+[06:33:52.012] INFO (#167) http.span=385ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:52.471] INFO (#172) http.span=270ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:52.905] INFO (#177) http.span=262ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/118eccf535f84b79b75601266eb23163&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.09: with no device that says no login, the answer says none was taken" time="1.644287452">
+            <system-out>
+[06:33:53.598] INFO (#181) http.span=364ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:54.276] INFO (#186) http.span=439ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:54.428] INFO (#191) http.span=150ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:54.571] INFO (#196) http.span=121ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/148f943ffc76425e9e39142589fd2b2c&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="logging another login out &gt; account.logins.10: only the ended login&apos;s devices and the ones with no login go, and rain is told to the ones left" time="6.580426673">
+            <system-out>
+[06:33:54.958] INFO (#200) http.span=299ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:55.584] INFO (#205) http.span=244ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:56.192] INFO (#210) http.span=514ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:56.688] INFO (#215) http.span=493ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:56.858] INFO (#220) http.span=169ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:56.987] INFO (#225) http.span=119ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:57.370] INFO (#230) http.span=307ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:57.793] INFO (#235) http.span=294ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/891539058c534c4f95591379e8e30953&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:33:58.259] INFO (#239) http.span=439ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:00.585] INFO (#262) http.span=402ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+{&quot;message&quot;:&quot;weather: 1 notifications sent&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;timestamp&quot;:&quot;2026-11-25T00:15:00.000Z&quot;,&quot;annotations&quot;:{},&quot;spans&quot;:{},&quot;fiberId&quot;:&quot;#272&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.11: a registration let in before the logout writes nothing after it, for a new address or a known one" time="11.931969445">
+            <system-out>
+[06:34:01.729] INFO (#334) http.span=437ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:03.622] INFO (#339) http.span=1731ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:04.457] INFO (#386) http.span=422ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/63ec79add3bd48fd9221ef17b9d518c3&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:04.477] INFO (#379) http.span=754ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[06:34:06.133] INFO (#467) http.span=566ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/0de6d8501dde4f55bde7ded49883e7af&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:06.212] INFO (#460) http.span=1123ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[06:34:09.497] INFO (#541) http.span=2701ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:10.708] INFO (#583) http.span=1190ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:11.969] INFO (#589) http.span=481ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+{&quot;message&quot;:&quot;weather: 1 notifications sent&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;timestamp&quot;:&quot;2026-11-25T00:15:00.000Z&quot;,&quot;annotations&quot;:{},&quot;spans&quot;:{},&quot;fiberId&quot;:&quot;#593&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.12: when ending a login fails part way, the login and its devices both stay and can be ended again" time="7.225805074">
+            <system-out>
+[06:34:13.881] INFO (#655) http.span=647ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:14.915] INFO (#660) http.span=636ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+{&quot;message&quot;:&quot;operation failed&quot;,&quot;level&quot;:&quot;ERROR&quot;,&quot;timestamp&quot;:&quot;2026-11-25T03:00:00.000Z&quot;,&quot;cause&quot;:&quot;StoreFailed: end the login: Error: D1_ERROR: no: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)\n    at catch (/scratch/testgaps-145/repo/packages/adapters/src/account-better-auth/index.ts:191:29)\n    at file:///scratch/testgaps-145/bun-cache/links/effect@4.2.2-8440714783e28cd9/node_modules/effect/dist/internal/effect.js:890:40\n    at SessionsBetterAuth.end (/scratch/testgaps-145/repo/packages/application/src/account/plugin.ts:196:54)\n    at SessionsBetterAuth.end (definition) (/scratch/testgaps-145/repo/packages/adapters/src/account-better-auth/index.ts:169:19)\n    at Account.deleteLogin (/scratch/testgaps-145/repo/packages/kernel/src/plugin.ts:206:37)\n    at Account.deleteLogin (definition) (/scratch/testgaps-145/repo/packages/application/src/account/plugin.ts:191:33)&quot;,&quot;annotations&quot;:{&quot;request_id&quot;:&quot;req_48adc612-07b7-4c69-85a4-cb085e0bd6df&quot;,&quot;operation&quot;:&quot;logins.delete&quot;},&quot;spans&quot;:{&quot;http.span&quot;:-3296055332},&quot;fiberId&quot;:&quot;#665&quot;}
+[06:34:16.822] INFO (#665) http.span=1490ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/8c08fafdec0e4e4ba5f24988c10f1d69&apos;,
+  &apos;http.status&apos;: 500
+}
+
+[06:34:17.543] INFO (#669) http.span=561ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+{&quot;message&quot;:&quot;operation failed&quot;,&quot;level&quot;:&quot;ERROR&quot;,&quot;timestamp&quot;:&quot;2026-11-25T03:00:00.000Z&quot;,&quot;cause&quot;:&quot;StoreFailed: end the login: Error: D1_ERROR: no: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)\n    at catch (/scratch/testgaps-145/repo/packages/adapters/src/account-better-auth/index.ts:191:29)\n    at file:///scratch/testgaps-145/bun-cache/links/effect@4.2.2-8440714783e28cd9/node_modules/effect/dist/internal/effect.js:890:40\n    at SessionsBetterAuth.end (/scratch/testgaps-145/repo/packages/application/src/account/plugin.ts:196:54)\n    at SessionsBetterAuth.end (definition) (/scratch/testgaps-145/repo/packages/adapters/src/account-better-auth/index.ts:169:19)\n    at Account.deleteLogin (/scratch/testgaps-145/repo/packages/kernel/src/plugin.ts:206:37)\n    at Account.deleteLogin (definition) (/scratch/testgaps-145/repo/packages/application/src/account/plugin.ts:191:33)&quot;,&quot;annotations&quot;:{&quot;request_id&quot;:&quot;req_ee0b1060-c425-443a-9424-826854dcca81&quot;,&quot;operation&quot;:&quot;logins.delete&quot;},&quot;spans&quot;:{&quot;http.span&quot;:-3296057833},&quot;fiberId&quot;:&quot;#671&quot;}
+[06:34:18.443] INFO (#671) http.span=610ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/8c08fafdec0e4e4ba5f24988c10f1d69&apos;,
+  &apos;http.status&apos;: 500
+}
+
+[06:34:19.517] INFO (#675) http.span=977ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 200 }
+
+[06:34:20.104] INFO (#677) http.span=484ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/8c08fafdec0e4e4ba5f24988c10f1d69&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:20.327] INFO (#681) http.span=112ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.13: an access token registers no device" time="2.153414816">
+            <system-out>
+[06:34:21.189] INFO (#683) http.span=739ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:21.879] INFO (#688) http.span=558ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[06:34:22.409] INFO (#693) http.span=510ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 403
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.14: a device is kept for the login that gives it; given again by another it keeps its id and moves" time="2.502419952">
+            <system-out>
+[06:34:23.380] INFO (#698) http.span=761ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:24.078] INFO (#703) http.span=298ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:24.294] INFO (#708) http.span=209ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:24.571] INFO (#713) http.span=170ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:24.762] INFO (#716) http.span=184ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:24.985] INFO (#718) http.span=162ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.14: the same address given by another person, or a new address under the same id, is kept for the login that gave it" time="4.137702041">
+            <system-out>
+[06:34:25.284] INFO (#720) http.span=241ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:25.646] INFO (#725) http.span=222ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:26.402] INFO (#730) http.span=616ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:27.319] INFO (#735) http.span=914ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:27.481] INFO (#740) http.span=95ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:28.893] INFO (#742) http.span=1156ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:29.085] INFO (#747) http.span=190ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a device registered while its login ends &gt; account.logins.15: a login that lapsed keeps its device and is still told of rain, through another logout too" time="5.359221609">
+            <system-out>
+[06:34:29.466] INFO (#752) http.span=273ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:30.310] INFO (#757) http.span=376ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/push-subscriptions&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:30.888] INFO (#762) http.span=350ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+[06:34:31.516] INFO (#764) http.span=481ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;DELETE&apos;,
+  &apos;http.url&apos;: &apos;/v1/logins/8c707f50a03e4fa781b7479231f68fef&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:32.027] INFO (#768) http.span=424ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;PATCH&apos;,
+  &apos;http.url&apos;: &apos;/v1/profiles/me&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:32.794] INFO (#774) http.span=319ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/plan-items&apos;,
+  &apos;http.status&apos;: 200
+}
+
+{&quot;message&quot;:&quot;weather: 1 notifications sent&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;timestamp&quot;:&quot;2026-11-25T00:15:00.000Z&quot;,&quot;annotations&quot;:{},&quot;spans&quot;:{},&quot;fiberId&quot;:&quot;#778&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/api/test/account-logins.test.ts" name="a browser whose login ended &gt; account.logins.16: its 401 clears the browser&apos;s cache and nothing else; a request with no login or a token clears nothing" time="1.382680046">
+            <system-out>
+[06:34:34.968] INFO (#840) http.span=340ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;POST&apos;,
+  &apos;http.url&apos;: &apos;/v1/invites&apos;,
+  &apos;http.status&apos;: 200
+}
+
+[06:34:35.383] INFO (#845) http.span=273ms: Sent HTTP response { &apos;http.method&apos;: &apos;POST&apos;, &apos;http.url&apos;: &apos;/v1/tokens&apos;, &apos;http.status&apos;: 200 }
+
+[06:34:35.595] INFO (#850) http.span=128ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+[06:34:35.631] INFO (#852) http.span=32ms: Sent HTTP response {
+  &apos;http.method&apos;: &apos;GET&apos;,
+  &apos;http.url&apos;: &apos;/v1/photos/pho_01a210a5-53f8-7831-83f1-b9cc734ce893/image&apos;,
+  &apos;http.status&apos;: 401
+}
+
+[06:34:35.635] INFO (#854) http.span=1ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+[06:34:35.865] INFO (#856) http.span=38ms: Sent HTTP response { &apos;http.method&apos;: &apos;GET&apos;, &apos;http.url&apos;: &apos;/v1/whoami&apos;, &apos;http.status&apos;: 401 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/kept-device-dom.test.tsx" timestamp="2027-01-02T06:34:36.505Z" tests="8" failures="0" errors="0" skipped="0" time="35.152971906">
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.15: when the server has no address of it, opening the app gives it once" time="18.770919538">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.15: when the server has its address for a login that ended, opening the app gives it once" time="1.934345798">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.15: turned on in the settings and lost by the server alone, it is given again as the same person opens the app" time="0.957053563">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.15: opened with no connection, it is given once the connection is back" time="1.011897305">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.16: the address of who turned them on is not given for another person who signs in" time="1.296997292">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.16: an address the server has from before who turned them on was noted is not given for another person" time="2.200804806">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.16: turned off with the server&apos;s answer lost, they stay off" time="5.334068108">
+        </testcase>
+        <testcase classname="apps/web/test/kept-device-dom.test.tsx" name="a browser that takes notifications &gt; account.logins-screen.16: notifications that were turned off stay off, though the browser kept its address" time="3.629482514">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/logins-dom.test.tsx" timestamp="2027-01-02T06:34:36.538Z" tests="12" failures="0" errors="0" skipped="0" time="25.292382164">
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.01: the row under 접근 키 opens the logins: a name and two days each, this device first with its mark and no button" time="16.227065401">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.02: what is not known is left out of the name, and a day of another year has its year" time="0.675998701">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.03: a list that could not be read says so, and 다시 시도 reads it again" time="1.884176669">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.04: 로그아웃 asks with the name and the two days; answered, the row&apos;s button waits and the row goes" time="0.757949598">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.05: 취소 sends nothing and leaves the row" time="0.678728187">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later" time="1.238660628">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.07: when the connection is cut after the press the row stays and the reason is said" time="0.312726883">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.07: when the server cannot do it after the press the row stays and the reason is said" time="0.240604853">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.08: a login that had ended already is told so, and the list is read again without it" time="0.332645485">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.09: two quick presses on the row and on the question end that login alone, and a press where the next row came only asks" time="0.686617624">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the notifications of another device that went with a login &gt; account.logins-screen.10: the line comes once the row has gone, and stays until the screen is left" time="1.290122304">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the notifications of another device that went with a login &gt; account.logins-screen.11: with none dropped the line does not come" time="0.952469473">
+        </testcase>
+    </testsuite>
+</testsuites>

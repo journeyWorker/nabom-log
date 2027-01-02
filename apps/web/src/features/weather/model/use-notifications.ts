@@ -86,9 +86,10 @@ export const useNotifications = () => {
         setFailed(false);
         yield* Effect.gen(function* () {
           if (state === "on") {
+            // before the server is asked: an answer that is lost must not have the app turn them on again as it opens (`useKeptDevice`)
+            setNotifyOwner("");
             if (mine !== undefined)
               yield* tryPromise(() => send(pushSubscriptionsDelete, { id: mine.id }, uuidv7()));
-            setNotifyOwner("");
             const current = yield* tryPromise(() => currentSubscription());
             if (current !== null) yield* tryPromise(() => current.unsubscribe());
             setOwn({ read: true });

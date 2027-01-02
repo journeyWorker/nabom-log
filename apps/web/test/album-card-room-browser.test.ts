@@ -92,6 +92,11 @@ const spotOf = (frame: Frame | undefined, day: string): Spot => {
   return spot;
 };
 const scrolled = (tab: Tab) => tab.evaluate<number>("scrollY");
+/** The pile, what is said of the photos and the words of a card, in the order Tab and a reader meet them. */
+const met = (tab: Tab, day: string) =>
+  tab.evaluate<ReadonlyArray<string>>(
+    `[...document.querySelectorAll('${cardOf(day)} :is([data-slot=memories-stack], [data-slot=card-photo-status], [data-slot=card-room] + div > [data-slot=pressable])')].map((each) => each.dataset.slot)`,
+  );
 
 /** The card's top and foot in the window, and what it is seen between: the app bar's foot and the tab bar's top. */
 const seen = (tab: Tab, day: string) =>
@@ -212,6 +217,7 @@ describe("D150: photos picked on a card of words", () => {
     const tab = await openAlbum();
     await tab.evaluate(HOLD_UPLOADS);
     await tab.offline(true);
+    expect(await met(tab, FIRST)).toEqual(["pressable", "card-photo-status"]);
     await tab.evaluate(pickGood(pickerOf(FIRST)));
     await untilSays(tab, cellOf(FIRST), "연결되면 1장 올려요");
     await untilTrue(tab, `${pictureOf(FIRST)} !== null`);
@@ -229,7 +235,13 @@ describe("D150: photos picked on a card of words", () => {
     await tab.evaluate(serverDoes("reject"));
     await tab.evaluate(BACK_ONLINE);
     await stays("1장은 못 올렸어요");
-    await tab.evaluate(`${cellOf(FIRST)}.querySelector("button").click()`);
+    // in the page as they are seen: the pile, what is said of it, the words
+    expect(await met(tab, FIRST)).toEqual(["memories-stack", "card-photo-status", "pressable"]);
+    // pressed where it is seen: nothing of the card lies over it
+    const [x, y] = await tab.evaluate<readonly [number, number]>(
+      `(() => { const box = ${cellOf(FIRST)}.querySelector("button").getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2]; })()`,
+    );
+    await tab.click(x, y);
     await untilTrue(tab, "document.querySelector('[role=dialog]') !== null");
     expect(await boxes(tab, CARDS)).toEqual(open);
   }, 60_000);
@@ -309,18 +321,33 @@ describe("D150: photos picked on a card of words", () => {
     ).toBe("auto");
   }, 60_000);
 
-  test("record.photo-status.56: a page the person takes as the room opens stays where they have it, and the browser does not hold on to what the pile pushes down", async () => {
+  test("record.photo-status.56: the page goes one way as the room opens: the browser does not hold on to what the pile pushes down", async () => {
+    const tab = await openAlbum();
+    await putCard(tab, FIRST, "top", -150);
+    await note(tab);
+    /* the page is kept busy from the pick, as a slow phone's is: the room has grown much by the next frame, and what the
+       browser would put right for that is there to be seen */
+    await tab.evaluate(
+      `${pickGood(pickerOf(FIRST))}.then(() => { const end = performance.now() + 150; while (performance.now() < end); })`,
+    );
+    await untilSays(tab, cellOf(FIRST), "1장 올렸어요");
+    await atRest(tab, CARDS);
+    const scrolls = (await noted(tab)).map((frame) => frame.scroll);
+    expect(scrolls).toEqual(scrolls.toSorted((a, b) => b - a));
+    expect(Math.abs((scrolls.at(-1) ?? 0) - (scrolls[0] ?? 0) + 150)).toBeLessThanOrEqual(1);
+  }, 60_000);
+
+  test("record.photo-status.56: a page the person takes as the room opens stays where they have it", async () => {
     const tab = await openAlbum();
     await putCard(tab, MIDDLE, "top", -40);
     const from = await scrolled(tab);
+    /* at once, before a frame of the slide: a hand that is heard leaves the page where it was */
     await tab.evaluate(
-      `${pickGood(pickerOf(MIDDLE))}.then(() => setTimeout(() => window.dispatchEvent(new WheelEvent("wheel"))))`,
+      `${pickGood(pickerOf(MIDDLE))}.then(() => window.dispatchEvent(new WheelEvent("wheel")))`,
     );
     await untilSays(tab, cellOf(MIDDLE), "1장 올렸어요");
     await atRest(tab, CARDS);
-    const moved = (await scrolled(tab)) - from;
-    expect(moved).toBeLessThanOrEqual(0);
-    expect(moved).toBeGreaterThanOrEqual(-40);
+    expect(Math.abs((await scrolled(tab)) - from)).toBeLessThanOrEqual(1);
     expect(
       await tab.evaluate("getComputedStyle(document.querySelector('main')).overflowAnchor"),
     ).toBe("auto");
@@ -363,6 +390,17 @@ describe("D150: photos picked on a card of words", () => {
     },
     60_000,
   );
+
+  test("D150: a photo picked raises no error of the page", async () => {
+    const tab = await openAlbum();
+    await tab.evaluate(
+      `(() => { window.nabomErrors = []; addEventListener("error", (event) => window.nabomErrors.push(event.message)); })()`,
+    );
+    await tab.evaluate(pickGood(pickerOf(FIRST)));
+    await untilSays(tab, cellOf(FIRST), "1장 올렸어요");
+    await atRest(tab, CARDS);
+    expect(await tab.evaluate("window.nabomErrors")).toEqual([]);
+  }, 60_000);
 
   test("record.photo-status.57: the wall is laid anew when it has another number of columns", async () => {
     const tab = await openAlbum();

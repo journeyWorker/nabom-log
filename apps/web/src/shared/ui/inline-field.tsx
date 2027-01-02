@@ -17,6 +17,7 @@ export function InlineField({
   enterKeyHint,
   placeholder,
   height = "line",
+  disabled = false,
 }: {
   readonly label: string;
   readonly value: string;
@@ -29,6 +30,7 @@ export function InlineField({
   readonly placeholder?: string;
   /** `line`: one line of text tall, on a block; `row`: as tall as the 48px row it fills, so the whole row is its target. */
   readonly height?: "line" | "row";
+  readonly disabled?: boolean;
 }) {
   return (
     <Input
@@ -41,6 +43,7 @@ export function InlineField({
       autoComplete="off"
       enterKeyHint={enterKeyHint}
       placeholder={placeholder}
+      disabled={disabled}
       className={cx(
         "min-h-0 rounded-none border-0 bg-transparent p-0 text-body font-bold shadow-none focus-visible:border-0 focus-visible:ring-0 md:text-base",
         height === "row" ? "h-row" : "h-6",

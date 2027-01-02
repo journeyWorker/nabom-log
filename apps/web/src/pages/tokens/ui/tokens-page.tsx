@@ -9,6 +9,7 @@ import {
   AnswerNotice,
   Card,
   ConfirmDialog,
+  OfflineNotice,
   ReadError,
   AppBar,
   Skeleton,
@@ -62,13 +63,9 @@ export function TokensPage() {
       />
       <div data-arrive className="flex flex-col gap-4 px-margin pt-4">
         <p className="text-label text-muted-foreground">{m.tokens_intro()}</p>
-        <Fade face={!online ? "offline" : full ? "full" : false} fit className="-mb-4">
+        <Fade face={full && "full"} fit className="-mb-4">
           <div className="pb-4">
-            <Alert
-              role="status"
-              tone="info"
-              title={!online ? m.tokens_offline() : m.tokens_limit()}
-            />
+            <Alert role="status" tone="info" title={m.tokens_limit()} />
           </div>
         </Fade>
         <AnswerNotice told={ending.error} stayed={ending.stayed}>
@@ -99,9 +96,10 @@ export function TokensPage() {
                     />
                   ))}
                 </MotionRows>
-                {online && !full && (
+                {!full && (
                   <AddLine
                     label={m.tokens_create()}
+                    disabled={!online}
                     draft={writing}
                     rows={live.length}
                     maxLength={NAME_MAX}
@@ -138,6 +136,7 @@ export function TokensPage() {
             </section>
           )}
         </Fade>
+        <OfflineNotice shown={!online && tokens !== undefined} title={m.tokens_offline()} />
       </div>
       <ConfirmDialog
         open={ending.open}

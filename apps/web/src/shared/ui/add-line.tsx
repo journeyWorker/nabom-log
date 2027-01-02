@@ -30,7 +30,9 @@ const TITLE_MAX = 100;
  * for it are on its first frame, and give way to the device's answer unless something was typed over them before it came
  * (another window may have written them as a line or wiped them off: code review 2026.12.04-4 arch-044-01). The line of
  * another list (another day opened in the same page) is another line: what was typed, its slide and an answer still to
- * come for a title written there stay with the list they were of (code review 2026.12.04-1 arch-041-01).
+ * come for a title written there stay with the list they were of (code review 2026.12.04-1 arch-041-01). `disabled` (no
+ * connection, on a list whose lines go straight to the server): it keeps its place and takes nothing, so nothing under it
+ * moves as the connection goes and comes (D40).
  */
 export function AddLine(props: AddLineProps) {
   return <WritingLine key={props.draft.line} {...props} />;
@@ -47,6 +49,7 @@ interface AddLineProps {
   readonly error?: string | undefined;
   readonly maxLength?: number;
   readonly className?: string;
+  readonly disabled?: boolean;
 }
 
 function WritingLine({
@@ -58,6 +61,7 @@ function WritingLine({
   error,
   maxLength = TITLE_MAX,
   className,
+  disabled = false,
 }: AddLineProps) {
   const [title, setTitle] = useState("");
   /* the words last put on the line, and whether they were the device's answer: after the answer nothing more is put */
@@ -123,9 +127,18 @@ function WritingLine({
           press.preventDefault();
           add();
         }}
-        className="flex min-h-row scroll-mb-tabbar cursor-text items-center gap-1 pr-2"
+        className={cn(
+          "flex min-h-row scroll-mb-tabbar items-center gap-1 pr-2",
+          !disabled && "cursor-text",
+        )}
       >
-        <span aria-hidden className="flex size-target shrink-0 items-center justify-center">
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-target shrink-0 items-center justify-center",
+            disabled && "opacity-50",
+          )}
+        >
           <span className="flex size-mark items-center justify-center rounded-full bg-primary text-primary-foreground">
             <IconPlus size={20} />
           </span>
@@ -143,6 +156,7 @@ function WritingLine({
             onType?.();
           }}
           maxLength={maxLength}
+          disabled={disabled}
         />
       </label>
       {error !== undefined && (

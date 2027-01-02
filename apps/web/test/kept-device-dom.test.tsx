@@ -83,6 +83,20 @@ describe("a browser that takes notifications", () => {
     },
   );
 
+  test("account.logins-screen.15: turned on in the settings and lost by the server alone, it is given again as the same person opens the app", async () => {
+    serverIs({ seed: withHome });
+    await withPush("granted", async () => {
+      await turnOn();
+      mockState().weather.devices = [];
+
+      await opened();
+      expect(given()).toBe(1);
+      expect(mockState().weather.devices).toMatchObject([
+        { endpoint: ENDPOINT, login: CURRENT_LOGIN },
+      ]);
+    });
+  });
+
   test("account.logins-screen.15: opened with no connection, it is given once the connection is back", async () => {
     await openApp("/calendar");
     await untilReadsHaveLanded();

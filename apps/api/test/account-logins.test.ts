@@ -261,23 +261,25 @@ describe("the list of logins", () => {
       ],
       ["curl/8.7.1", { device: "other" }],
     ];
-    const ids: Array<string> = [];
-    for (const [agent] of agents) {
+    const written: Array<{ id: string; createdAt: number; lastUsedAt: number }> = [];
+    for (const [at, [agent]] of agents.entries()) {
       const cookie = await signInAs(api.db, { id: me.id, email: "lg2@example.com" });
-      await setLogin(cookie, { user_agent: agent, ip_address: "203.0.113.9" });
-      ids.push(await loginOf(cookie));
+      // a day of its own for each login and each of the two, so that neither can stand for the other
+      const createdAt = FIXED_NOW - (30 - at) * DAY_MS;
+      const lastUsedAt = FIXED_NOW - (at + 1) * DAY_MS;
+      await setLogin(cookie, {
+        user_agent: agent,
+        ip_address: "203.0.113.9",
+        created_at: createdAt,
+        updated_at: lastUsedAt,
+      });
+      written.push({ id: await loginOf(cookie), createdAt, lastUsedAt });
     }
     const got = await as(api, me.cookie).get("/v1/logins");
     const byId = new Map(got.body.data.items.map((each) => [each.id, each]));
     for (const [at, [, named]] of agents.entries()) {
-      const answered = byId.get(ids[at] ?? "");
-      expect(answered).toEqual({
-        id: ids[at],
-        ...named,
-        current: false,
-        createdAt: expect.any(Number),
-        lastUsedAt: expect.any(Number),
-      });
+      const answered = byId.get(written[at]?.id ?? "");
+      expect(answered).toEqual({ ...written[at], ...named, current: false });
     }
     const text = JSON.stringify(got.body);
     expect(text).not.toContain("Mozilla");

@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview218",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-02T01:42:31.653920Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "38818e4f61e03ad880666c45e13e46c32dd5fa31",
+  "digest": "sha256:3b0f174cdd7a52f2d2bacb58b21941ecbcead3bb3f6a97cb567dd1b10ed2e1c3",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MBA1025VYPFQZN7B4Z6P1DEH",
+  "reviewed_sha": "e53885fca4f9a33c8ba555c3f86a70279cf776dd",
+  "reviewer": "BriefReview218",
+  "round": 1,
+  "schema": 3,
+  "seq": 3,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 brief.md:74-78. `고른 뒤 … 차이 0px`와 `다른 칸의 y 차이 0px`는 자리가 나는 움직임과 :78의 스크롤을 넣으면 거짓이 된다. 고침: 기준을 `자리를 다 낸 뒤`, y를 `문서 좌표`로 적는다.",
+  "worktree_dirty": false
+}

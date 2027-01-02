@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview218",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-02T01:42:31.790985Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "38818e4f61e03ad880666c45e13e46c32dd5fa31",
+  "digest": "sha256:2cbbb0eaeb0c9b7338200f1c4427a2e821e252391d0fb9c52058d6f958de2735",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MBA1025VYPFQZN7B4Z6P1DEH",
+  "reviewed_sha": "e53885fca4f9a33c8ba555c3f86a70279cf776dd",
+  "reviewer": "BriefReview218",
+  "round": 1,
+  "schema": 3,
+  "seq": 4,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 brief.md:46-52(F2 표). 저장 공간이 가득 차 기기에 담지 못한 경우가 없다. 카드는 자리를 냈는데 사진은 남지 않아 다음에 들어오면 글만 있는 카드다. 고침: `기기에 담지 못함 | 빈 타일 | 알림과 못 올렸다는 말. 다음 방문에는 글만 있는 카드` 행을 더한다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview218",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-02T01:42:31.517344Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "code_tree": "38818e4f61e03ad880666c45e13e46c32dd5fa31",
+  "digest": "sha256:288e851fff13e8f2c0220951188967d610c742da1896c3f1851ba41580735de9",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MBA1025VYPFQZN7B4Z6P1DEH",
+  "reviewed_sha": "e53885fca4f9a33c8ba555c3f86a70279cf776dd",
+  "reviewer": "BriefReview218",
+  "round": 1,
+  "schema": 3,
+  "seq": 2,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 brief.md:59-62(F3). 스크롤 자리 보정 끄기와 칸 고정을 `머무는 내내`로 지으면 고르지 않은 때의 움직임이 생길 수 있다. 화면 전체의 보정이 꺼지고, 접고 펴서 칸이 2↔3으로 바뀌면 고정한 칸이 틀어진다. 고침: F3에 `보정을 막는 것은 고른 때에만이고, 창 폭이 바뀌어 칸 수가 달라지면 새로 놓는다`를 적는다.",
+  "worktree_dirty": false
+}

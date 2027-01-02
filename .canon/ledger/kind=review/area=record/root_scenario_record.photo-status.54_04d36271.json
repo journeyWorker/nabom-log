@@ -1,0 +1,38 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "LastReview218",
+    "role": "reviewer",
+    "session_id": "01a2d5b9-c17f-71f4-8935-852be09a0cf9",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T09:28:44.683219Z",
+  "authority": "policy:sha256:b6086edafecb02cc8ed5f52242e7615b77b64b72c9d618d5359814374f0c3e4e",
+  "code_tree": "4a6e32daae30914fce316794a6d9251146611acf",
+  "digest": "sha256:3b964bd27914bfa83d87ae8ca9ddaa308289bec5bd5b4be96ad2f7bbb43a46a8",
+  "kind": "review",
+  "pin": "4e21f2056fd468340d2277bc7abacbada9155431",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: photos picked on a card of words > record.photo-status.52 record.photo-status.54: picked with no connection it is there, and the connection, a failed send and a refusal leave the cards as they stand",
+          "junit:D150: photos picked on a card of words > record.photo-status.54: picked with no connection, no card moves or changes its height as the connection comes back and the photo goes up"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "26ef8760045961731a30d157694f4396b7c03efd79774411f187bb519c41c890",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAVNRWDAV1SWQDBM45ZZ7TK",
+  "reviewer": "LastReview218",
+  "scenario_id": "record.photo-status.54",
+  "schema": 3,
+  "worktree_dirty": false
+}

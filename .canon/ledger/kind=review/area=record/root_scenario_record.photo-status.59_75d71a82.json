@@ -1,0 +1,39 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "LastReview218",
+    "role": "reviewer",
+    "session_id": "01a2d5b9-c17f-71f4-8935-852be09a0cf9",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T09:28:44.683219Z",
+  "authority": "policy:sha256:b6086edafecb02cc8ed5f52242e7615b77b64b72c9d618d5359814374f0c3e4e",
+  "code_tree": "4a6e32daae30914fce316794a6d9251146611acf",
+  "digest": "sha256:c0cf75cab2efd9a1a91b942882cb64a4f3384ff24fc8152bb52f56265d9dbc7b",
+  "kind": "review",
+  "pin": "4e21f2056fd468340d2277bc7abacbada9155431",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:D150: a visit while a photo is on its way > record.photo-status.59: a photo picked at the head line for a card of words makes no pile on it until the next visit",
+          "junit:D150: photos picked on a card of words > record.photo-status.59: a photo picked at the head line or in another window for a card of words moves no card, and the next visit has it",
+          "junit:D150: the cards of a visit > record.photo-status.59: a card of words grows no pile for a photo that was not picked on it, and the next visit has it"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "15c2b5eabb733cb708c5e2f2ca88c9b76a1f0efe24a740f4840a6a7a18298016",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/album-words-card-photo/brief.md"
+  },
+  "review_id": "01MBAVNRWDAV1SWQDBM45ZZ7TK",
+  "reviewer": "LastReview218",
+  "scenario_id": "record.photo-status.59",
+  "schema": 3,
+  "worktree_dirty": false
+}

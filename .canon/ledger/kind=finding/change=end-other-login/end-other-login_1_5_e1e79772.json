@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:40.783683Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:1eabf5a16b9d69d942dd5b0c1fd58f52af5469c117c02c3ec0dad92cd6e265f9",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 5,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 brief.md:26(F3 `읽어 둔 일기와 사진이 치워지고`). 원격 로그아웃한 폰의 HTTP 캐시에 사진이 남는다: photo-files.ts:130-131 `private, immutable, max-age=31536000`, `Vary: Cookie`; 401 길은 cookie를 지우지 않고(account-better-auth/index.ts:113-123) Clear-Site-Data는 sign-out에만 있다(app-layer.ts:392-394). lapseSession은 Cache Storage와 IndexedDB만 치운다(forget.ts:35-87). 주소가 추측 불가이고 앱이 id를 치워 실제 노출은 좁다. 고침: 끝난 로그인의 401(AUTH_EXPIRED)에 `Clear-Site-Data: \"cache\"`를 싣고 F3 확인에 넣는다(`storage`는 올리지 못한 기록을 지우므로 넣지 않는다. iOS Safari는 확인 전).",
+  "worktree_dirty": false
+}

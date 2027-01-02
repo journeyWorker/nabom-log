@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:41.168517Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:c943f1c95027d84f7baf610c4ad600326c1c410762b696976f1e7c55b191c117",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 8,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 design.md:129. 목록 읽기 오류의 둘째 줄 `연결을 확인하고 다시 시도해 주세요.`가 정본과 다르다: 03-copy.md:49와 shared/ui/read-error.tsx는 둘째 줄을 연결을 기다릴 때의 `연결되면 여기에 바로 보여 줄게요.`로만 두고 나머지는 제목과 단추다. 고침: `ReadError`를 제목 `로그인한 기기를 불러오지 못했어요`만 주어 쓴다고 적는다.",
+  "worktree_dirty": false
+}

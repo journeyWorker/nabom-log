@@ -133,7 +133,8 @@ export function DayPage({
     recordRead: dayRecord.status !== "pending" || !online,
     hours,
   });
-  const { turning, ...turn } = useDayTurn(date, today);
+  const turn = useDayTurn(date, today);
+  const { turning } = turn;
   const visible = drawn && !turning;
   const slide = useSlideLength(lines, date, drawn && result.status === "success");
   const setView = usePrefs((prefs) => prefs.setDayView);

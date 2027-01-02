@@ -28,7 +28,7 @@ afterAll(async () => {
 
 const WRITE = `document.querySelector("[data-slot=day-list] input")`;
 const AS_LIST = `localStorage.setItem("nabom.prefs.v1", JSON.stringify({ state: { dayView: "list" }, version: 1 }));`;
-const NEXT_DAY = `(() => { const days = [...document.querySelector('[role=group][aria-label="이번 주"]').children]; return days[days.findIndex((each) => each.getAttribute("aria-current") === "date") + 1]; })()`;
+const NEXT_DAY = `(() => { const days = [...document.querySelector('[role=group][aria-label="이번 주"]').querySelectorAll("[data-fade-active] button")]; return days[days.findIndex((each) => each.getAttribute("aria-current") === "date") + 1]; })()`;
 
 /**
  * At 411x655 the writing line is pressed and the keyboard comes up as the emulator's does (655, 591, then 283); then the

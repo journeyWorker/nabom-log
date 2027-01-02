@@ -13,6 +13,7 @@ import { monthAskedBy, useAskedMonth } from "~/shared/lib/history/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
 import { useWindowClass } from "~/shared/lib/window/index.ts";
 import { AppBar, Columns, MonthSteps, MonthTitle, UpcomingButton } from "~/shared/ui/index.ts";
+import { useAfterDrawn } from "~/shared/ui/motion/index.ts";
 import { DayCalendar, type CalendarMoves } from "~/widgets/day-calendar/index.ts";
 import { useLargeText } from "~/entities/day-record/index.ts";
 import { useScheduleActions, type Entry } from "~/entities/plan-item/index.ts";
@@ -27,6 +28,8 @@ import { DayPage } from "./day-page.tsx";
 import { EntryDetailPage } from "./entry-detail.tsx";
 import { entryIdOf } from "../model/address.ts";
 import { MonthPicker } from "./month-picker.tsx";
+
+const otherYear = (from: YearMonth, to: YearMonth): boolean => from.slice(0, 4) !== to.slice(0, 4);
 
 /**
  * The calendar: the months one under the other with no end that matters, in the window between the head and the tabs;
@@ -53,6 +56,8 @@ export function CalendarPage() {
   const month: YearMonth = search.m ?? thisMonth;
   /* the title is the month that has most of the window, and it changes as the window moves */
   const [shown, setShown] = useState<YearMonth>(month);
+  /* the head crosses to the name of another year once the calendar is drawn for it */
+  const named = useAfterDrawn(shown, otherYear);
   const [opensAt] = useState<YearMonth>(month);
   const calendar = useRef<CalendarMoves>(null);
   /* the month of the address as the history last told it, and the one this screen last put there: the calendar went to that one first, and may have gone on since */
@@ -154,7 +159,7 @@ export function CalendarPage() {
   const nearest = upcomingStatus === "success" ? upcoming[0] : undefined;
   const upcomingButton = (
     <UpcomingButton
-      month={shown}
+      month={named}
       count={nearest === undefined ? null : awayText(nearest.away)}
       aria-label={
         nearest === undefined
@@ -183,8 +188,8 @@ export function CalendarPage() {
       {/* the calendar takes the window between the head and the tabs by its frame, not by a height measured after it is drawn: the weeks have their tile at the first frame, and nothing is put again a frame later */}
       <main className="relative flex h-[calc(100dvh-var(--bar-room,0px)-env(safe-area-inset-bottom))] flex-col two:h-auto two:min-h-0 two:flex-1">
         <AppBar
-          title={<MonthTitle month={shown} />}
-          titleLabel={formatMonthTitle(shown)}
+          title={<MonthTitle fades month={named} />}
+          titleLabel={formatMonthTitle(named)}
           className="@container/bar"
           onTitle={() => setPicking(true)}
           {...(large

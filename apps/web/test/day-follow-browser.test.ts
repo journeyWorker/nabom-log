@@ -59,7 +59,7 @@ const STRIP = `document.querySelector('[role=group][aria-label="이번 주"]')`;
 /** The week strip's day `by` days from the one chosen, pressed. */
 const pressDay = (tab: Tab, by: number): Promise<unknown> =>
   tab.evaluate(
-    `(() => { const days = [...${STRIP}.children]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + ${String(by)}].click(); })()`,
+    `(() => { const days = [...${STRIP}.querySelectorAll("[data-fade-active] button")]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + ${String(by)}].click(); })()`,
   );
 
 /** The date the week strip has chosen, as it reads it. */

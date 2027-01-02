@@ -80,7 +80,7 @@ test("record.memo.08: with the day's record read 1.5s late the list is seen befo
     await untilTrue(tab, PEN);
     const withMemo = await tab.evaluate<number>(EXPAND);
     await tab.evaluate(
-      `(() => { const days = [...document.querySelector('[role=group][aria-label="이번 주"]').children]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 1].click(); })()`,
+      `(() => { const days = [...document.querySelector('[role=group][aria-label="이번 주"]').querySelectorAll("[data-fade-active] button")]; days[days.findIndex((day) => day.getAttribute("aria-current") === "date") + 1].click(); })()`,
     );
     await untilTrue(
       tab,

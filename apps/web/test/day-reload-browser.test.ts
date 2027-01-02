@@ -74,7 +74,7 @@ const drawn = async (tab: Tab): Promise<void> => {
 /** The day `by` days on from the one open, pressed in the week strip: once it is drawn with its writing line. */
 const pressDay = async (tab: Tab, by: number): Promise<void> => {
   const name = await tab.evaluate<string>(
-    `(() => { const days = [...${STRIP}.children]; const day = days[days.findIndex((each) => each.getAttribute("aria-current") === "date") + ${by}]; day.click(); return day.getAttribute("aria-label"); })()`,
+    `(() => { const days = [...${STRIP}.querySelectorAll("[data-fade-active] button")]; const day = days[days.findIndex((each) => each.getAttribute("aria-current") === "date") + ${by}]; day.click(); return day.getAttribute("aria-label"); })()`,
   );
   await untilTrue(
     tab,

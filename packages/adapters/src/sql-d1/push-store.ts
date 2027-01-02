@@ -1,13 +1,33 @@
 import { PushStore } from "@nabom/application";
-import { and, eq } from "drizzle-orm";
+import { and, eq, type SQL, sql } from "drizzle-orm";
 import * as SQLiteD1Drizzle from "drizzle-orm/effect-d1";
 import { Effect, Layer } from "effect";
 import { SqlD1 } from "./client.ts";
 import { storeFailed } from "./errors.ts";
 import { pushSubscriptions } from "./schema/weather.ts";
 
-/** The SQL facade of the devices that take notifications: one row for each browser, by its endpoint, which is unique in the table. */
-export const PushStoreD1 = (db: D1Database): Layer.Layer<PushStore> =>
+/**
+ * The statement that takes away the devices of a login of a person that ends, with the ones that say no login. It is not
+ * run here: the sign-in's adapter puts it in one batch with the end of the login (ADR 0009 decision 3). It answers the
+ * `login` of each row it took.
+ */
+export const pushRemovalOf =
+  (db: D1Database) =>
+  (owner: string, login: string): D1PreparedStatement =>
+    db
+      .prepare(
+        "DELETE FROM push_subscriptions WHERE owner = ? AND (login IS NULL OR login = ?) RETURNING login",
+      )
+      .bind(owner, login);
+
+/**
+ * The SQL facade of the devices that take notifications: one row for each browser, by its endpoint, which is unique in the
+ * table. `loginHeld` is the condition, made by the sign-in's adapter, that a login is still the person's.
+ */
+export const PushStoreD1 = (
+  db: D1Database,
+  loginHeld: (owner: string, login: string) => SQL,
+): Layer.Layer<PushStore> =>
   Layer.effect(
     PushStore,
     Effect.gen(function* () {
@@ -26,33 +46,33 @@ export const PushStoreD1 = (db: D1Database): Layer.Layer<PushStore> =>
             endpoint: row.endpoint,
             p256dh: row.p256dh,
             auth: row.auth,
+            ...(row.login === null ? {} : { login: row.login }),
           }));
         }),
-        upsert: Effect.fn("PushStoreD1.upsert")(function* (owner, row, now) {
-          const same = yield* drizzle
-            .select({ id: pushSubscriptions.id })
-            .from(pushSubscriptions)
-            .where(eq(pushSubscriptions.endpoint, row.endpoint))
-            .pipe(Effect.mapError(failed("read a device")));
-          const known = same[0];
-          if (known !== undefined) {
-            // the same browser again: its keys are the new ones, and it is this person's from now on
-            yield* drizzle
-              .update(pushSubscriptions)
-              .set({ owner, p256dh: row.p256dh, auth: row.auth })
-              .where(eq(pushSubscriptions.endpoint, row.endpoint))
-              .pipe(Effect.mapError(failed("keep a device")));
-            return { ...row, id: known.id };
-          }
-          yield* drizzle
-            .insert(pushSubscriptions)
-            .values({ owner, ...row, createdAt: now })
-            .onConflictDoUpdate({
-              target: [pushSubscriptions.owner, pushSubscriptions.id],
-              set: { endpoint: row.endpoint, p256dh: row.p256dh, auth: row.auth },
-            })
-            .pipe(Effect.mapError(failed("keep a device")));
-          return row;
+        upsert: Effect.fn("PushStoreD1.upsert")(function* (owner, row, login, now) {
+          const { endpoint, p256dh, auth } = row;
+          // one statement: a logout cannot come between the look at the login and the write. The values are in the order
+          // of the table's columns
+          const kept = yield* (
+            drizzle
+              .insert(pushSubscriptions)
+              .select(
+                sql`select ${owner}, ${row.id}, ${endpoint}, ${p256dh}, ${auth}, ${now}, ${login} where ${loginHeld(owner, login)}`,
+              )
+              // the same browser again: its keys are the new ones, and it is this person's and this login's from now on
+              .onConflictDoUpdate({
+                target: pushSubscriptions.endpoint,
+                set: { owner, p256dh, auth, login },
+              })
+              .onConflictDoUpdate({
+                target: [pushSubscriptions.owner, pushSubscriptions.id],
+                set: { endpoint, p256dh, auth, login },
+              })
+              .returning({ id: pushSubscriptions.id })
+              .pipe(Effect.mapError(failed("keep a device")))
+          );
+          const written = kept[0];
+          return written === undefined ? undefined : { ...row, id: written.id };
         }),
         remove: Effect.fn("PushStoreD1.remove")(function* (owner, id) {
           yield* drizzle

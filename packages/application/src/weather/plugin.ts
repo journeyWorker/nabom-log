@@ -1,4 +1,6 @@
 import {
+  AccessDenied,
+  AuthExpired,
   type FilterNode,
   parseQuery,
   PlanItemNotFound,
@@ -233,18 +235,32 @@ export const weather = (): Plugin<
           );
           const rows = yield* pushes.list(call.principal.id);
           const items: ReadonlyArray<PushSubscription> = rows
-            .map((row) => ({ id: row.id, endpoint: row.endpoint }))
+            .map((row) => ({
+              id: row.id,
+              endpoint: row.endpoint,
+              // a token has no login, and neither has a device kept before logins were written: neither is "this one"
+              current: row.login !== undefined && row.login === call.principal.login,
+            }))
             .toSorted((a, b) => (a.endpoint < b.endpoint ? -1 : 1));
           return { items };
         }),
         "push-subscriptions.create": Effect.fn("Weather.addDevice")(function* (call, input) {
+          const login = call.principal.login;
+          if (login === undefined)
+            return yield* new AccessDenied({
+              message: "a device takes notifications for the browser login that gives its address",
+            });
           const now = yield* Clock.currentTimeMillis;
           const row = yield* pushes.upsert(
             call.principal.id,
             { id: input.id, endpoint: input.endpoint, p256dh: input.p256dh, auth: input.auth },
+            login,
             now,
           );
-          return { id: row.id, endpoint: row.endpoint };
+          // the login was ended after this request was let in: ending it took its devices, and this one is not brought back
+          if (row === undefined)
+            return yield* new AuthExpired({ message: "the login ended: sign in again" });
+          return { id: row.id, endpoint: row.endpoint, current: true };
         }),
         "push-subscriptions.delete": Effect.fn("Weather.removeDevice")(function* (call, input) {
           yield* pushes.remove(call.principal.id, input.id);

@@ -1,10 +1,12 @@
-import { Day } from "@nabom/domain";
+import { Day, LOGIN_BROWSERS, LOGIN_DEVICES } from "@nabom/domain";
 import { definePort, idSchema, InputInvalid, StoreFailed } from "@nabom/kernel";
 import { Schema } from "effect";
 import {
   AccessDenied,
   InviteConflict,
   InviteNotFound,
+  LoginConflict,
+  LoginNotFound,
   TokenConflict,
   TokenNotFound,
 } from "./errors.ts";
@@ -64,6 +66,34 @@ export type IssuedToken = typeof IssuedToken.Type;
 export const TokenRef = Schema.Struct({ id: TokenId });
 export type TokenRef = typeof TokenRef.Type;
 
+/** The sign-in library makes a session's id, so it is not an `idSchema`. It is not the cookie's token: knowing it signs no one in. */
+export const LoginId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9]{1,64}$/));
+
+/** One browser signed in as you. Neither its address nor its user agent is answered, only what was picked from the latter. */
+export const Login = Schema.Struct({
+  id: LoginId,
+  device: Schema.Literals(LOGIN_DEVICES),
+  /** Absent when the user agent names no browser this app knows. */
+  browser: Schema.optionalKey(Schema.Literals(LOGIN_BROWSERS)),
+  /** The login that is asking: it ends by signing out, not here. */
+  current: Schema.Boolean,
+  /** Epoch milliseconds of the sign-in. */
+  createdAt: Schema.Int,
+  /** Epoch milliseconds the login was last renewed at: up to an hour behind its last use. */
+  lastUsedAt: Schema.Int,
+});
+export type Login = typeof Login.Type;
+
+export const LoginRef = Schema.Struct({ id: LoginId });
+export type LoginRef = typeof LoginRef.Type;
+
+export const EndedLogin = Schema.Struct({
+  id: LoginId,
+  /** Notification addresses that say no login were taken away with it: another device of yours may have to open the app again. */
+  unboundDropped: Schema.Boolean,
+});
+export type EndedLogin = typeof EndedLogin.Type;
+
 const person = {
   audience: ["member"],
   surfaces: ["http"],
@@ -79,8 +109,8 @@ const operator = {
 } as const;
 
 /**
- * The `account` plugin's port: who you are, and the invites that decide who may come in. Signing in is Google's and
- * better-auth's, under `/api/auth/*`, not an operation.
+ * The `account` plugin's port: who you are, your access tokens and logins, and the invites that decide who may come in.
+ * Signing in is Google's and better-auth's, under `/api/auth/*`, not an operation.
  */
 export const AccountSpec = definePort("account/Account", {
   version: 1,
@@ -120,6 +150,35 @@ export const AccountSpec = definePort("account/Account", {
           input: TokenRef,
           output: TokenRef,
           errors: [...AUTH_ERRORS, AccessDenied, TokenNotFound, StoreFailed],
+          idempotency: "none",
+          key: "none",
+          examples: [],
+        },
+      },
+    },
+    logins: {
+      id: LoginId,
+      item: Login,
+      query: { where: {}, sort: ["lastUsedAt"], include: [], maxLimit: 100 },
+      operations: {
+        list: {
+          ...person,
+          effect: "read",
+          summary:
+            "The browsers signed in as you: the one asking first, then the ones used last; a browser login is needed",
+          errors: [...AUTH_ERRORS, AccessDenied, QueryInvalid, StoreFailed],
+          idempotency: "none",
+          key: "none",
+          examples: [],
+        },
+        delete: {
+          ...person,
+          effect: "destructive",
+          summary:
+            "Log another of your logins out: it is refused from its next request on and its notifications stop",
+          input: LoginRef,
+          output: EndedLogin,
+          errors: [...AUTH_ERRORS, AccessDenied, LoginNotFound, LoginConflict, StoreFailed],
           idempotency: "none",
           key: "none",
           examples: [],

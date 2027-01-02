@@ -19,6 +19,8 @@ export const Principal = Schema.Struct({
   id: Schema.String,
   /** The number of the access token the call came with: a call of a browser has none. Written to the journal beside what it changed. */
   token: Schema.optionalKey(Schema.String),
+  /** The id of the login (the session) of a browser's call: a call with an access token has none. Not written to the journal. */
+  login: Schema.optionalKey(Schema.String),
 });
 export type Principal = typeof Principal.Type;
 

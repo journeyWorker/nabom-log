@@ -17581,6 +17581,20 @@
       "fix": "List the invites: nabom invite list --json"
     },
     {
+      "code": "LOGIN_CONFLICT",
+      "refused": true,
+      "retryable": false,
+      "meaning": "The login to end is the one you are using",
+      "fix": "Sign out in the settings of the app to end this login"
+    },
+    {
+      "code": "LOGIN_NOT_FOUND",
+      "refused": true,
+      "retryable": false,
+      "meaning": "No login of yours has this id: it was never made or it already ended",
+      "fix": "Read the list of your logins again"
+    },
+    {
       "code": "MEDIA_UNSUPPORTED",
       "refused": true,
       "retryable": false,

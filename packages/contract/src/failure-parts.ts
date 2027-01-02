@@ -78,6 +78,8 @@ export const failureParts = (failure: KnownFailure): FailureParts =>
     FeedbackUnavailable: (f) => partsOf("FEEDBACK_UNAVAILABLE", f),
     TokenNotFound: (f) => partsOf("TOKEN_NOT_FOUND", f),
     TokenConflict: (f) => partsOf("TOKEN_CONFLICT", f),
+    LoginNotFound: (f) => partsOf("LOGIN_NOT_FOUND", f),
+    LoginConflict: (f) => partsOf("LOGIN_CONFLICT", f),
     ImportNotFound: (f) => partsOf("IMPORT_NOT_FOUND", f),
     ImportTooLarge: (f) => partsOf("IMPORT_TOO_LARGE", f),
     ImportInvalid: (f): FailureParts => ({

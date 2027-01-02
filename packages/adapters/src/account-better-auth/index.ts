@@ -1,9 +1,9 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { LoginRenewalSink, Sessions } from "@nabom/application";
-import { AuthExpired, AuthRequired } from "@nabom/contract";
+import { AuthExpired, AuthRequired, LoginNotFound } from "@nabom/contract";
 import { StoreFailed } from "@nabom/kernel";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
-import { defineRelations, eq } from "drizzle-orm";
+import { and, defineRelations, eq, gt, type SQL, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { Duration, Effect, Layer } from "effect";
 import { authAccount, authSession, authUser, authVerification } from "./schema.ts";
@@ -98,8 +98,26 @@ export type Auth = ReturnType<typeof makeAuth>;
 const hasSessionCookie = (headers: Headers): boolean =>
   (headers.get("cookie") ?? "").includes("session_token=");
 
-/** `account/Sessions` over better-auth: who a login is, and the profile of a person by id. */
-export const SessionsBetterAuth = (auth: Auth, db: D1Database): Layer.Layer<Sessions> => {
+/** One login of one person: the two are one condition, so another person's id is no login. */
+const sessionOf = (userId: string, login: string) =>
+  and(eq(authSession.id, login), eq(authSession.userId, userId));
+
+/**
+ * The condition that a login is still the person's, for another adapter's statement to hold itself to: its row is there
+ * from the sign-in until it is ended. A login that only ran out of days keeps its row until it is next presented.
+ */
+export const loginHeld = (userId: string, login: string): SQL =>
+  sql`exists (select 1 from ${authSession} where ${sessionOf(userId, login)})`;
+
+/**
+ * `account/Sessions` over better-auth: who a login is, the logins of a person and the end of one, and the profile of a
+ * person by id. `removalOf` is the statement that takes away what another adapter keeps for a login, made by that adapter.
+ */
+export const SessionsBetterAuth = (
+  auth: Auth,
+  db: D1Database,
+  removalOf: (userId: string, login: string) => D1PreparedStatement,
+): Layer.Layer<Sessions> => {
   const users = drizzle(db);
   return Layer.succeed(
     Sessions,
@@ -123,7 +141,56 @@ export const SessionsBetterAuth = (auth: Auth, db: D1Database): Layer.Layer<Sess
           name: found.user.name,
           email: found.user.email,
           emailVerified: found.user.emailVerified,
+          login: found.session.id,
         };
+      }),
+      logins: Effect.fn("SessionsBetterAuth.logins")(function* (userId, now) {
+        const rows = yield* Effect.tryPromise({
+          try: () =>
+            users
+              .select({
+                id: authSession.id,
+                userAgent: authSession.userAgent,
+                createdAt: authSession.createdAt,
+                updatedAt: authSession.updatedAt,
+              })
+              .from(authSession)
+              .where(and(eq(authSession.userId, userId), gt(authSession.expiresAt, new Date(now)))),
+          // failure-policy: a failed read is the store failing, with the cause in the message
+          catch: (cause) => new StoreFailed({ message: `list the logins: ${String(cause)}` }),
+        });
+        return rows.map((row) => ({
+          id: row.id,
+          userAgent: row.userAgent ?? undefined,
+          createdAt: row.createdAt.getTime(),
+          lastUsedAt: row.updatedAt.getTime(),
+        }));
+      }),
+      end: Effect.fn("SessionsBetterAuth.end")(function* (userId, login) {
+        const found = yield* Effect.tryPromise({
+          try: () =>
+            users
+              .select({ id: authSession.id })
+              .from(authSession)
+              .where(sessionOf(userId, login))
+              .limit(1),
+          // failure-policy: a failed read is the store failing, with the cause in the message
+          catch: (cause) => new StoreFailed({ message: `read the login: ${String(cause)}` }),
+        });
+        if (found.length === 0) return yield* new LoginNotFound({ message: `no login ${login}` });
+        // one transaction: a login never ends with its notifications left, nor the other way round
+        const [removed] = yield* Effect.tryPromise({
+          try: () =>
+            db.batch<{ login: string | null }>([
+              removalOf(userId, login),
+              db
+                .prepare("DELETE FROM auth_session WHERE id = ? AND user_id = ?")
+                .bind(login, userId),
+            ]),
+          // failure-policy: a failed batch wrote nothing: the store failing, and the same request ends the login later
+          catch: (cause) => new StoreFailed({ message: `end the login: ${String(cause)}` }),
+        });
+        return { unboundDropped: removed?.results.some((row) => row.login === null) === true };
       }),
       profile: Effect.fn("SessionsBetterAuth.profile")(function* (id) {
         const rows = yield* Effect.tryPromise({

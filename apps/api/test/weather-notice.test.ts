@@ -136,7 +136,7 @@ describe("weather: the devices", () => {
     expect(await countOf(api, "push_subscriptions")).toBe(1);
     const listed = await as(api, mine.cookie).get("/v1/push-subscriptions");
     expect(listed.body.data.items).toEqual([
-      { id: first.body.data.id, endpoint: "https://push.example.com/send/abc" },
+      { id: first.body.data.id, endpoint: "https://push.example.com/send/abc", current: true },
     ]);
     expect(JSON.stringify(listed.body)).not.toContain(device.auth);
     const other = await person(api, boss, "tablet");

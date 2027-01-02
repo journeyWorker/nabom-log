@@ -25,5 +25,6 @@ export const admit = Effect.fn("Access.admit")(function* (
       message:
         "this token only reads: make a token that reads and writes in the settings of the app to change anything",
     });
-  return who.token === undefined ? { id: who.id } : { id: who.id, token: who.token.id };
+  if (who.token !== undefined) return { id: who.id, token: who.token.id };
+  return who.login === undefined ? { id: who.id } : { id: who.id, login: who.login };
 });

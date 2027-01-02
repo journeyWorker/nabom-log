@@ -18,6 +18,8 @@ import {
   FeedbackUnavailable,
   TokenNotFound,
   TokenConflict,
+  LoginNotFound,
+  LoginConflict,
   ImportConflict,
   ImportInvalid,
   ImportNotFound,
@@ -96,6 +98,8 @@ export type KnownFailure =
   | FeedbackUnavailable
   | TokenNotFound
   | TokenConflict
+  | LoginNotFound
+  | LoginConflict
   | ImportNotFound
   | ImportInvalid
   | ImportTooLarge
@@ -138,6 +142,8 @@ const KNOWN_CLASSES = [
   FeedbackUnavailable,
   TokenNotFound,
   TokenConflict,
+  LoginNotFound,
+  LoginConflict,
   ImportNotFound,
   ImportInvalid,
   ImportTooLarge,

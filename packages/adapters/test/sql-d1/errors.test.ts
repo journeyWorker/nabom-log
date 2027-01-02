@@ -1,5 +1,6 @@
 import { PushStore } from "@nabom/application";
 import { expect, layer } from "@effect/vitest";
+import { sql } from "drizzle-orm";
 import { Effect } from "effect";
 import { PushStoreD1 } from "../../src/index.ts";
 
@@ -9,7 +10,7 @@ const db = {
   prepare: () => ({ bind: () => ({ all: lost, raw: lost, run: lost }) }),
 } as unknown as D1Database;
 
-layer(PushStoreD1(db))((it) => {
+layer(PushStoreD1(db, () => sql`1`))((it) => {
   it.effect("a read that D1 fails says why D1 failed it", () =>
     Effect.gen(function* () {
       const store = yield* PushStore;

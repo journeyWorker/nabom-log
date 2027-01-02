@@ -40,6 +40,8 @@ describe("plugins", () => {
       "tokens.list",
       "tokens.create",
       "tokens.delete",
+      "logins.list",
+      "logins.delete",
       "invites.list",
       "invites.create",
       "invites.delete",

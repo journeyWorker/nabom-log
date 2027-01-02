@@ -15,10 +15,12 @@ import {
   JobStarterWorkflows,
   InsightReaderD1,
   JournalReaderD1,
+  loginHeld,
   NoticeStoreD1,
   OutdoorReaderD1,
   PushSenderUnset,
   PushSenderWebPush,
+  pushRemovalOf,
   PushStoreD1,
   WeatherStoreD1,
   makeAuth,
@@ -238,7 +240,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
   const weather = Layer.mergeAll(
     DayStartStoreD1(bindings.DB),
     WeatherStoreD1(bindings.DB),
-    PushStoreD1(bindings.DB),
+    // a device is kept only for a login that is still there: the condition is the sign-in adapter's
+    PushStoreD1(bindings.DB, loginHeld),
     NoticeStoreD1(bindings.DB),
     OutdoorReaderD1(bindings.DB),
     forecasts,
@@ -287,7 +290,8 @@ export const webHandlerOf = <S extends Setup, P extends readonly [AnyPlugin, ...
     journal,
     invites,
     TokenStoreD1(bindings.DB),
-    SessionsBetterAuth(auth, bindings.DB),
+    // ending a login takes its devices in the same batch: the statement is the push store's
+    SessionsBetterAuth(auth, bindings.DB, pushRemovalOf(bindings.DB)),
     Layer.succeed(OperatorPolicy, { isOperator: checkOperator }),
     Layer.succeed(BuildInfo, { build: bindings.APP_BUILD }),
   );

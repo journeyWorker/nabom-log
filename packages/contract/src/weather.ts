@@ -43,6 +43,8 @@ export const PushSubscriptionId = idSchema("psb");
 export const PushSubscription = Schema.Struct({
   id: PushSubscriptionId,
   endpoint: Schema.String,
+  /** Whether it is kept for the login that is asking; a device kept for another login, or for none, is not. */
+  current: Schema.Boolean,
 });
 export type PushSubscription = typeof PushSubscription.Type;
 
@@ -189,7 +191,7 @@ export const WeatherSpec = definePort("weather/Weather", {
           ...device,
           effect: "write",
           summary:
-            "Let a device take notifications: the browser's address and keys; the same address is one line and gives its keys again",
+            "Let a device take notifications: the browser's address and keys, kept for the login that sends them (a browser login is needed); the same address is one line and gives its keys again",
           input: NewPushSubscription,
           output: PushSubscription,
           errors: [...WRITE_AUTH_ERRORS, InputInvalid, StoreFailed],

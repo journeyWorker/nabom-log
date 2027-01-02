@@ -1,0 +1,5 @@
+Reviewer's control for account.logins-screen.17 at a242dac3: desktop Chromium (Linux sandbox) against the API in process.
+A same-origin page drew a photo's thumbnail and image; another login of the same person then ended that login.
+New tab on each address before the browser had any 401: 200 image/jpeg, 200 image/jpeg (from the browser's cache).
+After one request of the page was answered 401: 401 application/json, 401 application/json.
+The Android emulator record of the evidence (12 new tabs after the app was opened, each AUTH_EXPIRED) was read from its screenshots and not run again.

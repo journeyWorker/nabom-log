@@ -1,0 +1,27 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:17:18.186222Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:702e3b21ba9b6d194583e108b949aa2d9daf09b19b3887257ffe001164510b3a",
+  "disposition": "open",
+  "kind": "finding",
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins-screen.17"
+  ],
+  "schema": 3,
+  "seq": 16,
+  "severity": "note",
+  "stage": "code",
+  "summary": "P3 증거. 에뮬레이터 기록에는 끊기 전 또는 401을 듣기 전에 같은 주소가 캐시에서 열린다는 대조가 없고, 다시 켠 앱이 썸네일을 서버에 새로 청한 줄이 있어, 새 탭의 AUTH_EXPIRED만으로는 Clear-Site-Data가 지웠다고 말할 수 없다. 대조는 심사자가 데스크톱 Chromium에서 했다: 401을 듣기 전 새 탭은 200 image/jpeg, 401 한 번 뒤에는 401. Android에서의 대조는 확인 전이다. 고침: 다음 실기 확인에서는 앱을 열기 전에 새 탭으로 한 번 열어 사진이 보이는 것부터 남긴다.",
+  "worktree_dirty": false
+}

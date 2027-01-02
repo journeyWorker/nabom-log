@@ -1,0 +1,27 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:17:17.994259Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:f50984a732f797ba8872d56d33db5179c05683024c40b251d0e6d4305dd5d462",
+  "disposition": "open",
+  "kind": "finding",
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins-screen.07"
+  ],
+  "schema": 3,
+  "seq": 15,
+  "severity": "note",
+  "stage": "code",
+  "summary": "P3 증거. 증거는 50197327의 것이라 7b0f630f가 더한 account.logins-screen.07의 시험(`the question about another row is left after the reason has opened above it`)이 들어 있지 않고, f33b4649와 a242dac3가 바꾼 로그인 끝과 스크롤 코드보다 앞이다. a242dac3에서 묶인 시험 56개를 다시 돌려 모두 통과했다. 고침: a242dac3의 전체 CI 실행을 evidence로 다시 적는다.",
+  "worktree_dirty": false
+}

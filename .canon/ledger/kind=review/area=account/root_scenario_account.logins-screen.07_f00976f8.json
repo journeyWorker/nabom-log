@@ -1,0 +1,49 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6",
+    "session_origin": "harness"
+  },
+  "artifacts": [
+    {
+      "path": "test-results/review-145/bound-tests.txt",
+      "sha256": "2bdfa4d7ca59690197480b2613716b75c418a87e15d843b6c739f33906625cec"
+    }
+  ],
+  "at": "2027-01-02T06:17:26.453247Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:9bcfea3adb02833a89cda20569dbd52f1627b350fc83574b490813106ea288e1",
+  "kind": "review",
+  "pin": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: false)",
+          "junit:account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: true)",
+          "junit:account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar",
+          "junit:account.logins-screen.07: asked about another row while the answer is awaited, the page stays where that row is",
+          "junit:account.logins-screen.07: on a short list, where the reason is seen as it comes, the page does not move",
+          "junit:logging another one out > account.logins-screen.07: when the connection is cut after the press the row stays and the reason is said",
+          "junit:logging another one out > account.logins-screen.07: when the server cannot do it after the press the row stays and the reason is said"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "87bba5f606f92b37c13304bba6e5ef7037c6d28913714faeb90a04ce4de8472b",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/end-other-login/brief.md"
+  },
+  "review_id": "01MBAGQFNNCQHD0JDF9P0ZK3PQ",
+  "reviewer": "CanonReview145",
+  "scenario_id": "account.logins-screen.07",
+  "schema": 3,
+  "worktree_dirty": false
+}

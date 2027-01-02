@@ -1,0 +1,43 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6",
+    "session_origin": "harness"
+  },
+  "artifacts": [
+    {
+      "path": "test-results/review-145/bound-tests.txt",
+      "sha256": "2bdfa4d7ca59690197480b2613716b75c418a87e15d843b6c739f33906625cec"
+    }
+  ],
+  "at": "2027-01-02T06:17:26.453247Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:5b1cd86949856ec47314b4c6e79cac984e32742f6b75b2655f42aa2bc645583d",
+  "kind": "review",
+  "pin": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:logging another login out > account.logins.05: the login that is ended is refused from its next request on and the one that ended it goes on"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "2a8ceecaf04060125b469c08cced54db83b5e5cbf4960f2af960edcd42afa732",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/end-other-login/brief.md"
+  },
+  "review_id": "01MBAGQFNNCQHD0JDF9P0ZK3PQ",
+  "reviewer": "CanonReview145",
+  "scenario_id": "account.logins.05",
+  "schema": 3,
+  "worktree_dirty": false
+}

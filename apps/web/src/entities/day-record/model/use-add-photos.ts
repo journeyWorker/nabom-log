@@ -16,9 +16,9 @@ export interface AddPhotos {
   readonly earlier: ReadonlySet<string>;
   /**
    * The files of the chooser, read in this event. `replace`: `다른 사진 고르기`, the first of them takes that photo's
-   * place.
+   * place. Gives back the ids the photos have from here on, in the order of the files.
    */
-  readonly pick: (files: ReadonlyArray<File>, replace?: PhotoReplace) => void;
+  readonly pick: (files: ReadonlyArray<File>, replace?: PhotoReplace) => ReadonlyArray<string>;
   readonly pickerRef: RefObject<HTMLButtonElement | null>;
 }
 
@@ -52,9 +52,7 @@ export const useAddPhotos = (
     done: total - reducing,
     total,
     earlier,
-    pick: (files, replace) => {
-      if (files.length > 0) pickPhotos(date, files, replace);
-    },
+    pick: (files, replace) => (files.length > 0 ? pickPhotos(date, files, replace) : []),
     pickerRef,
   };
 };

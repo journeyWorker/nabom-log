@@ -45,6 +45,7 @@ export {
   resumePhotoIntake,
   type PhotoAttachInput,
   type PhotoRetry,
+  type PhotoToMake,
 } from "./photo-intake.ts";
 export {
   dropPhotoSlots,

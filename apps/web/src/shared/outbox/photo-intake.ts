@@ -1,5 +1,5 @@
 import { Duration, Effect } from "effect";
-import { newId, uuidv7 } from "../lib/ids.ts";
+import { uuidv7 } from "../lib/ids.ts";
 import { PhotoUnreadable, reducePhoto } from "../lib/image/index.ts";
 import { type BrowserOperationError, tryPromise } from "../runtime/index.ts";
 import { reportDeviceWriteFailure, reportPhotoFailure } from "../telemetry/index.ts";
@@ -49,13 +49,16 @@ import { photoBlob } from "./photos.ts";
 export interface PhotoRetry {
   readonly id: string;
 }
+/** A photo of a pick, by the id it has from the picking on: made from `file`, or again from the original with none. */
+export interface PhotoToMake extends PhotoRetry {
+  readonly file?: File;
+}
 /** What a photo's attach is put on the line with. */
 export type PhotoAttachInput = PhotoIntakeRow["input"] & { readonly order?: number };
 
-/** What a pick is made of besides its files. */
 export interface PhotoPick {
   readonly date: DateFields;
-  readonly files: ReadonlyArray<File | PhotoRetry>;
+  readonly photos: ReadonlyArray<PhotoToMake>;
   /** `다른 사진 고르기`: the photo the first file takes the place of. */
   readonly replace?: PhotoReplace | undefined;
   /** The orders of the day's photos as far as the reads on the screen know them. */
@@ -405,11 +408,7 @@ const runPick = /*#__PURE__*/ Effect.fnUntraced(function* (
   pick: PhotoPick,
   batch: string,
   olds: ReadonlyArray<string>,
-  items: ReadonlyArray<{
-    readonly id: string;
-    readonly source: File | PhotoRetry;
-    readonly owned: Promise<void>;
-  }>,
+  items: ReadonlyArray<PhotoToMake & { readonly owned: Promise<void> }>,
   askedAgain: ReadonlySet<string>,
   say: PhotoReplace["done"],
   { onLine, unkept, detached }: PhotoIntakeHooks,
@@ -417,7 +416,7 @@ const runPick = /*#__PURE__*/ Effect.fnUntraced(function* (
   const { store, owner, within, signal } = stage;
   const { date, known } = pick;
   const { day } = date;
-  const picked = items.flatMap((item) => (item.source instanceof File ? [item.id] : []));
+  const picked = items.flatMap((item) => (item.file === undefined ? [] : [item.id]));
   // the files that take the place of an old photo have no place of their own until they are read; what is left over has
   // one now, behind the orders the others would take if their old photos were gone
   const lead = Math.min(olds.length, picked.length);
@@ -430,10 +429,9 @@ const runPick = /*#__PURE__*/ Effect.fnUntraced(function* (
   // Start every read now. Each successful read goes straight to IndexedDB before any worker runs.
   const reads: PickedFile[] = [];
   const againItems: Array<{ readonly id: string; readonly owned: Promise<void> }> = [];
-  for (const { id, source, owned } of items)
-    if (source instanceof File)
-      reads.push({ id, source, owned, reading: readPicked(source, until) });
-    else againItems.push({ id, owned });
+  for (const { id, file, owned } of items)
+    if (file === undefined) againItems.push({ id, owned });
+    else reads.push({ id, source: file, owned, reading: readPicked(file, until) });
   const swaps = reads.slice(0, lead).flatMap((each, index) => {
     const old = olds[index];
     return old === undefined ? [] : [{ picked: each, old }];
@@ -502,7 +500,7 @@ export function pickPhotoIntake(
 ): Promise<void> {
   const store = openStoreOf(owner);
   if (store === undefined || signal.aborted) return Promise.resolve();
-  const { date, files, replace } = pick;
+  const { date, photos, replace } = pick;
   const { day } = date;
   const stage: Stage = { store, owner, within, signal };
   const rows = pickRows();
@@ -516,14 +514,9 @@ export function pickPhotoIntake(
   };
   // In this order, and waiting for none: the locks of the rows, the places, the reads. A read that begins late can
   // fail on some devices, so the places are not waited for before it.
-  const items = files.map((source) => {
-    const id = source instanceof File ? newId("pho") : source.id;
-    return { id, source, owned: rows.own(id) };
-  });
-  const ids = items.map((item) => item.id);
-  const askedAgain = new Set(
-    files.flatMap((source) => (source instanceof File ? [] : [source.id])),
-  );
+  const items = photos.map((photo) => ({ ...photo, owned: rows.own(photo.id) }));
+  const ids = photos.map((photo) => photo.id);
+  const askedAgain = new Set(photos.flatMap(({ id, file }) => (file === undefined ? [id] : [])));
   beginMaking(day, ids, true);
   return runTx(
     Effect.ensuring(

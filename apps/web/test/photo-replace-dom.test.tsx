@@ -58,7 +58,7 @@ const start = async () => {
       OWNER,
       {
         date: { day: today, today },
-        files: tags.map(shot),
+        photos: tags.map((tag) => ({ id: newId("pho"), file: shot(tag) })),
         known: [],
         replace: { id, done: (each) => how.push(each) },
       },
@@ -182,7 +182,7 @@ describe("record.photo-status.34: a new photo that cannot be read or kept leaves
       OWNER,
       {
         date: { day: today, today },
-        files: [shot("slow"), shot("more")],
+        photos: ["slow", "more"].map((tag) => ({ id: newId("pho"), file: shot(tag) })),
         known: [],
         replace: { id, done: () => undefined },
       },

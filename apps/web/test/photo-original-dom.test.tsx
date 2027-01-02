@@ -52,7 +52,7 @@ const refusedPlace = async ({ outbox }: Launched): Promise<void> => {
       OWNER,
       {
         date: { day: today, today },
-        files: [new File(["a"], "a.jpg", { type: "image/jpeg" })],
+        photos: [{ id: newId("pho"), file: new File(["a"], "a.jpg", { type: "image/jpeg" }) }],
         known: [],
       },
       WITHIN,

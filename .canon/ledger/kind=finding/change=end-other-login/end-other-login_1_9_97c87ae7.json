@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:41.290569Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:e2f88824a546c2c3944619363a6ebdc1b7803d86b7efcd4dcd079bac1e16f66e",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 9,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 brief.md:73. `이대로면 주운 사람도 다른 기기를 로그아웃할 수 있다`는 확인 창을 두면 막힌다고 읽힌다. 확인 창은 주운 사람을 막지 않아 사람에게 묻는 물음이 틀어진다. 고침: `이대로면`을 빼고 `확인 창을 두든 안 두든`으로 적는다.",
+  "worktree_dirty": false
+}

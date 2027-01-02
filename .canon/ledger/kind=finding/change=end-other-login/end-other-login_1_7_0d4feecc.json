@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:41.043048Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:715e3fe7977e40c25951af0b753f1e29c4fe3e1aaeb178f92abc4821cc31ce49",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 7,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 design.md:76,83과 9절(:137,:139). account-better-auth의 batch가 push_subscriptions를 지우려면 sql-d1/schema/weather.ts의 표 정의가 필요한데 adapter끼리는 import하지 못한다(BE-5, .dependency-cruiser.cjs:113-121). 아키텍처 표 module-r11도 그 adapter의 표를 `auth_*`로 적는다. 고침: 표 정의를 adapters/src/shared로 옮긴다고 적고 9절 문서 줄에 architecture-tables.json의 module-r11을 더한다.",
+  "worktree_dirty": false
+}

@@ -1,0 +1,25 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:41.411161Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:4dd5b2a6ec2ebb1f48ef10c035d5c39c0159c22b4b0e3aa1e4341c8448bc8a90",
+  "disposition": "open",
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 10,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 design.md:85(`사람이 끈 알림을 켜지 않는다`). 같은 브라우저에서 A의 로그인이 401로 끝난 뒤 B가 로그인하면 남은 브라우저 구독이 B의 것으로 다시 등록돼 B가 켠 적 없는 알림이 온다. 고침: 알림을 켠 사람을 기기에 적고 다른 사람의 것이면 다시 등록하지 않는다.",
+  "worktree_dirty": false
+}

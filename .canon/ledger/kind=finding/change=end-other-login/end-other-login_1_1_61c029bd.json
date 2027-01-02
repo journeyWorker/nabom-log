@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:40.240914Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:8494f0993590f5faaf371dc4dd819844051585ad88439a8a1b4f240c88eeea04",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 1,
+  "severity": "blocker",
+  "stage": "plan",
+  "summary": "P1 brief.md:2 (머리), 본문. `touches: []`인데 사람의 누름으로 로그인 행과 알림 구독 행(남은 기기의 로그인이 빈 구독 포함)을 지운다. 끝낸 로그인이 돌아오지 않는다는 말은 design.md 6절에만 있고 brief에 없다. canon reviewer 설명서는 필요한 값이 빠진 `touches: []`를 blocker로 정한다. 이 저장소 delegation에는 untouched가 없어 값이 위임 승인을 막지는 않고 심사·승인 기록에 남는다. 고침: 머리를 `touches: [deletion]`으로 적고 F3에 `끝낸 로그인과 지운 알림 구독은 되돌리지 않는다. 그 기기에서 다시 로그인해 앱을 열면 새로 생긴다.`를 더한다.",
+  "worktree_dirty": false
+}

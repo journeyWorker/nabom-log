@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:37:40.534808Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:b86a45f1c63f4db084e01b8a0e40a88c0edb9d921146669fb3b1d64688bb1406",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9SSXXCNJ628J839SW6D8PM",
+  "reviewed_sha": "ad01caf92bb1f1c8f0b0758deceded50d7b325c9",
+  "reviewer": "BriefReview145",
+  "round": 1,
+  "schema": 3,
+  "seq": 3,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 brief.md:58과 :78(F3 확인 :66). `남은 기기의 알림은 그대로 온다`와 `새 앱을 한 번도 열지 않은 다른 기기는 알림이 함께 끊긴다`가 어긋난다. 그대로면 옛 앱의 남은 기기를 두고 구현과 확인이 갈린다. 고침: :58을 `새 앱을 한 번이라도 연 남은 기기의 알림은 그대로 온다`로 고친다.",
+  "worktree_dirty": false
+}

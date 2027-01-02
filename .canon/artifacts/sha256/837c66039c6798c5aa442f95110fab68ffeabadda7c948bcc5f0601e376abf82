@@ -1,0 +1,1241 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="534" failures="0" errors="0" time="2620.259351312">
+    <testsuite name="apps/web/test/alert-narrow-browser.test.ts" timestamp="2027-01-02T09:23:22.857Z" tests="5" failures="0" errors="0" skipped="0" time="3.249774545">
+        <testcase classname="apps/web/test/alert-narrow-browser.test.ts" name="an alert&apos;s buttons go under its words where the column cannot keep both &gt; in a fold&apos;s 273px pane the words of an alert with two buttons have the card&apos;s width, in both shapes" time="0.236185423">
+        </testcase>
+        <testcase classname="apps/web/test/alert-narrow-browser.test.ts" name="an alert&apos;s buttons go under its words where the column cannot keep both &gt; on a phone 384 or 402 wide the words of an alert are not squeezed beside its two buttons" time="0.37620739">
+        </testcase>
+        <testcase classname="apps/web/test/alert-narrow-browser.test.ts" name="an alert&apos;s buttons go under its words where the column cannot keep both &gt; a window from 640px does not keep the buttons beside words in a narrow box" time="0.195477616">
+        </testcase>
+        <testcase classname="apps/web/test/alert-narrow-browser.test.ts" name="an alert&apos;s buttons go under its words where the column cannot keep both &gt; where there is room the buttons stay beside the words" time="0.382735709">
+        </testcase>
+        <testcase classname="apps/web/test/alert-narrow-browser.test.ts" name="an alert&apos;s buttons go under its words where the column cannot keep both &gt; a picture that has not loaded does not decide where the buttons are (D40)" time="0.217270726">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-steps-land-browser.test.ts" timestamp="2027-01-02T09:23:22.858Z" tests="7" failures="0" errors="0" skipped="0" time="34.271622875">
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="‹ goes back as many months as it is pressed &gt; pressed three times quickly on a late main thread, the head and the address name the months asked for and no other, and the calendar stands at the third" time="6.561006115">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="‹ goes back as many months as it is pressed &gt; pressed three times slowly on a late main thread, the head and the address name the months asked for and no other, and the calendar stands at the third" time="8.624469235">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="‹ goes back as many months as it is pressed &gt; ‹ pressed the moment the calendar was scrolled to another month counts from that month" time="3.338286161">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="‹ goes back as many months as it is pressed &gt; a back in the moment ‹ has written its month brings the calendar back, and leaves both entries as they were" time="2.972540105">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="a finger put on the calendar while it is on its way &gt; stops it there: the head and the address name the month that is in the window, and it does not go on" time="3.001329116">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="a finger put on the calendar while it is on its way &gt; does not press the day it came down on, and the next press does, a key&apos;s or a reader&apos;s too though the one that stopped it ended with no click" time="4.569345991">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-steps-land-browser.test.ts" name="a finger put on the calendar while it is on its way &gt; and swiped to the month before goes one more month back from the one it was on its way to" time="3.348940839">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-add-line-read-browser.test.ts" timestamp="2027-01-02T09:23:22.859Z" tests="1" failures="0" errors="0" skipped="0" time="10.628418185">
+        <testcase classname="apps/web/test/day-add-line-read-browser.test.ts" name="the writing line of a day opened with a late read &gt; schedule.list-order.50: (QA P3-5) from the first frame the day is seen the writing line stands where it ends up" time="8.995300993">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-held-fit-browser.test.ts" timestamp="2027-01-02T09:23:22.860Z" tests="2" failures="0" errors="0" skipped="0" time="12.024401415">
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.49: at 1280×744 the list&apos;s page is the window&apos;s height with the to-do in hand, and the line is inside the window (P2-1)" time="6.096260054">
+        </testcase>
+        <testcase classname="apps/web/test/day-held-fit-browser.test.ts" name="the line of a to-do in hand is seen on the tablet and the fold (P2-1, P3-7) &gt; schedule.list-order.48: at 347px wide the line keeps how to put the to-do and 그만두기 with a title that is long (P3-7)" time="5.926670745">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-memo-browser.test.ts" timestamp="2027-01-02T09:23:22.860Z" tests="3" failures="0" errors="0" skipped="0" time="15.398985954">
+        <testcase classname="apps/web/test/day-memo-browser.test.ts" name="record.memo.08: with the day&apos;s record read 1.5s late the list is seen before it and nothing over the memo moves as it comes, and the folded line&apos;s 보기 stands in one place with the pen and without" time="7.892449949">
+        </testcase>
+        <testcase classname="apps/web/test/day-memo-browser.test.ts" name="record.memo.09: in the timetable of a day with no plan at a time the hours stand under the memo, and with its record read 1.5s late they are seen once, in their place" time="3.403539892">
+        </testcase>
+        <testcase classname="apps/web/test/day-memo-browser.test.ts" name="record.memo.13: a syllable put together in the middle of a full memo goes in no further than there is room, and neither the words after it nor the caret are moved by it" time="2.464875948">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-order-read-browser.test.ts" timestamp="2027-01-02T09:23:22.860Z" tests="2" failures="0" errors="0" skipped="0" time="37.16096967">
+        <testcase classname="apps/web/test/day-order-read-browser.test.ts" name="schedule.list-order.33: a day whose order is read late &gt; schedule.list-order.33: at 384px with the order read 1.5s late, the rows stand once in the day&apos;s order when another day is opened by the week strip (another page, then the same page) and by a swipe of it, and the day before&apos;s rows are not left standing" time="24.755707234">
+        </testcase>
+        <testcase classname="apps/web/test/day-order-read-browser.test.ts" name="schedule.list-order.44: a day opened with nothing kept on the device, its order read after its plans &gt; schedule.list-order.44: at 384px with the order read 1.5s after the plans and no read kept on the device, the day is first seen with its rows in the order kept and they stand still from that frame" time="10.567159185">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-keyboard-browser.test.ts" timestamp="2027-01-02T09:23:22.861Z" tests="6" failures="0" errors="0" skipped="0" time="47.633991103">
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x495 with the install guide, three titles and three Enters leave the last row and the line over the keyboard" time="8.739023642">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x495, three titles and three Enters leave the last row and the line over the keyboard" time="7.424469825">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x373 with the install guide, three titles and three Enters leave the last row and the line over the keyboard" time="7.397064443">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x373, three titles and three Enters leave the last row and the line over the keyboard" time="7.418958317">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x437 with the install guide, three titles and three Enters leave the last row and the line over the keyboard" time="7.449293675">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-keyboard-browser.test.ts" name="schedule.day-scroll.23: with the keyboard up, the row just written and the writing line are both in sight &gt; schedule.day-scroll.23: at 384x283, three titles and three Enters leave the last row and the line over the keyboard" time="7.372328769">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-phone-browser.test.ts" timestamp="2027-01-02T09:23:22.861Z" tests="20" failures="0" errors="0" skipped="0" time="142.539621833">
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.01: everything under the head of a phone is one scroll &gt; schedule.day-scroll.01: at 384x778 the list goes by from the week&apos;s days to the install guide, and the head and the tabs stand" time="6.559615287">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.01: everything under the head of a phone is one scroll &gt; schedule.day-scroll.01: at 384x778 the timetable goes by from the week&apos;s days to the install guide, and the head and the tabs stand" time="4.48308347">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.01: everything under the head of a phone is one scroll &gt; schedule.day-scroll.01: the last hour of the day can be scrolled to under the line over the hours" time="2.871348484">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.02: the soft keyboard folds nothing of the one scroll and the line that is written stays in sight &gt; schedule.day-scroll.02: at 384x778 the keyboard comes up (373px are left) and goes; the head, the week and the photos keep their heights and the writing line is whole over the keyboard" time="5.208510187">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.02: the soft keyboard folds nothing of the one scroll and the line that is written stays in sight &gt; schedule.day-scroll.02: a row carried from the end of the list to the top edge brings the head back in and is put where it is let go" time="5.958703829">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.03: the date that has gone by is the head&apos;s name, and a press on it goes back to the top &gt; schedule.day-scroll.03: the name changes once nothing of the date line is seen, back once it is, and pressed it brings the week&apos;s days back" time="8.083338389">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.03: the date that has gone by is the head&apos;s name, and a press on it goes back to the top &gt; schedule.day-scroll.03: with a reduced motion it is there at once" time="2.832967456">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.04: the head&apos;s name is one line beside `오늘` on a narrow phone &gt; schedule.day-scroll.04: at 360px, another day&apos;s name in the head is one line, whole, clear of the steps, and the head keeps its height" time="2.5837676">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.04: the head&apos;s name is one line beside `오늘` on a narrow phone &gt; schedule.day-scroll.04: at 384px, another day&apos;s name in the head is one line, whole, clear of the steps, and the head keeps its height" time="2.567830641">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.20: reads that are late move nothing that is seen &gt; schedule.day-scroll.20: the app opened as its list, every read 1.5s late: each thing is first seen where it stays" time="7.506845194">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.20: reads that are late move nothing that is seen &gt; schedule.day-scroll.20: another day pressed in the list, its reads 1.5s late, is drawn once in its place" time="7.797049992">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.20: reads that are late move nothing that is seen &gt; schedule.day-scroll.20: another day pressed in the timetable, its reads 1.5s late, is drawn once in its place" time="7.86209213">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: with 0px of the head gone by, the week and the date stand at every frame and say the new day, and the hours come once under them" time="5.358045833">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: with 30px of the head gone by, the week and the date stand at every frame and say the new day, and the hours come once under them" time="5.386468068">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: with the band folded, the head and its line stand at every frame, through a second day pressed before the first is read" time="6.178468408">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: with the head gone by, its name says the new day and the line over the hours stands at every frame, and nothing of the head comes in" time="4.702955008">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: from today with its band folded and its head gone by, the day opens on the hour before its first plan, once, and today opened from it on the hour before now" time="13.269758887">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.32: another day opened from the timetable, its reads 1.5s late, leaves what is seen of the head where it is &gt; schedule.day-scroll.32: from today with its band folded and its head gone by, a day with no plan at a time opens at its top with the band open" time="7.504719498">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.21: with no connection and nothing kept of the day, the week, the date and one error &gt; schedule.day-scroll.21: the day pressed says once that it could not be read, under the date, with a way to try again" time="3.708323311">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-phone-browser.test.ts" name="schedule.day-scroll.22: the browser says late that the app can be installed &gt; schedule.day-scroll.22: no guide comes into the day that is open, another day or the other view; the next opening of the day has it at its end" time="5.443224218">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-wide-browser.test.ts" timestamp="2027-01-02T09:23:22.864Z" tests="13" failures="0" errors="0" skipped="0" time="63.099372463">
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.17: from 840px the week&apos;s days stand and the day goes by under them &gt; schedule.day-scroll.17: at 859x898 the date line, the photos and the rows go by, the head keeps the week&apos;s name, and the install guide is the last of the day" time="4.128442648">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.17: from 840px the week&apos;s days stand and the day goes by under them &gt; schedule.day-scroll.17: at 1280x800 the date line, the photos and the rows go by, the head keeps the week&apos;s name, and the install guide is the last of the day" time="3.043483841">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.17: from 840px the week&apos;s days stand and the day goes by under them &gt; schedule.day-scroll.17: a row of 언젠가 let go on the date line or the photos is put nowhere and goes back" time="7.178303495">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.17: from 840px the week&apos;s days stand and the day goes by under them &gt; schedule.day-scroll.17: with the band folded, a to-do in hand opens it, and let go with no time it is put on the day" time="4.716368956">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.17: from 840px the week&apos;s days stand and the day goes by under them &gt; schedule.day-scroll.17: with the band folded, a to-do carried opens it, and let go with no time it is put on the day" time="6.275383359">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.28: with a to-do in hand the band is not folded &gt; schedule.day-scroll.28: `시간표` pressed with a to-do in hand leaves the head where it is with the band open under it and `끝에 놓기` in it" time="3.660987577">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.18: from 600 to 839px the day is as it was &gt; schedule.day-scroll.18: at 617x960 the install guide, the week and the date line stand over a list that scrolls alone, with nothing of the one scroll in it" time="3.713416548">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.18: late in the evening the hours open at now, whatever is under the last one &gt; schedule.day-scroll.18: at ten in the evening at 617x960 the hour before now is under the line, and the day ends at `다음 날 보기`, as it did" time="2.801507303">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.18: late in the evening the hours open at now, whatever is under the last one &gt; schedule.day-scroll.18: at ten in the evening at 859x898 the hour before now is under the line, and the day goes on until its last hour is there" time="2.832210178">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first &gt; schedule.day-scroll.19: the first row of the list stays the first through 384, 859, 617 and 384px" time="5.012262291">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first &gt; schedule.day-scroll.19: at the day&apos;s top it stays at the top, and the hour under the line stays under it" time="8.405482591">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first &gt; schedule.day-scroll.19: the band folded under the head: from a phone to 859px and back the head, the line and the hour under it stand; at 617px the hours are open at that hour" time="4.997578253">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-wide-browser.test.ts" name="schedule.day-scroll.19: a fold and an unfold keep what is open, what is written and what stood first &gt; schedule.day-scroll.19: a plan that is open with words typed in it, and words on the day&apos;s line, are there at every width" time="4.465449186">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-appbar-browser.test.ts" timestamp="2027-01-02T09:23:22.865Z" tests="21" failures="0" errors="0" skipped="0" time="10.432272015">
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.02: the head stays where it is while the screen under it scrolls &gt; app.design.02: a screen of a tab (the month and the tab bar): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot" time="0.275874671">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.02: the head stays where it is while the screen under it scrolls &gt; app.design.02: an entered screen (the way back and the name): scrolled to its end, the head is at the top of the window, square and flat, and the tab bar is at the foot" time="0.216393286">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head over its first frame, with the tab bar: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.498088161">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the calendar&apos;s head in another month: the large name, 오늘, the step and the menu: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.482713266">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: an entered screen: none, no connection, waiting records, a refused record and none again are the same places to the pixel" time="0.666619663">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head of another year is whole at 360px in a face wider than the one it was drawn with: two lines at the space, never cut" time="0.500123659">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the month&apos;s head of another year is whole at 390px in a face wider than the one it was drawn with: two lines at the space, never cut" time="0.466521233">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.29: a status moves nothing: the title, the first line, the actions and the tab bar stay where they are &gt; app.design.29: the check can fail: a band in the flow under the head moves the first line" time="0.169749122">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="record.photo-status.14: with the text at 150% the mark of a failure is as large as before, and only its number grows, to 24px" time="0.358460147">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.tabs.33: in a window of 205px (the page zoomed to 200%) a name is on lines and a field has its room &gt; app.tabs.33: the head of an entered screen is whole at 205px on more than one line, nothing goes past the window" time="0.671381531">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of this year (10월, 오늘, the step and the settings gear) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.343904785">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of another year (the long name and all the controls) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.366068193">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the day&apos;s page (the way back and a whole date) at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.351397272">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: an entered screen at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.546335689">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head over its first frame, with the tab bar at 360px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.365114782">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of this year (10월, 오늘, the step and the settings gear) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.370333753">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head of another year (the long name and all the controls) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.366173987">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the day&apos;s page (the way back and a whole date) at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.368660798">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: an entered screen at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.562959211">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the month&apos;s head over its first frame, with the tab bar at 390px: the line is in the head, out of the flow, and its box covers neither the name, a control, the slot nor the first line of the body" time="0.364906522">
+        </testcase>
+        <testcase classname="apps/web/test/design-appbar-browser.test.ts" name="app.design.40: the line of the moment the connection goes is inside the head, right of the name and left of the slot, and covers nothing &gt; app.design.40: the check can fail: a line put over the name is a box that covers it" time="0.355400668">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/dialog-rail-browser.test.ts" timestamp="2027-01-02T09:23:22.867Z" tests="3" failures="0" errors="0" skipped="0" time="7.600236732">
+        <testcase classname="apps/web/test/dialog-rail-browser.test.ts" name="app.layout.19: from 840px the side navigation beside a dialog is pressed &gt; app.layout.19: at 1440×900 the growth tab beside 감정 관리, and beside the form of one emotion over it, is what a press lands on, and it goes to the growth tab" time="2.818990693">
+        </testcase>
+        <testcase classname="apps/web/test/dialog-rail-browser.test.ts" name="app.layout.19: from 840px the side navigation beside a dialog is pressed &gt; app.layout.19: at 700×900 the tabs are the bar under the dialog, and the scrim is over them" time="1.258325531">
+        </testcase>
+        <testcase classname="apps/web/test/dialog-rail-browser.test.ts" name="app.layout.11: from 600px the settings and what is opened from them are one dialog &gt; app.layout.11: at 617×600 a screen opened from the settings scrolled down starts at its top, and the settings are where they were left on the way back" time="1.810529151">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/drag-edge-browser.test.ts" timestamp="2027-01-02T09:23:22.868Z" tests="1" failures="0" errors="0" skipped="0" time="9.920363213">
+        <testcase classname="apps/web/test/drag-edge-browser.test.ts" name="app.place.11: a row carried to the bottom edge of the hours &gt; app.place.11: a stay of two seconds at the edge moves the hours one hour at most, and a lifted finger stops them" time="8.285491356">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-big-face-browser.test.ts" timestamp="2027-01-02T09:23:22.868Z" tests="8" failures="0" errors="0" skipped="0" time="32.016396575">
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.25: a busy phone starts the new face&apos;s fade after the face before would have gone &gt; app.review.25: at 390×844 the face before stays until the new one is seen, the tile never empty" time="5.843132435">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.25: a busy phone starts the new face&apos;s fade after the face before would have gone &gt; app.review.25: back to the face before the new one is seen, that face stays whole and alone" time="3.414892233">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.26: the name that leaves stays where it was &gt; app.review.26: at 390×844 a longer name fades on its one line as a shorter one comes" time="3.649000244">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.26: the name that leaves stays where it was &gt; app.review.26: at 280 wide a name of one&apos;s own that fills two lines fades on the same two" time="3.88281384">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.26: the name that leaves stays where it was &gt; app.review.26: at 280 wide a word too long to break at fades where it stood" time="3.899765539">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.26: the name that leaves stays where it was &gt; app.review.26: pressed on before a name has gone, each leaves from where it stood, and one pressed back to stands there" time="3.500183442">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="a leaving inline piece stays where it was &gt; the link to choose a place, drawn past its line by a negative margin, fades from where it stood" time="2.402074031">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-big-face-browser.test.ts" name="app.review.27: reduced motion turned on while the next face is waited for &gt; app.review.27: at 390×844 the face that then comes is drawn at its full size" time="3.763287301">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-close-focus-browser.test.ts" timestamp="2027-01-02T09:23:22.869Z" tests="16" failures="0" errors="0" skipped="0" time="59.021041195">
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 1440×900 Esc closes the form and the row that opened it has the focus" time="2.954892153">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 1440×900 the head&apos;s way back, asked and left with 나가기, gives the focus to the row" time="1.730926925">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 390×844 Esc closes the form and the row that opened it has the focus" time="1.833370688">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="record.emotions.20: the form of one emotion gives the focus back to its row &gt; record.emotions.20: at 390×844 the head&apos;s way back, asked and left with 나가기, gives the focus to the row" time="1.699160955">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.15: the look back opened by its address gives the focus to the day&apos;s 돌아보기 &gt; app.review.15: at 1440×900 the look back opened by /day/{today}/review and closed with Esc leaves the focus on 돌아보기" time="3.234971023">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.17: the focus is handed to 돌아보기 once &gt; app.review.17: at 1440×900 the day come back to from another tab, and the day reloaded, leave the focus where it is" time="7.147059038">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.24: with motion as usual the face before stays until the new one is drawn &gt; app.review.24: at 390×844 another emotion fades in as the previous face fades out, the tile never empty" time="5.7691075">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.16: with reduced motion the big face crossfades in place &gt; app.review.16: at 390×844 another emotion fades in as the previous face fades out" time="5.53172992">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.review.18: reduced motion turned on while the emotion step is open is followed at once &gt; app.review.18: at 390×844 a preference change applies the reduced fade to the next emotion" time="5.316091576">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="the big face of the emotion step: what the face before waits for &gt; its time runs from when the wait began, however fast the slow ones are pressed past" time="3.49818558">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="the big face of the emotion step: what the face before waits for &gt; pressed back to the face that stands, the ones waited for do not take its place" time="3.682753956">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="the big face of the emotion step: what the face before waits for &gt; an emoji has no picture to wait for and takes the place at once" time="3.74998357">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="the big face of the emotion step: what the face before waits for &gt; with the emotion that stood gone from the list, the next is not held back and is waited behind in turn" time="4.633255466">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="the big face of the emotion step: what the face before waits for &gt; a picture that cannot be opened takes the place at once" time="3.399628198">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.layout.21: in the dark the frames of the dialogs have an edge &gt; app.layout.21: at 1440×900 dark the dialog of 감정 관리 under the scrim and the form over it are each edged with the border role" time="1.576662458">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-close-focus-browser.test.ts" name="app.layout.20: one scrim under the form over 감정 관리 &gt; app.layout.20: at 1440×900 the form of one emotion over the dialog of 감정 관리 has one scrim, over the dialog under it" time="1.501799139">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-form-review-ways-browser.test.ts" timestamp="2027-01-02T09:23:22.871Z" tests="6" failures="0" errors="0" skipped="0" time="15.399789203">
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.17: a tab beside the form of one emotion goes where it was pressed &gt; record.emotions.17: at 1440×900 with the name changed, a press of the growth tab asks first, and 나가기 goes to the growth tab" time="2.653208243">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.18: Esc takes the form of one emotion alone &gt; record.emotions.18: at 1440×900 Esc closes the form back to 감정 관리, and with the name changed it asks first" time="1.832104166">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="record.emotions.18: Esc takes the form of one emotion alone &gt; record.emotions.18: at 390×844 Esc closes the form back to 감정 관리, and with the name changed it asks first" time="2.047410116">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.13: the focus is back on 돌아보기 when the look back closes &gt; app.review.13: at 1440×900 Esc closes the look back opened by Enter on 돌아보기, and 돌아보기 has the focus" time="2.12871941">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.13: the focus is back on 돌아보기 when the look back closes &gt; app.review.13: at 1440×900 the look back closed by its 닫기 or × gives the focus back to 돌아보기" time="2.178070444">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-form-review-ways-browser.test.ts" name="app.review.14: the look back is at its emotion step again after 감정 관리 &gt; app.review.14: from the emotion step, 감정 관리 and its way back return to the emotion step, not the first" time="2.666013393">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-manage-browser.test.ts" timestamp="2027-01-02T09:23:22.872Z" tests="16" failures="0" errors="0" skipped="0" time="66.772820675">
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.15: the list of 감정 관리 grows by a read and nothing passes over a row &gt; record.emotions.15: at 390×844 the kept rows grow and the line that adds an emotion is never over a row" time="5.330954172">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone and an open fold &gt; record.emotions.16: at 384×854 with the default emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on" time="3.644645188">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone and an open fold &gt; record.emotions.16: at 411×866 with the default emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on" time="3.793898301">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone and an open fold &gt; record.emotions.16: at 390×844 with the default emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on" time="3.590806009">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.16: 감정 관리 is in sight on the choice of the look back on a phone and an open fold &gt; record.emotions.16: at 859×870 with the default emotions the button stands in the window, above the bar of 이 감정으로, and is what a press there lands on" time="3.672111983">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.39: the big face keeps the size of the window without the keyboard when the line&apos;s keyboard goes &gt; record.emotions.39: at 411×980 back from the line with the keyboard up, the tile is drawn at its size for 980 and does not change as the keyboard goes" time="5.354036637">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.41: in a wide and low window the big face stands left of the faces &gt; record.emotions.41: at 1280×744 with the default emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로" time="3.533646267">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.41: in a wide and low window the big face stands left of the faces &gt; record.emotions.41: at 1440×900 with the default emotions the big face is left of the faces, and every face and 감정 관리 stand above the bar of 이 감정으로" time="3.669034194">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 384×854 with 17 emotions both actions are visible above 이 감정으로" time="4.197586459">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 390×844 with 19 emotions both actions are visible above 이 감정으로" time="3.980623678">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 411×866 with 18 emotions both actions are visible above 이 감정으로" time="3.913378927">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 411×878 with 19 emotions both actions are visible above 이 감정으로" time="4.036877099">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 411×980 with 17 emotions both actions are visible above 이 감정으로" time="4.16251109">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 859×870 with 19 emotions both actions are visible above 이 감정으로" time="3.910772994">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 1280×744 with 19 emotions both actions are visible above 이 감정으로" time="4.039851656">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-manage-browser.test.ts" name="record.emotions.42: 감정 빼기 and 감정 관리 can both be reached without scrolling &gt; record.emotions.42: at 800×1224 with 18 emotions both actions are visible above 이 감정으로" time="4.118169417">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/motion-day-browser.test.ts" timestamp="2027-01-02T09:23:22.873Z" tests="3" failures="0" errors="0" skipped="0" time="12.274085807">
+        <testcase classname="apps/web/test/motion-day-browser.test.ts" name="app.motion.12: a press on a circle of the day tab rolls the number it changes &gt; app.motion.12: the done number comes up from below, rests by 250ms, goes back down when pressed again, and the date line holds" time="5.963734411">
+        </testcase>
+        <testcase classname="apps/web/test/motion-day-browser.test.ts" name="app.motion: tab navigation plays both fades (reduced: false)" time="2.280952001">
+        </testcase>
+        <testcase classname="apps/web/test/motion-day-browser.test.ts" name="app.motion: tab navigation plays both fades (reduced: true)" time="2.428190043">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/motion-turn-browser.test.ts" timestamp="2027-01-02T09:23:22.874Z" tests="16" failures="0" errors="0" skipped="0" time="46.894389099">
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; at 384px, swiped left to the next week: the old week goes on from under the finger, the new one comes after it, and neither moves the other way" time="3.924797423">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; at 384px, swiped right to the week before: the old week goes on from under the finger, the new one comes after it, and neither moves the other way" time="2.346782974">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; at 411px, swiped left to the next week: the old week goes on from under the finger, the new one comes after it, and neither moves the other way" time="2.16756886">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; at 411px, swiped right to the week before: the old week goes on from under the finger, the new one comes after it, and neither moves the other way" time="2.078827989">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; let go short of the turn it goes home, and no other week is drawn" time="2.42402526">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="a week that is turned comes in from the side it was turned to &gt; pressed, `›` brings it from the right and `‹` from the left" time="2.560560787">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="weeks turned one after another &gt; three swipes with no rest between them end on the third week, each coming from the right" time="2.616491509">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="weeks turned one after another &gt; `›` four times and `‹` once, 40ms apart, end on the third week" time="2.482045018">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="weeks turned one after another &gt; swiped on and back at once it is this week again, in its place" time="2.350327747">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="with reduced motion &gt; a week that is turned crosses with the old one in its place" time="1.898168502">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; at 384px, the year and the words of 다가오는 날 cross as the calendar goes to last year and back, and the name and `‹ ›` stand" time="4.252265206">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; at 411px, the year and the words of 다가오는 날 cross as the calendar goes to last year and back, and the name and `‹ ›` stand" time="3.898986709">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; at 384px, and with reduced motion, the year and the words of 다가오는 날 cross as the calendar goes to last year and back, and the name and `‹ ›` stand" time="3.8987271">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; at 411px, and with reduced motion, the year and the words of 다가오는 날 cross as the calendar goes to last year and back, and the name and `‹ ›` stand" time="3.882795865">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; on /growth, where the whole screen fades with the month, the name has no fade of its own" time="2.082380254">
+        </testcase>
+        <testcase classname="apps/web/test/motion-turn-browser.test.ts" name="the year beside the month on the calendar&apos;s head &gt; on /album, where the whole screen fades with the month, the name has no fade of its own" time="2.082230657">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/overlays-browser.test.ts" timestamp="2027-01-02T09:23:22.875Z" tests="9" failures="0" errors="0" skipped="0" time="7.991695242">
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.60: the focus is held in an open sheet and goes back to what opened it &gt; app.design.60: Tab goes round inside 미루기&apos;s sheet, never to the rows behind, and Esc puts the focus back on 미루기" time="0.62491667">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.61: the question stays until it is answered, and under 600px a sheet is a sheet &gt; app.design.61: a press on the scrim of 지우기&apos;s question leaves the question open" time="0.731487264">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.61: the question stays until it is answered, and under 600px a sheet is a sheet &gt; app.design.61: at 412px the sheet stands on the foot of the window from edge to edge, not as a small window" time="0.36750197">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.62: a sheet follows the finger down and closes past half its height &gt; app.design.62: dragged down by its handle past half its height it closes; a short drag puts it back where it was" time="1.51538885">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.63: a drag on a body that is scrolled down scrolls the body, not the sheet &gt; app.design.63: on the long sheet scrolled 200px down, a finger drawn down scrolls the body back and the sheet stays where it is" time="0.717962482">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.63: a drag on a body that is scrolled down scrolls the body, not the sheet &gt; app.design.63: on a sheet whose body is at its top, a finger drawn down on a scroller inside it (the calendar of 날짜 고르기) that is scrolled down scrolls that scroller back and the sheet stays; with the scroller at its top the same finger takes the sheet down" time="0.932581605">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.65: the undo of a toast is pressed over an open sheet &gt; app.design.65: 내일 in the sheet shows its toast on the sheet&apos;s upper edge, and its 되돌리기 undoes and leaves the sheet open" time="0.366747842">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.70: with reduced motion a sheet is in its place at once &gt; app.design.70: set to reduce motion, the sheet&apos;s foot is on the window&apos;s foot in the first frame after the press and every one after it, on a main thread four times slower too; without it the sheet is still coming up" time="0.68293599">
+        </testcase>
+        <testcase classname="apps/web/test/overlays-browser.test.ts" name="app.design.70: with reduced motion a sheet is in its place at once &gt; app.design.70: set to reduce motion, Esc takes the sheet away with no way down" time="0.349235964">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/page-fade-browser.test.ts" timestamp="2027-01-02T09:23:22.877Z" tests="11" failures="0" errors="0" skipped="0" time="24.8509138">
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="the fades of a page start with the new screen&apos;s first picture &gt; none of them has gone by after a long second frame (reduced: false)" time="3.583479224">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="the fades of a page start with the new screen&apos;s first picture &gt; none of them has gone by after a long second frame (reduced: true)" time="1.999576729">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="the fades of a page start with the new screen&apos;s first picture &gt; the body of a page starts to slide in with them" time="1.88961562">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a page that leaves is drawn until the screen before it is &gt; the way back is taken with the body a tenth of its width aside, not gone from under the head" time="2.444353636">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the transition is skipped" time="1.344740212">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the window changes its size before the transition is ready: the screen is whole and no error is left (#212)" time="1.499397651">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; another move is made" time="1.726107432">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the update fails" time="1.306319547">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the transition is skipped: the body of a page still comes to its place" time="1.683286203">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the update fails: the body of a page still comes to its place" time="1.699901238">
+        </testcase>
+        <testcase classname="apps/web/test/page-fade-browser.test.ts" name="a wait for the first picture that ends early leaves the new screen whole &gt; the page is hidden, and shown again" time="4.056610148">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-entry-browser.test.ts" timestamp="2027-01-02T09:23:22.878Z" tests="7" failures="0" errors="0" skipped="0" time="23.01730539">
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (0) accepts a photo directly" time="4.127231805">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the day (-1) accepts a photo directly" time="2.943171091">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the album defaults to today and accepts a photo for a chosen date" time="3.194437528">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: a moment card adds directly to that moment’s day" time="2.358563959">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the photo viewer adds to the day that is being viewed" time="2.377245226">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.05: the month page also accepts a photo for that month" time="3.02240806">
+        </testcase>
+        <testcase classname="apps/web/test/photo-entry-browser.test.ts" name="app.photo.06: a future date cannot take the place of the selected day" time="3.301216911">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/place-drop-browser.test.ts" timestamp="2027-01-02T09:23:22.879Z" tests="4" failures="0" errors="0" skipped="0" time="35.513830248">
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day only passed over is outlined with a dashed line and is not made the chosen day" time="8.516148703">
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) a day it stays over for 600ms becomes the chosen day, and its dashed line stands inside the solid one and does not lie on it" time="9.204356223">
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="a row of 언젠가 carried over a day of the month (QA 2026.12.01-5 P2-1) &gt; (QA5 P2-1) let go on a day before 600ms, the row is put there and the chosen day is the one it was" time="8.624307942">
+        </testcase>
+        <testcase classname="apps/web/test/place-drop-browser.test.ts" name="schedule.list-order.53: Esc while a row is carried by the mouse (C-3) &gt; schedule.list-order.53: a row of 언젠가 carried by the mouse over the hours and Esc pressed goes back to its place, and let go there nothing is put" time="9.16714571">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/rows-stay-browser.test.ts" timestamp="2027-01-02T09:23:22.879Z" tests="6" failures="0" errors="0" skipped="0" time="22.229400347">
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: a connection that goes and comes while /settings/logins is looked at moves no row" time="4.654679551">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: a connection that goes and comes while /settings/tokens is looked at moves no row" time="3.34934401">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: with no connection the line a key is written on stays and takes nothing" time="3.316070017">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: a login that a late read brings comes after the rows already there, which stay where they are" time="4.016596544">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: at 200% text on a 360px phone no word of a device&apos;s name is broken" time="2.700851277">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: at 200% text a key&apos;s name with no space in it does not run past its row" time="2.632355462">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/second-press-browser.test.ts" timestamp="2027-01-02T09:23:22.880Z" tests="8" failures="0" errors="0" skipped="0" time="19.71247403">
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.28: × pressed twice by a finger stops at the day the look back was opened from" time="3.968608347">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.29: `다음 주` pressed again and again goes on a week at every press" time="2.455060563">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.30: a circle pressed twice in a row is checked and unchecked" time="1.738949566">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.31: the same emotion pressed twice in a row is given both presses" time="2.385932311">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.32: the keyboard&apos;s and a screen reader&apos;s press on `다음 주` right after × are not refused &gt; app.review.32: Enter" time="2.053068594">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.32: the keyboard&apos;s and a screen reader&apos;s press on `다음 주` right after × are not refused &gt; app.review.32: a mouse&apos;s press" time="2.065758548">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.33: another spot of the new screen is pressed while the transition runs" time="2.086796337">
+        </testcase>
+        <testcase classname="apps/web/test/second-press-browser.test.ts" name="app.review.34: `←` of an emotion&apos;s form pressed twice by a finger stays on the emotions" time="1.341033088">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/shell-browser.test.ts" timestamp="2027-01-02T09:23:22.881Z" tests="6" failures="0" errors="0" skipped="0" time="4.968445127">
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.design.72: a group that folds opens in 200ms and what is below gives room as it opens &gt; app.design.72: 2개 더 pressed: the line under it goes down through the places between and stands by 260ms; 접기 brings it back the same way" time="1.067549707">
+        </testcase>
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.design.73: the status pill pulses only while writes go up, and no status moves the head &gt; app.design.73: writes going up: a ring spreads from the disc; no connection: a still disc; the title and the place stand where they stood with no status" time="0.201020139">
+        </testcase>
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.design.74: with reduced motion the shell&apos;s loops are not drawn and a group opens at once &gt; app.design.74: reduced motion: no ring on the pill of writes going up, no light on the skeleton, and the line under a group is at its new place from the first frame" time="0.598030697">
+        </testcase>
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.design.74: with reduced motion the shell&apos;s loops are not drawn and a group opens at once &gt; app.design.74: without it, the skeleton&apos;s light crosses it" time="0.167245822">
+        </testcase>
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.motion: status enters and leaves within the same 44px head slot" time="0.565590789">
+        </testcase>
+        <testcase classname="apps/web/test/shell-browser.test.ts" name="app.motion: pending, loaded and error faces crossfade without moving the next slot" time="0.533400766">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stage3-browser.test.ts" timestamp="2027-01-02T09:23:22.882Z" tests="5" failures="0" errors="0" skipped="0" time="7.207573002">
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.78: a row of a list the person orders is carried by its handle and let go two rows down &gt; app.design.78: it lifts, the rows it passes make room, and the order is given once, where it was let go" time="1.261532476">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.80: 다음 brings the next step in from the right and 뒤로 the one before from the left &gt; app.design.80: in 200ms by 24px at most, while the dots and the buttons under it stand still" time="0.807901894">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.design.83: with reduced motion a step is in its place at once and the pile never turns through an angle &gt; app.design.83: no frame of the step is off its place, and the cards behind the front one stand at ±6° from the first frame" time="0.484087626">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="app.motion: a list row fades in while its neighbor gives up its place, then leaves" time="0.515154021">
+        </testcase>
+        <testcase classname="apps/web/test/stage3-browser.test.ts" name="schedule.list-order.19: a read that lands while a row is carried &gt; schedule.list-order.19: let go out of the list or where it was, no order is given; moved in the list, one is" time="2.451005935">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/time-picker-lands-browser.test.ts" timestamp="2027-01-02T09:23:22.882Z" tests="2" failures="0" errors="0" skipped="0" time="12.493928974">
+        <testcase classname="apps/web/test/time-picker-lands-browser.test.ts" name="a line pressed far from the chosen one on a late main thread is the only one chosen, and the column stands at it" time="5.087178769">
+        </testcase>
+        <testcase classname="apps/web/test/time-picker-lands-browser.test.ts" name="a finger that drags the column and rests on it chooses nothing and is not pulled, drags on, and the line is taken once it is lifted" time="5.765156791">
+        </testcase>
+    </testsuite>
+
+    <testsuite name="apps/web/test/album-card-room-browser.test.ts" timestamp="2027-01-02T09:26:01.546Z" tests="19" failures="0" errors="0" skipped="0" time="104.055603657">
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.49 record.photo-status.57: the card opens smoothly for the photo, its column alone gives way, and nothing moves as it goes up" time="9.245871736">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.50: five make the room of one, once, and the two past the three are told when the cell is quiet" time="12.015674439">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.51: a chooser left with nothing moves nothing" time="2.600429896">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.52 record.photo-status.54: picked with no connection it is there, and the connection, a failed send and a refusal leave the cards as they stand" time="4.249232259">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.54: picked with no connection, no card moves or changes its height as the connection comes back and the photo goes up" time="7.256663078">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.53 record.photo-status.55: a file that cannot be read leaves an empty place, erased too, and the next one picked stands there at once" time="5.191107327">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; D150: a photo the device has no room to keep says so as ever, and the room it was given stays" time="2.718238471">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: a card that is hidden is scrolled to as far as shows it whole, and one in sight is not" time="6.883190729">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: a card of words in the left column, half behind the app bar, comes under it from where the page was" time="3.848165068">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: a card of words in the right column, half behind the app bar, comes under it from where the page was" time="3.91617364">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: the page goes one way as the room opens: the browser does not hold on to what the pile pushes down" time="4.052220505">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: a page the person takes as the room opens stays where they have it" time="3.864265805">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.56: a card taller than what is seen has its top under the app bar" time="4.116305108">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.60: a photo that is refused by the server moves neither the page nor a card again" time="3.867700994">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.60: a photo that cannot be read moves neither the page nor a card again" time="3.582422418">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; D150: a photo picked raises no error of the page" time="3.765276136">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.57: the wall is laid anew when it has another number of columns" time="3.883006377">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.58: with reduced motion the room is there whole in its first frame, the cards under it have moved, and the photo alone fades in" time="3.518219338">
+        </testcase>
+        <testcase classname="apps/web/test/album-card-room-browser.test.ts" name="D150: photos picked on a card of words &gt; record.photo-status.59: a photo picked at the head line or in another window for a card of words moves no card, and the next visit has it" time="12.996256813">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/app-pwa-browser.test.ts" timestamp="2027-01-02T09:26:01.552Z" tests="4" failures="0" errors="0" skipped="0" time="16.361601558">
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="app.pwa.10: a real browser installs the build and opens it with no connection &gt; app.pwa.10: the worker is registered and active, controls the next open, and with the server gone a new tab opens the app&apos;s frame" time="2.080889243">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="app.pwa.38: the page&apos;s own file is answered with a redirect, as the deployed server does &gt; app.pwa.38: the page the worker kept from a redirect opens the app with the server gone, as an answer that was not redirected" time="1.591679081">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="app.pwa.15: the built app is drawn again from a newer build by itself &gt; app.pwa.15: the build&apos;s own worker is replaced by a newer one when the app is seen again, with nobody pressing anything" time="3.511837358">
+        </testcase>
+        <testcase classname="apps/web/test/app-pwa-browser.test.ts" name="the built page paints the paper before its style sheet comes, and draws nothing of the app without it &gt; with the style sheet 2 s late and the script at once: the paper and the spinner come first, and the app only with its sheet on (J-16 of the design review of #120)" time="5.098770397">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-layout-browser.test.ts" timestamp="2027-01-02T09:26:01.553Z" tests="28" failures="0" errors="0" skipped="0" time="112.209044383">
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×844 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="4.373167628">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.01: the months fill the window between the head and the tab bar &gt; app.calendar.01: at 390×740 the calendar ends above the tab bar, a tile is at least 96px, and the page does not scroll" time="2.548451584">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: a month of five weeks and one of six have the same tile, and the six is one row higher" time="5.615134261">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.07: a month is as high as its weeks &gt; app.calendar.07: five weeks of the month are in the window and the next month begins under them" time="2.466458384">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×740 no tile has more in it than its height holds, and the places and +N do not touch" time="2.484458939">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 690×740 no tile has more in it than its height holds, and the places and +N do not touch" time="2.649288442">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.09: what a day tile holds fits in it &gt; app.calendar.09: at 390×844 no tile has more in it than its height holds, and the places and +N do not touch" time="2.449135187">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.10: a day tile is never lower than 96px &gt; app.calendar.10: in a window too short for five weeks of 96px a month is higher than the window and the calendar scrolls" time="2.065855672">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.11: the face of a day&apos;s emotion stays in its cell &gt; app.calendar.11: at 840px, where the calendar column is 328px and a cell 44px wide, no cell has its number or its emotion face going out at its right" time="2.717694211">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.24: no empty row between two months &gt; app.calendar.24: one month ends where the next begins, with its name and the room under it and no empty row between" time="2.147560489">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.12: the months are one scroll &gt; app.calendar.12: scrolling down to the next month names it in the head and in the address, and nothing is empty on the way" time="3.18462392">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.13: a swipe across turns one month &gt; app.calendar.13: a move of 180px to the left puts the next month&apos;s first week under the weekday names" time="2.447561707">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.25: a move that is more down than across does not turn the month &gt; app.calendar.25: a move that is more down than across does not turn the month" time="2.967081915">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.14: a day is chosen from the same calendar &gt; app.calendar.14: the calendar in the page that writes a plan has the tile of the calendar tab and a window of its own" time="3.035909481">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.333894122">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.297851777">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 840×900 a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="2.648989158">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 360×740 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="3.323285757">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.27: the routine dots stay inside the tile &gt; app.calendar.27: at 390×844 in /someday/write/schedule a day with four to six routines draws the dots that fit its width and +N for the rest, and none is cut" time="3.213986587">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: › puts the next month&apos;s first week under the weekday names, and ‹ puts this one back" time="3.345892619">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: 오늘 from months away brings the calendar back to this month" time="3.430735638">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.29: ‹ › and 오늘 move the calendar &gt; app.calendar.29: ‹ pressed three times by a finger where it stood goes back three months, and ‹ › stay where they stood" time="2.935483543">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-02 to 2027-03, four refreshes in a row leave the month and the address as they were" time="11.829799017">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.30: a refresh stands on the month of the address &gt; app.calendar.30: after the calendar was scrolled from 2027-02 to 2027-01, four refreshes in a row leave the month and the address as they were" time="12.204827165">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.33: a navigation does not put the calendar back &gt; app.calendar.33: a day pressed (the address changes) the moment the calendar was scrolled to the next month leaves the calendar on that month" time="4.080652283">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.31: a calendar that is chosen from has the head of the tab &gt; app.calendar.31: the month, ‹ › and 오늘 are over it, and › moves the window to the next month" time="3.430476227">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 390px the head of 2028년 7월 is one line and everything in it is inside the window" time="2.965969713">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-layout-browser.test.ts" name="app.calendar.32: the name of another year is one line &gt; app.calendar.32: at 360px the head of 2028년 7월 is one line and everything in it is inside the window" time="2.216422011">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-small-tile-browser.test.ts" timestamp="2027-01-02T09:26:01.559Z" tests="5" failures="0" errors="0" skipped="0" time="22.2173747">
+        <testcase classname="apps/web/test/calendar-small-tile-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: beside the 할 일 list at 1280×800 no tile of the small month runs past its foot or has one mark over another" time="5.71262998">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-small-tile-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: on the screen of its own at 390×844, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another" time="2.965797956">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-small-tile-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: on the screen of its own at 384×854, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another" time="2.983378294">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-small-tile-browser.test.ts" name="app.calendar.35: a tile of the small month draws only what fits in it &gt; app.calendar.35: on the screen of its own at 411×866, where a tile is narrow and the face may stand under the number, no tile runs past its foot or has one mark over another" time="2.71592937">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-small-tile-browser.test.ts" name="app.calendar.37: a narrow tile in a month with a band draws only what fits in it &gt; app.calendar.37: at 384×854, where the face stands under the number, a month with a two-day appointment keeps a lane in every tile and today&apos;s emotion and plans stay inside its tile" time="5.398921435">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-add-follow-browser.test.ts" timestamp="2027-01-02T09:26:01.560Z" tests="1" failures="0" errors="0" skipped="0" time="14.952167643">
+        <testcase classname="apps/web/test/day-add-follow-browser.test.ts" name="a line written at the end of a long day &gt; schedule.list-order.47: (QA P3-6) the scroll that keeps the line in sight is smooth (several steps, not one jump of a row), and the line is in sight when it has come" time="12.550119058">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-evening-keyboard-browser.test.ts" timestamp="2027-01-02T09:26:01.560Z" tests="4" failures="0" errors="0" skipped="0" time="44.655271916">
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.384: (QA5 P1-2) with the question floating at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="12.48844391">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.float.411: (QA5 P1-2) with the question floating at 411x866, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="9.275070731">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question and the keyboard &gt; schedule.evening-ask.keyboard.inline.384: (QA5 P1-2) with the question above the list at 384x805, the writing line pressed and the keyboard up is not under the question and the list has room, and the question is back when the keyboard goes" time="12.915163695">
+        </testcase>
+        <testcase classname="apps/web/test/day-evening-keyboard-browser.test.ts" name="the evening question&apos;s picture &gt; J-5: the words of the question stand, while its picture is waited for, where they stand once it has come" time="7.507887099">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-keyboard-room-browser.test.ts" timestamp="2027-01-02T09:26:01.561Z" tests="2" failures="0" errors="0" skipped="0" time="32.376354088">
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.45: (QA P3-1) at 411x683 with the keyboard up the list has room for the writing line and the line is all in it" time="16.440237723">
+        </testcase>
+        <testcase classname="apps/web/test/day-keyboard-room-browser.test.ts" name="the writing line and the keyboard &gt; schedule.list-order.46: (QA P3-2) the keyboard goes while the question stands over the rows again: the writing line the focus is in stays in the list&apos;s sight" time="13.489259444">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-layout-browser.test.ts" timestamp="2027-01-02T09:26:01.562Z" tests="4" failures="0" errors="0" skipped="0" time="22.595785349">
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.27: the day is one scroll in which the band is as high as it is, and nothing of it is cut &gt; app.day.27: it opens past the band on an hour whose label is whole, the line over the axis brings the scroll back to the band, and after N개 더 every plan is there to be reached whole" time="5.583903187">
+        </testcase>
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.27: a band after a fade still keeps the hour in place &gt; app.day.27: the band after a fade keeps its hour when the date changes" time="4.135031742">
+        </testcase>
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.27: a band after a fade still keeps the hour in place &gt; app.day.27: the band after a fade keeps its hour when the view changes" time="3.374029502">
+        </testcase>
+        <testcase classname="apps/web/test/day-layout-browser.test.ts" name="app.day.32: the line of now is at the time, and the date line holds at 390, 690 and 859 &gt; app.day.32: the pill and its line share one centre, the date is one line, the summary is not under the weather, and a day of the week is 44px or more" time="7.139892224">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-place-mode-browser.test.ts" timestamp="2027-01-02T09:26:01.563Z" tests="7" failures="0" errors="0" skipped="0" time="64.709436323">
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the week strip while a to-do is in hand or carried (C-1) &gt; with a to-do in hand a day to come is `에 놓기`, and a press puts the to-do on it with no time (C-1)" time="8.521000744">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the week strip while a to-do is in hand or carried (C-1) &gt; a row carried over a day of the strip outlines it with the dashed line of the small month and is put on that day when let go (C-1)" time="9.886349298">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the hours of the axis while a to-do is in hand (C-3) &gt; the hour pointed at is outlined with the time it would be put at, named `에 놓기`, and a press puts the to-do at that hour (C-3)" time="8.497643225">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the line that says what to do while a to-do is in hand (C-5) &gt; it is one line of 44px with no ground that moves nothing of the day, and the row in hand has all four sides of its line (C-5)" time="8.731932712">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="schedule.list-order.51: a toast and the line of a to-do in hand (J-6) &gt; schedule.list-order.51: a to-do taken in hand while a toast is up has its line and 그만두기 clear of the toast, which stands on the line" time="9.647500637">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="schedule.list-order.56: 끝에 놓기 after the last row (C-5) &gt; schedule.list-order.56: with the last row near the foot of what is seen, a to-do taken in hand has 끝에 놓기 standing after the last row, both in sight and neither over the other" time="8.105555399">
+        </testcase>
+        <testcase classname="apps/web/test/day-place-mode-browser.test.ts" name="the label of now under an outline (C-12) &gt; a row carried over the hour of now takes the label of now down, and it comes back when the row is over another hour (C-12)" time="11.316301132">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-fold-browser.test.ts" timestamp="2027-01-02T09:26:01.564Z" tests="11" failures="0" errors="0" skipped="0" time="81.401270692">
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: at 384x778, the day scrolled 0px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line" time="10.300202699">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: at 384x778, the day scrolled 70px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line" time="8.611598023">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: at 859x898, the day scrolled 0px, the head does not move a pixel at any frame, there and back, and the hour before now is under the line" time="8.428427822">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: a day shorter than the screen is no exception: back in its list the head is where it was" time="5.374470787">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: up, the head stays and the hours before come out under it; down, it goes by and the line stands under the app&apos;s head" time="5.721736285">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: `보기` opens the band where its line is, and pressed over the hours goes to the band" time="8.696385376">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.08: `시간표` pressed leaves the head where it was pressed, with the folded line and the hours under it &gt; schedule.day-scroll.08: an hour under the head that takes the focus is brought out from under it, and a block carried to the edge under the head scrolls the hours" time="5.619614893">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.30: what is pressed by a key and goes leaves the focus where it took the person &gt; schedule.day-scroll.30: the head&apos;s name to the date, and `보기` to the first thing to press in the band, under the head and over the hours" time="8.278074417">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.09: a day with no plan at a time is not folded (D87) &gt; schedule.day-scroll.09: `시간표` pressed on it leaves the head where it was with the band open under it and the hours under that" time="4.047533874">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.10: a late read takes the day to no hour by itself &gt; schedule.day-scroll.10: `시간표` pressed on a day that is still read keeps the head on the screen, and the reads that come leave it there" time="7.8203041">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-fold-browser.test.ts" name="schedule.day-scroll.10: a late read takes the day to no hour by itself &gt; schedule.day-scroll.10: the hours the person has scrolled to stay when what stands over them is read late" time="5.942192376">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/design-save-slot-browser.test.ts" timestamp="2027-01-02T09:26:01.566Z" tests="4" failures="0" errors="0" skipped="0" time="6.179665719">
+        <testcase classname="apps/web/test/design-save-slot-browser.test.ts" name="app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length &gt; app.design.41: gap 16px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was" time="0.755560084">
+        </testcase>
+        <testcase classname="apps/web/test/design-save-slot-browser.test.ts" name="app.design.41: the room of 저장 in a form with a gap of 16px opens and closes as one length &gt; app.design.41: gap 16px: closing, the line under it only moves up, and the slot leaves where the line already is" time="1.263280744">
+        </testcase>
+        <testcase classname="apps/web/test/design-save-slot-browser.test.ts" name="app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length &gt; app.design.41: gap 20px: opening, the line under it does not jump at the first frame, only moves down, and rests the gap and the button below where it was" time="0.698982044">
+        </testcase>
+        <testcase classname="apps/web/test/design-save-slot-browser.test.ts" name="app.design.41: the room of 저장 in a form with a gap of 20px opens and closes as one length &gt; app.design.41: gap 20px: closing, the line under it only moves up, and the slot leaves where the line already is" time="1.216435103">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/first-frame-browser.test.ts" timestamp="2027-01-02T09:26:01.567Z" tests="7" failures="0" errors="0" skipped="0" time="44.757953468">
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="the calendar&apos;s head is as tall in the first frame as on the screen, in text of 200% at 360px" time="6.713186684">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="the open frame&apos;s empty body &gt; the screen&apos;s body fades into it on the day, the settings, the growth, the album and 할 일; the head and the tabs stand" time="17.217349197">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="the open frame&apos;s empty body &gt; with reduced motion the body still fades in, over 150 ms" time="3.53181001">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="a device that does not know the person (the first opening after a sign-in) &gt; J-7: as the device moves, the bare paper gives way to a screen that comes in from faint, its head, tabs and body together" time="2.882730205">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="a device that does not know the person (the first opening after a sign-in) &gt; J-7: with reduced motion, the bare paper gives way to a screen that comes in from faint, its head, tabs and body together" time="2.982815568">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="the tab dialog of the open frame at 1280×800 &gt; the settings&apos; dialog opens from the frame&apos;s floor to its own height the first time, and stands at its own height the next; its top and title never move" time="7.116889445">
+        </testcase>
+        <testcase classname="apps/web/test/first-frame-browser.test.ts" name="a script that is to run before the page and throws fails the test that asked for it (#155)" time="1.672686249">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/keyboard-tap-browser.test.ts" timestamp="2027-01-02T09:26:01.569Z" tests="2" failures="0" errors="0" skipped="0" time="17.172286197">
+        <testcase classname="apps/web/test/keyboard-tap-browser.test.ts" name="a press while the keyboard is up &gt; app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on the next day of the week strip opens that day" time="8.702750804">
+        </testcase>
+        <testcase classname="apps/web/test/keyboard-tap-browser.test.ts" name="a press while the keyboard is up &gt; app.tabs.35: (QA P2-1) at 411x655 with the keyboard up over the writing line, the first press on 돌아보기 opens the look back" time="5.96326541">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layer-back-browser.test.ts" timestamp="2027-01-02T09:26:01.569Z" tests="15" failures="0" errors="0" skipped="0" time="82.13793518">
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.01: 뒤로가기는 열린 시트 하나만 닫는다 &gt; app.back.01: 할 일 탭의 다가오는 날 모두 보기 시트에서 뒤로가기를 누르면 시트만 닫히고 할 일 탭과 기록 위치가 그대로이며 포커스는 연 줄로 돌아온다" time="6.857243689">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.02: 미루기 시트의 뒤로가기는 앱을 닫지 않는다 &gt; app.back.02: 하루 줄을 밀어 연 미루기 시트에서 뒤로가기를 누르면 시트만 닫히고 앱이 닫히지 않는다" time="3.663711466">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.03: 확인 창의 뒤로가기는 취소다 &gt; app.back.03: 할 일의 버리기 확인 창에서 뒤로가기는 취소와 같아서 일이 버려지지 않고 그 일의 화면이 남는다" time="3.832716587">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.04: 층이 없을 때의 뒤로가기는 화면을 떠난다 &gt; app.back.04: 층이 없는 화면의 뒤로가기는 지금처럼 앞 화면으로 간다" time="2.442037551">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.06: 다른 길로 닫은 시트는 기록을 남기지 않는다 &gt; app.back.06: Esc나 바깥 누르기로 시트를 닫은 뒤 뒤로가기 한 번이 앞 화면으로 가고 앞으로가기는 시트를 열지 않는다" time="5.971226781">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.07: 층의 기록은 화면을 바꾸지 않는다 &gt; app.back.07: 시트를 여닫아도 주소와 스크롤이 그대로이고 서버 읽기가 늘지 않으며 닫힌 층의 항목에 앞으로가기로 닿으면 아무것도 열리지 않는다" time="4.779135732">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.10: 시트에서 간 화면의 뒤로가기는 시트 없는 앞 화면이다 &gt; app.back.10: 다가오는 날 시트에서 날을 누르면 그 날의 하루가 열리고 뒤로가기 한 번이 시트 없는 캘린더로 간다" time="4.412182842">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.12: 새로 고치면 층은 닫혀 있다 &gt; app.back.12: 시트를 연 채 새로 고치면 시트가 없고 뒤로가기 한 번이 앞 화면으로 간다" time="9.735185667">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.14: 쓰던 화면의 뒤로가기는 묻고 기록은 그 화면에 남는다 &gt; app.back.14: 적던 일정 쓰기 화면의 뒤로가기는 나가기 확인 창을 열고 기록 위치와 주소가 그대로이며 한 번 더 누르면 창만 닫히고 글이 남는다" time="4.617592324">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.15: 첫 화면 다음의 쓰던 화면에서도 앱은 닫히지 않는다 &gt; app.back.15: 앱 첫 화면 바로 다음의 쓰던 화면에서 뒤로가기를 두 번 눌러도 앱이 닫히지 않는다" time="4.895873004">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.31: 두 번이 한꺼번에 닿아도 적던 글은 남는다 &gt; app.back.31: 앱 첫 화면 바로 다음의 쓰던 화면에 뒤로가 거의 한꺼번에 두 번 닿아도 적던 글은 기기에 남아 그 화면을 다시 열면 그대로다" time="7.190022225">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.16: 나가기는 앞 화면에 한 번에 간다 &gt; app.back.16: 뒤로가기 다음 나가기와 머리의 뒤로 다음 나가기는 앞 화면에 한 번에 간다" time="7.465752874">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.17: 나가기는 사람이 가던 곳으로 간다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다" time="4.443362366">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.19: 탭을 눌러 연 확인 창은 누른 층이라 항목이 있다 &gt; app.back.19: 쓰기 주소로 바로 연 넓은 화면에서 탭을 눌러 연 나가기 확인 창은 뒤로가기에 창만 닫히고 앱이 닫히지 않으며 다시 탭과 나가기는 그 탭에 한 항목으로 도착한다" time="5.573003841">
+        </testcase>
+        <testcase classname="apps/web/test/layer-back-browser.test.ts" name="app.back.18: 작은 창의 시트도 뒤로가기에 닫힌다 &gt; app.back.18: 600px 이상에서 작은 창으로 선 시트도 브라우저의 뒤로가 시트만 닫는다" time="3.743175285">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/layer-stack-browser.test.ts" timestamp="2027-01-02T09:26:01.572Z" tests="13" failures="0" errors="0" skipped="0" time="40.421036264">
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.05: 모든 층이 뒤로가기에 Esc처럼 닫힌다 &gt; app.back.05: 화면을 덮는 층, 해냄 장면, 고르는 시트는 뒤로가기에 Esc처럼 닫히고 고르던 값은 버려지며 토스트의 되돌리기는 시트를 닫지 않는다" time="5.785300326">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.08: 층 위의 층은 위에서부터 하나씩 닫힌다 &gt; app.back.08: 시트 위의 확인 창은 뒤로가기마다 맨 위 층부터 하나씩 닫히고 세 번째 뒤로가기가 앞 화면이다" time="3.491255077">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.09: 닫히며 열린 층은 닫힌 층의 자리를 잇는다 &gt; app.back.09: 시트에서 고른 직후 다른 층이 열리면 뒤로가기 한 번이 그 층만 닫고 한 번 더가 앞 화면이며 헛도는 뒤로가기가 없다" time="3.066091488">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.11: 시트에서 페이지를 떠나면 시트의 항목이 남지 않는다 &gt; app.back.11: 시트 안의 단추가 시트를 닫으며 페이지를 떠나면 한 번의 이동으로 앞 화면에 가고 시트의 항목이 남지 않는다" time="2.999890062">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.13: 겹친 층에서 새로 고쳐도 한 번에 원래 화면이다 &gt; app.back.13: 시트 위 확인 창이 열린 채 새로 고쳐도 두 항목을 한 번에 지나 뒤로가기 한 번이 앞 화면으로 간다" time="2.860720558">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.17: 다른 줄로 가는 나가기는 그 줄에 도착한다 &gt; app.back.17: 쓰던 화면에서 다른 탭이나 다른 줄을 눌러 확인 창이 열린 뒤 나가기를 누르면 그 탭이나 줄의 화면에 도착한다 (다른 줄)" time="3.462085766">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.20: 다시 그린 앱은 남은 층의 항목을 지나고 층을 막지 않는다 &gt; app.back.20: 층이 열린 채 앱이 같은 기록 위에 다시 그려지면 남은 층의 항목을 지나 원래 화면에 서고 그 뒤에 연 층도 항목이 있으며 뒤로가기에 닫힌다" time="2.965721111">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.21: 층에서 바로 간 화면 뒤에 층의 항목이 남지 않는다 &gt; app.back.21: 확인 창을 닫지 않고 그 단추로 다른 화면을 열면 그 화면이 확인 창의 항목을 이어받고 뒤로가기 한 번이 확인 창 없는 앞 화면이다" time="2.379782933">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.22: 해냄 장면은 한 번만 떠난다 &gt; app.back.22: 해냄 장면이 사라지는 동안의 두 번째 누름은 아무것도 하지 않아 장면이 한 번만 닫히고 처음 고른 길만 간다" time="1.638412346">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.23: 나가기는 한 번만 막기를 지난다 &gt; app.back.23: 같은 쓰기 화면이 남는 옆 줄로 나가기를 한 뒤 다시 적던 것이 있으면 다음 옆 줄도 나가기 확인 창을 연다" time="3.226862632">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.24: 아래 층만 닫히면 위 층은 열린 채 항목 하나를 지킨다 &gt; app.back.24: 시트 위의 확인 창이 시트만 닫으면 확인 창은 열려 있고 항목이 하나이며 뒤로가기 한 번이 확인 창을 닫고 원래 기록 위치다" time="3.070877194">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.25: 닫히지 않는 층은 뒤로가기 뒤에도 항목이 있다 &gt; app.back.25: 보내는 동안 닫히지 않는 확인 창에서 뒤로가기를 누르면 확인 창과 그 항목이 그대로이고 확인 창이 끝난 뒤 기록 위치는 처음과 같다" time="3.182118715">
+        </testcase>
+        <testcase classname="apps/web/test/layer-stack-browser.test.ts" name="app.back.28: 시험의 뒤로가기는 Chrome의 뒤로 단추다 &gt; app.back.28: 누름 없이 항목을 올린 화면에서 브라우저의 뒤로는 그 문서의 항목을 모두 건너뛰고 앞 페이지로 간다" time="0.527063755">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/licenses-browser.test.ts" timestamp="2027-01-02T09:26:01.574Z" tests="1" failures="0" errors="0" skipped="0" time="8.336988124">
+        <testcase classname="apps/web/test/licenses-browser.test.ts" name="app.licenses.05: at 384px neither the list nor any licence&apos;s text is wider than the window" time="5.769066397">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/motion-browser.test.ts" timestamp="2027-01-02T09:26:01.575Z" tests="9" failures="0" errors="0" skipped="0" time="12.154433802">
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.05: the selected-mark of a group glides to the chosen one and follows its width &gt; app.motion.05: the mark&apos;s left and width go to the third one through the places between, and the others do not move" time="1.361790241">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.06: the first choice stands in place, and a group that is faded away does not glide &gt; app.motion.06: nothing chosen shows no mark; the first choice is at its place in the first frame" time="0.696308871">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.06: the first choice stands in place, and a group that is faded away does not glide &gt; app.motion.06: the group that is switched off with a new value stands faded at the new one" time="0.650092226">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.07: the number that changed rolls, and only that one &gt; app.motion.07: done 3 to 4 comes up from below and 4 to 3 comes down from above, in 200ms, and the line holds still" time="1.219502367">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.08: a number changed again on its way goes on from where it is &gt; app.motion.08: two changes 80ms apart leave one number, the last one, and no jump" time="0.864166814">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.09: a part that comes is clear in 200ms, one that goes is thin in 150ms, and the ones after it are carried &gt; app.motion.09: 미룸 comes, the bonus part after it makes room, and when 미룸 goes the bonus part takes the room back" time="1.932531006">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.10: when a number gets a digit more, the words after it are carried &gt; app.motion.10: 9 to 10 rolls as one piece and the words after it move right over 200ms" time="1.316689835">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.11: what the person did not do is drawn at once &gt; app.motion.11: a change with no write, a change after a write that is spent, and another day show one number at the first frame" time="0.964978948">
+        </testcase>
+        <testcase classname="apps/web/test/motion-browser.test.ts" name="app.motion.13: with reduced motion the marks stand at the new place in the next frame and the numbers change at once &gt; app.motion.13: the pill, the mark and the numbers set nothing playing and stand at the new place in the next frame" time="0.751123434">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/page-head-browser.test.ts" timestamp="2027-01-02T09:26:01.576Z" tests="9" failures="0" errors="0" skipped="0" time="46.639626695">
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: from the settings to the licences and back" time="7.233883734">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: from the settings to a page whose body slides in and back" time="5.63363477">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: from the settings to the reports sent, in a dialog and back" time="5.338257076">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: a way back that is still sunk under the finger leaves the head standing (390 px)" time="4.698244533">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: a way back that is still sunk under the finger leaves the head standing (900 px)" time="5.275400164">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: with reduced motion the head stands too, and the body fades in 150ms" time="3.29634133">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: a screen with no way back in its head fades whole, as before" time="3.226183363">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: from a to-do to the place of its day, both in the column that is the whole phone" time="5.749286249">
+        </testcase>
+        <testcase classname="apps/web/test/page-head-browser.test.ts" name="app.licenses.09: the head stands as one entered screen takes the place of another &gt; app.licenses.09: a page whose head is in another place fades whole" time="3.650500804">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-grid-move-browser.test.ts" timestamp="2027-01-02T09:26:01.578Z" tests="3" failures="0" errors="0" skipped="0" time="38.657301819">
+        <testcase classname="apps/web/test/photo-grid-move-browser.test.ts" name="app.motion: 지우기, a photo added, 떼기 and 되돌리기 give the tiles and the diary their room on the way" time="15.65016548">
+        </testcase>
+        <testcase classname="apps/web/test/photo-grid-move-browser.test.ts" name="app.motion: on a device set to reduce motion the tiles and the diary are at their new places at once" time="8.798308635">
+        </testcase>
+        <testcase classname="apps/web/test/photo-grid-move-browser.test.ts" name="app.motion: places another window brings are drawn where they stand, with nothing sliding" time="11.739104832">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-reduce-browser.test.ts" timestamp="2027-01-02T09:26:01.579Z" tests="8" failures="0" errors="0" skipped="0" time="11.395582261">
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.01: 12, 50 and 108 million pixels come out at 2048 on the long side, quickly, as a JPEG the server takes" time="3.798188846">
+            <system-out>
+reducePhoto 4000x3000: 265 ms, 120113 bytes
+
+reducePhoto 8160x6120: 403 ms, 105886 bytes
+
+reducePhoto 12000x9000: 653 ms, 98792 bytes
+
+            </system-out>
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.01: a photo turned by its Exif rotation comes out upright, portrait when it is held so" time="1.636788875">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.01: a real camera HEIC comes out as two JPEGs even without its MIME type" time="1.099157247">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.01: the worker uses libheif for HEIF brands but not AVIF" time="1.118692955">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.03: a missing decoder asset (codec_module) can be retried" time="0.936527106">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.03: a missing decoder asset (codec_wasm) can be retried" time="0.882513919">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.01: a photo is made small on a phone&apos;s browser, whatever its size &gt; app.photo.02: a file the browser cannot open is a photo that could not be made small, with its reason, at once" time="0.64723227">
+        </testcase>
+        <testcase classname="apps/web/test/photo-reduce-browser.test.ts" name="app.photo.04: how much of a photo has gone up &gt; app.photo.04: the browser reports the body as it goes, from the start to the whole, and the server&apos;s answer ends the upload" time="0.670744586">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/pwa-logout-browser.test.ts" timestamp="2027-01-02T09:26:01.581Z" tests="1" failures="0" errors="0" skipped="0" time="5.531957467">
+        <testcase classname="apps/web/test/pwa-logout-browser.test.ts" name="app.pwa.11: signing out leaves the app&apos;s own files and its worker &gt; app.pwa.11: the sign-out&apos;s answer clears the worker and its files, and the app has its worker again, with its files, before the next person has signed in" time="1.516777067">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/review-head-browser.test.ts" timestamp="2027-01-02T09:26:01.581Z" tests="4" failures="0" errors="0" skipped="0" time="29.448822558">
+        <testcase classname="apps/web/test/review-head-browser.test.ts" name="app.review.20: device back steps through a reopened review before closing it" time="7.538764829">
+        </testcase>
+        <testcase classname="apps/web/test/review-head-browser.test.ts" name="app.review.12: the head of the look back is one line on a phone &gt; app.review.12: at 384×854 the date, the step and its number stand on one line at every step of 12월 31일" time="6.197665573">
+        </testcase>
+        <testcase classname="apps/web/test/review-head-browser.test.ts" name="app.review.12: the head of the look back is one line on a phone &gt; app.review.12: at 390×844 the date, the step and its number stand on one line at every step of 12월 31일" time="5.606481904">
+        </testcase>
+        <testcase classname="apps/web/test/review-head-browser.test.ts" name="app.review.19: reloading the open review keeps its step, draft and way back" time="7.603887074">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/stale-build-browser.test.ts" timestamp="2027-01-02T09:26:01.582Z" tests="11" failures="0" errors="0" skipped="0" time="39.728090097">
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the build&apos;s page says its charset in its first 1024 bytes, and its guard stands before its first script" time="0.002326126">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: the page whose first files are gone is read again once and the newer build opens" time="0.970065231">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.19: the page of an older build after a deploy &gt; app.pwa.19: when the page read again is still the older one, it says it could not load and offers 다시 시도, and is not read again by itself" time="3.791007923">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="the app&apos;s style sheet cannot be had (A242-01 of the review of #120) &gt; the page is read again once, then says it could not open with 다시 시도: never the app unstyled, never a spinner for ever" time="0.882167553">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.20: a worker of a build whose file is gone is not installed &gt; app.pwa.20: the worker&apos;s cache is not filled with the app&apos;s page under the name of a script the server does not have" time="1.4847333">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="what the app loads ahead, after its first screen, is gone from the server &gt; the page the person looks at is not drawn again" time="2.89710108">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="what the app loads ahead, after its first screen, is gone from the server &gt; a repeat written with no connection is kept and shown, and the page is not drawn again for the part it cannot have" time="4.418453143">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="what the app loads ahead, after its first screen, is gone from the server &gt; a screen the person opens in the meantime, whose own file is gone, draws the page again from the newer build, once what they wrote is on the device" time="4.230102509">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.21: a device whose worker keeps the app&apos;s page as a script opens again with 다시 시도 &gt; app.pwa.21: 다시 시도 lets go of the worker and the app&apos;s files, the app opens anew, and the device&apos;s store is kept" time="5.205124703">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.27: 다시 시도 with no connection &gt; app.pwa.27: (QA 2026.12.04-2 P2-2, P3-1) 다시 시도 pressed with no connection keeps the card, the worker and the app&apos;s files, looks pressed and says it waits; with the connection back the app opens anew" time="4.391577233">
+        </testcase>
+        <testcase classname="apps/web/test/stale-build-browser.test.ts" name="app.pwa.31: 다시 시도 where the browser says it is online but the server is not reached &gt; app.pwa.31: (code review arch-043-03) behind a captive portal 다시 시도 keeps the card, the worker and the app&apos;s files, and opens the app anew once the server answers" time="7.167970064">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tab-press-browser.test.ts" timestamp="2027-01-02T09:26:01.584Z" tests="2" failures="0" errors="0" skipped="0" time="9.572817468">
+        <testcase classname="apps/web/test/tab-press-browser.test.ts" name="app.tabs: a press on a tab is seen at once &gt; every tab, the lit one too, is drawn sunk in the frame after it is pressed" time="4.55536153">
+        </testcase>
+        <testcase classname="apps/web/test/tab-press-browser.test.ts" name="app.tabs: a press on a tab is seen at once &gt; a finger&apos;s tap: the tab is drawn sunk in a frame before the screen it opens is drawn" time="2.656478276">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/tabbar-keyboard-browser.test.ts" timestamp="2027-01-02T09:26:01.585Z" tests="2" failures="0" errors="0" skipped="0" time="18.750661464">
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: at 411x659 the writing line pressed, the window 30px lower at the same width with no keyboard, a press where nothing takes the focus: the tab bar is back and pressed, and 캘린더 opens the calendar over the bar" time="9.098680173">
+        </testcase>
+        <testcase classname="apps/web/test/tabbar-keyboard-browser.test.ts" name="the tab bar after a field lets go of the focus &gt; app.tabs.34: on the same call the writing line pressed again, its keyboard up and then put away with back (the line keeps the focus): the tab bar is back" time="7.145812105">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/upcoming-card-order-browser.test.ts" timestamp="2027-01-02T09:26:01.585Z" tests="2" failures="0" errors="0" skipped="0" time="12.821041528">
+        <testcase classname="apps/web/test/upcoming-card-order-browser.test.ts" name="schedule.list-order.34: the third row of the folded card of the days that are coming &gt; schedule.list-order.34: at 412px the third row of the folded card has 아래로, and Enter on it trades it with the fourth, which comes into the card with the focus on its 아래로, the reader told 4th of all, and nothing below the card moved (2026-12-23)" time="5.941165228">
+        </testcase>
+        <testcase classname="apps/web/test/upcoming-card-order-browser.test.ts" name="schedule.list-order.34: the third row of the folded card of the days that are coming &gt; schedule.list-order.34: at 412px the third row of the folded card has 아래로, and Enter on it trades it with the fourth, which comes into the card with the focus on its 아래로, the reader told 4th of all, and nothing below the card moved (2026-12-24)" time="4.51137594">
+        </testcase>
+    </testsuite>
+
+    <testsuite name="apps/web/test/auto-update-browser.test.ts" timestamp="2027-01-02T09:25:16.067Z" tests="15" failures="0" errors="0" skipped="0" time="62.536329686">
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.12: a newer build is found when the app is seen again, and the page is drawn again from it with nobody pressing anything" time="3.38141111">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.12: a build published just after the page was drawn again for the one before it waits until 30 seconds are over, and is taken then" time="6.022811993">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: while a person is writing in a field the newer build waits, and takes over when the field is left" time="3.883681712">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker having taken over by itself" time="3.885925698">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.13: a page no worker controls yet is drawn again from the newer build once the field is left, the newer worker taking over when told" time="3.346408358">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.12: the app is drawn again from a newer build by itself &gt; app.pwa.14: the server turning the build away as too old draws the app again from the newer build at once, with a field in hand" time="3.244283003">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.16: a chunk of the page&apos;s own build that is gone draws the page again from the newer build at once, once and not in a loop" time="3.237091705">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.17: after a sign-out has cleared the worker, the page keeps the worker it asks for next up to date" time="3.636726417">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.16: a window that heard nothing of the update is drawn again from the newer build &gt; app.pwa.18: the worker of a page changes under it because another window took the newer build over: the page is drawn again once the field is left" time="4.162170514">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.35: a newer build that cannot be looked for is told once however often it is looked for, and not with no connection" time="3.994161776">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.36: a newer build whose install fails is told once with what the device kept, the app goes on, and a build after it is taken" time="5.878561611">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.36: a sign-out that clears the worker while a newer build installs is no failure" time="3.848066592">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.36: a sign-out that clears the worker while it installs for the first time is no failure, and a first install that fails is one" time="3.292931115">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.37: the app going to the back while a newer build installs is told once, at once and with the files counted before" time="5.266372317">
+        </testcase>
+        <testcase classname="apps/web/test/auto-update-browser.test.ts" name="app.pwa.35: an update that does not come about is told &gt; app.pwa.37: an install the browser began by itself, before the page asked for its worker, is told too, and a sign-out that ends what the page asked is no failure" time="5.324780496">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/calendar-open-frame-browser.test.ts" timestamp="2027-01-02T09:25:16.070Z" tests="2" failures="0" errors="0" skipped="0" time="19.748005883">
+        <testcase classname="apps/web/test/calendar-open-frame-browser.test.ts" name="app.calendar.36: the calendar keeps its width and place while the app opens &gt; app.calendar.36: at 1440×900 the weeks drawn while the answers are held are where the calendar puts them, the day&apos;s column beside them held from the first frame" time="10.112190602">
+        </testcase>
+        <testcase classname="apps/web/test/calendar-open-frame-browser.test.ts" name="app.calendar.36: the calendar keeps its width and place while the app opens &gt; app.calendar.36: at 700×900 the weeks drawn while the answers are held are where the calendar puts them" time="7.665672247">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-content-browser.test.ts" timestamp="2027-01-02T09:25:16.071Z" tests="4" failures="0" errors="0" skipped="0" time="32.273697286">
+        <testcase classname="apps/web/test/day-content-browser.test.ts" name="schedule.day-scroll.12: a long title is cut on the plan&apos;s line, what was done and the holiday&apos;s name are whole, and the line is 20px" time="5.521346808">
+        </testcase>
+        <testcase classname="apps/web/test/day-content-browser.test.ts" name="schedule.day-scroll.14: the photo row is one height with 0, 2 and 10 pictures, late or unreadable, two are whole at 360 and 384, and a day ahead has none" time="19.867461483">
+        </testcase>
+        <testcase classname="apps/web/test/day-content-browser.test.ts" name="schedule.day-scroll.13: after a choice the row is scrolled sideways once to the new picture" time="2.613383865">
+        </testcase>
+        <testcase classname="apps/web/test/day-content-browser.test.ts" name="schedule.day-scroll.16: a long place stays on the time&apos;s one line, cut at its end" time="2.224083335">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-edge-drop-browser.test.ts" timestamp="2027-01-02T09:25:16.071Z" tests="7" failures="0" errors="0" skipped="0" time="68.329004943">
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.35: a row let go on the folded band opens it out, stands last in it, and the day is scrolled to it and marks it (plan_1)" time="9.754961726">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.35: the outline of the place comes and goes by growing, and the axis under it is moved a little at each frame, not by its whole height at one (plan_2)" time="8.909233173">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a row of 언젠가 let go on the band &gt; schedule.list-order.36: the row let go is lit with a fade that ends, and with a reduced motion it is lit at once without one (plan_5)" time="18.254986355">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a to-do in hand on the day&apos;s list (the hold of 날짜에 놓기) &gt; schedule.list-order.35: with a row of 언젠가 in hand the end of the list is a place to press, and click puts it there, scrolled to and marked (J-5)" time="8.167900673">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="a to-do in hand on the day&apos;s list (the hold of 날짜에 놓기) &gt; schedule.list-order.35: with a row of 언젠가 in hand the end of the list is a place to press, and Enter puts it there, scrolled to and marked (J-5)" time="6.87655423">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="the end of a day&apos;s list longer than the screen &gt; schedule.list-order.35: a row of 언젠가 carried over it has the outline of its place in sight (QA5 P2-2)" time="8.928088833">
+        </testcase>
+        <testcase classname="apps/web/test/day-edge-drop-browser.test.ts" name="the end of a day&apos;s list longer than the screen &gt; schedule.list-order.35: a row of 언젠가 in hand has the place to press in sight, and pressing it puts the row last (QA5 P2-2)" time="7.434971934">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-follow-browser.test.ts" timestamp="2027-01-02T09:25:16.073Z" tests="2" failures="0" errors="0" skipped="0" time="22.011274931">
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.31: what a read brings slides nothing &gt; schedule.list-order.31: at 384px the line that adds stands still from the first frame the day is seen, and when another day is opened by the week strip (another page, then the same page) or by a swipe of it" time="10.874716268">
+        </testcase>
+        <testcase classname="apps/web/test/day-follow-browser.test.ts" name="schedule.list-order.32: what the person does still slides &gt; schedule.list-order.32: at 384px a line written makes the line that adds slide down in about 200ms and a row moved down slides to its place; at 1440×1400 (the day does not scroll) a row of 언젠가 put at the end and taken back (되돌리기) gives the room back, the line that adds sliding up" time="9.091100586">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-midnight-browser.test.ts" timestamp="2027-01-02T09:25:16.073Z" tests="3" failures="0" errors="0" skipped="0" time="13.696831795">
+        <testcase classname="apps/web/test/day-midnight-browser.test.ts" name="at 23:50 the pill of now is not over the name of the next day" time="4.962364641">
+        </testcase>
+        <testcase classname="apps/web/test/day-midnight-browser.test.ts" name="at 23:59 the pill of now is not over the name of the next day" time="3.263415073">
+        </testcase>
+        <testcase classname="apps/web/test/day-midnight-browser.test.ts" name="at 00:05 the pill of now is not over the name of the next day" time="3.433991543">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-reload-browser.test.ts" timestamp="2027-01-02T09:25:16.074Z" tests="4" failures="0" errors="0" skipped="0" time="22.270471105">
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.22: the words left on a writing line are there when the page is drawn again &gt; app.pwa.22: the day drawn again as its writing line is left has the words that were on it" time="6.438301853">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.29: the words left on a writing line are on it from the first frame the line is drawn in &gt; app.pwa.29: (QA 2026.12.04-2 P3-5) the day drawn again has the words on its writing line in every frame the line is drawn in" time="4.374915055">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.23: a write the server took is drawn from the first frame of the page drawn again &gt; app.pwa.23: a plan the server took while its reads failed is in every frame of the day drawn again, its reads late" time="4.505427666">
+        </testcase>
+        <testcase classname="apps/web/test/day-reload-browser.test.ts" name="app.pwa.24: the words on a writing line are the words of that list &gt; app.pwa.24: another day pressed in the week strip has its own words on its line, and the day before has its own back" time="4.936296869">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-leaving-browser.test.ts" timestamp="2027-01-02T09:25:16.074Z" tests="5" failures="0" errors="0" skipped="0" time="81.583311153">
+        <testcase classname="apps/web/test/day-scroll-leaving-browser.test.ts" name="schedule.day-scroll.27: the face that leaves fades out where it was &gt; schedule.day-scroll.27: at 384x778 another day, the other view, and another day after it, from the top, the middle and the end of the list and from the hours" time="22.815789071">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-leaving-browser.test.ts" name="schedule.day-scroll.27: the face that leaves fades out where it was &gt; schedule.day-scroll.27: at 617x960 another day, the other view, and another day after it, from the top, the middle and the end of the list and from the hours" time="20.964309776">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-leaving-browser.test.ts" name="schedule.day-scroll.27: the face that leaves fades out where it was &gt; schedule.day-scroll.27: at 859x898 another day, the other view, and another day after it, from the top, the middle and the end of the list and from the hours" time="20.969861661">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-leaving-browser.test.ts" name="schedule.day-scroll.27: the face that leaves fades out where it was &gt; schedule.day-scroll.27: at 384x778 two days pressed one after the other, and the day that leaves pressed again" time="7.42891583">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-leaving-browser.test.ts" name="schedule.day-scroll.27: the face that leaves fades out where it was &gt; schedule.day-scroll.27: at 617x960 two days pressed one after the other, and the day that leaves pressed again" time="7.387827717">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-notice-browser.test.ts" timestamp="2027-01-02T09:25:16.075Z" tests="1" failures="0" errors="0" skipped="0" time="13.20215305">
+        <testcase classname="apps/web/test/day-scroll-notice-browser.test.ts" name="schedule.day-scroll.24: a photo that did not get on the day is said on its line, and nothing moves &gt; schedule.day-scroll.24: it fails and is tried again with the day scrolled where it was, and the evening question stands where it was" time="11.040562614">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-scroll-opens-browser.test.ts" timestamp="2027-01-02T09:25:16.076Z" tests="15" failures="0" errors="0" skipped="0" time="126.142460313">
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.05: every way that opens a day anew opens it at its own place &gt; schedule.day-scroll.05: the list opens at the day&apos;s top: the app, a day of the week, `‹ ›`, `오늘`, a day of the calendar" time="11.193827188">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.05: every way that opens a day anew opens it at its own place &gt; schedule.day-scroll.05: the hours open an hour before now on today, an hour before the first plan on another day, at the top on a day with none at a time, by the week&apos;s days, `다음 날 보기` and `오늘`; under the head when it was seen" time="8.136907721">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.05: every way that opens a day anew opens it at its own place &gt; schedule.day-scroll.05: the app opened again (a reload) is an opening, not a coming back" time="5.959354102">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.06: a day that is come back to stands as it was left &gt; schedule.day-scroll.06: the list is where it was once a plan or the look back is closed, and when another tab was looked at" time="8.712515126">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.06: a day that is come back to stands as it was left &gt; schedule.day-scroll.06: the timetable is where it was once a plan or the look back is closed, and when another tab was looked at" time="8.068865183">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.06: a day that is come back to stands as it was left &gt; schedule.day-scroll.06: a day that ends sooner than its head was held keeps the room under it" time="7.77793094">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.06: a day that is come back to stands as it was left &gt; schedule.day-scroll.06: the band folded by a press, and opened from its line, is folded or open as it was left" time="6.901179697">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.07: a day scrolled before and opened anew keeps nothing of where it was &gt; schedule.day-scroll.07: the list of today, scrolled, left for tomorrow by the week&apos;s days and opened by them again, is at its own place" time="6.378612083">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.07: a day scrolled before and opened anew keeps nothing of where it was &gt; schedule.day-scroll.07: the timetable of today, scrolled, left for tomorrow by the week&apos;s days and opened by them again, is at its own place" time="6.252160363">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.31: a day pressed in the week&apos;s days that scroll with the hours keeps the focus on the day that is open &gt; schedule.day-scroll.31: by a key, the focus is on the day pressed once it is in its place; by the mouse it draws no ring" time="7.785873065">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.29: a day come back to before the one pressed after it is read &gt; schedule.day-scroll.29: the timetable of today, left for a day that is still read and opened again, opens on its hour and not at the top" time="4.04666192">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.25: the lit `하루` pressed again &gt; schedule.day-scroll.25: pressed where today stands at its top already, folded, a plan opened and closed and another tab looked at come back to the same place" time="7.801866189">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.25: the lit `하루` pressed again &gt; schedule.day-scroll.25: today at the address of its date, scrolled, goes to its top and stays there" time="9.262590793">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.25: the lit `하루` pressed again &gt; schedule.day-scroll.25: from another day it opens today anew in the list, and today goes back to its top" time="8.138090936">
+        </testcase>
+        <testcase classname="apps/web/test/day-scroll-opens-browser.test.ts" name="schedule.day-scroll.25: the lit `하루` pressed again &gt; schedule.day-scroll.25: from another day it opens today anew in the timetable, and today goes back to its top" time="7.996351101">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/day-view-browser.test.ts" timestamp="2027-01-02T09:25:16.078Z" tests="2" failures="0" errors="0" skipped="0" time="10.137271137">
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다 &gt; schedule.day-list.08: 보기를 바꿀 때 머리와 주간 띠와 날짜 줄은 한 픽셀도 밀리지 않고 본문만 바뀌며 고른 표시는 옆 칸으로 미끄러진다" time="5.220040454">
+        </testcase>
+        <testcase classname="apps/web/test/day-view-browser.test.ts" name="schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다 &gt; schedule.day-list.10: 384px 화면에서도 날짜 줄의 해낸 수는 미룸과 보너스 스티커까지 잘리지 않고 보기 고르기는 날씨 줄의 오른쪽 끝에 화면 안으로 선다" time="2.860107079">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/emotion-name-browser.test.ts" timestamp="2027-01-02T09:25:16.078Z" tests="2" failures="0" errors="0" skipped="0" time="15.884069418">
+        <testcase classname="apps/web/test/emotion-name-browser.test.ts" name="record.emotions.43: at 384px the long name wraps at its word boundary and the row stays level" time="7.851382394">
+        </testcase>
+        <testcase classname="apps/web/test/emotion-name-browser.test.ts" name="record.emotions.43: at 411px the long name wraps at its word boundary and the row stays level" time="6.026502843">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/empty-start-browser.test.ts" timestamp="2027-01-02T09:25:16.079Z" tests="2" failures="0" errors="0" skipped="0" time="7.54433307">
+        <testcase classname="apps/web/test/empty-start-browser.test.ts" name="app.empty.01: the card of the album of an account that has begun nothing &gt; app.empty.01: the card is whole in its place, 24px under the top of it and 24px over its foot" time="3.559929513">
+        </testcase>
+        <testcase classname="apps/web/test/empty-start-browser.test.ts" name="app.empty.02: the card of the growth tab of an account that has begun nothing &gt; app.empty.02: the card stands at the top of its place, where a month&apos;s first card does, with 24px under it" time="2.014734158">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-browser.test.ts" timestamp="2027-01-02T09:25:16.079Z" tests="13" failures="0" errors="0" skipped="0" time="85.571090094">
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.10: the third row carried by its handle to the top stays first when the app is opened again" time="11.502868159">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the day&apos;s list &gt; schedule.list-order.11: Tab reaches the first row&apos;s 아래로 and Enter moves it one down, the focus staying on it" time="2.648672053">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100: the days that are coming &gt; schedule.list-order.12: a red day has no handle and no buttons in the sheet; the events and plans have both" time="2.646021634">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.13: at 1280px a row of 언젠가 let go on the second row only moves it, carried out it widens nothing that scrolls, and let go on an hour is put at that hour" time="9.689532648">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.14: a row let go where nothing is goes back and nothing changes" time="7.172690339">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="D100 F6: one handle, the order or the day &gt; schedule.list-order.15: at 384px a row of 언젠가 has its handle, and carried it changes the order" time="6.550813411">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.22: at 1440px a row of 언젠가 over the day&apos;s list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither &gt; schedule.list-order.22: at 1440px a row of 언젠가 over the day&apos;s list outlines its place at the end, over a day of the month outlines that day, and the carried card covers neither" time="11.130152369">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.23: at 1440px a row of 언젠가 let go on the day&apos;s list is its last, scrolled to and marked, and the toast is not over it &gt; schedule.list-order.23: at 1440px a row of 언젠가 let go on the day&apos;s list is its last, scrolled to and marked, and the toast is not over it" time="5.826676042">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go &gt; schedule.list-order.24: a row of 언젠가 taken by its handle with the mouse selects no text of the page, carried over the day or let go" time="4.210384709">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.25: the folded line over the hours names the open plans in the day&apos;s order &gt; schedule.list-order.25: the folded line over the hours names the open plans in the day&apos;s order" time="3.060704765">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.26: at 390px with the evening question floating, the day&apos;s last row and its writing line are scrolled clear of it &gt; schedule.list-order.26: at 390px with the evening question floating, the day&apos;s last row and its writing line are scrolled clear of it" time="7.626451429">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.27: the small month of the place column has no month&apos;s name alone at its foot &gt; schedule.list-order.27: the small month of the place column has no month&apos;s name alone at its foot" time="3.449076039">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-browser.test.ts" name="schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it &gt; schedule.list-order.41: on a day longer than the screen with the evening question floating, the place at the end of the list is not under it" time="8.115987771">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/list-order-qa-browser.test.ts" timestamp="2027-01-02T09:25:16.081Z" tests="2" failures="0" errors="0" skipped="0" time="56.660222495">
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.28: a row carried to the edge of a long day &gt; schedule.list-order.28: at 384px a day of 34 rows follows a finger held still at its foot, and the row is let go where it was seen, its last, in sight; held still at its head, it is let go first, in sight" time="31.415609663">
+        </testcase>
+        <testcase classname="apps/web/test/list-order-qa-browser.test.ts" name="schedule.list-order.30: a row held still while its list scrolls &gt; schedule.list-order.30: at 384px a row held still while the day is scrolled under it (another finger, a wheel) takes the place it is over, and is let go there; in the 할 일 tab, held still at the foot of the screen while the page scrolls, it is let go where it was seen" time="23.031640455">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/month-head-browser.test.ts" timestamp="2027-01-02T09:25:16.081Z" tests="8" failures="0" errors="0" skipped="0" time="18.203642887">
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /calendar for 2028-01 names the month at the display size, the year small and quiet, on one line" time="3.592129755">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /calendar for 2028-01 names the month at the display size, the year small and quiet, on one line" time="1.756201708">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /growth for 2028-01 names the month at the display size, the year small and quiet, on one line" time="1.693602358">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /growth for 2028-01 names the month at the display size, the year small and quiet, on one line" time="1.343294694">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 360px the head of /album for 2028-01 names the month at the display size, the year small and quiet, on one line" time="1.394276534">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="app.calendar.42: a month of another year is named as large as this year&apos;s, its year small beside it &gt; app.calendar.42: at 390px the head of /album for 2028-01 names the month at the display size, the year small and quiet, on one line" time="1.455159585">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="this month&apos;s head holds no place for `오늘`, and its name is whole beside a status &gt; at 360px with no connection, the name, the status, `다가오는 날` and the steps stand where they stand without `오늘`" time="2.452377755">
+        </testcase>
+        <testcase classname="apps/web/test/month-head-browser.test.ts" name="this month&apos;s head holds no place for `오늘`, and its name is whole beside a status &gt; at 384px with no connection, the name, the status, `다가오는 날` and the steps stand where they stand without `오늘`" time="2.483544541">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/motion-pill-browser.test.ts" timestamp="2027-01-02T09:25:16.082Z" tests="7" failures="0" errors="0" skipped="0" time="7.850380563">
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.01: the pill of the bar glides to the pressed tab in 200ms and nothing else moves &gt; app.motion.01: the pill&apos;s left goes from the day to the growth tab through the places between, and the names and the bar stay" time="1.226685086">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.02: a tab pressed while the pill is on its way takes it on from where it is &gt; app.motion.02: the pill does not go back to where it began, and there is one" time="0.447004032">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: 성장 then 사진첩 80ms later: one pill at every frame, it ends on 사진첩, and the names and the bar stay" time="0.69988004">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.design.71: a tab pressed again on the pill&apos;s way leaves one pill, and with reduced motion the pill stands at once &gt; app.design.71: with reduced motion the pill is on 성장 at the first frame after the press, passing no place between" time="0.499533145">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.03: the pill of the side navigation glides down and up the same way &gt; app.motion.03: the pill&apos;s top goes from the day to the growth tab through the places between, and its left stays" time="1.1831567">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: it stands at the lit tab from the first frame, and at the form that replaces the other" time="0.932292539">
+        </testcase>
+        <testcase classname="apps/web/test/motion-pill-browser.test.ts" name="app.motion.04: the pill does not glide when it is drawn, when the navigation changes form or when the gear comes and goes &gt; app.motion.04: the gear takes the pill away without a move, and gives it back at the lit tab" time="0.849889777">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/notice-in-view-browser.test.ts" timestamp="2027-01-02T09:25:16.083Z" tests="7" failures="0" errors="0" skipped="0" time="29.354956149">
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: false)" time="5.542063271">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: true)" time="3.115068402">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: on a short list, where the reason is seen as it comes, the page does not move" time="3.183377384">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: asked about another row while the answer is awaited, the page stays where that row is" time="3.583228002">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: the question about another row is left after the reason has opened above it, and the row stays where it is" time="4.032964836">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar" time="4.016005474">
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.10: the line about the other device&apos;s notifications is brought into view too" time="3.899823074">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/photo-strip-browser.test.ts" timestamp="2027-01-02T09:25:16.084Z" tests="9" failures="0" errors="0" skipped="0" time="60.90183594">
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.04 record.photo-status.05: the day&apos;s rows stand still at 384px with 16px text" time="8.567407508">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.04 record.photo-status.05: the look back&apos;s diary stands still at 384px with 16px text" time="8.313776415">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.22 record.photo-status.30 record.photo-status.46: the album&apos;s cards and the record lines stand still at 384px with 16px text" time="6.284107596">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.04 record.photo-status.05: the day&apos;s rows stand still at 360px with 24px text" time="5.786952308">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.04 record.photo-status.05: the look back&apos;s diary stands still at 360px with 24px text" time="8.182363832">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="record.photo-status.04 record.photo-status.05: what the cell says moves nothing and is never cut &gt; record.photo-status.22 record.photo-status.30 record.photo-status.46: the album&apos;s cards and the record lines stand still at 360px with 24px text" time="6.446081178">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="D150: the album entered while a photo goes up has the day&apos;s card on its first frame, and no card moves or grows as it goes up" time="6.86669161">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.photo.03: a photo picked while another window makes photos smaller tells its failure where it was picked" time="4.750427493">
+        </testcase>
+        <testcase classname="apps/web/test/photo-strip-browser.test.ts" name="app.motion: a decoded thumbnail fades in without moving its photo tile" time="3.689988705">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/qa-login-browser.test.ts" timestamp="2027-01-02T09:25:16.086Z" tests="4" failures="0" errors="0" skipped="0" time="5.942287089">
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, 404 QA_PERSONA_NOT_FOUND fits without moving controls" time="0.533307771">
+        </testcase>
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, 409 QA_PERSONA_NOT_READY fits without moving controls" time="0.469509293">
+        </testcase>
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, 404 QA_PERSONA_NOT_SELECTED fits without moving controls" time="0.479033628">
+        </testcase>
+        <testcase classname="apps/web/test/qa-login-browser.test.ts" name="account.qa-run.04 — on a narrow screen, 409 QA_PERSONA_FAILED fits without moving controls" time="0.499724451">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/repeat-row-browser.test.ts" timestamp="2027-01-02T09:25:16.086Z" tests="1" failures="0" errors="0" skipped="0" time="6.821055399">
+        <testcase classname="apps/web/test/repeat-row-browser.test.ts" name="app.day.24: the line that says why the repeat row waits takes its room and gives it back through the heights between" time="4.822826292">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/review-close-browser.test.ts" timestamp="2027-01-02T09:25:16.086Z" tests="14" failures="0" errors="0" skipped="0" time="52.196469022">
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; the card&apos;s 닫기" time="4.932481018">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; ×" time="3.04953341">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; Esc" time="2.615751083">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; ← at the first step" time="2.666079832">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; the phone&apos;s back at the first step" time="2.734590275">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; opened by its address, with no screen behind it" time="3.850688364">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; with reduced motion, in the short fade" time="3.287522501">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the look back closes in one page transition &gt; opened again and closed before the move that opened it has ended" time="3.412972407">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="the pen on the face of the card opens the emotion, as the face does" time="2.228222635">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="app.review.23: a close ends at the screen the look back was opened from &gt; app.review.23: Esc pressed twice" time="3.90128996">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="app.review.23: a close ends at the screen the look back was opened from &gt; app.review.23: × pressed twice before the history moves" time="3.743802868">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="app.review.23: a close ends at the screen the look back was opened from &gt; app.review.23: the phone&apos;s back lands before the step of ×" time="3.869778238">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="app.review.23: a close ends at the screen the look back was opened from &gt; app.review.23: the phone&apos;s back lands after the step of ×, before the day is drawn" time="3.749049133">
+        </testcase>
+        <testcase classname="apps/web/test/review-close-browser.test.ts" name="app.review.23: a close ends at the screen the look back was opened from &gt; app.review.23: a layer closed with Esc and the look back closed before the layer&apos;s entry is gone" time="6.090976187">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/routine-strip-browser.test.ts" timestamp="2027-01-02T09:25:16.088Z" tests="2" failures="0" errors="0" skipped="0" time="12.320911596">
+        <testcase classname="apps/web/test/routine-strip-browser.test.ts" name="the routine line over the day &gt; 루틴 쉬기 comes after the last circle and the circles are all in view at 390 (C-4)" time="5.892450391">
+        </testcase>
+        <testcase classname="apps/web/test/routine-strip-browser.test.ts" name="the routine line over the day &gt; 루틴 쉬기 comes after the last circle and the circles are all in view at 1440 (C-4)" time="6.426820833">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/scroll-return-browser.test.ts" timestamp="2027-01-02T09:25:16.089Z" tests="7" failures="0" errors="0" skipped="0" time="31.456018814">
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; 날짜에 놓기 opened (place) and left by the arrow at 384 px" time="6.379802444">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; 날짜에 놓기 opened (place) and left by the browser&apos;s back at 384 px" time="4.199540646">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; a to-do opened (title) and left by the arrow at 384 px" time="3.663900653">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; a to-do opened (title) and left by the browser&apos;s back at 384 px" time="3.333006468">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; a routine opened (routine) and left by the arrow at 384 px" time="3.649999947">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; 날짜에 놓기 opened (place) and left by the arrow at 700 px" time="3.751270801">
+        </testcase>
+        <testcase classname="apps/web/test/scroll-return-browser.test.ts" name="the list of the 할 일 tab stands where it was left &gt; a to-do put on a day while the list was away: what is under the shorter list is in its place from the first frame" time="4.466067028">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/upcoming-sheet-browser.test.ts" timestamp="2027-01-02T09:25:16.090Z" tests="2" failures="0" errors="0" skipped="0" time="9.810759061">
+        <testcase classname="apps/web/test/upcoming-sheet-browser.test.ts" name="the days that are coming: the card and its sheet (C-7) &gt; a line of the sheet is the line of the card (the same elements, words and face), and the sheet has no rail and rings (C-7)" time="5.052744044">
+        </testcase>
+        <testcase classname="apps/web/test/upcoming-sheet-browser.test.ts" name="the days that are coming: the card and its sheet (C-7) &gt; the sheet the calendar&apos;s head opens has the same lines: each an item with its D-n pill at the end, no rail and rings (C-7)" time="2.811728434">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-browser.test.ts" timestamp="2027-01-02T09:25:16.090Z" tests="1" failures="0" errors="0" skipped="0" time="2.942234967">
+        <testcase classname="apps/web/test/windows-browser.test.ts" name="app.offline.26: windows of one device in a real browser &gt; app.offline.26: with a tab of the old build holding the old database, every window opens the store in time and writes to it, one window sends, and no write is lost" time="2.335609653">
+        </testcase>
+    </testsuite>
+    <testsuite name="apps/web/test/windows-three-browser.test.ts" timestamp="2027-01-02T09:25:16.090Z" tests="8" failures="0" errors="0" skipped="0" time="21.304044329">
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.27: a window of the device that does not answer &gt; app.offline.27: a window the browser froze holds nothing of the store, so another window changing the store goes through and the writes of the others are kept" time="1.307429207">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.28: a window behind another tab &gt; app.offline.28: a window that is behind another tab reads nothing when the others write, and draws what they wrote when it is in front again" time="1.126900723">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.29: the window that sends and cannot read the store &gt; app.offline.29: the window that sends and cannot read the store lets go of the lock, and the writes go when the other window answers" time="6.113558032">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.30: a window of another build &gt; app.offline.30: a window of another build asking for a new version, or finding the shape short, does not stop the windows that answer" time="1.085147906">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: it ends, and nothing of the person is left to read on the device, whether the other window ignores the store being deleted or the browser froze it" time="5.071437784">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.11: signing out while another window of the device does not answer &gt; app.logout.11: a window the browser froze does not hold the deletion: the store is gone when the sign-out ends, and the window, woken, does not make it again" time="1.098720818">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.logout.12: another window of the device is told &gt; app.logout.12: the other windows that answer are told the store is gone: a write there says the person is not here, it is not told as a full device" time="1.079663952">
+        </testcase>
+        <testcase classname="apps/web/test/windows-three-browser.test.ts" name="app.offline.31: three windows write at the same time &gt; app.offline.31: with an old tab holding the old database, the two tabs and the window write at once, one of them sends, and the server has every write once" time="4.418081937">
+        </testcase>
+    </testsuite>
+</testsuites>

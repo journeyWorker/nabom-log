@@ -29,6 +29,7 @@ export { Spinner } from "./spinner.tsx";
 export { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
 
 /* the product's own: what shadcn has no name for, or what composes it for the places that repeat */
+export { AccessRow } from "./access-row.tsx";
 export { AddLine } from "./add-line.tsx";
 export { BottomSheet, DrawerTitle } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
@@ -54,6 +55,7 @@ export {
 } from "./status-slot.tsx";
 export { PageFoot, PageShell, usePageBack } from "./page-shell.tsx";
 export { useLeaveAsk } from "./leave-ask.tsx";
+export { useEnding } from "./use-ending.ts";
 export { PickRow } from "./pick-row.tsx";
 export { Tile, Tiles, TitleTile } from "./tile.tsx";
 export { Pressable } from "./button.tsx";

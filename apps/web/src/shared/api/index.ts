@@ -3,6 +3,7 @@ export { heardHead, onHeadHeard } from "./journal-head.ts";
 export { readTogether } from "./together.ts";
 export { download, photoForm, uploadJson } from "./files.ts";
 export * from "./errors.ts";
+export { reasonOf } from "./reason.ts";
 export { gateRequests, onSessionEnd, onUnsupported } from "./session-end.ts";
 export type { ListInput, Page, ReadOperation, WriteOperation } from "./operation.ts";
 export { MONTH_FRESH, MONTH_GC } from "./read-times.ts";

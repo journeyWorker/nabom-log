@@ -1,13 +1,8 @@
-import { Effect } from "effect";
 import { Fade } from "~/shared/ui/motion/index.ts";
 import { useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router";
 import { useLineDraft } from "~/shared/outbox/index.ts";
-import { useState } from "react";
-import type { AccessToken } from "~/shared/api/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { useRememberOpener, useRestoreOpener } from "~/shared/lib/opener-focus.ts";
-import { useSingleFlight } from "~/shared/lib/use-single-flight.ts";
-import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   AddLine,
   Alert,
@@ -16,6 +11,7 @@ import {
   ReadError,
   AppBar,
   Skeleton,
+  useEnding,
 } from "~/shared/ui/index.ts";
 import { useOnline } from "~/widgets/app-shell/index.ts";
 import { TokenFailure, useTokens } from "../model/use-tokens.ts";
@@ -44,49 +40,15 @@ export function TokensPage() {
   const navigate = useNavigate();
   const remember = useRememberOpener();
   useRestoreOpener();
-  const [revoking, setRevoking] = useState<AccessToken | undefined>(undefined);
-  const [revokeError, setRevokeError] = useState<string | undefined>(undefined);
-  /* the keys whose `폐기` has gone to the server and is not answered yet */
-  const [revokingIds, setRevokingIds] = useState<ReadonlySet<string>>(new Set());
-  const once = useSingleFlight();
+  const ending = useEnding(revoke, (cause) =>
+    cause instanceof TokenFailure ? cause.say() : m.tokens_error_revoke(),
+  );
 
   /* the server lists the oldest first: the newest is on top, and a key made now is where the eye already is */
   const newestFirst = tokens?.toReversed().sort((a, b) => b.createdOn.localeCompare(a.createdOn));
   const live = newestFirst?.filter((token) => token.state !== "expired") ?? [];
   const expired = newestFirst?.filter((token) => token.state === "expired") ?? [];
   const full = live.length >= LIMIT;
-
-  const confirmRevoke = (token: AccessToken): void => {
-    setRevoking(undefined);
-    setRevokeError(undefined);
-    // held in the handler too: a second press can come before the first is drawn as waiting
-    void once(`revoke:${token.id}`, () =>
-      runBrowser(
-        Effect.gen(function* () {
-          setRevokingIds((was) => new Set(was).add(token.id));
-          yield* tryPromise(() => revoke(token.id)).pipe(
-            // failure-policy: a refused revoke is told on the screen in words (`revokeError`), nothing is lost
-            Effect.catchTag("BrowserOperationError", ({ cause }) =>
-              Effect.sync(() => {
-                setRevokeError(
-                  cause instanceof TokenFailure ? cause.say() : m.tokens_error_revoke(),
-                );
-              }),
-            ),
-            Effect.ensuring(
-              Effect.sync(() => {
-                setRevokingIds((was) => {
-                  const next = new Set(was);
-                  next.delete(token.id);
-                  return next;
-                });
-              }),
-            ),
-          );
-        }),
-      ),
-    );
-  };
 
   return (
     <main className="w-full pb-6">
@@ -108,9 +70,9 @@ export function TokensPage() {
             />
           </div>
         </Fade>
-        <Fade face={revokeError !== undefined && "error"} fit className="-mb-4">
+        <Fade face={ending.error !== undefined && "error"} fit className="-mb-4">
           <div className="pb-4">
-            <Alert tone="error" title={revokeError} />
+            <Alert tone="error" title={ending.error} />
           </div>
         </Fade>
         <Fade
@@ -133,8 +95,8 @@ export function TokensPage() {
                       key={token.id}
                       token={token}
                       online={online}
-                      revoking={revokingIds.has(token.id)}
-                      onRevoke={() => setRevoking(token)}
+                      revoking={ending.isWaiting(token)}
+                      onRevoke={() => ending.ask(token)}
                     />
                   ))}
                 </MotionRows>
@@ -167,8 +129,8 @@ export function TokensPage() {
                         key={token.id}
                         token={token}
                         online={online}
-                        revoking={revokingIds.has(token.id)}
-                        onRevoke={() => setRevoking(token)}
+                        revoking={ending.isWaiting(token)}
+                        onRevoke={() => ending.ask(token)}
                       />
                     ))}
                   </MotionRows>
@@ -179,16 +141,11 @@ export function TokensPage() {
         </Fade>
       </div>
       <ConfirmDialog
-        open={revoking !== undefined}
-        onOpenChange={(open) => !open && setRevoking(undefined)}
-        title={m.tokens_revoke_title({ name: revoking?.name ?? "" })}
+        open={ending.open}
+        onOpenChange={(open) => !open && ending.leave()}
+        title={m.tokens_revoke_title({ name: ending.asked?.name ?? "" })}
         detail={m.tokens_revoke_detail()}
-        actions={[
-          {
-            label: m.tokens_revoke(),
-            onClick: () => revoking !== undefined && confirmRevoke(revoking),
-          },
-        ]}
+        actions={[{ label: m.tokens_revoke(), onClick: ending.confirm }]}
         cancelLabel={m.common_cancel()}
       />
     </main>

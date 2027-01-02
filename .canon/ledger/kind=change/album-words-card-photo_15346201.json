@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2027-01-02T01:34:50.314004Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "album-words-card-photo",
+  "digest": "sha256:478f2454dc5f9df61ff81d233d3cbb20685108849d5170985d6d7df345f31cb8",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "record"
+  ],
+  "summary": "사진첩의 글만 있는 카드에서 고른 사진이 그 자리에서 보인다",
+  "title": "album-words-card-photo"
+}

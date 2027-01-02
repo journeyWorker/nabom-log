@@ -8,6 +8,7 @@ export * from "./ports/app.ts";
 export * from "./ports/authenticator.ts";
 export * from "./ports/token-store.ts";
 export * from "./account/access.ts";
+export { bearerOf } from "./account/tokens.ts";
 export * from "./ports/build-info.ts";
 export * from "./ports/commit-key.ts";
 export * from "./ports/data.ts";

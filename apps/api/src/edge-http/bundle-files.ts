@@ -22,6 +22,7 @@ const decodeExportId = Schema.decodeUnknownResult(ExportId);
  * anything else is `INTERNAL`.
  */
 const enveloped = <E, R>(
+  request: HttpServerRequest.HttpServerRequest,
   program: (requestId: string) => Effect.Effect<HttpServerResponse.HttpServerResponse, E, R>,
 ) =>
   Effect.gen(function* () {
@@ -34,7 +35,7 @@ const enveloped = <E, R>(
           ? failureParts(failure)
           : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
         return logFailure("bundle route failed", cause).pipe(
-          Effect.as(failureResponse(parts, requestId, false)),
+          Effect.as(failureResponse(parts, request, requestId, false)),
         );
       }),
     );
@@ -45,7 +46,7 @@ const enveloped = <E, R>(
  * person's records changes. The body is the file as it is: the server reads it once.
  */
 const preview = (request: HttpServerRequest.HttpServerRequest) =>
-  enveloped((requestId) =>
+  enveloped(request, (requestId) =>
     Effect.gen(function* () {
       yield* checkClient(request);
       // a preview makes a job and keeps the file: a token that only reads does neither
@@ -79,7 +80,7 @@ const preview = (request: HttpServerRequest.HttpServerRequest) =>
 const download =
   (file: "bundle" | "calendar" | "someday", name: string, type: string) =>
   (request: HttpServerRequest.HttpServerRequest) =>
-    enveloped(() =>
+    enveloped(request, () =>
       Effect.gen(function* () {
         const who = yield* admit(
           { effect: "read", audience: ["member"] },

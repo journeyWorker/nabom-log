@@ -9,6 +9,16 @@ import { addDays, todayOf } from "~/shared/lib/dates.ts";
 import { storeNameOf } from "~/shared/outbox/db.ts";
 import { openDayLab, untilTrue, type DayLab } from "./support/day-lab.ts";
 import type { Tab } from "./support/browser.ts";
+import {
+  atRest,
+  BACK_ONLINE,
+  boxes,
+  HOLD_UPLOADS,
+  pickGood,
+  pickUnreadable,
+  serverDoes,
+  untilSays,
+} from "./support/picked-photos.ts";
 import { clockShim } from "./support/test-clock.ts";
 
 let lab: DayLab;
@@ -31,25 +41,6 @@ const LARGE =
 
 const baseText = (tab: Tab) =>
   tab.evaluate<string>("getComputedStyle(document.documentElement).fontSize");
-
-/** What a file chooser gets when a person picks a file the browser cannot open (bytes that are no picture). */
-const pickUnreadable = (selector: string) =>
-  `(() => { const input = document.querySelector(${JSON.stringify(selector)}); const picked = new DataTransfer(); picked.items.add(new File([new Uint8Array(3000).map((_, at) => at % 251)], "a.heic", { type: "image/heic" })); input.files = picked.files; input.dispatchEvent(new Event("change", { bubbles: true })); })()`;
-
-/** A file chooser's answer with one good picture. */
-const pickGood = (selector: string) => `(async () => {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 192;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#469855";
-  ctx.fillRect(0, 0, 192, 192);
-  const bytes = await (await fetch(canvas.toDataURL("image/jpeg"))).blob();
-  const picked = new DataTransfer();
-  picked.items.add(new File([bytes], "photo.jpg", { type: "image/jpeg" }));
-  const input = document.querySelector(${JSON.stringify(selector)});
-  input.files = picked.files;
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-})()`;
 
 /** Holds the reducer of the person's photos, as a long pick in another window does, until `release`. */
 const HOLD = `(() => { const { promise: held, resolve } = Promise.withResolvers(); navigator.locks.request(${JSON.stringify(REDUCER)}, () => { resolve(); const { promise: done, resolve: letGo } = Promise.withResolvers(); window.nabomReducerDone = letGo; return done; }); return held; })()`;
@@ -173,45 +164,12 @@ const untilStored = (table: string) => `(async () => {
   }
 })()`;
 
-/** Holds the files being sent until `nabomSend()`: a photo stays `올리는 중` meanwhile. */
-const HOLD_UPLOADS = `(() => { const send = XMLHttpRequest.prototype.send; const { promise, resolve } = Promise.withResolvers(); XMLHttpRequest.prototype.send = function (body) { promise.then(() => send.call(this, body)); }; window.nabomSend = () => { XMLHttpRequest.prototype.send = send; resolve(); }; })()`;
-/** What the mock server does from here on (`mocks/scenario.ts`). */
-const serverDoes = (scenario: "default" | "offline" | "reject") =>
-  `localStorage.setItem("nabom.mock.scenario", "${scenario}")`;
-const BACK_ONLINE = 'window.dispatchEvent(new Event("online"))';
 const goTo = (path: string) => `history.pushState(null, "", "${path}")`;
 
 const CARDS = "[data-slot=moment-card]";
 const CARD = `${CARDS}:has([data-slot=memories-stack])`;
 const CARD_PICKER = `${CARD} input[type=file][multiple]`;
 const LINES = "[data-line]";
-
-/** Where each of `selector` begins on the page, and how tall it is. */
-const boxes = (tab: Tab, selector: string) =>
-  tab.evaluate<ReadonlyArray<readonly [number, number]>>(
-    `[...document.querySelectorAll(${JSON.stringify(selector)})].map((each) => { const box = each.getBoundingClientRect(); return [box.top + scrollY, box.height]; })`,
-  );
-
-/** Where each of `selector` stands once none of them has moved for ten frames. */
-const atRest = async (tab: Tab, selector: string) => {
-  await tab.evaluate(`(async () => {
-    let last;
-    for (let same = 0; same < 10; ) {
-      await new Promise(requestAnimationFrame);
-      const now = JSON.stringify([...document.querySelectorAll(${JSON.stringify(selector)})].map((each) => each.getBoundingClientRect()));
-      same = now === last ? same + 1 : 0;
-      last = now;
-    }
-  })()`);
-  return boxes(tab, selector);
-};
-
-/** Resolves once what `found` (a JavaScript expression) holds says `words` and its fades are over. */
-const untilSays = (tab: Tab, found: string, words: string) =>
-  untilTrue(
-    tab,
-    `${found}.textContent.includes(${JSON.stringify(words)}) && ${found}.querySelectorAll('[data-fade-leaving]').length === 0`,
-  );
 
 /**
  * The states of one day's photos on its card of the album, then on the lines of `반영하지 못한 기록`: no card and no line

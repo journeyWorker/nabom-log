@@ -690,3 +690,15 @@ Feature: record photo-status
     When 윗줄의 `사진 추가`로 그날의 사진을 고르거나 다른 창에서 그날에 사진을 더한다
     Then 그 카드에 더미가 생기지 않고 모든 카드의 높이와 y가 그대로다
     And 사진첩에 다시 들어오면 그 카드에 사진이 있다
+
+  # canon: {"schema":1,"at":"2027-01-02T01:51:30Z","actor":{"agent_id":"Album218","role":"implementer"}}
+  @subject:record
+  @lane:behavior
+  @case:failure
+  @flow:album-words-card-photo.F3
+  @record.photo-status.60
+  Scenario: 고른 사진이 거절되거나 못 읽는 파일이어도 스크롤과 둘레 카드가 다시 움직이지 않는다
+    Given 글만 있는 카드에서 사진을 골라 자리가 다 났고 화면은 그 카드가 다 보이는 데에 서 있다
+    When 서버가 그 사진을 거절하거나 기기가 그 파일을 읽지 못한다
+    Then 상태 칸이 못 올렸다고 말하고 스크롤 자리가 1px도 바뀌지 않는다
+    And 그 카드와 둘레 카드의 높이와 y가 자리를 다 냈을 때 그대로다

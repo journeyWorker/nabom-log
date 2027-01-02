@@ -1,0 +1,50 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T06:38:57.773683Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "cddbcf6a4f0210b10e90bb2921496e5b02ae1786",
+  "digest": "sha256:2bb1cadfbcf58f745685854acf8fffd3cead4fe97261e5f7a2243e4dc819c5f8",
+  "kind": "review",
+  "pin": "c2dfceae31a7ce47a82fa206bc21bb175935da06",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:account.logins-screen.06: a connection that goes and comes while /settings/logins is looked at moves no row",
+          "junit:account.logins-screen.06: a connection that goes and comes while /settings/tokens is looked at moves no row",
+          "junit:account.logins-screen.06: with no connection the line a key is written on stays and takes nothing",
+          "junit:logging another one out > account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      },
+      {
+        "checks": [
+          "junit:account.logins-screen.06: a connection that goes and comes while /settings/logins is looked at moves no row",
+          "junit:account.logins-screen.06: a connection that goes and comes while /settings/tokens is looked at moves no row",
+          "junit:account.logins-screen.06: with no connection the line a key is written on stays and takes nothing",
+          "junit:logging another one out > account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "7b7c9cee5aa635349276cc168d2b6d5569754cc0a1616f4824a811c65130ee95",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/end-other-login/brief.md"
+  },
+  "review_id": "01MBAHYWQFYM084QJCZN2KXNTP",
+  "reviewer": "CanonReview145",
+  "scenario_id": "account.logins-screen.06",
+  "schema": 3,
+  "worktree_dirty": false
+}

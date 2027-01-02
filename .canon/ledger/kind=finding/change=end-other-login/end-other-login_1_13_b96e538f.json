@@ -1,0 +1,40 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:38:59.163300Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "6ebf8194e2d7d5f0beac608c7497ffb3e6697205",
+  "digest": "sha256:c63de95bbca318c6dd3e07886ea121ba884deeccdc21db7b84840a2ae7a8bb04",
+  "disposition": "fixed",
+  "file_ref": "apps/web/test/kept-device-dom.test.tsx account.logins-screen.15; apps/web/src/features/weather/model/use-kept-device.ts keepDevice",
+  "first_fixed": {
+    "at": "2027-01-02T06:38:59.163300Z",
+    "by": {
+      "agent_id": "CanonReview145",
+      "role": "reviewer",
+      "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+    }
+  },
+  "introduced_by": "fd9ff097678a437d9ba8479fd34c7449eeb61b82",
+  "kind": "finding",
+  "resolution_code_tree": "cddbcf6a4f0210b10e90bb2921496e5b02ae1786",
+  "resolution_sha": "516a1467f578dd4b880c803f7a57198aa53cf49a",
+  "resolution_worktree_dirty": false,
+  "reviewed_sha": "a242dac3afd54d807c08b68b02e4fd3b7ac8f918",
+  "reviewer": "CanonReview145",
+  "round": 1,
+  "scenario_ids": [
+    "account.logins-screen.15"
+  ],
+  "schema": 3,
+  "seq": 13,
+  "severity": "should_fix",
+  "stage": "code",
+  "summary": "P2 시험(Given). Given은 알림을 켠 사람의 기록이 `지금 사람이거나 없다`인데 .15의 시험은 기록이 없는 때만 본다. use-kept-device.ts의 조건을 `notifyOwner !== undefined`면 그만두게 바꿔도 kept-device-dom.test.tsx가 모두 통과한다(샌드박스에서 확인). 이 기기에서 알림을 켠 사람이 다시 로그인하는 흔한 때에 다시 등록하지 않아 비 소식이 끊겨도 잡지 못한다. 지금 코드는 맞다. 고침: 설정에서 켠 뒤 서버의 구독만 없애고 앱을 열어 한 번 등록하는지 보는 시험을 .15 이름으로 더한다.",
+  "worktree_dirty": false
+}

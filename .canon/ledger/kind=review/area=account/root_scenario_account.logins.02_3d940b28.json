@@ -1,0 +1,44 @@
+{
+  "activity": "scenario-review",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6",
+    "session_origin": "harness"
+  },
+  "at": "2027-01-02T06:38:57.773683Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "code_tree": "cddbcf6a4f0210b10e90bb2921496e5b02ae1786",
+  "digest": "sha256:674310dff331901137eeb38b535292a212439012899d8b3dfc58c2364587a59b",
+  "kind": "review",
+  "pin": "c2dfceae31a7ce47a82fa206bc21bb175935da06",
+  "pins": {
+    "checks": [
+      {
+        "checks": [
+          "junit:the list of logins > account.logins.02: a login is answered by its device, browser and days; neither the user agent, the address nor the token is"
+        ],
+        "role": "implementer",
+        "verification": "faithful"
+      },
+      {
+        "checks": [
+          "junit:the list of logins > account.logins.02: a login is answered by its device, browser and days; neither the user agent, the address nor the token is"
+        ],
+        "role": "orchestrator",
+        "verification": "faithful"
+      }
+    ],
+    "scenario_digest": "13efc6b9c2aee8e7f790be74d593bd7fc35a48049629657818117bef100b635d",
+    "scenario_digest_scope": "scenario"
+  },
+  "project_id": "root",
+  "provenance_ref": {
+    "original_spec_ref": ".canon/changes/end-other-login/brief.md"
+  },
+  "review_id": "01MBAHYWQFYM084QJCZN2KXNTP",
+  "reviewer": "CanonReview145",
+  "scenario_id": "account.logins.02",
+  "schema": 3,
+  "worktree_dirty": false
+}

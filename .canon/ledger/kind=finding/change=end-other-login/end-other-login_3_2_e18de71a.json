@@ -1,0 +1,37 @@
+{
+  "activity": "finding-closed",
+  "actor": {
+    "agent_id": "CanonReview145",
+    "role": "reviewer",
+    "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+  },
+  "at": "2027-01-02T06:39:00.624721Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:0636a73207b1f9b553b7c540e5d49cec00447447b608a7f194c40bb57e75dc01",
+  "disposition": "fixed",
+  "first_fixed": {
+    "at": "2027-01-02T06:39:00.624721Z",
+    "by": {
+      "agent_id": "CanonReview145",
+      "role": "reviewer",
+      "session_id": "01a2d4ff-e61b-772e-9a98-8cdd7b328ac6"
+    }
+  },
+  "kind": "finding",
+  "reason": "brief 글은 그대로다. design.md 'brief를 읽는 법'의 brief.md:98 줄이 새 앱을 연 적이 있는 폰으로 좁혀 읽는다.",
+  "resolution_code_tree": "945f764a4bde87bc2c0a542838871fd85b1848f1",
+  "resolution_sha": "22ac8e1b901fded893f67ef9e653e1eeee944eb6",
+  "resolution_worktree_dirty": false,
+  "review_id": "01MB9TS781XP9SJTDRRPZGB300",
+  "reviewed_sha": "d3c5597d72521a5c1eadd8c74e1ddb60d7cb5b6e",
+  "reviewer": "BriefReview145",
+  "round": 3,
+  "schema": 3,
+  "seq": 2,
+  "severity": "note",
+  "stage": "plan",
+  "summary": "P3 brief.md:98. `30일 넘게 쓰지 않은 잃어버린 폰 … 알림은 이 화면에서 끊을 수 없다`는 :71과 어긋난다. 새 앱을 연 적 없는 폰의 구독은 `login`이 비어 있어 다른 기기를 로그아웃할 때 지워진다. 고침: `새 앱을 연 적이 있고 30일 넘게 쓰지 않은 잃어버린 폰`으로 좁힌다.",
+  "worktree_dirty": false
+}

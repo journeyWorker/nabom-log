@@ -1,3 +1,4 @@
+import { bearerOf } from "@nabom/application";
 import {
   CONTRACT_HEADER,
   CONTRACT_VERSION,
@@ -73,8 +74,22 @@ const retryAfterOf = (code: FailureCode): Readonly<Record<string, string>> | und
   return undefined;
 };
 
-export const failureResponse = (parts: FailureParts, requestId: string, query: boolean) =>
+/**
+ * The envelope of a failure. A browser's login that ended takes what the browser cached of the person with it: the photos
+ * are kept for a year and would open after the login is gone. `"cache"` only: `"storage"` would throw away what is not
+ * uploaded yet. A request that carried a token is not a browser's login, and one with no login (`AUTH_REQUIRED`) had
+ * nothing to end.
+ */
+export const failureResponse = (
+  parts: FailureParts,
+  request: HttpServerRequest.HttpServerRequest,
+  requestId: string,
+  query: boolean,
+) =>
   respond(HTTP_STATUS[parts.code], failureOf(parts, requestId), query, {
     ...retryAfterOf(parts.code),
+    ...(parts.code === "AUTH_EXPIRED" && bearerOf(new Headers(request.headers)) === undefined
+      ? { "clear-site-data": '"cache"' }
+      : {}),
     [REQUEST_ID_ANSWER]: requestId,
   });

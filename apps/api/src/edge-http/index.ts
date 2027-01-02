@@ -153,7 +153,7 @@ const handler =
                 message: "the service failed; the cause is in its logs",
               };
           return logFailure("operation failed", cause).pipe(
-            Effect.as(failureResponse(parts, requestId, query)),
+            Effect.as(failureResponse(parts, request, requestId, query)),
           );
         }),
         // every line the operation logs, a defect's too, says which request it was in
@@ -173,7 +173,7 @@ const notFound = (request: HttpServerRequest.HttpServerRequest) =>
     const failure = new RouteNotFound({
       message: `no route ${request.method} ${request.url.split("?")[0] ?? ""}`,
     });
-    return failureResponse(failureParts(failure), requestId, false);
+    return failureResponse(failureParts(failure), request, requestId, false);
   });
 
 /** `/v1/trial-items/{id}` is `/v1/trial-items/:id` to the router. */

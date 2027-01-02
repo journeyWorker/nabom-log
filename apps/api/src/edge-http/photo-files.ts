@@ -49,6 +49,7 @@ const textOf = (form: FormData, name: string): string | undefined => {
  * anything else is `INTERNAL`.
  */
 const enveloped = <E, R>(
+  request: HttpServerRequest.HttpServerRequest,
   program: (requestId: string) => Effect.Effect<HttpServerResponse.HttpServerResponse, E, R>,
 ) =>
   Effect.gen(function* () {
@@ -61,7 +62,7 @@ const enveloped = <E, R>(
           ? failureParts(failure)
           : { code: "INTERNAL" as const, message: "the service failed; the cause is in its logs" };
         return logFailure("photo route failed", cause).pipe(
-          Effect.as(failureResponse(parts, requestId, false)),
+          Effect.as(failureResponse(parts, request, requestId, false)),
         );
       }),
     );
@@ -69,7 +70,7 @@ const enveloped = <E, R>(
 
 /** `POST /v1/photos`: the two JPEGs a device made, as multipart (`id`, `image`, `thumbnail`, and their SHA-256 when it has them). */
 const upload = (request: HttpServerRequest.HttpServerRequest) =>
-  enveloped((requestId) =>
+  enveloped(request, (requestId) =>
     Effect.gen(function* () {
       yield* checkClient(request);
       // the same door every operation goes through: a token that only reads puts no file on the server
@@ -113,7 +114,7 @@ const upload = (request: HttpServerRequest.HttpServerRequest) =>
 
 /** `GET /v1/photos/{id}/image` and `/thumbnail`: the file to its owner only; no login or another person's photo is an envelope, never bytes. */
 const open = (variant: PhotoVariant) => (request: HttpServerRequest.HttpServerRequest) =>
-  enveloped(() =>
+  enveloped(request, () =>
     Effect.gen(function* () {
       const who = yield* admit(
         { effect: "read", audience: ["member"] },

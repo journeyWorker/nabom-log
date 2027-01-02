@@ -1,0 +1,26 @@
+{
+  "activity": "finding-raised",
+  "actor": {
+    "agent_id": "BriefReview145",
+    "role": "reviewer",
+    "session_id": "01a2d397-e2a2-73a7-9e05-0c357bddb1be"
+  },
+  "at": "2027-01-01T23:46:13.999187Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "code_tree": "eb02958b21d7074af9a97e447b55b18c87804aab",
+  "digest": "sha256:49d4465825e3d996c70069177b305e0480c9ac5af7e5a5148ee02ce7d4b3edb1",
+  "disposition": "open",
+  "introduced_unknown": true,
+  "kind": "finding",
+  "review_id": "01MB9TAVRHBBCH1N5MV4W3FADT",
+  "reviewed_sha": "31cf15a25adb3d5c859ba4e36a4d0107befc519d",
+  "reviewer": "BriefReview145",
+  "round": 2,
+  "schema": 3,
+  "seq": 1,
+  "severity": "should_fix",
+  "stage": "plan",
+  "summary": "P2 design.md 5절 `알림 끊기`, 9절. `drizzle-only-in-sql`에 `shared`를 더하는 문장은 고쳐야 한다: 검사를 느슨하게 한다. shared는 모든 adapter가 import할 수 있어(.dependency-cruiser.cjs:113-122) BE-11(000-architecture-backend.md:33)의 경계가 넓어지고, 검사 예외는 사람의 승인이 필요하다. 대안인 `login`의 FK(ON DELETE CASCADE)는 SQLite·D1이 받지만 ADR 0007 결정 7과 000-architecture.md:586,932(FK를 걸지 않는다)에 어긋나고, schema/weather.ts가 auth_session을 참조하면 BE-5에 걸리며, auth_session 표를 다시 만들면 구독이 함께 지워진다. 고침: sql-d1이 만든 D1 문장(`owner`이고 `login`이 비었거나 그 id인 구독 삭제)을 app-layer가 `mayJoin`처럼 account-better-auth에 넘기고, 그 adapter는 세션의 주인을 확인한 뒤 db.batch([받은 문장, 세션 삭제])로 돌린다. shared 이동, 규칙 변경, drizzle.config 변경, 9절의 dep-rule r12는 뺀다.",
+  "worktree_dirty": false
+}

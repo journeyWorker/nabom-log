@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="23.055024504">
+    <testsuite name="apps/web/test/logins-dom.test.tsx" timestamp="2027-01-02T06:27:18.279Z" tests="12" failures="0" errors="0" skipped="0" time="23.055024504">
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.01: the row under 접근 키 opens the logins: a name and two days each, this device first with its mark and no button" time="13.296403827">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.02: what is not known is left out of the name, and a day of another year has its year" time="0.372260453">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the list &gt; account.logins-screen.03: a list that could not be read says so, and 다시 시도 reads it again" time="1.738981988">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.04: 로그아웃 asks with the name and the two days; answered, the row&apos;s button waits and the row goes" time="0.88231599">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.05: 취소 sends nothing and leaves the row" time="0.844848765">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.06: with no connection 로그아웃 is not pressed, the reason is under the list, and nothing goes by itself later" time="1.28475357">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.07: when the connection is cut after the press the row stays and the reason is said" time="0.474153076">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.07: when the server cannot do it after the press the row stays and the reason is said" time="0.461888278">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.08: a login that had ended already is told so, and the list is read again without it" time="0.402893394">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="logging another one out &gt; account.logins-screen.09: two quick presses on the row and on the question end that login alone, and a press where the next row came only asks" time="0.86317256">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the notifications of another device that went with a login &gt; account.logins-screen.10: the line comes once the row has gone, and stays until the screen is left" time="1.387806966">
+        </testcase>
+        <testcase classname="apps/web/test/logins-dom.test.tsx" name="the notifications of another device that went with a login &gt; account.logins-screen.11: with none dropped the line does not come" time="1.029495805">
+        </testcase>
+    </testsuite>
+</testsuites>

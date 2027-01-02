@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="18.627587816">
+    <testsuite name="apps/web/test/rows-stay-browser.test.ts" timestamp="2027-01-02T06:32:19.245Z" tests="6" failures="0" errors="0" skipped="3" time="18.627587816">
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: a connection that goes and comes while /settings/logins is looked at moves no row" time="5.306774315">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: a connection that goes and comes while /settings/tokens is looked at moves no row" time="3.907299998">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.06: with no connection the line a key is written on stays and takes nothing" time="3.916126998">
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: a login that a late read brings comes after the rows already there, which stay where they are" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: at 200% text on a 360px phone no word of a device&apos;s name is broken" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/rows-stay-browser.test.ts" name="account.logins-screen.01: at 200% text a key&apos;s name with no space in it does not run past its row" time="0">
+            <skipped/>
+        </testcase>
+    </testsuite>
+</testsuites>

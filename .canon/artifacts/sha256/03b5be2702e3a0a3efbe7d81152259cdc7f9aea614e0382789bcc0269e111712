@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="21.09465197">
+    <testsuite name="apps/web/test/notice-in-view-browser.test.ts" timestamp="2027-01-02T06:35:15.947Z" tests="7" failures="0" errors="0" skipped="6" time="21.09465197">
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: false)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a logout that the server refused far down the list brings the reason under the app bar (reduced motion: true)" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: on a short list, where the reason is seen as it comes, the page does not move" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: asked about another row while the answer is awaited, the page stays where that row is" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: the question about another row is left after the reason has opened above it, and the row stays where it is" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.07: a revoke of a key that the server refused far down the list brings the reason under the app bar" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="apps/web/test/notice-in-view-browser.test.ts" name="account.logins-screen.10: the line about the other device&apos;s notifications is brought into view too" time="5.2321197">
+        </testcase>
+    </testsuite>
+</testsuites>

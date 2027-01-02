@@ -40,11 +40,24 @@ export interface Strip {
   readonly weeks: ReadonlyArray<number>;
 }
 
+const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
 const weeksCache = new Map<YearMonth, ReadonlyArray<number>>();
+/* `weeksOf` of every month from `base`, counted on from the first: one date is read, not one for each of 2401 months while the calendar opens */
 const weeksFrom = (base: YearMonth): ReadonlyArray<number> => {
   const found = weeksCache.get(base);
   if (found !== undefined) return found;
-  const made = Array.from({ length: 2 * SPAN + 1 }, (_, at) => weeksOf(shiftMonth(base, at)));
+  const [year = 0, month = 0] = base.split("-").map(Number);
+  let weekday = weekdayOf(firstDayOf(base));
+  const made = Array.from({ length: 2 * SPAN + 1 }, (_, at) => {
+    const index = month - 1 + (at % 12);
+    const of = year + Math.floor(at / 12) + Math.floor(index / 12);
+    const leap = index % 12 === 1 && of % 4 === 0 && (of % 100 !== 0 || of % 400 === 0);
+    const days = (DAYS_IN[index % 12] ?? 0) + (leap ? 1 : 0);
+    const weeks = Math.ceil((weekday + days) / 7);
+    weekday = (weekday + days) % 7;
+    return weeks;
+  });
   weeksCache.set(base, made);
   return made;
 };

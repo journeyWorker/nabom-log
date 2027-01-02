@@ -33,6 +33,10 @@ const BAR_CLEARANCE = 12 + 16;
  * stands is told by its face (the pill, which is green, and glides to the tab that is pressed: `GlideMark`) and by its
  * name in the heaviest weight, and a reader is told `aria-current`. Its target is the whole pill: 44px at least in both
  * directions. The pill is under the tabs, so a tab is positioned (`relative`) to draw over it.
+ *
+ * Pressed, it sinks to 0.95 (`RoundAction`), and one that is not lit shows the face the pointer shows (`Item`). Both
+ * come and go with no transition on the way down: the screen that the press opens can keep the page busy from the next
+ * frame on, and a face half come would stay half come for as long.
  */
 function TabLink({
   tab,
@@ -56,8 +60,10 @@ function TabLink({
       }}
       data-glide={lit ? "" : undefined}
       className={cx(
-        "relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out motion-reduce:transition-none",
-        lit ? "font-extrabold text-foreground" : "font-bold text-muted-foreground hover:bg-tile",
+        "relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-caption break-keep transition-colors duration-100 ease-out active:scale-95 active:transition-none motion-reduce:transition-none",
+        lit
+          ? "font-extrabold text-foreground"
+          : "font-bold text-muted-foreground hover:bg-tile active:bg-tile",
         className,
       )}
     >

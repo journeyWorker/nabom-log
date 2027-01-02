@@ -1,0 +1,17 @@
+{
+  "actor": {
+    "agent_id": "canon-plan-import-canon"
+  },
+  "at": "2027-01-01T23:27:24.099463Z",
+  "authority": "policy:sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2",
+  "change_id": "end-other-login",
+  "digest": "sha256:847c1ed46ac0f96a5ce2b906dc50130c810390c36675d737b232dfa201d84578",
+  "kind": "change",
+  "schema": 3,
+  "status": "proposed",
+  "subject_ids": [
+    "account"
+  ],
+  "summary": "잃어버린 폰을 다른 기기에서 로그아웃하기",
+  "title": "end-other-login"
+}

@@ -9,12 +9,17 @@
  *   when they sign in again (F7); with the invite gone (403) it can never go up, and is taken off the device with the
  *   rest, with no question to ask. Nothing is said about it on the login screen: it is the next person's too.
  *
+ *   One end is acted on once, however many requests are answered with it, and none leaves after it until a person is
+ *   signed in on the device again: the screen being left reads again what was taken from it, and those answers would
+ *   ask for the login screen over and over before it could be drawn.
+ *
  * The finish of a waiting sign-out is also tried whenever the connection may be back, so it does not wait for a request.
  * Another window of the device that signs the person out ends this window's session too, and one that signs a person in
  * takes this window, if it is at the login, on to where a signed-in person goes.
  */
 import { Effect } from "effect";
 import {
+  ApiError,
   NetworkError,
   onSessionEnd,
   onUnsupported,
@@ -25,6 +30,7 @@ import { updateNow } from "~/shared/pwa/index.ts";
 import { runBrowser, tryPromise } from "~/shared/runtime/index.ts";
 import {
   lapseSession,
+  lastViewer,
   onViewerForgotten,
   onViewerTaken,
   safeRedirect,
@@ -37,10 +43,30 @@ import { Event, telemetry } from "~/shared/telemetry/index.ts";
 import { queryClient } from "./query-client.ts";
 import { router } from "./router.tsx";
 
+/** The end another window of the device came to, which the server has not told this one: as it would answer. */
+const endedElsewhere = (): ApiError =>
+  new ApiError(
+    {
+      code: "AUTH_EXPIRED",
+      message: "the login ended in another window",
+      hint: "sign in again",
+      retryable: false,
+    },
+    401,
+    "",
+  );
+
 export const startSession = (): (() => void) => {
+  /* the refusal this window's session last ended with */
+  let over: ApiError | undefined;
+  /* it stands until a person is signed in on the device again (their mark); in a window another account has taken over, until the page is opened anew */
+  const standingEnd = (): ApiError | undefined =>
+    over !== undefined && (lastViewer() === undefined || viewerReplaced()) ? over : undefined;
   const stopGate = gateRequests(() =>
     runBrowser(
       Effect.gen(function* () {
+        const end = standingEnd();
+        if (end !== undefined) return yield* Effect.fail(end);
         const settled = yield* tryPromise(() => settleLogout()).pipe(
           Effect.catchTag("BrowserOperationError", ({ cause }) => Effect.die(cause)),
         );
@@ -48,7 +74,12 @@ export const startSession = (): (() => void) => {
       }),
     ),
   );
-  const endSession = (revoked: boolean): void => {
+  const endSession = (refusal: ApiError): void => {
+    const revoked = refusal.code === REVOKED_CODE;
+    const end = standingEnd();
+    // the invite found withdrawn after the login ran out is a further end: what they wrote goes too
+    if (end !== undefined && (!revoked || end.code === REVOKED_CODE)) return;
+    over = refusal;
     telemetry.track(Event.UserSessionEnded, { end_reason: revoked ? "revoked" : "expired" });
     telemetry.reset();
     // the mark and the reads go in this call's first step, before the login screen is asked for. In a window another account has taken over the 403 may be the answer about them, and what the first one wrote stays
@@ -63,12 +94,12 @@ export const startSession = (): (() => void) => {
   };
   // the server turns this build away as too old: the new build is fetched and the app is drawn again at once (D82); what waits to be sent is on the device
   const stopUnsupported = onUnsupported(() => void updateNow());
-  const stopEnd = onSessionEnd((code) => endSession(code === REVOKED_CODE));
+  const stopEnd = onSessionEnd(endSession);
   // another window of the device ended the person's session (it took the mark of who was signed in, and with a sign-out
   // their store) while this one still draws them: it lets go of what it holds of them and opens the login, as it does
   // when the server tells it
   const stopForgotten = onViewerForgotten(() => {
-    if (queryClient.getQueryData(viewerQuery.queryKey) !== undefined) endSession(false);
+    if (queryClient.getQueryData(viewerQuery.queryKey) !== undefined) endSession(endedElsewhere());
   });
   // another window of the device signed a person in while this one shows the login: the login route's own rule sends a
   // signed-in person on (`routes/login.index.tsx`: where they were going, else the calendar), and the calendar asks the

@@ -273,7 +273,7 @@ describe("the photos", () => {
     const id = await putPhotoOn(today);
     await fetch("/api/auth/sign-out", { method: "POST" });
     const heard: Array<string> = [];
-    const stop = onSessionEnd((code) => heard.push(code));
+    const stop = onSessionEnd((refusal) => heard.push(refusal.code));
     await expect(download(photoFileUrl(id, "image"))).rejects.toMatchObject({
       code: "AUTH_REQUIRED",
     });

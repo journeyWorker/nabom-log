@@ -6,15 +6,16 @@
  *   (`auth/device.ts`), and while it cannot be, nothing is sent (the gate throws a `NetworkError`).
  * - the turning away: the server says this build is too old for it (422 `CLIENT_UNSUPPORTED`). Heard by whoever asked; the
  *   app fetches the new build and is drawn again (`pwa/auto-update.ts`).
- * - the end: the server says the login is over (401) or the invite is gone (403). It is heard once, by whoever asked,
- *   whether a read, a write or the question of who is signed in; the device lets go of what was read for the person.
+ * - the end: the server says the login is over (401) or the invite is gone (403). Every request that is answered so tells
+ *   of it, whether a read, a write or the question of who is signed in; `app/` acts on it once, lets go of what was read
+ *   for the person, and from then on the gate answers every request with that refusal.
  */
 import { Effect } from "effect";
 import { runBrowser, tryPromise } from "../runtime/index.ts";
 import { ApiError, endsSession, UNSUPPORTED_CODE } from "./errors.ts";
 
 let gate: (() => Promise<void>) | undefined;
-let ended: ((code: string) => void) | undefined;
+let ended: ((refusal: ApiError) => void) | undefined;
 let turnedAway: (() => void) | undefined;
 
 /** Registers what runs before each request; returns the way to take it back. */
@@ -26,7 +27,7 @@ export const gateRequests = (next: () => Promise<void>): (() => void) => {
 };
 
 /** Registers what happens when the session is over; returns the way to take it back. */
-export const onSessionEnd = (next: (code: string) => void): (() => void) => {
+export const onSessionEnd = (next: (refusal: ApiError) => void): (() => void) => {
   ended = next;
   return () => {
     if (ended === next) ended = undefined;
@@ -52,6 +53,6 @@ export const beforeRequest = (): Promise<void> => {
 };
 
 export const reportFailure = (error: ApiError): void => {
-  if (endsSession(error.code)) ended?.(error.code);
+  if (endsSession(error.code)) ended?.(error);
   else if (error.code === UNSUPPORTED_CODE) turnedAway?.();
 };

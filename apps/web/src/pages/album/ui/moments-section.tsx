@@ -49,7 +49,7 @@ interface SectionProps {
   /** The day the head line speaks of: its card says nothing. */
   readonly claimed: LocalDate | undefined;
   readonly onOpenSheet: Parameters<typeof MomentCard>[0]["onOpenSheet"];
-  readonly onPick: (day: LocalDate) => void;
+  readonly onPick: Parameters<typeof MomentCard>[0]["onPick"];
 }
 
 /**
@@ -65,7 +65,8 @@ export function MomentsSection(props: SectionProps) {
     moments.months.length === 0 &&
     !moments.hasMore;
   return (
-    <Fade face={empty ? "empty" : moments.status} fit>
+    /* not `fit`: nothing stands under it, and a height that follows the wall's would cut its foot while a card grows */
+    <Fade face={empty ? "empty" : moments.status}>
       <MomentsContent {...props} empty={empty} />
     </Fade>
   );

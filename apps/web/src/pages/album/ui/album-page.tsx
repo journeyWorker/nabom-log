@@ -32,7 +32,7 @@ export function AlbumPage() {
   const thisMonth = monthOf(todayOf());
   const month: YearMonth = search.m ?? thisMonth;
   const held = useHeldMoments(month);
-  const { moments, ofDevice, emptied } = useDeviceCards(month, held);
+  const { moments, ofDevice, emptied, ask } = useDeviceCards(month, held);
   const goMonth = (target: YearMonth) => void navigate({ to: "/album", search: { m: target } });
 
   const client = useQueryClient();
@@ -89,7 +89,8 @@ export function AlbumPage() {
           onMore={() => setMore({ month, before: before + 1 })}
           claimed={claimed}
           onOpenSheet={sheet.show}
-          onPick={(day) => {
+          onPick={(day, bare) => {
+            ask(bare);
             if (day === claimed) setClaim(undefined);
           }}
         />

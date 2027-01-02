@@ -5,13 +5,21 @@ import { PhotoAddTile } from "./photo-add-tile.tsx";
 /** The same photo chooser as the diary's grid, for surfaces that already show the day or its photos. */
 export function DayPhotoAdd({
   date,
+  onPicked,
   className,
 }: {
   readonly date: LocalDate;
+  /** Told the ids of the photos in the event they are picked in. */
+  readonly onPicked?: (ids: ReadonlyArray<string>) => void;
   readonly className?: string | undefined;
 }) {
   const add = useAddPhotos(date);
-  return <PhotoAddControl date={date} add={add} className={className} />;
+  const pick: AddPhotos["pick"] = (files, replace) => {
+    const ids = add.pick(files, replace);
+    onPicked?.(ids);
+    return ids;
+  };
+  return <PhotoAddControl date={date} add={{ ...add, pick }} className={className} />;
 }
 
 /** A surface that outlives its overlay holds the intake while the overlay closes. */

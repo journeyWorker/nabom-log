@@ -2,8 +2,10 @@
  * What the album's cards show during a visit (decisions D40, D150), worked out here and nowhere else from what the visit
  * holds and what the device has. A card's pile is taken from the server's answer as the card was first held, with the
  * device's photos of that moment that the answer does not have; both stay for the visit, whatever becomes of the sending.
- * A card that has a pile then is given the photos added to its day once none of the day's is on the way; a card that has
- * none then grows none. No card goes, and none is made after its month is first held.
+ * A card whose pile has a photo is given the photos added to its day once none of the day's is on the way. One with no
+ * picture (a card of words, or a pile the person erased all of) is given the photos picked on the card itself at once
+ * (`asked`): that pick makes the room, and nothing that comes after it does. Any other photo of a card of words is drawn
+ * at the next visit. No card goes, and none is made after its month is first held.
  */
 import type { MomentCard } from "@nabom/domain";
 import { isRead, withCard } from "~/entities/insight/index.ts";
@@ -95,6 +97,7 @@ const next = (
   state: CardState,
   device: ReadonlyArray<DevicePhoto>,
   takenOff: (id: string) => boolean,
+  asked: ReadonlySet<string>,
 ): CardState => {
   const here = new Map(device.map((photo) => [photo.id, photo]));
   const met = new Set(state.met);
@@ -111,16 +114,20 @@ const next = (
     });
   let kept = keep(state.own);
   let added = keep(state.added);
+  let { pile } = state;
   for (const photo of device)
     if (!met.has(photo.id)) {
       met.add(photo.id);
-      if (state.pile) added = [...added, own(photo)];
+      if (asked.has(photo.id)) {
+        kept = [...kept, own(photo)];
+        pile = true;
+      } else if (pile) added = [...added, own(photo)];
     }
   if (added.length > 0 && !device.some(onTheWay)) {
     kept = [...kept, ...added];
     added = [];
   }
-  const after = { ...state, own: kept, added, met: [...met] };
+  const after = { ...state, own: kept, added, met: [...met], pile };
   return encodeJsonSync(after) === encodeJsonSync(state) ? state : after;
 };
 
@@ -153,6 +160,7 @@ export const composeCards = (
     hasMore,
     device,
     takenOff,
+    asked,
   }: {
     /** The server's answer as the visit holds it. */
     readonly months: ReadonlyArray<Month>;
@@ -161,6 +169,8 @@ export const composeCards = (
     /** The device's photos that are on their way, wait or did not get on. */
     readonly device: ReadonlyArray<DevicePhoto>;
     readonly takenOff: (id: string) => boolean;
+    /** The photos picked during the visit on a card that had no picture then. */
+    readonly asked: ReadonlySet<string>;
   },
 ): Composed => {
   const served = new Map(months.flatMap((each) => each.cards.map((card) => [card.day, card])));
@@ -177,7 +187,7 @@ export const composeCards = (
     const photos = ofDay.get(day) ?? [];
     const card = served.get(day);
     let now: CardState | undefined;
-    if (was !== undefined) now = next(was, photos, takenOff);
+    if (was !== undefined) now = next(was, photos, takenOff, asked);
     else if (
       isRead(months, monthOf(day), upTo, hasMore) &&
       (card !== undefined || !heldBefore(day))

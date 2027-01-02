@@ -106,7 +106,7 @@ export function PhotoGrid({
   readonly turn: number;
   readonly onOpen: (photo: DayPhoto) => void;
   readonly onOpenSheet: (id: string) => void;
-  readonly onPick: AddPhotos["pick"];
+  readonly onPick: (files: ReadonlyArray<File>) => void;
   readonly pickerRef: AddPhotos["pickerRef"];
 }) {
   const first = tiles.find((tile) => tile.status?.kind === "reducing" && !earlier.has(tile.id))?.id;

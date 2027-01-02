@@ -177,7 +177,10 @@ test("record.photo-status.18: a pick that fails is told by a toast only while th
           OWNER,
           {
             date: { day: today, today },
-            files: tags.map((tag) => new File([tag], `${tag}.jpg`, { type: "image/jpeg" })),
+            photos: tags.map((tag) => ({
+              id: newId("pho"),
+              file: new File([tag], `${tag}.jpg`, { type: "image/jpeg" }),
+            })),
             known: [],
           },
           5000,

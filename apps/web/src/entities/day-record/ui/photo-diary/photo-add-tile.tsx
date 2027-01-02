@@ -16,7 +16,7 @@ export function PhotoAddTile({
   compact = false,
   dateLabel,
 }: {
-  readonly onPick: AddPhotos["pick"];
+  readonly onPick: (files: ReadonlyArray<File>) => void;
   readonly pickerRef: AddPhotos["pickerRef"];
   readonly pending: boolean;
   readonly compact?: boolean;

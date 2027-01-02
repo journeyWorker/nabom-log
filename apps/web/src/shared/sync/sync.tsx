@@ -62,13 +62,14 @@ import {
   type FlushStop,
   type PhotoAttachInput,
   type PhotoReplace,
-  type PhotoRetry,
+  type PhotoToMake,
 } from "~/shared/outbox/index.ts";
 import { m } from "~/shared/i18n/index.ts";
 import { holdWhile, onUpdateHeld } from "~/shared/pwa/index.ts";
 import { showToast } from "~/shared/ui/index.ts";
 import { tellPersonMove } from "~/shared/ui/motion/index.ts";
 import { reportDeviceWriteFailure, trackRejection, trackWrite } from "~/shared/telemetry/index.ts";
+import { newId } from "~/shared/lib/ids.ts";
 import { PhotoUnreadable } from "~/shared/lib/image/index.ts";
 import { usePhotoActionsOf } from "./photo-actions.ts";
 import { createRetrySchedule } from "./retry-schedule.ts";
@@ -90,13 +91,13 @@ interface Sync {
   /**
    * Starts the provider reads in this event. Storage and reduction belong to the signed-in account. The files go after the
    * day's photos. `replace`: the first file takes that photo's place, and the old photo is erased in the same step that
-   * keeps the new one.
+   * keeps the new one. Gives back the ids the photos have from here on, in the order of the files.
    */
   readonly pickPhotos: (
     day: LocalDate,
-    files: ReadonlyArray<File | PhotoRetry>,
+    files: ReadonlyArray<File>,
     replace?: PhotoReplace,
-  ) => void;
+  ) => ReadonlyArray<string>;
   /** Sends what waits on the device now (a record was put back among the waiting ones by `다시 보내기`). */
   readonly sendNow: () => void;
   /**
@@ -518,11 +519,7 @@ export function SyncProvider({
   );
   /* resolves once the pick is over: every photo of it is on the line, or is not and says so */
   const takePhotos = useCallback(
-    (
-      day: LocalDate,
-      files: ReadonlyArray<File | PhotoRetry>,
-      replace?: PhotoReplace,
-    ): Promise<void> => {
+    (day: LocalDate, photos: ReadonlyArray<PhotoToMake>, replace?: PhotoReplace): Promise<void> => {
       const signal = photoScope.current?.signal;
       if (owner === undefined || signal === undefined) {
         replace?.done("unchanged");
@@ -536,7 +533,7 @@ export function SyncProvider({
         told = true;
       };
       const known = knownOrders(client, owner, day);
-      const pick = { date: { day, today: todayOf() }, files, known, replace };
+      const pick = { date: { day, today: todayOf() }, photos, known, replace };
       return holdWhile(
         afterPhotos(signal, (onLine) =>
           pickPhotoIntake(owner, pick, Duration.toMillis(STORE_ANSWER), signal, {
@@ -550,7 +547,11 @@ export function SyncProvider({
     [owner, client, afterPhotos, tellUnkept, send],
   );
   const pickPhotos = useCallback<Sync["pickPhotos"]>(
-    (day, files, replace) => void takePhotos(day, files, replace),
+    (day, files, replace) => {
+      const photos = files.map((file) => ({ id: newId("pho"), file }));
+      void takePhotos(day, photos, replace);
+      return photos.map((photo) => photo.id);
+    },
     [takePhotos],
   );
   const photoActions = usePhotoActionsOf({

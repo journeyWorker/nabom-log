@@ -11,6 +11,7 @@ import { useDayPhotoStatus } from "~/shared/outbox/index.ts";
 import { BottomSheet, Button, DrawerTitle, IconButton } from "~/shared/ui/index.ts";
 import { IconCalendar, IconClose } from "~/shared/ui/art/index.ts";
 import { DayCalendar } from "~/widgets/day-calendar/index.ts";
+import { sightOf } from "./card-room.ts";
 
 /** Finds the `사진 추가` of the place a sheet was opened from: where the focus goes once the sheet has done something. */
 type FindAdd = () => HTMLElement | null | undefined;
@@ -52,15 +53,8 @@ const inSight = (day: LocalDate): boolean => {
   );
   if (cell === null) return false;
   const box = cell.getBoundingClientRect();
-  const head = cell.closest("main")?.querySelector('[data-slot="app-bar"]');
-  /* beside a wide screen the tabs cover nothing of its foot */
-  const tabs = document.querySelector(
-    `nav[aria-label="${m.common_tab_bar()}"]:not([data-side-nav])`,
-  );
-  return (
-    box.top >= (head?.getBoundingClientRect().bottom ?? 0) &&
-    box.bottom <= (tabs?.getBoundingClientRect().top ?? window.innerHeight)
-  );
+  const sight = sightOf(cell);
+  return box.top >= sight.top && box.bottom <= sight.bottom;
 };
 
 /**

@@ -35,6 +35,7 @@ export { AnswerNotice } from "./answer-notice.tsx";
 export { BottomSheet, DrawerTitle } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
 export { MissingLine } from "./missing-line.tsx";
+export { OfflineNotice } from "./offline-notice.tsx";
 export { ConfirmDialog, type ConfirmAction } from "./confirm-dialog.tsx";
 export { EmptyStart } from "./empty-start.tsx";
 export { ExternalLink } from "./external-link.tsx";

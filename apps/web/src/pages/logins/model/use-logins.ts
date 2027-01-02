@@ -32,11 +32,25 @@ const decodeEnded = Schema.decodeUnknownOption(Schema.Struct({ unboundDropped: S
 
 const KEY = queryKeyOf(loginsList);
 
+/** This device's login first, the others in `places` (their ids as first shown), and one not shown yet after them, in the server's order. */
+const inPlaces = (
+  logins: ReadonlyArray<Login>,
+  places: ReadonlyArray<string>,
+): ReadonlyArray<Login> => {
+  const placeOf = ({ id, current }: Login): number => {
+    if (current) return -1;
+    const at = places.indexOf(id);
+    return at < 0 ? places.length : at;
+  };
+  return logins.toSorted((a, b) => placeOf(a) - placeOf(b));
+};
+
 /**
  * The person's logins, and logging another one out. That is not a write of the outbox: it goes straight to the server or
  * not at all, for a phone that was lost must not look logged out while it is not. A login that ended leaves the list at
- * once and the list is read again either way. `unboundDropped`: the notifications of a device that had not said which
- * login it is went with one of them, and stays so until the screen is left.
+ * once and the list is read again either way. While the screen is open a row keeps its place: what was read before is
+ * shown first, and a read that lands later moves none of it (D40). `unboundDropped`: the notifications of a device that
+ * had not said which login it is went with one of them, and stays so until the screen is left.
  */
 export const useLogins = () => {
   const client = useQueryClient();
@@ -45,6 +59,10 @@ export const useLogins = () => {
     queryFn: ({ signal }) => call(loginsList, {}, signal),
   });
   const [unboundDropped, setUnboundDropped] = useState(false);
+  const [places, setPlaces] = useState<ReadonlyArray<string>>([]);
+  const logins = query.data && inPlaces(query.data.items, places);
+  const unseen = logins?.filter((login) => !places.includes(login.id)) ?? [];
+  if (unseen.length > 0) setPlaces([...places, ...unseen.map((login) => login.id)]);
 
   const takeOut = (id: string) =>
     Effect.sync(() => {
@@ -55,7 +73,7 @@ export const useLogins = () => {
     });
 
   return {
-    logins: query.data?.items,
+    logins,
     isError: query.isError,
     retry: () => void query.refetch(),
     unboundDropped,

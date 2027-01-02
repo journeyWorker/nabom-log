@@ -6,6 +6,7 @@ import {
   AppBar,
   Card,
   ConfirmDialog,
+  OfflineNotice,
   ReadError,
   Skeleton,
   useEnding,
@@ -18,7 +19,7 @@ import { LoginRow } from "./login-row.tsx";
 
 /**
  * 로그인한 기기: the person's logins, the one in their hand first, and `로그아웃` for the others, as the list of the
- * access keys has `폐기`: asked once, sent at once, and with no connection not pressed, with the reason over the list.
+ * access keys has `폐기`: asked once, sent at once, and with no connection not pressed, with the reason under the list.
  */
 export function LoginsPage() {
   const { logins, isError, retry, logout, unboundDropped } = useLogins();
@@ -31,11 +32,6 @@ export function LoginsPage() {
     <main className="w-full pb-6">
       <AppBar title={m.logins_title()} backLabel={m.common_back()} onBack={leave} />
       <div data-arrive className="flex flex-col gap-4 px-margin pt-4">
-        <Fade face={!online && "offline"} fit className="-mb-4">
-          <div className="pb-4">
-            <Alert role="status" tone="info" title={m.logins_offline()} />
-          </div>
-        </Fade>
         <AnswerNotice told={ending.error} stayed={ending.stayed}>
           <Alert tone="error" title={ending.error?.words} />
         </AnswerNotice>
@@ -67,6 +63,7 @@ export function LoginsPage() {
             </Card>
           )}
         </Fade>
+        <OfflineNotice shown={!online && logins !== undefined} title={m.logins_offline()} />
       </div>
       <ConfirmDialog
         open={ending.open}

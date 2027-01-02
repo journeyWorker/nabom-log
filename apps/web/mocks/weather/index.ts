@@ -176,13 +176,16 @@ export const weatherImplementations: Readonly<Record<string, Implementation>> = 
       },
     };
   }),
-  "push-subscriptions.list": (state) => ({ data: { items: state.weather.devices } }),
+  // the mock has one login, so every device it keeps is that login's
+  "push-subscriptions.list": (state) => ({
+    data: { items: state.weather.devices.map((device) => ({ ...device, current: true })) },
+  }),
   "push-subscriptions.create": implement(deviceOps.create, (state, input) => {
     const known = state.weather.devices.find((device) => device.endpoint === input.endpoint);
-    if (known !== undefined) return { data: known };
+    if (known !== undefined) return { data: { ...known, current: true } };
     const device = { id: input.id, endpoint: input.endpoint };
     state.weather.devices.push(device);
-    return { data: device };
+    return { data: { ...device, current: true } };
   }),
   "push-subscriptions.delete": implement(deviceOps.delete, (state, input) => {
     state.weather.devices = state.weather.devices.filter((device) => device.id !== input.id);

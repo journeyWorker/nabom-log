@@ -6,6 +6,8 @@ import { Context, type Effect } from "effect";
 export interface Authenticated {
   readonly id: string;
   readonly operator: boolean;
+  /** The id of the browser's login; a request with an access token has none. */
+  readonly login?: string;
   /** Set when the request came with an access token, not a browser login. */
   readonly token?: { readonly id: string; readonly mode: "read" | "write" };
 }

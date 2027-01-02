@@ -113,6 +113,91 @@
     ]
   },
   {
+    "name": "logins.list",
+    "method": "GET",
+    "path": "/v1/logins",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "The browsers signed in as you: the one asking first, then the ones used last; a browser login is needed",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "login",
+      "list"
+    ]
+  },
+  {
+    "name": "logins.list",
+    "method": "QUERY",
+    "path": "/v1/logins",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "read",
+    "summary": "The browsers signed in as you: the one asking first, then the ones used last; a browser login is needed",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "QUERY_INVALID",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "login",
+      "list"
+    ]
+  },
+  {
+    "name": "logins.delete",
+    "method": "DELETE",
+    "path": "/v1/logins/{id}",
+    "plugin": "account",
+    "port": "account/Account",
+    "effect": "destructive",
+    "summary": "Log another of your logins out: it is refused from its next request on and its notifications stop",
+    "audience": [
+      "member"
+    ],
+    "surfaces": [
+      "http"
+    ],
+    "schemaVersion": "1.0",
+    "errors": [
+      "AUTH_REQUIRED",
+      "AUTH_EXPIRED",
+      "MEMBER_DENIED",
+      "ACCESS_DENIED",
+      "LOGIN_NOT_FOUND",
+      "LOGIN_CONFLICT",
+      "STORE_FAILED"
+    ],
+    "cli": [
+      "login",
+      "delete"
+    ]
+  },
+  {
     "name": "invites.list",
     "method": "GET",
     "path": "/v1/invites",
@@ -3099,7 +3184,7 @@
     "plugin": "weather",
     "port": "weather/Weather",
     "effect": "write",
-    "summary": "Let a device take notifications: the browser's address and keys; the same address is one line and gives its keys again",
+    "summary": "Let a device take notifications: the browser's address and keys, kept for the login that sends them (a browser login is needed); the same address is one line and gives its keys again",
     "audience": [
       "member"
     ],

@@ -127,7 +127,8 @@ export const signInAs = async (
   options: { readonly expired?: boolean } = {},
 ): Promise<string> => {
   const now = Date.now();
-  const token = `tok_${person.id}_${now}`;
+  // unique when one person signs in twice in a millisecond
+  const token = `tok_${person.id}_${crypto.randomUUID()}`;
   await db.batch([
     db
       .prepare(
@@ -139,7 +140,8 @@ export const signInAs = async (
         "INSERT INTO auth_session (id, expires_at, token, created_at, updated_at, user_id) VALUES (?, ?, ?, ?, ?, ?)",
       )
       .bind(
-        `ses_${token}`,
+        // the shape of the id the sign-in library makes: letters and digits
+        crypto.randomUUID().replaceAll("-", ""),
         options.expired === true ? now - 1000 : now + 86_400_000,
         token,
         now,

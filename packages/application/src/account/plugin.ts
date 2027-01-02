@@ -5,11 +5,12 @@ import {
   AuthRequired,
   encodeCursor,
   type Invite,
+  LoginConflict,
   MemberDenied,
   parseQuery,
   type Scalar,
 } from "@nabom/contract";
-import { mayStay, normalizeEmail, todayIn } from "@nabom/domain";
+import { describeAgent, mayStay, normalizeEmail, todayIn } from "@nabom/domain";
 import type { Call, Plugin } from "@nabom/kernel";
 import { Clock, Context, Duration, Effect, Layer } from "effect";
 import { Account } from "../ports/account.ts";
@@ -33,6 +34,7 @@ import {
 
 const registry = AccountSpec.collections["invites"].query;
 const tokenRegistry = AccountSpec.collections["tokens"].query;
+const loginRegistry = AccountSpec.collections["logins"].query;
 
 const WHERE_TO_MAKE = "make a token in the settings of the app, signed in with Google";
 
@@ -96,7 +98,7 @@ export const account = (): Plugin<
             return yield* new MemberDenied({
               message: "this account has no invite: it was cancelled or never made",
             });
-          return { id: user.id, operator };
+          return { id: user.id, operator, login: user.login };
         }),
       });
 
@@ -116,6 +118,16 @@ export const account = (): Plugin<
                 message: "a token cannot make or revoke tokens: sign in with Google in the app",
               }),
             );
+
+      /** Logins are read and ended by a person signed in: the login that asks is the one that stays. */
+      const loginOf = (call: Call) =>
+        call.principal.login === undefined
+          ? Effect.fail(
+              new AccessDenied({
+                message: "a token cannot see or end logins: sign in with Google in the app",
+              }),
+            )
+          : Effect.succeed(call.principal.login);
 
       const service = Account.of({
         whoami: Effect.fn("Account.whoami")(function* (call) {
@@ -158,6 +170,31 @@ export const account = (): Plugin<
           yield* requireLogin(call);
           yield* tokens.revoke(call.principal.id, input.id);
           return { id: input.id };
+        }),
+        "logins.list": Effect.fn("Account.listLogins")(function* (call, input) {
+          const asking = yield* loginOf(call);
+          yield* Effect.fromResult(parseQuery(loginRegistry, input));
+          const now = yield* Clock.currentTimeMillis;
+          const rows = yield* sessions.logins(call.principal.id, now);
+          return {
+            items: rows
+              .map(({ userAgent, ...row }) => ({
+                ...row,
+                ...describeAgent(userAgent),
+                current: row.id === asking,
+              }))
+              .toSorted(
+                (a, b) => Number(b.current) - Number(a.current) || b.lastUsedAt - a.lastUsedAt,
+              ),
+          };
+        }),
+        "logins.delete": Effect.fn("Account.deleteLogin")(function* (call, input) {
+          if (input.id === (yield* loginOf(call)))
+            return yield* new LoginConflict({
+              message: "this is the login you are using: sign out to end it",
+            });
+          const { unboundDropped } = yield* sessions.end(call.principal.id, input.id);
+          return { id: input.id, unboundDropped };
         }),
         "invites.list": Effect.fn("Account.listInvites")(function* (call, input) {
           yield* requireOperator(call.principal.id);

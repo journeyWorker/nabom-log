@@ -18,6 +18,8 @@ import {
   FeedbackUnavailable,
   TokenNotFound,
   TokenConflict,
+  LoginNotFound,
+  LoginConflict,
   ImportConflict,
   ImportInvalid,
   ImportNotFound,
@@ -302,6 +304,20 @@ export const TokenConflictCode = coded({
   carriers: [TokenConflict],
 });
 
+export const LoginNotFoundCode = coded({
+  code: "LOGIN_NOT_FOUND",
+  meaning: "No login of yours has this id: it was never made or it already ended",
+  fix: "Read the list of your logins again",
+  carriers: [LoginNotFound],
+});
+
+export const LoginConflictCode = coded({
+  code: "LOGIN_CONFLICT",
+  meaning: "The login to end is the one you are using",
+  fix: "Sign out in the settings of the app to end this login",
+  carriers: [LoginConflict],
+});
+
 export const ExportNotFoundCode = coded({
   code: "EXPORT_NOT_FOUND",
   meaning: "No export of yours has this id, or it has expired",
@@ -384,6 +400,8 @@ export const FAILURE_CODES = [
   FeedbackUnavailableCode,
   TokenNotFoundCode,
   TokenConflictCode,
+  LoginNotFoundCode,
+  LoginConflictCode,
   ImportNotFoundCode,
   ImportInvalidCode,
   ImportTooLargeCode,

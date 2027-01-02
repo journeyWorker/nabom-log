@@ -178,6 +178,16 @@ export class TokenNotFound extends Schema.TaggedError<TokenNotFound>()("TokenNot
   message: Schema.String,
 }) {}
 
+/** No login of the caller has this id: never made, already ended, or another person's, which is the same answer. */
+export class LoginNotFound extends Schema.TaggedError<LoginNotFound>()("LoginNotFound", {
+  message: Schema.String,
+}) {}
+
+/** The login asked to end is the one asking: it ends by signing out. */
+export class LoginConflict extends Schema.TaggedError<LoginConflict>()("LoginConflict", {
+  message: Schema.String,
+}) {}
+
 /** The id is already another token's, or the caller already has the five tokens a person may have. */
 export class TokenConflict extends Schema.TaggedError<TokenConflict>()("TokenConflict", {
   message: Schema.String,

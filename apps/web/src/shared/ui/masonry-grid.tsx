@@ -36,7 +36,11 @@ function Cell({ children }: { readonly children: ReactNode }) {
  * goes over to the next column (D40). The cells are laid anew only when the wall has another number of columns (a phone
  * that is unfolded or turned); one that comes later takes the column the grid gives it, and keeps that.
  */
-const useColumns = (wall: RefObject<HTMLUListElement | null>, items: unknown): void => {
+const useColumns = (
+  wall: RefObject<HTMLUListElement | null>,
+  ruler: RefObject<HTMLDivElement | null>,
+  items: unknown,
+): void => {
   const laid = useRef({ width: 0, columns: 0 });
   const settle = useEffectEvent((): void => {
     const element = wall.current;
@@ -64,12 +68,14 @@ const useColumns = (wall: RefObject<HTMLUListElement | null>, items: unknown): v
   });
   /* after the cells' own effects, which say how tall each is */
   useLayoutEffect(() => settle(), [items]);
+  /* not the wall itself: its height follows its cells, so an observer of it is told again within the round of theirs,
+     which the browser puts off and reports as an error of the page. The ruler has the wall's width and no height. */
   useLayoutEffect(() => {
-    if (wall.current === null || typeof ResizeObserver === "undefined") return undefined;
+    if (ruler.current === null || typeof ResizeObserver === "undefined") return undefined;
     const watch = new ResizeObserver(() => settle());
-    watch.observe(wall.current);
+    watch.observe(ruler.current);
     return () => watch.disconnect();
-  }, [wall]);
+  }, [ruler]);
 };
 
 /**
@@ -92,10 +98,12 @@ export function MasonryGrid<T>({
   readonly children: (item: T) => ReactNode;
 }) {
   const wall = useRef<HTMLUListElement>(null);
-  useColumns(wall, items);
+  const ruler = useRef<HTMLDivElement>(null);
+  useColumns(wall, ruler, items);
   return (
     /* the columns follow the room the wall has, not the window: in the 560px column of a wide window it is two across */
     <div className="@container">
+      <div ref={ruler} aria-hidden />
       <ul
         ref={wall}
         data-slot="masonry-grid"

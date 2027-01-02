@@ -75,6 +75,8 @@ export const pushSubscriptions = sqliteTable(
     p256dh: text("p256dh").notNull(),
     auth: text("auth").notNull(),
     createdAt: integer("created_at").notNull(),
+    /** The id of the login (`auth_session`) that last gave this address; empty for one given before it was written. */
+    login: text("login"),
   },
   (table) => [primaryKey({ columns: [table.owner, table.id] })],
 );

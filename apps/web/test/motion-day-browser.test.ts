@@ -46,11 +46,17 @@ const FOLLOW = (change: string): string => `(async () => {
   ${change};
   await Promise.resolve();
   frames.push({ at: 0, v: ${READ} });
+  /* a second at least, and 300ms from the frame the roll is seen to have started at: a slow runner can start it late in
+     that second. One that never starts is given five */
+  let rolled;
   await new Promise((done) => {
     const frame = () => {
       const at = performance.now() - started;
-      frames.push({ at, v: ${READ} });
-      if (at < 1000) requestAnimationFrame(frame); else done();
+      const v = ${READ};
+      frames.push({ at, v });
+      if (rolled === undefined && v[6] > 0) rolled = at;
+      const until = rolled === undefined ? 5000 : Math.max(1000, rolled + 300);
+      if (at < until) requestAnimationFrame(frame); else done();
     };
     requestAnimationFrame(frame);
   });

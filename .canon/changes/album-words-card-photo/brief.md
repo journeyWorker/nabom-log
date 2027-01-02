@@ -103,3 +103,5 @@ Android Chrome 에뮬레이터에서 녹화해 잰다. 384×778과 360 폭, 글�
 - Design: none (글만 쓴다. 화면은 승인 뒤 다른 일감이 고친다)
 - Effect/Lynx: none (코드를 쓰지 않는다)
 - 2027-01-02에 헤드리스 WebKit에서 두 칸 벽을 흉내 낸 한 쪽으로 쟀다. 앞 카드가 170px 커지면 뒤의 카드가 옆 칸으로 옮겨 갔고, 위가 화면 밖인 카드가 커지면 스크롤이 170px 따라갔다. Android Chrome과 iOS Safari는 확인 전이다.
+
+Approved: journey 2027-01-02T01:42:56Z (approval) — "clean plan review: round 1 approve, no open blocker (review 01MBA1025VYPFQZN7B4Z6P1DEH)" (delegated to orchestrator nabom-owner under policy sha256:7abc9d01b89af92009eb303ac237a580d063a9abe15b807c933b8bce719622f2 after review 01MBA1025VYPFQZN7B4Z6P1DEH) (code tree 38818e4f61e03ad880666c45e13e46c32dd5fa31) (brief sha256:e37d58359c89753ec1ac511758371fb45d42b1d40c964f7d9c43638cc9b105f2)

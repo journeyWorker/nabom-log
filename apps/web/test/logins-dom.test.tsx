@@ -264,8 +264,12 @@ describe("the notifications of another device that went with a login", () => {
     });
     const { user } = await openLogins();
     await logOut(user, PHONE);
-    await screen.findByText(LINE);
+    const line = await screen.findByText(LINE);
     expect(screen.queryByRole("button", { name: `${PHONE} 로그아웃` })).toBeNull();
+    expect(
+      line.compareDocumentPosition(screen.getByText(m.logins_current())) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     // the next logout drops none: the line is still true
     await logOut(user, MAC);
     await logoutGone(MAC);

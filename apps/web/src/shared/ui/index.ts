@@ -31,6 +31,7 @@ export { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
 /* the product's own: what shadcn has no name for, or what composes it for the places that repeat */
 export { AccessRow } from "./access-row.tsx";
 export { AddLine } from "./add-line.tsx";
+export { AnswerNotice } from "./answer-notice.tsx";
 export { BottomSheet, DrawerTitle } from "./bottom-sheet.tsx";
 export { Columns } from "./columns.tsx";
 export { MissingLine } from "./missing-line.tsx";
